@@ -44,7 +44,7 @@ SqlKit은 MySQL, PostgreSQL, SQL Server, SQLite용 드라이버를 기본으로 
 PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery 등 68개 SQL 데이터베이스를 Rust 네이티브 드라이버, JDBC 브리지, HTTP 브리지로 지원합니다.
 
 **SqlKit은 무료인가요?**
-네. Apache 2.0 Community 에디션은 연결 수 제한 없이 영구 무료입니다. GEEKFUN Data Studio Ultimate 구독(월 USD 9.90 / 연 USD 99.00, 7일 무료 체험)으로 자체 LLM 기반 AI 에이전트, MCP 브리지, ER 다이어그램, 일괄 전송을 사용할 수 있습니다.
+네. Apache 2.0 Community 에디션은 연결 수 제한 없이 영구 무료입니다. GEEKFUN Data Studio Ultimate 구독(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험)으로 자체 LLM 기반 AI 에이전트, MCP 브리지, ER 다이어그램, 일괄 전송을 쓸 수 있습니다.
 
 **로컬 LLM으로 오프라인에서도 사용할 수 있나요?**
-모든 데이터베이스 작업은 오프라인으로 동작합니다. Ollama 또는 LM Studio를 연결하면 AI 쿼리 작성도 오프라인으로 사용할 수 있으며, 자격 증명은 OS 키체인에 암호화 저장됩니다.
+모든 데이터베이스 작업은 오프라인으로 동작합니다. Ollama나 LM Studio를 연결하면 AI 쿼리 작성도 오프라인으로 쓸 수 있고, 자격 증명은 OS 키체인에 보관됩니다.

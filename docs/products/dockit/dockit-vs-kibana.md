@@ -39,7 +39,7 @@ head:
 # DocKit vs Kibana
 
 ::: tip TL;DR
-Choose **DocKit** for daily Elasticsearch query development, JSON5 editing, local Git-friendly query files, and multi-database work (Elasticsearch, OpenSearch, MongoDB, DynamoDB) without running a Kibana server. Keep **Kibana** for stakeholder dashboards, APM, and alerting. DocKit Community is free (Apache 2.0); Ultimate (USD 9.90/mo) adds AI query generation and MCP.
+Use DocKit for daily Elasticsearch queries, JSON5 editing, local Git-friendly query files, and multi-database work across Elasticsearch, OpenSearch, MongoDB, and DynamoDB without running a Kibana server. Keep Kibana for dashboards, APM, and alerting. DocKit Community is free under Apache 2.0; Ultimate (USD 9.90/mo) adds AI query generation and MCP.
 :::
 
 Kibana is the standard UI for dashboards and observability, but for daily query development, it's overkill. You have to run an extra service, wait 30 seconds for it to boot, and let it eat 500MB of RAM just to reach the Dev Tools tab.

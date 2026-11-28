@@ -50,17 +50,17 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        'Three open-source (Apache 2.0), local-first tools built with Rust and Tauri for macOS, Windows, and Linux — covering SQL, NoSQL, and AI coding agents under one privacy-first workflow.',
+        'Three open-source (Apache 2.0) tools built with Rust and Tauri for macOS, Windows, and Linux. They run locally and cover SQL, NoSQL, and MCP access for AI coding agents.',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68 Databases',
           summary:
-            'Native desktop SQL client for PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery, and 60+ more engines with Monaco editing, SSH tunnels, and ER diagrams.',
+            'Desktop SQL client for PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery, and 59 other engines. Includes a Monaco editor, SSH tunnels, and ER diagrams.',
           highlights: [
-            'Built-in Rust drivers plus JDBC & HTTP bridges',
-            'Agentic Data Studio for NL2SQL & visual EXPLAIN plans',
-            'BYO LLM including offline Ollama and LM Studio',
+            'Built-in Rust drivers alongside JDBC and HTTP bridges',
+            'Agentic Data Studio for natural-language SQL and visual EXPLAIN plans',
+            'Works with your own LLM, including offline Ollama and LM Studio',
           ],
           cta: 'Explore SqlKit',
         },
@@ -68,11 +68,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5 Engines',
           summary:
-            'Native desktop NoSQL GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch — replacing heavy browser consoles with Monaco JSON5/PartiQL editing and local file persistence.',
+            'Desktop NoSQL client for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch. Uses a Monaco editor for JSON5 and PartiQL, and saves queries as local files instead of relying on a browser console.',
           highlights: [
-            'Cluster health, index mappings, and DynamoDB table lifecycle',
-            'Visual query builder, bulk JSON/CSV/JSONL import & export',
-            'Offline-ready with zero telemetry and OS keychain storage',
+            'Cluster health, index mappings, and DynamoDB table lifecycle tools',
+            'Visual query builder with bulk JSON, CSV, and JSONL import and export',
+            'Runs offline with no telemetry and stores credentials in your OS keychain',
           ],
           cta: 'Explore DocKit',
         },
@@ -80,47 +80,47 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · AI Coding Agents',
           summary:
-            'Open-source Model Context Protocol server (npx -y @geek-fun/data-studio-mcp) connecting Claude Code, Cursor, Codex, Windsurf, and OpenCode directly to your local SqlKit and DocKit bridges.',
+            'Open-source Model Context Protocol server (npx -y @geek-fun/data-studio-mcp). Connects Claude Code, Cursor, Codex, Windsurf, and OpenCode to your running SqlKit and DocKit apps.',
           highlights: [
-            'Binds exclusively to 127.0.0.1; credentials stay in-app',
-            'Read-only by default with per-connection permission tiers',
-            'Explicit user confirmation gates for destructive SQL/NoSQL ops',
+            'Listens only on 127.0.0.1, keeping credentials inside the desktop apps',
+            'Starts in read-only mode with per-connection permission tiers',
+            'Asks for confirmation before running destructive SQL or NoSQL statements',
           ],
           cta: 'Explore Data Studio Agent',
         },
       ],
       summaryLine:
-        'Community edition is free forever with unlimited connections. One Ultimate subscription (USD 9.90/month or USD 99.00/year, 7-day free trial) unlocks AI Assistant, MCP Bridge, ER diagrams, cluster management, and bulk transfer across all three tools.',
-      pricingLink: 'View Community & Ultimate pricing',
-      downloadLink: 'Download for macOS, Windows & Linux',
+        'The Community edition is free forever with unlimited connections. One Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial) adds the AI Assistant, MCP Bridge, ER diagrams, cluster management, and bulk transfer across all three tools.',
+      pricingLink: 'View Community and Ultimate pricing',
+      downloadLink: 'Download for macOS, Windows, and Linux',
     },
     faq: {
-      label: 'Frequently Asked Questions',
+      label: 'Frequently asked questions',
       items: [
         {
           question: 'What tools are included in GEEKFUN Data Studio?',
           answer:
-            'GEEKFUN Data Studio bundles SqlKit (desktop SQL client for 68 relational and analytical databases), DocKit (desktop NoSQL client for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch), and Data Studio Agent (an open-source MCP server for AI coding agents). All desktop apps run natively on macOS, Windows, and Linux.',
+            'GEEKFUN Data Studio includes SqlKit (a desktop SQL client for 68 relational and analytical databases), DocKit (a desktop NoSQL client for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch), and Data Studio Agent (an open-source MCP server for AI coding agents). The desktop apps run natively on macOS, Windows, and Linux.',
         },
         {
           question: 'Can I use AI query generation offline with Ollama or LM Studio?',
           answer:
-            'Yes. Agentic Data Studio in both SqlKit and DocKit uses a bring-your-own-model setup supporting OpenAI, Anthropic, DeepSeek, and local endpoints such as Ollama and LM Studio for fully offline query drafting, schema inspection, and optimization with no per-token markup.',
+            'Yes. Agentic Data Studio in SqlKit and DocKit uses your own model provider. You can connect OpenAI, Anthropic, or DeepSeek, or point it at a local Ollama or LM Studio server to draft, inspect, and optimize queries offline with no token markup.',
         },
         {
           question: 'How do the free Community edition and Ultimate subscription differ?',
           answer:
-            'The Apache 2.0 Community edition is free forever with unlimited database connections, schema browsing, Monaco query editing, and CSV/JSON export. GEEKFUN Data Studio Ultimate (USD 9.90/month or USD 99.00/year, with a 7-day free trial) unlocks the AI agent, MCP Bridge, ER diagrams, cluster management, and bulk data transfer across DocKit, SqlKit, and Data Studio Agent.',
+            'The Apache 2.0 Community edition is free forever and gives you unlimited database connections, schema browsing, Monaco query editing, and CSV/JSON export. GEEKFUN Data Studio Ultimate (USD 9.90/month or USD 99.00/year, with a 7-day free trial) adds the AI agent, MCP Bridge, ER diagrams, cluster management, and bulk data transfer across DocKit, SqlKit, and Data Studio Agent.',
         },
         {
           question: 'How does Data Studio Agent keep database credentials safe?',
           answer:
-            'Data Studio Agent communicates over localhost (127.0.0.1) with running DocKit and SqlKit apps. Credentials stay encrypted in your OS keychain and are never sent to the LLM — the model only sees opaque connection IDs, runs read-only by default, and requires explicit confirmation for destructive statements.',
+            'Data Studio Agent talks only over localhost (127.0.0.1) to your running DocKit and SqlKit apps. Credentials stay encrypted in your OS keychain and never reach the LLM. The model sees only opaque connection IDs, runs read-only by default, and waits for your confirmation before any destructive statement runs.',
         },
         {
           question: 'Does GEEKFUN collect telemetry or require cloud accounts?',
           answer:
-            'No. DocKit and SqlKit are local-first desktop apps with zero telemetry and no mandatory cloud sync or login. Connections, queries, and history stay on your local machine.',
+            'No. DocKit and SqlKit run locally without telemetry, cloud sync, or required sign-in. Your connections, queries, and history stay on your machine.',
         },
       ],
     },
@@ -150,17 +150,17 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        '三款基于 Apache 2.0 开源协议、本地优先的 Rust/Tauri 桌面数据库工具，覆盖 macOS、Windows 与 Linux——统一管理 SQL、NoSQL 以及 AI 编程智能体数据库访问。',
+        '三款基于 Apache 2.0 协议的 Rust/Tauri 桌面工具，支持 macOS、Windows 和 Linux。全部本地运行，覆盖 SQL、NoSQL 以及 AI 编程智能体的数据库访问。',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68 种数据库',
           summary:
-            '原生桌面 SQL 客户端，支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种关系型与分析型数据库，内置 Monaco 编辑器、SSH 隧道与 ER 图。',
+            '桌面 SQL 客户端，支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种数据库。内置 Monaco 编辑器、SSH 隧道和 ER 图。',
           highlights: [
-            '原生 Rust 驱动 + JDBC 与 HTTP 桥接架构',
-            '内置 Agentic Data Studio，支持自然语言生成 SQL 与执行计划可视化',
-            '自带模型密钥，支持 Ollama 与 LM Studio 离线本地推理',
+            '原生 Rust 驱动，配合 JDBC 与 HTTP 桥接',
+            'Agentic Data Studio 支持自然语言生成 SQL 和执行计划可视化',
+            '自带模型密钥，可接入 Ollama 和 LM Studio 离线运行',
           ],
           cta: '了解 SqlKit',
         },
@@ -168,11 +168,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5 大引擎',
           summary:
-            '原生桌面 NoSQL 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch——用轻快的本地 Monaco JSON5/PartiQL 编辑器替代沉重的浏览器控制台。',
+            '桌面 NoSQL 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。用 Monaco 编辑 JSON5 和 PartiQL，并将查询直接保存为本地文件。',
           highlights: [
-            '集群健康与分片监控、索引映射管理与 DynamoDB 表生命周期管理',
-            '可视化查询构建器与大批量 JSON/CSV/JSONL 导入导出',
-            '零遥测、本地持久化与系统钥匙串凭据加密',
+            '支持集群状态与分片监控、索引映射管理以及 DynamoDB 表管理',
+            '可视化查询构建器，支持 JSON、CSV、JSONL 批量导入导出',
+            '离线可用，无遥测，凭据保存在系统钥匙串中',
           ],
           cta: '了解 DocKit',
         },
@@ -180,17 +180,17 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · AI 编程智能体',
           summary:
-            '开源 Model Context Protocol 服务器（npx -y @geek-fun/data-studio-mcp），让 Claude Code、Cursor、Codex、Windsurf 和 OpenCode 通过本地 SqlKit 与 DocKit 安全访问数据库。',
+            '开源 Model Context Protocol 服务器（npx -y @geek-fun/data-studio-mcp），把 Claude Code、Cursor、Codex、Windsurf 和 OpenCode 连接到本机运行的 SqlKit 与 DocKit。',
           highlights: [
-            '仅监听 127.0.0.1 本地回环，凭据永不离开桌面应用',
-            '默认只读权限，支持按连接配置三级权限策略',
-            '对 DELETE、DROP 等破坏性操作强制触发显式确认',
+            '仅监听 127.0.0.1，数据库凭据留在桌面端本地',
+            '默认只读模式，可按连接单独设置三级权限',
+            '执行 DELETE、DROP 等破坏性语句前会要求用户确认',
           ],
           cta: '了解 Data Studio Agent',
         },
       ],
       summaryLine:
-        '社区版永久免费且不限连接数；一个旗舰版订阅（USD 9.90/月 或 USD 99.00/年，含 7 天免费试用）即可同时解锁三款工具的 AI 助手、MCP 桥接、ER 图、集群管理与批量传输能力。',
+        '社区版永久免费且不限连接数。订阅一份旗舰版（USD 9.90/月 或 USD 99.00/年，含 7 天免费试用），即可在三款工具中使用 AI 助手、MCP 桥接、ER 图、集群管理和批量传输。',
       pricingLink: '查看社区版与旗舰版定价',
       downloadLink: '下载 macOS、Windows 与 Linux 安装包',
     },
@@ -200,27 +200,27 @@ const copy: Record<string, HomeCopy> = {
         {
           question: 'GEEKFUN Data Studio 包含哪些工具？',
           answer:
-            'GEEKFUN Data Studio 包含 SqlKit（支持 68 种关系型与分析型数据库的桌面 SQL 客户端）、DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch 的 NoSQL 桌面客户端）以及 Data Studio Agent（面向 AI 编程智能体的开源 MCP 服务器），桌面端全面支持 macOS、Windows 和 Linux。',
+            '包含三款工具：SqlKit（支持 68 种关系型与分析型数据库的桌面 SQL 客户端）、DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch 的桌面 NoSQL 客户端），以及 Data Studio Agent（面向 AI 编程智能体的开源 MCP 服务器）。桌面应用支持 macOS、Windows 和 Linux。',
         },
         {
-          question: '是否支持使用 Ollama 或 LM Studio 进行离线 AI 查询？',
+          question: '可以用 Ollama 或 LM Studio 离线生成查询吗？',
           answer:
-            '支持。SqlKit 和 DocKit 中的 Agentic Data Studio 均采用自带模型模式，支持 OpenAI、Anthropic、DeepSeek，也支持 Ollama 与 LM Studio 等本地端点，无需额外 Token 加价即可离线生成和优化查询。',
+            '可以。SqlKit 和 DocKit 的 Agentic Data Studio 都由你自己配置模型，支持 OpenAI、Anthropic、DeepSeek，也可以指向本地的 Ollama 或 LM Studio 离线生成和优化查询，没有额外 Token 加价。',
         },
         {
-          question: '免费社区版与旗舰版订阅有什么区别？',
+          question: '免费社区版和旗舰版订阅有什么区别？',
           answer:
-            'Apache 2.0 社区版永久免费，提供无限数据库连接、结构浏览、Monaco 查询编辑器与 CSV/JSON 导出。旗舰版订阅（USD 9.90/月 或 USD 99.00/年，支持 7 天免费试用）解锁 DocKit、SqlKit 和 Data Studio Agent 的 AI 智能体、MCP 桥接、ER 图、集群管理与批量数据传输。',
+            'Apache 2.0 社区版永久免费，支持无限数据库连接、结构浏览、Monaco 查询编辑和 CSV/JSON 导出。旗舰版订阅（USD 9.90/月 或 USD 99.00/年，含 7 天免费试用）在 DocKit、SqlKit 和 Data Studio Agent 中提供 AI 智能体、MCP 桥接、ER 图、集群管理和批量数据传输。',
         },
         {
-          question: 'Data Studio Agent 如何保障数据库凭据安全？',
+          question: 'Data Studio Agent 怎么保护数据库凭据？',
           answer:
-            'Data Studio Agent 仅通过 127.0.0.1 与本机运行的 DocKit 和 SqlKit 通信。数据库密码和密钥加密保存在操作系统钥匙串中，绝不发送给大语言模型；AI 只能看到不透明的连接 ID，默认只读运行，且破坏性语句必须经用户确认。',
+            'Data Studio Agent 只通过 127.0.0.1 与本机运行的 DocKit 和 SqlKit 通信。密码和密钥加密存在系统钥匙串里，不会发给大语言模型。智能体只能看到连接 ID，默认以只读模式运行，遇到破坏性语句会等待你确认。',
         },
         {
-          question: '极客范桌面客户端会收集遥测数据或强制登录云账号吗？',
+          question: '客户端会收集遥测数据或要求登录云账号吗？',
           answer:
-            '不会。DocKit 和 SqlKit 均坚持本地优先设计，零遥测收集，不强制登录云端。所有连接配置、查询文件与历史记录均保存在你的本地设备上。',
+            '不会。DocKit 和 SqlKit 都在本地运行，不收集遥测，也不强制登录云端。连接配置、查询文件和历史记录全部留在你的机器上。',
         },
       ],
     },
@@ -249,16 +249,16 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        'Três ferramentas de código aberto (Apache 2.0) e locais construídas com Rust e Tauri para macOS, Windows e Linux — reunindo SQL, NoSQL e agentes de programação com IA em um fluxo focado em privacidade.',
+        'Três ferramentas de código aberto (Apache 2.0) construídas com Rust e Tauri para macOS, Windows e Linux. Elas rodam localmente e cobrem SQL, NoSQL e acesso MCP para agentes de programação.',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68 Bancos',
           summary:
-            'Cliente SQL nativo para PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery e outros 60+ bancos, com editor Monaco, túneis SSH e diagramas ER.',
+            'Cliente SQL para PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery e outros 59 bancos. Traz editor Monaco, túneis SSH e diagramas ER.',
           highlights: [
-            'Drivers nativos em Rust mais pontes JDBC e HTTP',
-            'Agentic Data Studio para NL2SQL e planos EXPLAIN visuais',
+            'Drivers nativos em Rust junto com pontes JDBC e HTTP',
+            'Agentic Data Studio para gerar SQL em linguagem natural e ver planos EXPLAIN',
             'Use seu próprio LLM, incluindo Ollama e LM Studio offline',
           ],
           cta: 'Explorar SqlKit',
@@ -267,11 +267,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5 Motores',
           summary:
-            'Interface NoSQL nativa para MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch — substituindo consoles web pesados por edição Monaco JSON5/PartiQL e arquivos locais.',
+            'Cliente NoSQL para MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch. Traz editor Monaco para JSON5 e PartiQL e salva consultas em arquivos locais.',
           highlights: [
-            'Monitoramento de clusters, mapeamentos e ciclo de vida no DynamoDB',
-            'Construtor visual e importação/exportação em JSON, CSV e JSONL',
-            'Funciona offline, sem telemetria e com credenciais no chaveiro do sistema',
+            'Saúde do cluster, mapeamentos de índices e gestão de tabelas no DynamoDB',
+            'Construtor visual com importação e exportação em lote (JSON, CSV e JSONL)',
+            'Roda offline, sem telemetria e com credenciais no chaveiro do sistema',
           ],
           cta: 'Explorar DocKit',
         },
@@ -279,47 +279,47 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · Agentes de IA',
           summary:
-            'Servidor Model Context Protocol de código aberto (npx -y @geek-fun/data-studio-mcp) que conecta Claude Code, Cursor, Codex, Windsurf e OpenCode às suas pontes locais do SqlKit e DocKit.',
+            'Servidor Model Context Protocol de código aberto (npx -y @geek-fun/data-studio-mcp). Conecta Claude Code, Cursor, Codex, Windsurf e OpenCode às instâncias locais do SqlKit e do DocKit.',
           highlights: [
-            'Escuta apenas em 127.0.0.1; credenciais permanecem no aplicativo',
-            'Somente leitura por padrão com níveis de permissão por conexão',
-            'Confirmação explícita antes de operações destrutivas',
+            'Escuta apenas em 127.0.0.1 e mantém as credenciais dentro dos aplicativos',
+            'Inicia em modo somente leitura com níveis de permissão por conexão',
+            'Pede confirmação antes de executar comandos destrutivos',
           ],
           cta: 'Explorar Data Studio Agent',
         },
       ],
       summaryLine:
-        'A edição Community é gratuita para sempre com conexões ilimitadas. Uma assinatura Ultimate (USD 9,90/mês ou USD 99,00/ano, teste grátis de 7 dias) libera IA, ponte MCP, diagramas ER, gestão de clusters e transferência em lote nas três ferramentas.',
+        'A edição Community é gratuita para sempre, sem limite de conexões. Uma assinatura Ultimate (USD 9,90/mês ou USD 99,00/ano, com teste grátis de 7 dias) inclui o assistente de IA, ponte MCP, diagramas ER, gestão de clusters e transferência em lote nas três ferramentas.',
       pricingLink: 'Ver planos Community e Ultimate',
       downloadLink: 'Baixar para macOS, Windows e Linux',
     },
     faq: {
-      label: 'Perguntas Frequentes',
+      label: 'Perguntas frequentes',
       items: [
         {
           question: 'Quais ferramentas fazem parte do GEEKFUN Data Studio?',
           answer:
-            'O GEEKFUN Data Studio reúne o SqlKit (cliente SQL para 68 bancos relacionais e analíticos), o DocKit (cliente NoSQL para MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch) e o Data Studio Agent (servidor MCP de código aberto para agentes de programação). Todos os aplicativos desktop rodam nativamente em macOS, Windows e Linux.',
+            'O GEEKFUN Data Studio inclui o SqlKit (cliente SQL para 68 bancos relacionais e analíticos), o DocKit (cliente NoSQL para MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch) e o Data Studio Agent (servidor MCP de código aberto para agentes de programação). Os apps desktop rodam nativamente em macOS, Windows e Linux.',
         },
         {
           question: 'Posso gerar consultas com IA offline usando Ollama ou LM Studio?',
           answer:
-            'Sim. O Agentic Data Studio no SqlKit e no DocKit permite trazer seu próprio modelo — OpenAI, Anthropic, DeepSeek ou servidores locais como Ollama e LM Studio — sem cobrança extra por token.',
+            'Sim. O Agentic Data Studio no SqlKit e no DocKit usa o provedor de modelo que você escolher. Você pode conectar OpenAI, Anthropic ou DeepSeek, ou apontar para Ollama e LM Studio localmente, sem cobrança extra por token.',
         },
         {
           question: 'Qual é a diferença entre Community gratuito e a assinatura Ultimate?',
           answer:
-            'A edição Community (Apache 2.0) é gratuita para sempre com conexões ilimitadas, navegação de esquemas, editor Monaco e exportação CSV/JSON. O Ultimate (USD 9,90/mês ou USD 99,00/ano, teste grátis de 7 dias) desbloqueia agente de IA, ponte MCP, diagramas ER, gestão de clusters e transferência em lote nas três ferramentas.',
+            'A edição Community (Apache 2.0) é gratuita para sempre com conexões ilimitadas, navegação de esquemas, editor Monaco e exportação CSV/JSON. O Ultimate (USD 9,90/mês ou USD 99,00/ano, com teste grátis de 7 dias) adiciona agente de IA, ponte MCP, diagramas ER, gestão de clusters e transferência em lote nas três ferramentas.',
         },
         {
           question: 'Como o Data Studio Agent protege minhas credenciais de banco de dados?',
           answer:
-            'O servidor conversa apenas via localhost (127.0.0.1) com o DocKit e o SqlKit. As credenciais ficam criptografadas no chaveiro do sistema e nunca chegam ao LLM — o agente usa apenas IDs opacos, inicia em modo somente leitura e exige confirmação para comandos destrutivos.',
+            'O servidor conversa apenas por localhost (127.0.0.1) com o DocKit e o SqlKit. As credenciais ficam criptografadas no chaveiro do sistema e nunca chegam ao LLM. O agente recebe apenas IDs opacos, inicia em modo somente leitura e pede confirmação para comandos destrutivos.',
         },
         {
           question: 'O GEEKFUN coleta telemetria ou exige conta na nuvem?',
           answer:
-            'Não. DocKit e SqlKit são aplicativos locais sem telemetria e sem necessidade de login ou sincronização em nuvem. Conexões, consultas e histórico ficam na sua máquina.',
+            'Não. DocKit e SqlKit rodam localmente sem telemetria, sincronização obrigatória ou login em nuvem. Conexões, consultas e histórico ficam na sua máquina.',
         },
       ],
     },
@@ -348,17 +348,17 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        'Rust と Tauri で構築された Apache 2.0 オープンソースのローカル優先ツール群（macOS、Windows、Linux 対応）。SQL、NoSQL、AI コーディングエージェント連携を一貫したプライバシー設計で提供します。',
+        'macOS、Windows、Linux 向けに Rust と Tauri で作られた Apache 2.0 オープンソースのツール群です。すべてローカルで動作し、SQL、NoSQL、AI コーディングエージェントからの MCP 接続に対応します。',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68 データベース',
           summary:
-            'PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery など 68 種類の SQL データベースに対応するネイティブ GUI。Monaco エディター、SSH トンネル、ER 図を備えています。',
+            'PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery など 68 種類の SQL データベースに対応するデスクトップ GUI です。Monaco エディター、SSH トンネル、ER 図を備えています。',
           highlights: [
             'ネイティブ Rust ドライバーと JDBC / HTTP ブリッジ',
-            'Agentic Data Studio による自然言語 SQL 生成と実行計画の可視化',
-            'Ollama や LM Studio を含む BYO LLM でオフライン利用に対応',
+            'Agentic Data Studio による自然言語 SQL 作成と実行計画の可視化',
+            'Ollama や LM Studio を含む手持ちの LLM でオフライン利用に対応',
           ],
           cta: 'SqlKit を見る',
         },
@@ -366,11 +366,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5 エンジン',
           summary:
-            'MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch 向けのネイティブ NoSQL デスクトップ GUI。重いブラウザーコンソールを Monaco JSON5 / PartiQL エディターとローカル保存で置き換えます。',
+            'MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch 向けの NoSQL デスクトップ GUI です。JSON5 や PartiQL を Monaco エディターで編集し、クエリをローカルファイルとして保存できます。',
           highlights: [
-            'クラスター監視、マッピング管理、DynamoDB テーブルのライフサイクル管理',
+            'クラスター監視、マッピング管理、DynamoDB テーブル管理',
             'ビジュアルクエリビルダーと JSON / CSV / JSONL 一括入出力',
-            'テレメトリなし・OS キーチェーン保存のオフライン対応設計',
+            'テレメトリなしのオフライン動作と OS キーチェーンへの認証情報保存',
           ],
           cta: 'DocKit を見る',
         },
@@ -378,17 +378,17 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · AI コーディングエージェント',
           summary:
-            'Claude Code、Cursor、Codex、Windsurf、OpenCode からローカルの SqlKit / DocKit 経由で安全にデータベースへアクセスできるオープンソース MCP サーバー（npx -y @geek-fun/data-studio-mcp）。',
+            'オープンソースの MCP サーバー（npx -y @geek-fun/data-studio-mcp）です。Claude Code、Cursor、Codex、Windsurf、OpenCode をローカルの SqlKit と DocKit に接続します。',
           highlights: [
-            '127.0.0.1 のみで待ち受け、認証情報はアプリ外へ送信しません',
+            '127.0.0.1 のみで待ち受け、認証情報をアプリ内に保持',
             '標準で読み取り専用、接続ごとの 3 段階権限制御に対応',
-            'DELETE や DROP などの破壊的操作では明示的な確認を要求',
+            'DELETE や DROP などの破壊的操作の前に確認を表示',
           ],
           cta: 'Data Studio Agent を見る',
         },
       ],
       summaryLine:
-        'Community 版は接続数無制限で永久無料です。Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）1 契約で 3 ツールすべての AI アシスタント、MCP ブリッジ、ER 図、クラスター管理、一括転送を利用できます。',
+        'Community 版は接続数無制限で永久無料です。Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）1 契約で 3 ツールすべての AI アシスタント、MCP ブリッジ、ER 図、クラスター管理、一括転送を使えます。',
       pricingLink: 'Community と Ultimate の料金を見る',
       downloadLink: 'macOS・Windows・Linux 版をダウンロード',
     },
@@ -403,22 +403,22 @@ const copy: Record<string, HomeCopy> = {
         {
           question: 'Ollama や LM Studio を使ってオフラインで AI クエリ生成ができますか？',
           answer:
-            'はい。SqlKit と DocKit の Agentic Data Studio は BYO LLM 方式を採用しており、OpenAI・Anthropic・DeepSeek に加え、Ollama や LM Studio のローカルエンドポイントで完全にオフラインのクエリ生成や最適化を行えます。',
+            'はい。SqlKit と DocKit の Agentic Data Studio は自分で選んだモデルを接続して使います。OpenAI、Anthropic、DeepSeek のほか、ローカルの Ollama や LM Studio を指定すれば追加のトークン課金なしでオフライン生成と最適化ができます。',
         },
         {
           question: '無料の Community 版と有料の Ultimate 版の違いは何ですか？',
           answer:
-            'Apache 2.0 の Community 版は接続数無制限・スキーマ閲覧・Monaco クエリ編集・CSV/JSON エクスポートを永久無料で利用できます。Ultimate（月額 USD 9.90 / 年額 USD 99.00、7 日間無料トライアル付き）では 3 ツール共通で AI エージェント、MCP ブリッジ、ER 図、クラスター管理、一括データ転送が有効になります。',
+            'Apache 2.0 の Community 版は接続数無制限、スキーマ閲覧、Monaco エディター、CSV/JSON エクスポートを永久無料で使えます。Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）では 3 ツール共通で AI エージェント、MCP ブリッジ、ER 図、クラスター管理、一括データ転送が追加されます。',
         },
         {
           question: 'Data Studio Agent はデータベースの認証情報をどのように保護しますか？',
           answer:
-            'Data Studio Agent は localhost（127.0.0.1）経由でのみ DocKit と SqlKit に接続します。認証情報は OS のキーチェーンに暗号化保存されて LLM には一切渡されず、標準では読み取り専用で、破壊的操作には明示的な確認が必要です。',
+            'Data Studio Agent は localhost（127.0.0.1）経由でのみ DocKit と SqlKit に接続します。認証情報は OS のキーチェーンに暗号化保存され、LLM には渡されません。標準では読み取り専用で、破壊的操作の実行前には確認を求めます。',
         },
         {
           question: 'テレメトリの収集やクラウドアカウントの登録は必要ですか？',
           answer:
-            'いいえ。DocKit と SqlKit はテレメトリを収集せず、クラウドログインも不要なローカル優先アプリです。接続情報・クエリ・履歴はすべて端末内に保存されます。',
+            'いいえ。DocKit と SqlKit はテレメトリを収集せず、クラウドログインも不要です。接続情報、クエリ、履歴はすべて端末内に保存されます。',
         },
       ],
     },
@@ -447,17 +447,17 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        'macOS, Windows, Linux용 Rust/Tauri 기반 Apache 2.0 오픈 소스 로컬 우선 도구 모음입니다. SQL, NoSQL, AI 코딩 에이전트 데이터베이스 연동을 하나의 프라이버시 중심 워크플로로 제공합니다.',
+        'macOS, Windows, Linux용으로 Rust와 Tauri로 만든 Apache 2.0 오픈 소스 도구 모음입니다. 모두 로컬에서 실행되며 SQL, NoSQL, AI 코딩 에이전트용 MCP 연결을 지원합니다.',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68개 데이터베이스',
           summary:
-            'PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery 등 68개 데이터베이스를 지원하는 네이티브 SQL GUI입니다. Monaco 편집기, SSH 터널, ER 다이어그램을 제공합니다.',
+            'PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery 등 68개 데이터베이스를 지원하는 데스크톱 SQL 클라이언트입니다. Monaco 편집기, SSH 터널, ER 다이어그램을 포함합니다.',
           highlights: [
-            '네이티브 Rust 드라이버 및 JDBC / HTTP 브리지 아키텍처',
+            '네이티브 Rust 드라이버와 JDBC / HTTP 브리지',
             '자연어 SQL 작성과 실행 계획 시각화를 위한 Agentic Data Studio',
-            'Ollama·LM Studio 오프라인 로컬 모델 포함 자체 LLM 연결 지원',
+            'Ollama·LM Studio 오프라인 로컬 모델 포함 자체 LLM 연결',
           ],
           cta: 'SqlKit 살펴보기',
         },
@@ -465,11 +465,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5개 엔진',
           summary:
-            'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch용 네이티브 NoSQL 데스크톱 GUI입니다. 무거운 웹 콘솔 대신 Monaco JSON5/PartiQL 편집기와 로컬 파일 저장을 제공합니다.',
+            'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch용 NoSQL 데스크톱 GUI입니다. JSON5와 PartiQL을 Monaco 편집기에서 작성하고 쿼리를 로컬 파일로 저장할 수 있습니다.',
           highlights: [
-            '클러스터 모니터링, 매핑 관리 및 DynamoDB 테이블 수명 주기 관리',
-            '시각적 쿼리 빌더 및 JSON/CSV/JSONL 일괄 가져오기·내보내기',
-            '원격 측정 없음, 오프라인 사용 및 OS 키체인 자격 증명 암호화',
+            '클러스터 상태 모니터링, 매핑 관리 및 DynamoDB 테이블 관리',
+            '시각적 쿼리 빌더와 JSON/CSV/JSONL 일괄 가져오기 및 내보내기',
+            '원격 측정 없는 오프라인 실행 및 OS 키체인 자격 증명 보관',
           ],
           cta: 'DocKit 살펴보기',
         },
@@ -477,17 +477,17 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · AI 코딩 에이전트',
           summary:
-            'Claude Code, Cursor, Codex, Windsurf, OpenCode가 로컬 SqlKit 및 DocKit 브리지를 통해 데이터베이스에 안전하게 접근하도록 연결하는 오픈 소스 MCP 서버(npx -y @geek-fun/data-studio-mcp)입니다.',
+            '오픈 소스 MCP 서버(npx -y @geek-fun/data-studio-mcp)입니다. Claude Code, Cursor, Codex, Windsurf, OpenCode를 로컬에서 실행 중인 SqlKit 및 DocKit에 연결합니다.',
           highlights: [
-            '127.0.0.1 로컬에서만 동작하며 자격 증명은 앱 안에 유지됩니다',
-            '기본 읽기 전용 모드와 연결별 3단계 권한 제어',
-            'DELETE·DROP 등 파괴적 작업 실행 전 명시적 사용자 승인 요구',
+            '127.0.0.1에서만 동작하며 자격 증명은 데스크톱 앱 안에 유지',
+            '기본 읽기 전용 모드와 연결별 3단계 권한 설정',
+            'DELETE·DROP 같은 파괴적 작업 실행 전 사용자 확인 요청',
           ],
           cta: 'Data Studio Agent 살펴보기',
         },
       ],
       summaryLine:
-        'Community 에디션은 연결 수 제한 없이 영구 무료입니다. Ultimate 구독(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험) 하나로 세 도구의 AI 도우미, MCP 브리지, ER 다이어그램, 클러스터 관리 및 일괄 전송을 모두 이용할 수 있습니다.',
+        'Community 에디션은 연결 수 제한 없이 영구 무료입니다. Ultimate 구독(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험) 하나로 세 도구의 AI 도우미, MCP 브리지, ER 다이어그램, 클러스터 관리, 일괄 전송을 모두 쓸 수 있습니다.',
       pricingLink: 'Community 및 Ultimate 요금 보기',
       downloadLink: 'macOS, Windows, Linux용 다운로드',
     },
@@ -502,22 +502,22 @@ const copy: Record<string, HomeCopy> = {
         {
           question: 'Ollama나 LM Studio로 오프라인 AI 쿼리 생성을 쓸 수 있나요?',
           answer:
-            '네. SqlKit과 DocKit의 Agentic Data Studio는 자체 모델(BYO LLM) 방식을 지원해 OpenAI, Anthropic, DeepSeek은 물론 Ollama와 LM Studio 같은 로컬 엔드포인트로 추가 토큰 수수료 없이 오프라인 쿼리 생성과 최적화를 할 수 있습니다.',
+            '네. SqlKit과 DocKit의 Agentic Data Studio는 사용자가 직접 모델을 연결하는 방식입니다. OpenAI, Anthropic, DeepSeek뿐 아니라 로컬 Ollama나 LM Studio 서버를 연결해 추가 토큰 비용 없이 오프라인으로 쿼리를 작성하고 최적화할 수 있습니다.',
         },
         {
           question: '무료 Community 버전과 Ultimate 구독의 차이는 무엇인가요?',
           answer:
-            'Apache 2.0 Community 에디션은 무제한 연결, 스키마 탐색, Monaco 쿼리 편집, CSV/JSON 내보내기를 영구 무료로 제공합니다. Ultimate(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험)는 세 도구 전반의 AI 에이전트, MCP 브리지, ER 다이어그램, 클러스터 관리, 일괄 데이터 전송을 잠금 해제합니다.',
+            'Apache 2.0 Community 에디션은 무제한 연결, 스키마 탐색, Monaco 쿼리 편집, CSV/JSON 내보내기를 영구 무료로 제공합니다. Ultimate(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험)는 세 도구 전반에 AI 에이전트, MCP 브리지, ER 다이어그램, 클러스터 관리, 일괄 데이터 전송을 추가합니다.',
         },
         {
           question: 'Data Studio Agent는 데이터베이스 자격 증명을 어떻게 보호하나요?',
           answer:
-            'Data Studio Agent는 localhost(127.0.0.1)를 통해서만 실행 중인 DocKit 및 SqlKit과 통신합니다. 자격 증명은 운영체제 키체인에 암호화되어 LLM에 절대 전달되지 않으며, 기본 읽기 전용 모드와 파괴적 작업 승인 절차를 제공합니다.',
+            'Data Studio Agent는 localhost(127.0.0.1)를 통해서만 DocKit 및 SqlKit과 통신합니다. 자격 증명은 OS 키체인에 암호화되어 저장되며 LLM에는 전달되지 않습니다. 에이전트는 연결 ID만 보고 기본 읽기 전용으로 동작하며, 파괴적 작업은 사용자 확인을 거칩니다.',
         },
         {
           question: 'GEEKFUN은 원격 측정 데이터를 수집하거나 클라우드 계정을 요구하나요?',
           answer:
-            '아니요. DocKit과 SqlKit은 원격 측정이 없고 클라우드 로그인을 요구하지 않는 로컬 우선 데스크톱 앱입니다. 연결 정보, 쿼리, 기록은 모두 사용자 기기에만 저장됩니다.',
+            '아니요. DocKit과 SqlKit은 로컬에서 실행되며 원격 측정을 수집하지 않고 클라우드 로그인도 요구하지 않습니다. 연결 정보, 쿼리, 기록은 모두 사용자 기기에 남습니다.',
         },
       ],
     },
@@ -546,16 +546,16 @@ const copy: Record<string, HomeCopy> = {
     suite: {
       label: 'GEEKFUN Data Studio',
       intro:
-        'Tres herramientas de código abierto (Apache 2.0) y locales construidas con Rust y Tauri para macOS, Windows y Linux — cubriendo SQL, NoSQL y agentes de programación con IA en un flujo privado.',
+        'Tres herramientas de código abierto (Apache 2.0) construidas con Rust y Tauri para macOS, Windows y Linux. Se ejecutan en local y cubren SQL, NoSQL y acceso MCP para agentes de programación.',
       cards: [
         {
           id: 'sqlkit',
           badge: 'SQL · 68 Bases de Datos',
           summary:
-            'Cliente SQL nativo para PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery y más de 60 motores adicionales, con editor Monaco, túneles SSH y diagramas ER.',
+            'Cliente SQL de escritorio para PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery y otros 59 motores. Incluye editor Monaco, túneles SSH y diagramas ER.',
           highlights: [
-            'Controladores nativos en Rust más puentes JDBC y HTTP',
-            'Agentic Data Studio para NL2SQL y planes EXPLAIN visuales',
+            'Controladores nativos en Rust junto con puentes JDBC y HTTP',
+            'Agentic Data Studio para generar SQL en lenguaje natural y ver planes EXPLAIN',
             'Usa tu propio LLM, incluidos Ollama y LM Studio sin conexión',
           ],
           cta: 'Explorar SqlKit',
@@ -564,11 +564,11 @@ const copy: Record<string, HomeCopy> = {
           id: 'dockit',
           badge: 'NoSQL · 5 Motores',
           summary:
-            'Cliente NoSQL nativo para MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch — sustituyendo consolas web pesadas por un editor Monaco JSON5/PartiQL y archivos locales.',
+            'Cliente NoSQL de escritorio para MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch. Usa un editor Monaco para JSON5 y PartiQL y guarda las consultas en archivos locales.',
           highlights: [
-            'Supervisión de clústeres, mapeos y ciclo de vida en DynamoDB',
-            'Generador visual de consultas e importación/exportación JSON, CSV y JSONL',
-            'Sin telemetría, apto sin conexión y credenciales en el llavero del sistema',
+            'Estado de clústeres, mapeos de índices y gestión de tablas en DynamoDB',
+            'Generador visual con importación y exportación por lotes (JSON, CSV y JSONL)',
+            'Funciona sin conexión, sin telemetría y con credenciales en el llavero del sistema',
           ],
           cta: 'Explorar DocKit',
         },
@@ -576,47 +576,47 @@ const copy: Record<string, HomeCopy> = {
           id: 'agent',
           badge: 'MCP · Agentes de IA',
           summary:
-            'Servidor Model Context Protocol de código abierto (npx -y @geek-fun/data-studio-mcp) que conecta Claude Code, Cursor, Codex, Windsurf y OpenCode con tus puentes locales de SqlKit y DocKit.',
+            'Servidor Model Context Protocol de código abierto (npx -y @geek-fun/data-studio-mcp). Conecta Claude Code, Cursor, Codex, Windsurf y OpenCode con tus apps locales de SqlKit y DocKit.',
           highlights: [
-            'Escucha solo en 127.0.0.1; las credenciales no salen de la app',
-            'Solo lectura por defecto con permisos por conexión en tres niveles',
-            'Confirmación explícita del usuario para operaciones destructivas',
+            'Escucha solo en 127.0.0.1 y mantiene las credenciales dentro de las apps',
+            'Arranca en modo solo lectura con permisos en tres niveles por conexión',
+            'Pide confirmación antes de ejecutar comandos destructivos',
           ],
           cta: 'Explorar Data Studio Agent',
         },
       ],
       summaryLine:
-        'La edición Community es gratuita para siempre con conexiones ilimitadas. Una suscripción Ultimate (USD 9,90/mes o USD 99,00/año, prueba gratis de 7 días) desbloquea el asistente de IA, el puente MCP, diagramas ER, gestión de clústeres y transferencia por lotes en las tres herramientas.',
+        'La edición Community es gratis para siempre con conexiones ilimitadas. Una suscripción Ultimate (USD 9,90/mes o USD 99,00/año, con prueba gratis de 7 días) añade el asistente de IA, el puente MCP, diagramas ER, gestión de clústeres y transferencia por lotes en las tres herramientas.',
       pricingLink: 'Ver planes Community y Ultimate',
       downloadLink: 'Descargar para macOS, Windows y Linux',
     },
     faq: {
-      label: 'Preguntas Frecuentes',
+      label: 'Preguntas frecuentes',
       items: [
         {
           question: '¿Qué herramientas incluye GEEKFUN Data Studio?',
           answer:
-            'GEEKFUN Data Studio reúne SqlKit (cliente SQL para 68 bases de datos relacionales y analíticas), DocKit (cliente NoSQL para MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch) y Data Studio Agent (servidor MCP de código abierto para agentes de programación). Las apps de escritorio funcionan de forma nativa en macOS, Windows y Linux.',
+            'GEEKFUN Data Studio incluye SqlKit (cliente SQL para 68 bases de datos relacionales y analíticas), DocKit (cliente NoSQL para MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch) y Data Studio Agent (servidor MCP de código abierto para agentes de programación). Las apps de escritorio funcionan de forma nativa en macOS, Windows y Linux.',
         },
         {
           question: '¿Puedo generar consultas con IA sin conexión usando Ollama o LM Studio?',
           answer:
-            'Sí. Agentic Data Studio en SqlKit y DocKit utiliza tu propio modelo (OpenAI, Anthropic, DeepSeek o servidores locales como Ollama y LM Studio) para redactar y optimizar consultas sin conexión y sin recargos por token.',
+            'Sí. Agentic Data Studio en SqlKit y DocKit funciona con el proveedor de modelos que elijas. Puedes conectar OpenAI, Anthropic o DeepSeek, o apuntar a Ollama y LM Studio en tu equipo sin recargos por token.',
         },
         {
           question: '¿Cuál es la diferencia entre Community gratis y la suscripción Ultimate?',
           answer:
-            'La edición Community (Apache 2.0) es gratis para siempre con conexiones ilimitadas, exploración de esquemas, editor Monaco y exportación CSV/JSON. Ultimate (USD 9,90/mes o USD 99,00/año, con prueba gratuita de 7 días) desbloquea el agente de IA, el puente MCP, diagramas ER, gestión de clústeres y transferencia masiva en las tres herramientas.',
+            'La edición Community (Apache 2.0) es gratis para siempre con conexiones ilimitadas, exploración de esquemas, editor Monaco y exportación CSV/JSON. Ultimate (USD 9,90/mes o USD 99,00/año, con prueba gratuita de 7 días) añade el agente de IA, el puente MCP, diagramas ER, gestión de clústeres y transferencia masiva en las tres herramientas.',
         },
         {
           question: '¿Cómo protege Data Studio Agent las credenciales de mis bases de datos?',
           answer:
-            'Data Studio Agent se comunica únicamente por localhost (127.0.0.1) con DocKit y SqlKit. Las credenciales permanecen cifradas en el llavero del sistema y nunca se envían al LLM; el agente solo ve IDs opacos, arranca en modo solo lectura y pide confirmación para comandos destructivos.',
+            'Data Studio Agent se comunica solo por localhost (127.0.0.1) con DocKit y SqlKit. Las credenciales se cifran en el llavero del sistema y nunca se envían al LLM. El agente solo ve IDs opacos, arranca en modo solo lectura y espera tu confirmación antes de ejecutar comandos destructivos.',
         },
         {
           question: '¿GEEKFUN recopila telemetría o exige una cuenta en la nube?',
           answer:
-            'No. DocKit y SqlKit son aplicaciones locales sin telemetría ni inicio de sesión obligatorio en la nube. Tus conexiones, consultas e historial permanecen en tu equipo.',
+            'No. DocKit y SqlKit se ejecutan en local sin telemetría ni inicio de sesión obligatorio en la nube. Tus conexiones, consultas e historial permanecen en tu equipo.',
         },
       ],
     },

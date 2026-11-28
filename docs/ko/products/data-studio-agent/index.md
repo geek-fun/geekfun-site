@@ -45,10 +45,10 @@ SQL 데이터베이스에는 SqlKit으로 연결합니다. Elasticsearch, OpenSe
 ## 자주 묻는 질문
 
 **어떤 AI 코딩 에이전트와 함께 사용할 수 있나요?**
-표준 Model Context Protocol(MCP)을 `npx -y @geek-fun/data-studio-mcp`로 제공하며 Claude Code, Cursor, Codex, Windsurf, OpenCode 등 모든 MCP 클라이언트와 연동됩니다.
+표준 Model Context Protocol(MCP)을 `npx -y @geek-fun/data-studio-mcp`로 제공하며 Claude Code, Cursor, Codex, Windsurf, OpenCode 등 모든 MCP 클라이언트와 연결됩니다.
 
 **데이터베이스 자격 증명이 LLM으로 전송되나요?**
-아니요. 자격 증명은 DocKit과 SqlKit의 OS 키체인에 암호화되어 저장되며 브리지는 `127.0.0.1` 로컬에서만 동작합니다. 에이전트는 불투명한 연결 ID만 받습니다.
+아니요. DocKit과 SqlKit이 자격 증명을 OS 키체인에 암호화해 보관하고, 브리지는 `127.0.0.1`에서만 동작합니다. 에이전트는 연결 ID만 전달받습니다.
 
 **권한 제어와 요금제는 어떻게 되나요?**
-기본은 읽기 전용이며 `DELETE`, `DROP`, `TRUNCATE` 같은 파괴적 작업은 명시적 사용자 확인이 필요합니다. MCP 패키지는 Apache 2.0이며 앱 내 MCP 브리지는 GEEKFUN Data Studio Ultimate 구독(월 USD 9.90 / 연 USD 99.00, 7일 무료 체험)에 포함됩니다.
+기본은 읽기 전용이며 `DELETE`, `DROP`, `TRUNCATE` 같은 파괴적 작업은 실행 전에 사용자 확인을 거칩니다. MCP 패키지는 Apache 2.0이며 앱 내 MCP 브리지는 GEEKFUN Data Studio Ultimate 구독(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험)에 포함됩니다.

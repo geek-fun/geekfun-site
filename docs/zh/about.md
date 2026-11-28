@@ -1,6 +1,6 @@
 ---
-title: "关于极客范 — SqlKit、DocKit 与 Data Studio Agent 背后的开源工作室"
-description: "了解极客范开源工作室——打造 SqlKit（支持 68 种 SQL 数据库）、DocKit（MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）与 Data Studio Agent（MCP 服务器）等长期维护的开发者工具。"
+title: "关于极客范 | SqlKit、DocKit 与 Data Studio Agent 开源工作室"
+description: "极客范是一个开源工作室，长期维护面向开发者的数据库工具：SqlKit（支持 68 种 SQL 数据库）、DocKit（MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）和 Data Studio Agent（MCP 服务器）。"
 head:
   - - meta
     - name: keywords

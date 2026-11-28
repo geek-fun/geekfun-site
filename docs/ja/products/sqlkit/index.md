@@ -44,7 +44,7 @@ SqlKit は MySQL、PostgreSQL、SQL Server、SQLite のドライバーを内蔵�
 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery を含む 68 種類の SQL データベースに対応し、Rust ネイティブドライバー、JDBC ブリッジ、HTTP ブリッジで接続できます。
 
 **SqlKit は無料で使えますか？**
-はい。Apache 2.0 の Community 版は接続数無制限で永久無料です。GEEKFUN Data Studio Ultimate（月額 USD 9.90 / 年額 USD 99.00、7 日間無料トライアル）で BYO LLM の AI エージェント、MCP ブリッジ、ER 図、一括転送を利用できます。
+はい。Apache 2.0 の Community 版は接続数無制限で永久無料です。GEEKFUN Data Studio Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）で手持ちの LLM を使う AI エージェント、MCP ブリッジ、ER 図、一括転送が使えます。
 
 **ローカル LLM でオフライン利用できますか？**
-データベース操作はすべてオフラインで動作します。Ollama や LM Studio を接続すれば AI クエリ生成もオフラインで使え、認証情報は OS のキーチェーンに安全に保存されます。
+データベース操作はすべてオフラインで動作します。Ollama や LM Studio を接続すれば AI クエリ作成もオフラインで使え、認証情報は OS のキーチェーンに保存されます。

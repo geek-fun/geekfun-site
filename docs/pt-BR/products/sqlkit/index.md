@@ -39,10 +39,10 @@ Depois de [instalar o SqlKit](/pt-BR/docs/sqlkit/installation) e [adicionar uma 
 ## Perguntas frequentes
 
 **Quais bancos de dados o SqlKit suporta?**
-O SqlKit suporta 68 bancos SQL e analíticos, incluindo PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake e BigQuery, com drivers nativos em Rust, ponte JDBC sob demanda e HTTP.
+O SqlKit funciona com 68 bancos SQL e analíticos, incluindo PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake e BigQuery, usando drivers nativos em Rust, ponte JDBC sob demanda e HTTP.
 
 **O SqlKit é gratuito?**
-Sim. A edição Community (Apache 2.0) é gratuita para sempre, sem limite de conexões. A assinatura GEEKFUN Data Studio Ultimate (USD 9,90/mês ou USD 99,00/ano, teste grátis de 7 dias) desbloqueia IA com seu próprio LLM, ponte MCP, diagramas ER e transferência em lote.
+Sim. A edição Community (Apache 2.0) é gratuita para sempre, sem limite de conexões. A assinatura GEEKFUN Data Studio Ultimate (USD 9,90/mês ou USD 99,00/ano, com teste grátis de 7 dias) adiciona IA com seu próprio LLM, ponte MCP, diagramas ER e transferência em lote.
 
 **O SqlKit funciona offline com modelos locais?**
-Todas as operações de banco funcionam offline. Para IA offline, conecte o Agentic Data Studio ao Ollama ou ao LM Studio; suas credenciais permanecem no chaveiro do sistema operacional.
+Todas as operações de banco rodam offline. Para usar IA offline, conecte o Agentic Data Studio ao Ollama ou ao LM Studio. Suas credenciais continuam no chaveiro do sistema operacional.

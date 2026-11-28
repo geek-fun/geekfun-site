@@ -44,7 +44,7 @@ head:
 # DocKit vs Dynobase
 
 ::: tip TL;DR
-Choose **DocKit** for an open-source (Apache 2.0), local-first DynamoDB client with PartiQL editing, visual query builder, DynamoDB Local, and multi-database support (MongoDB, Elasticsearch, OpenSearch) — free Community edition or USD 9.90/mo Ultimate for AI Agent and MCP. Choose **Dynobase** if you need built-in cloud team sync, managed S3 export, or commercial SLAs.
+Use DocKit if you want an open-source (Apache 2.0), local desktop client for DynamoDB with a PartiQL editor, visual query builder, DynamoDB Local support, and MongoDB, Elasticsearch, and OpenSearch in the same app. Community is free, and Ultimate (USD 9.90/mo) adds the AI agent and MCP. Pick Dynobase if you need built-in cloud team sync, managed S3 export, or commercial SLAs.
 :::
 
 Dynobase is a commercial desktop client for DynamoDB. Its [official changelog](https://dynobase.dev/changelog/) lists version 3.0.9, released October 28, 2026. **DocKit** offers an Apache 2.0 Community edition and supports multiple databases in one app. Its built-in Agentic Data Studio and MCP support are included with Ultimate.

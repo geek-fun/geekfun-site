@@ -343,16 +343,16 @@ cta:
 ## Frequently asked questions
 
 **Which AI coding agents work with Data Studio Agent?**
-Data Studio Agent implements the standard Model Context Protocol (MCP) over stdio (`npx -y @geek-fun/data-studio-mcp`) and works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, and any MCP-compatible client.
+Data Studio Agent runs the standard Model Context Protocol (MCP) over stdio (`npx -y @geek-fun/data-studio-mcp`). It works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, and any other MCP client.
 
 **Which SQL and NoSQL databases are supported?**
-One MCP server routes to both SqlKit (68 SQL databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
+One MCP server routes queries to both SqlKit (68 SQL databases, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
 
-**Are database passwords or API keys exposed to the LLM?**
-No. Credentials remain encrypted inside DocKit and SqlKit using your OS keychain and never cross the MCP boundary. The bridge listens exclusively on `127.0.0.1`, and the AI agent only sees opaque connection IDs.
+**Are database passwords or API keys sent to the LLM?**
+No. DocKit and SqlKit keep your credentials in your OS keychain and never send them over MCP. The local bridge listens only on `127.0.0.1`, and the agent sees only opaque connection IDs.
 
-**How are destructive queries prevented?**
-Data Studio Agent defaults to Read Only mode. You can configure three permission tiers (Read Only, Data Read/Write, Full Access) plus per-connection overrides, and destructive statements such as `DELETE`, `DROP`, and `TRUNCATE` always prompt for explicit user confirmation.
+**How does it stop destructive queries?**
+Data Studio Agent starts in Read Only mode. You can set three permission levels (Read Only, Data Read/Write, Full Access) with per-connection overrides, and statements like `DELETE`, `DROP`, and `TRUNCATE` always wait for your confirmation before running.
 
-**Is Data Studio Agent open source and what subscription is needed?**
-The MCP server package (`@geek-fun/data-studio-mcp`) is open source under Apache 2.0. Enabling the local MCP Bridge inside DocKit and SqlKit requires an active GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial).
+**Is Data Studio Agent open source, and what plan does it require?**
+The `@geek-fun/data-studio-mcp` package is open source under Apache 2.0. Turning on the local MCP Bridge inside DocKit and SqlKit requires an active GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial).

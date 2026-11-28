@@ -39,7 +39,7 @@ head:
 # DocKit vs OpenSearch Dashboards
 
 ::: tip TL;DR
-Choose **DocKit** as a fast, server-free desktop client for OpenSearch 1.x–3.x and AWS OpenSearch Service queries, Monaco JSON5 editing, local query files, and multi-engine support. Keep **OpenSearch Dashboards** for charts, alerting, observability, and security plugin administration. Community is free (Apache 2.0); Ultimate (USD 9.90/mo) unlocks AI querying and MCP.
+Use DocKit as a desktop client for OpenSearch 1.x to 3.x and AWS OpenSearch Service when you want Monaco JSON5 editing, local query files, and multi-engine support without running a Dashboards server. Keep OpenSearch Dashboards for charts, alerting, observability, and security plugin management. Community is free under Apache 2.0; Ultimate (USD 9.90/mo) adds AI queries and MCP.
 :::
 
 OpenSearch Dashboards is the standard web interface for OpenSearch. It's built for visualizations and monitoring, but it's often too heavy for daily query development. Running it requires a dedicated service, and the 10-30 second startup time and 500MB+ RAM overhead can get in the way when you just need to run a quick query.

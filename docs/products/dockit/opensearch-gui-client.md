@@ -43,7 +43,7 @@ head:
 # OpenSearch GUI Client
 
 ::: tip TL;DR
-**DocKit** is an open-source (Apache 2.0) desktop OpenSearch GUI client for macOS, Windows, and Linux covering OpenSearch 1.x–3.x and AWS OpenSearch Service. It runs locally without an OpenSearch Dashboards server, offering a Monaco JSON5 editor, live mapping autocomplete, bulk JSON/CSV/JSONL export, and optional BYO-LLM AI assistance in Ultimate (USD 9.90/mo).
+DocKit is an open-source (Apache 2.0) desktop OpenSearch client for macOS, Windows, and Linux covering OpenSearch 1.x to 3.x and AWS OpenSearch Service. It runs locally without an OpenSearch Dashboards server, with a Monaco JSON5 editor, live mapping autocomplete, and bulk JSON, CSV, and JSONL export. Ultimate (USD 9.90/mo) adds AI assistance with your own model.
 :::
 
 DocKit is an open source desktop client for OpenSearch. It works on Mac, Windows, and Linux. Most engineers use it as a faster alternative to OpenSearch Dashboards for daily query work. It starts in seconds, uses very little memory, and saves your queries as local files so you can keep them in Git.

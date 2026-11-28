@@ -84,7 +84,7 @@ head:
 # MongoDB GUI 客户端
 
 ::: tip 核心结论
-**DocKit** 是一款基于 Rust/Tauri 的开源（Apache 2.0）MongoDB 桌面客户端，覆盖 macOS、Windows 与 Linux，支持 MongoDB Atlas、副本集、TLS、Monaco 查询编辑、内联增删改查与 JSON/CSV/JSONL 导入导出。社区版永久免费，旗舰版（USD 9.90/月）解锁支持 Ollama 离线推理的 AI 智能体与 MCP。
+DocKit 是基于 Rust 和 Tauri 的开源（Apache 2.0）MongoDB 桌面客户端，支持 macOS、Windows 和 Linux，覆盖 MongoDB Atlas、副本集、TLS、Monaco 查询编辑、内联增删改查以及 JSON、CSV、JSONL 导入导出。社区版永久免费，旗舰版（USD 9.90/月）包含支持 Ollama 本地模型的 AI 智能体和 MCP。
 :::
 
 **DocKit** 是一款开源的 NoSQL 桌面客户端，支持 **MongoDB**、**Elasticsearch**、**OpenSearch**、**DynamoDB** 和 **EasySearch**，覆盖 Mac、Windows 和 Linux。每个数据库的操作习惯和查询特点都做了针对性优化——MongoDB 的文档浏览、Elasticsearch 的 DSL 编辑、DynamoDB 的 PartiQL，各有各的编辑器适配和交互设计。同时内置**数据库智能体**（Data AI Agent），能理解你的自然语言意图，自动分析库表结构、生成查询语句、安全执行并返回结果——不只是生成语句，还能自动运行、检测风险，确保数据操作安全可靠。

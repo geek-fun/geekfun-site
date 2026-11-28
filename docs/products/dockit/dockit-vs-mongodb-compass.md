@@ -43,7 +43,7 @@ head:
 # DocKit vs MongoDB Compass
 
 ::: tip TL;DR
-Choose **DocKit** if you want a lightweight Rust/Tauri desktop client (Apache 2.0) with zero telemetry, multi-database support (MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch), and offline-capable BYO-LLM querying via Ollama/LM Studio (Ultimate, USD 9.90/mo). Keep **MongoDB Compass** when you rely on its drag-and-drop aggregation builder, schema distribution tab, or built-in Atlas tooling.
+Use DocKit if you want a lightweight Rust and Tauri desktop client (Apache 2.0) with no telemetry, support for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch in one app, and AI queries using your own model or local Ollama and LM Studio (Ultimate, USD 9.90/mo). Keep MongoDB Compass if you rely on its visual aggregation builder, schema tab, or built-in Atlas tools.
 :::
 
 MongoDB Compass is the official GUI from MongoDB. It's decent for browsing collections and building basic queries. But if you've been using it daily, you've probably run into its limits — it's slow with large collections, the aggregation pipeline builder gets unwieldy, and there's zero AI assistance.

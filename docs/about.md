@@ -1,6 +1,6 @@
 ---
-title: "About GEEKFUN — Open-Source Studio Behind SqlKit, DocKit & Data Studio Agent"
-description: "Meet GEEKFUN, the open-source studio building sustainable developer tools: SqlKit (68 SQL databases), DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch), and Data Studio Agent (MCP server)."
+title: "About GEEKFUN | Open-Source Studio for SqlKit, DocKit & Data Studio Agent"
+description: "GEEKFUN is an open-source studio building developer database tools: SqlKit (68 SQL databases), DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch), and Data Studio Agent (MCP server)."
 head:
   - - meta
     - name: keywords
