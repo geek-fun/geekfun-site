@@ -38,3 +38,14 @@ Desde el cliente de escritorio puedes explorar esquemas y ejecutar consultas. Sq
 La [guía de funciones de SqlKit](/es/docs/sqlkit/capabilities) muestra el editor SQL, los diagramas ER, la transferencia de datos, la IA y MCP en la aplicación.
 
 Después de [instalar SqlKit](/es/docs/sqlkit/installation) y [añadir una conexión](/es/docs/sqlkit/connect-to-database), abre el [editor SQL](/es/docs/sqlkit/query-editor). Desde el árbol de objetos puedes abrir una tabla. Si ejecutas una consulta, puedes guardar el SQL en un archivo y exportar los resultados a CSV o JSON. Consulta la [lista de motores y controladores (en inglés)](/docs/sqlkit/supported-databases) si usas otra base de datos.
+
+## Preguntas frecuentes
+
+**¿Qué bases de datos admite SqlKit?**
+SqlKit es compatible con 68 motores SQL y analíticos, incluidos PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake y BigQuery, mediante controladores nativos en Rust, puente JDBC bajo demanda y HTTP.
+
+**¿SqlKit es gratuito?**
+Sí. La edición Community (Apache 2.0) es gratis para siempre con conexiones ilimitadas. La suscripción GEEKFUN Data Studio Ultimate (USD 9,90/mes o USD 99,00/año, prueba gratis de 7 días) desbloquea el agente de IA con tu propio LLM, puente MCP, diagramas ER y transferencia masiva.
+
+**¿Funciona sin conexión con modelos locales?**
+Todas las operaciones de base de datos funcionan sin conexión. Para IA sin conexión, conecta Agentic Data Studio a Ollama o LM Studio; tus credenciales permanecen cifradas en el llavero del sistema.

@@ -1,10 +1,10 @@
 ---
-title: About GEEKFUN - Open Source NoSQL GUI Client Development Community
-description: Learn about GEEKFUN, open-source community building sustainable software. Creators of DocKit - free MongoDB, DynamoDB, Elasticsearch, OpenSearch GUI client with Data AI Agentic Data Studio. Our mission, values, team, and commitment to developer tools.
+title: "About GEEKFUN — Open-Source Studio Behind SqlKit, DocKit & Data Studio Agent"
+description: "Meet GEEKFUN, the open-source studio building sustainable developer tools: SqlKit (68 SQL databases), DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch), and Data Studio Agent (MCP server)."
 head:
   - - meta
     - name: keywords
-      content: about GEEKFUN, open source community, geekfun club, sustainable software, open source club
+      content: about GEEKFUN, open source studio, SqlKit, DocKit, Data Studio Agent, MCP server, sustainable software, database GUI client
   - - link
     - rel: canonical
       href: https://www.geekfun.club/about

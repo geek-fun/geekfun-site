@@ -1,6 +1,6 @@
 # GEEKFUN
 
-> SqlKit and DocKit are open-source (Apache 2.0) desktop database clients from GEEKFUN for macOS, Windows, and Linux. SqlKit connects to 68+ SQL databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. DocKit covers NoSQL engines including MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch. Data Studio Agent is an open-source MCP server (`npx -y @geek-fun/data-studio-mcp`) that lets AI coding agents such as Claude Code, Cursor, Codex, Windsurf, and OpenCode query databases through local DocKit and SqlKit connections.
+> SqlKit and DocKit are open-source (Apache 2.0) desktop database clients from GEEKFUN for macOS, Windows, and Linux. SqlKit connects to 68 SQL databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. DocKit covers NoSQL engines including MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch. Data Studio Agent is an open-source MCP server (`npx -y @geek-fun/data-studio-mcp`) that lets AI coding agents such as Claude Code, Cursor, Codex, Windsurf, and OpenCode query databases through local DocKit and SqlKit connections.
 
 ## Key facts
 
@@ -35,7 +35,7 @@
 - [SqlKit capabilities and editions](https://www.geekfun.club/docs/sqlkit/capabilities)
 - [Install SqlKit](https://www.geekfun.club/docs/sqlkit/installation)
 - [Connect to a database, SSL/TLS, and recovery](https://www.geekfun.club/docs/sqlkit/connect-to-database)
-- [Supported databases and JDBC drivers (68+ engines)](https://www.geekfun.club/docs/sqlkit/supported-databases)
+- [Supported databases and JDBC drivers (68 engines)](https://www.geekfun.club/docs/sqlkit/supported-databases)
 - [SSH tunnels and multi-hop jump chains](https://www.geekfun.club/docs/sqlkit/ssh-tunnel)
 - [SQL editor, visual EXPLAIN plans, and history](https://www.geekfun.club/docs/sqlkit/query-editor)
 - [Data grid and table browser](https://www.geekfun.club/docs/sqlkit/table-browser)

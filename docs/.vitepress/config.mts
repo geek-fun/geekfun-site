@@ -3,6 +3,7 @@ import {blogDate, isBlogArticle, type BlogFrontmatter} from './blog'
 import {getDocsSidebar} from './docs-navigation'
 import {getLocalizedDocs, localizedDocs} from './docs-locales'
 import {getPricingSchemas} from './pricing-schema'
+import {extractMarkdownFaqSchema, getHomepageSchemas, upgradeSoftwareApplicationSchema} from './seo-schema'
 import {getSiteNavigation} from './site-navigation'
 import {DATA_STUDIO_AGENT_VERSION, DOCKIT_VERSION, SQLKIT_VERSION} from './theme/version'
 
@@ -290,21 +291,47 @@ export default defineConfig({
         }
 
         const product = relativePath.match(/(^|\/)products\/(dockit|sqlkit|data-studio-agent)\/index\.md$/)?.[2];
-        if (product) {
+        const isProductPage = path.startsWith('products/');
+        if (isProductPage) {
             const apps = {
                 sqlkit: {name: 'SqlKit', version: SQLKIT_VERSION},
                 dockit: {name: 'DocKit', version: DOCKIT_VERSION},
                 'data-studio-agent': {name: 'Data Studio Agent', version: DATA_STUDIO_AGENT_VERSION},
             } as const;
-            const app = apps[product as keyof typeof apps];
+            const app = product ? apps[product as keyof typeof apps] : undefined;
             head = head.map((entry): HeadConfig => {
                 const [tag, attributes, content] = entry;
                 if (tag !== 'script' || attributes.type !== 'application/ld+json' || typeof content !== 'string') return entry;
 
                 const schema = JSON.parse(content);
-                if (schema['@type'] !== 'SoftwareApplication' || schema.name !== app.name) return entry;
-                return [tag, attributes, JSON.stringify({...schema, softwareVersion: app.version})];
+                if (schema['@type'] !== 'SoftwareApplication') return entry;
+                const upgraded = upgradeSoftwareApplicationSchema(schema, lang);
+                const withVersion = app && schema.name === app.name
+                    ? {...upgraded, softwareVersion: app.version}
+                    : upgraded;
+                return [tag, attributes, JSON.stringify(withVersion)];
             });
+
+            const hasFaqSchema = head.some(([tag, attributes, content]) => {
+                if (tag !== 'script' || attributes.type !== 'application/ld+json' || typeof content !== 'string') return false;
+                try {
+                    return JSON.parse(content)['@type'] === 'FAQPage';
+                } catch {
+                    return false;
+                }
+            });
+            if (!hasFaqSchema) {
+                const faqSchema = extractMarkdownFaqSchema(relativePath, lang);
+                if (faqSchema) {
+                    head.push(['script', {type: 'application/ld+json'}, JSON.stringify(faqSchema)]);
+                }
+            }
+        }
+
+        if (path === 'index.md') {
+            for (const schema of getHomepageSchemas(lang, pageUrl)) {
+                head.push(['script', {type: 'application/ld+json'}, JSON.stringify(schema)]);
+            }
         }
 
         if (path === 'pricing.md') {

@@ -42,10 +42,14 @@ head:
 
 # Elasticsearch GUI 客户端
 
+::: tip 核心结论
+**DocKit** 是一款开源（Apache 2.0）跨平台 Elasticsearch 桌面客户端，兼容 Elasticsearch 1.x–9.x。无需启动 Kibana，即可使用 Monaco JSON5 编辑器、实时映射自动补全、ES|QL 补全与本地文件查询持久化；旗舰版（USD 9.90/月）提供自带模型 AI 查询与集群管理。
+:::
+
 **DocKit** 是一款适用于 Mac、Windows 和 Linux 的开源桌面 **Elasticsearch GUI 客户端**。它提供 VS Code 级别的查询编辑器、AI 辅助查询生成和可视化集群管理——无需运行 Kibana。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
 </div>
 

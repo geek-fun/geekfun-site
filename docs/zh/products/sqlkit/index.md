@@ -243,12 +243,12 @@ SqlKit 的 **Agentic Data Studio** 重新定义了数据库工作方式。无需
 
 | 对比 | SqlKit | DBeaver | DataGrip | Navicat |
 |---|---|---|---|---|
-| **AI 智能体** | ✅ 原生内置 | ❌ 插件 | ❌ | ❌ |
-| **原生性能** | ✅ Rust + Tauri | ❌ Java/Electron | ❌ JVM | ❌ C++ |
+| **AI 智能体** | ✅ 内置（自带 LLM / Ollama，旗舰版） | 付费版提供（PRO / EE） | 付费插件（JetBrains AI） | 付费提供（Navicat AI） |
+| **架构** | ✅ 原生（Rust + Tauri） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
 | **SSH 隧道** | ✅ | ✅ | ✅ | ✅ |
-| **JDBC 桥接** | ✅ | ✅ | ❌ | ✅ |
-| **开源** | ✅ Apache 2.0 | ✅ GPL | ❌ | ❌ |
-| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费 | ¥1,399/年 | ¥1,299+ |
+| **JDBC 驱动** | ✅ 按需桥接 | ✅ 内置 | ✅ 内置 | 部分 |
+| **开源** | ✅ Apache 2.0 | ✅ Apache 2.0（社区版） | ❌ | ❌ |
+| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费（CE）/ 付费（PRO） | ¥1,399+/年（AI 另计） | ¥1,299+ |
 | **macOS / Windows / Linux** | ✅ | ✅ | ✅ | 部分 |
 
 ## 为你的工作流而生

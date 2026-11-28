@@ -1,5 +1,6 @@
 ---
 layout: product
+showBody: true
 title: Data Studio Agent. Your DBA. – Talk to your databases in plain language
 description: Open-source MCP server letting AI coding agents like Claude Code and Cursor query SQL and NoSQL databases locally through SqlKit and DocKit.
 ogImage: https://www.geekfun.club/og/master-en.png
@@ -338,3 +339,20 @@ cta:
     - { text: "Get Started", link: "https://www.npmjs.com/package/@geek-fun/data-studio-mcp", theme: "brand", external: true }
     - { text: "View on GitHub", link: "https://github.com/geek-fun/data-studio-agent", theme: "alt", external: true }
 ---
+
+## Frequently asked questions
+
+**Which AI coding agents work with Data Studio Agent?**
+Data Studio Agent implements the standard Model Context Protocol (MCP) over stdio (`npx -y @geek-fun/data-studio-mcp`) and works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, and any MCP-compatible client.
+
+**Which SQL and NoSQL databases are supported?**
+One MCP server routes to both SqlKit (68 SQL databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
+
+**Are database passwords or API keys exposed to the LLM?**
+No. Credentials remain encrypted inside DocKit and SqlKit using your OS keychain and never cross the MCP boundary. The bridge listens exclusively on `127.0.0.1`, and the AI agent only sees opaque connection IDs.
+
+**How are destructive queries prevented?**
+Data Studio Agent defaults to Read Only mode. You can configure three permission tiers (Read Only, Data Read/Write, Full Access) plus per-connection overrides, and destructive statements such as `DELETE`, `DROP`, and `TRUNCATE` always prompt for explicit user confirmation.
+
+**Is Data Studio Agent open source and what subscription is needed?**
+The MCP server package (`@geek-fun/data-studio-mcp`) is open source under Apache 2.0. Enabling the local MCP Bridge inside DocKit and SqlKit requires an active GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial).

@@ -91,10 +91,14 @@ head:
 
 # DynamoDB GUI Client
 
+::: tip TL;DR
+**DocKit** is an open-source (Apache 2.0) desktop DynamoDB GUI client for macOS, Windows, and Linux supporting AWS profiles, SSO, IAM roles, and DynamoDB Local. It combines a Monaco PartiQL editor, 12-operator visual query builder, full table/GSI/TTL/PITR management, and JSON/CSV import-export — free Community edition, plus BYO-LLM AI and MCP in Ultimate (USD 9.90/mo).
+:::
+
 **DocKit** is an open source DynamoDB desktop app for Mac, Windows, and Linux. It replaces the AWS Console for daily work. You get a PartiQL editor, visual query builder, and an AI assistant in one native application.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 

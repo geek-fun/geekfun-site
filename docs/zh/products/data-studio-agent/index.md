@@ -1,5 +1,6 @@
 ---
 layout: product
+showBody: true
 title: Data Studio Agent。你的 DBA。– 用自然语言和数据库对话
 description: 开源 MCP 服务器，让 Claude Code、Cursor 等 AI 编程代理通过 SqlKit 和 DocKit 在本地安全查询 SQL 与 NoSQL 数据库。
 ogImage: https://www.geekfun.club/og/master-zh.png
@@ -338,3 +339,20 @@ cta:
     - { text: "开始使用", link: "https://www.npmjs.com/package/@geek-fun/data-studio-mcp", theme: "brand", external: true }
     - { text: "查看 GitHub", link: "https://github.com/geek-fun/data-studio-agent", theme: "alt", external: true }
 ---
+
+## 常见问题
+
+**Data Studio Agent 支持哪些 AI 编程智能体？**
+Data Studio Agent 基于标准 Model Context Protocol（MCP）stdio 协议（`npx -y @geek-fun/data-studio-mcp`），支持 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 以及任意兼容 MCP 的客户端。
+
+**支持哪些 SQL 和 NoSQL 数据库？**
+单个 MCP 服务器即可同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种 SQL 数据库）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。
+
+**数据库密码或密钥会暴露给大语言模型吗？**
+不会。数据库凭据加密保存在 DocKit 和 SqlKit 所在的操作系统钥匙串中，绝不跨越 MCP 边界。桥接服务仅监听 `127.0.0.1` 本地回环，AI 智能体只能看到不透明的连接 ID。
+
+**如何防止 AI 执行误删等破坏性语句？**
+Data Studio Agent 默认采用只读模式，支持按连接配置三级权限策略（只读、数据读写、完全访问）及白名单，且 `DELETE`、`DROP`、`TRUNCATE` 等破坏性操作始终需要用户显式确认。
+
+**Data Studio Agent 是否开源？需要什么订阅？**
+MCP 服务器包（`@geek-fun/data-studio-mcp`）基于 Apache 2.0 协议开源；在 DocKit 和 SqlKit 桌面应用内启用 MCP 桥接需要有效的 GEEKFUN Data Studio 旗舰版订阅（USD 9.90/月 或 USD 99.00/年，提供 7 天免费试用）。

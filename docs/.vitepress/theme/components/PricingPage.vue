@@ -421,7 +421,7 @@ const translations = {
         description: 'Professional NoSQL database GUI client for modern data platforms.',
         screenshotAlt: 'Screenshot of the DocKit interface',
         features: [
-          'Multi-datasource support: Elasticsearch, OpenSearch, DynamoDB',
+          'Multi-datasource support: MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch',
           'DynamoDB Local: Local connection and testing',
           'PartiQL Editor: Advanced query composition',
           'UI Query Builder: Visual query composition',
@@ -582,7 +582,7 @@ const translations = {
         {
           question: "What's included in GEEKFUN Data Studio?",
           answer:
-            'GEEKFUN Data Studio includes DocKit (NoSQL database GUI for Elasticsearch, OpenSearch, DynamoDB), SqlKit (SQL database GUI for PostgreSQL, MySQL, MSSQL, etc.), and Data Studio MCP (an MCP server that lets AI coding agents like Claude Code and Cursor securely access your databases). One subscription gives you access to all premium features across all three tools.'
+            'GEEKFUN Data Studio includes DocKit (NoSQL database GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch), SqlKit (SQL database GUI for 68 databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse), and Data Studio MCP (an MCP server that lets AI coding agents like Claude Code and Cursor securely access your databases). One subscription gives you access to all premium features across all three tools.'
         },
         {
           question: 'Can I cancel my subscription anytime?',
@@ -624,7 +624,7 @@ const translations = {
         description: '面向现代数据平台的专业 NoSQL 数据库 GUI 客户端。',
         screenshotAlt: 'DocKit 界面截图',
         features: [
-          '多数据源支持：Elasticsearch、OpenSearch、DynamoDB',
+          '多数据源支持：MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch',
           'DynamoDB 本地：本地连接和测试',
           'PartiQL 编辑器：高级查询编写',
           '可视化查询构建器：可视化查询编写',
@@ -771,7 +771,7 @@ const translations = {
         {
           question: 'GEEKFUN Data Studio 包含哪些内容？',
           answer:
-            'GEEKFUN Data Studio 包括 DocKit（用于 Elasticsearch、OpenSearch、DynamoDB 的 NoSQL 数据库 GUI）、SqlKit（用于 PostgreSQL、MySQL、MSSQL 等的 SQL 数据库 GUI）和 Data Studio MCP（让 Claude Code、Cursor 等 AI 编程智能体安全访问数据库的 MCP 服务器）。一个订阅即可获得三款工具的所有高级功能。'
+            'GEEKFUN Data Studio 包括 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch 的 NoSQL 数据库 GUI）、SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle 等 68 种数据库的 SQL 数据库 GUI）和 Data Studio MCP（让 Claude Code、Cursor 等 AI 编程智能体安全访问数据库的 MCP 服务器）。一个订阅即可获得三款工具的所有高级功能。'
         },
         {
           question: '我可以随时取消订阅吗？',

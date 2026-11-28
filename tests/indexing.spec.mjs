@@ -63,6 +63,13 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map(([, raw]) => JSON.parse(raw))
     expect(schemas.some((schema) => schema['@type'] === 'Organization'), url).toBe(true)
+    expect(schemas.some((schema) => schema['@type'] === 'Product'), url).toBe(false)
+    expect(schemas.filter((schema) => schema['@type'] === 'FAQPage').length, url).toBeLessThanOrEqual(1)
+    if (pathname === '/' || /^\/(?:zh|pt-BR|ja|ko|es)\/$/.test(pathname)) {
+      expect(schemas.some((schema) => schema['@type'] === 'WebSite'), url).toBe(true)
+      expect(schemas.some((schema) => schema['@type'] === 'ItemList'), url).toBe(true)
+      expect(schemas.some((schema) => schema['@type'] === 'FAQPage'), url).toBe(true)
+    }
     for (const schema of schemas.filter((s) => s['@type'] === 'SoftwareApplication')) {
       const offers = Array.isArray(schema.offers) ? schema.offers : [schema.offers]
       expect(offers.length, url).toBeGreaterThan(0)
