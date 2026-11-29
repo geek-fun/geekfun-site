@@ -84,6 +84,12 @@ const organizationJsonLdEn = JSON.stringify({
     "name": "GEEKFUN",
     "url": "https://www.geekfun.club",
     "logo": "https://www.geekfun.club/geekfun.png",
+    "parentOrganization": {
+        "@type": "Organization",
+        "name": "WENTSEN",
+        "alternateName": "Wotisen (Kunming) Technology Co., Ltd.",
+        "url": "https://www.wentsen.com/"
+    },
     "sameAs": [
         "https://github.com/geek-fun",
         "https://x.com/geekfun_club",
@@ -166,6 +172,12 @@ export default defineConfig({
                     "alternateName": "GEEKFUN",
                     "url": "https://www.geekfun.club",
                     "logo": "https://www.geekfun.club/geekfun.png",
+                    "parentOrganization": {
+                        "@type": "Organization",
+                        "name": "沃泰森（昆明）科技有限公司",
+                        "alternateName": "WENTSEN",
+                        "url": "https://www.wentsen.com/zh/"
+                    },
                     "sameAs": [
                         "https://github.com/geek-fun",
                         "https://x.com/geekfun_club",

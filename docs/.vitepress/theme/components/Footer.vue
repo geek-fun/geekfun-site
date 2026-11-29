@@ -108,7 +108,7 @@ const translations = {
     opensource: 'Open Source',
     support: 'Support',
     message: 'GEEKFUN is a software community for opensource projects, our goal is to build sustainable open source projects for the world',
-    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a>'
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · Backed by <a href="https://www.wentsen.com/" target="_blank" rel="noopener">WENTSEN</a>'
   },
   zh: {
     products: '产品',
@@ -138,7 +138,7 @@ const translations = {
     opensource: '开源',
     support: '支持',
     message: '极客范是一个软件社区，致力于构建可持续的开源软件和服务',
-    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a>'
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · 由 <a href="https://www.wentsen.com/zh/" target="_blank" rel="noopener">沃泰森（WENTSEN）</a>支持运营'
   }
 }
 
@@ -155,6 +155,7 @@ const localizedFooter: Record<string, Partial<typeof translations.en>> = {
     opensource: "Código aberto",
     support: "Suporte",
     message: "GEEKFUN é uma comunidade que cria e mantém software de código aberto.",
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · Mantido com apoio da <a href="https://www.wentsen.com/" target="_blank" rel="noopener">WENTSEN</a>',
     mongodbGui: "Cliente gráfico para MongoDB",
     dynamodbGui: "Cliente gráfico para DynamoDB",
     elasticsearchGui: "Cliente gráfico para Elasticsearch",
@@ -173,6 +174,7 @@ const localizedFooter: Record<string, Partial<typeof translations.en>> = {
     opensource: "オープンソース",
     support: "サポート",
     message: "GEEKFUN はオープンソースソフトウェアを開発し、保守するコミュニティです。",
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · <a href="https://www.wentsen.com/" target="_blank" rel="noopener">WENTSEN</a> による支援・運営',
     mongodbGui: "MongoDB GUI クライアント",
     dynamodbGui: "DynamoDB GUI クライアント",
     elasticsearchGui: "Elasticsearch GUI クライアント",
@@ -191,6 +193,7 @@ const localizedFooter: Record<string, Partial<typeof translations.en>> = {
     opensource: "오픈 소스",
     support: "지원",
     message: "GEEKFUN은 오픈 소스 소프트웨어를 개발하고 유지보수하는 커뮤니티입니다.",
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · <a href="https://www.wentsen.com/" target="_blank" rel="noopener">WENTSEN</a> 지원 및 운영',
     mongodbGui: "MongoDB GUI 클라이언트",
     dynamodbGui: "DynamoDB GUI 클라이언트",
     elasticsearchGui: "Elasticsearch GUI 클라이언트",
@@ -209,6 +212,7 @@ const localizedFooter: Record<string, Partial<typeof translations.en>> = {
     opensource: "Código abierto",
     support: "Soporte",
     message: "GEEKFUN es una comunidad que desarrolla y mantiene software de código abierto.",
+    copyright: 'Copyright © 2023-present <a href="https://github.com/geek-fun">geek-fun</a> · Respaldado por <a href="https://www.wentsen.com/" target="_blank" rel="noopener">WENTSEN</a>',
     mongodbGui: "Cliente gráfico para MongoDB",
     dynamodbGui: "Cliente gráfico para DynamoDB",
     elasticsearchGui: "Cliente gráfico para Elasticsearch",
@@ -370,6 +374,7 @@ const localePath = (path: string): string => withBase(getLocalizedSitePath(path,
       color: var(--vp-c-text-2);
       font-size: 0.8125rem;
       margin: 0;
+      text-align: center;
 
       @media (min-width: 1920px) {
         font-size: 0.875rem;
@@ -386,6 +391,12 @@ const localePath = (path: string): string => withBase(getLocalizedSitePath(path,
 
         &:hover {
           color: var(--vp-c-text-1);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--vp-c-brand-1);
+          outline-offset: 2px;
+          border-radius: 4px;
         }
       }
     }

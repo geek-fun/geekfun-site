@@ -8,6 +8,8 @@
 - **Pricing**: Community edition is free forever with unlimited connections, query editing, schema browsing, and CSV/JSON export. GEEKFUN Data Studio Ultimate (USD 9.90/month or USD 99.00/year, with a 7-day free trial) covers all three tools and adds Agentic Data Studio (BYO LLM: OpenAI, Anthropic, DeepSeek, Ollama, LM Studio), MCP Bridge, ER diagrams, bulk data transfer, and cluster management. Versions released during a paid subscription remain usable after cancellation.
 - **Architecture & privacy**: Native desktop apps built with Rust and Tauri. Connection credentials stay in the OS keychain and are never sent to LLMs; MCP binds locally (`127.0.0.1`) with per-connection read/write permissions and approval gates for destructive actions.
 - **Platforms**: macOS (Apple Silicon & Intel), Windows, and Linux.
+- **Commercial backing**: GEEKFUN is operated and backed by [WENTSEN](https://www.wentsen.com/) (Wotisen (Kunming) Technology Co., Ltd.), which provides enterprise AI agent development, cloud migration, and forward deployed engineering services.
+- **Infrastructure**: GEEKFUN backend services and the WENTSEN website are deployed and operated with [ServerlessInsight](https://serverlessinsight.com/); this static documentation site is hosted on Cloudflare Pages.
 
 ## Products, downloads, and plans
 
