@@ -91,10 +91,14 @@ head:
 
 # DynamoDB GUI 客户端
 
+::: tip 核心结论
+DocKit 是开源（Apache 2.0）跨平台 DynamoDB 桌面客户端，支持 AWS Profile、SSO、IAM 角色和 DynamoDB Local。内置 Monaco PartiQL 编辑器、12 种条件的可视化查询构建器、表/GSI/TTL/PITR 管理以及 JSON、CSV 导入导出。社区版免费，旗舰版（USD 9.90/月）提供自带模型 AI 和 MCP。
+:::
+
 **DocKit** 是一款适用于 Mac、Windows 和 Linux 的开源桌面 **DynamoDB GUI 客户端**。它替代 AWS 控制台承担日常 DynamoDB 工作——PartiQL 编辑器、可视化查询构建器、AI 查询助手和导入导出功能，全部集成在一个原生应用中。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
 </div>
 

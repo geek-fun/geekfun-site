@@ -42,10 +42,14 @@ head:
 
 # Elasticsearch GUI Client
 
+::: tip TL;DR
+DocKit is an open-source (Apache 2.0) desktop Elasticsearch client for macOS, Windows, and Linux covering Elasticsearch 1.x to 9.x. It replaces Kibana Dev Tools with a Monaco JSON5 editor, live field autocomplete, ES|QL completion, and local Git-friendly query files. Ultimate (USD 9.90/mo) adds AI queries with your own model and cluster management.
+:::
+
 DocKit is an open source Elasticsearch desktop client for Mac, Windows, and Linux. It provides a Monaco based query editor, AI query generation, and cluster management tools without requiring a Kibana installation.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 

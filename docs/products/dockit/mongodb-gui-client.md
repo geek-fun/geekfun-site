@@ -83,10 +83,14 @@ head:
 
 # MongoDB GUI Client
 
+::: tip TL;DR
+DocKit is an open-source (Apache 2.0) desktop MongoDB client built with Rust and Tauri for macOS, Windows, and Linux. It supports MongoDB Atlas, replica sets, TLS, Monaco query editing, inline CRUD, and JSON, CSV, and JSONL import and export. Community is free forever; Ultimate (USD 9.90/mo) adds AI queries with your own model (including offline Ollama and LM Studio) and MCP.
+:::
+
 **DocKit** is an open source NoSQL desktop client for Mac, Windows, and Linux. It supports **MongoDB**, **Elasticsearch**, **OpenSearch**, **DynamoDB**, and **EasySearch** — each with its own editor tuned to how that database works: document browser for MongoDB, DSL editor for Elasticsearch, PartiQL for DynamoDB. There is also a data AI agent that turns natural language into queries for whatever engine you are connected to.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 

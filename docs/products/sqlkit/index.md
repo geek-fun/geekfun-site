@@ -243,12 +243,12 @@ Check [supported databases and drivers](/docs/sqlkit/supported-databases) to see
 
 | vs. | SqlKit | DBeaver | DataGrip | Navicat |
 |---|---|---|---|---|
-| **AI agent** | ✅ Native | ❌ Plugin | ❌ | ❌ |
-| **Native performance** | ✅ Rust + Tauri | ❌ Java/Electron | ❌ JVM | ❌ C++ |
+| **AI agent** | ✅ Built-in (BYO LLM / Ollama, Ultimate) | Paid (PRO / EE) | Paid add-on (JetBrains AI) | Paid (Navicat AI) |
+| **Architecture** | ✅ Native (Rust + Tauri) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
 | **SSH tunnel** | ✅ | ✅ | ✅ | ✅ |
-| **JDBC bridge** | ✅ | ✅ | ❌ | ✅ |
-| **Open source** | ✅ Apache 2.0 | ✅ GPL | ❌ | ❌ |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free | $199/yr | $199+ |
+| **JDBC drivers** | ✅ On-demand bridge | ✅ Built-in | ✅ Built-in | Partial |
+| **Open source** | ✅ Apache 2.0 | ✅ Apache 2.0 (CE) | ❌ | ❌ |
+| **Price** | Community: free · Ultimate USD 9.90/mo | Free (CE) / Paid (PRO) | $199+/yr (+ AI add-on) | $199+ |
 | **macOS / Windows / Linux** | ✅ | ✅ | ✅ | Partial |
 
 ## Everyday features

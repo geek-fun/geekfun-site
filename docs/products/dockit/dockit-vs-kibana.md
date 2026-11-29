@@ -36,14 +36,18 @@ head:
       }
 ---
 
-# dockit vs kibana
+# DocKit vs Kibana
+
+::: tip TL;DR
+Use DocKit for daily Elasticsearch queries, JSON5 editing, local Git-friendly query files, and multi-database work across Elasticsearch, OpenSearch, MongoDB, and DynamoDB without running a Kibana server. Keep Kibana for dashboards, APM, and alerting. DocKit Community is free under Apache 2.0; Ultimate (USD 9.90/mo) adds AI query generation and MCP.
+:::
 
 Kibana is the standard UI for dashboards and observability, but for daily query development, it's overkill. You have to run an extra service, wait 30 seconds for it to boot, and let it eat 500MB of RAM just to reach the Dev Tools tab.
 
 DocKit is a native desktop app built for Elasticsearch queries. It starts in under two seconds, works offline, and saves your queries as local files so you can actually version control them.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
+  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 

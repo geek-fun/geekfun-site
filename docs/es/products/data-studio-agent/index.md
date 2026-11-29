@@ -41,3 +41,14 @@ install:
 Conéctate a bases de datos SQL con SqlKit y a fuentes NoSQL como Elasticsearch, OpenSearch, MongoDB y DynamoDB con DocKit. El servidor se ejecuta localmente y usa acceso de solo lectura por defecto.
 
 [Guía de configuración en inglés](/docs/data-studio-agent/quick-start)
+
+## Preguntas frecuentes
+
+**¿Qué agentes de programación funcionan con Data Studio Agent?**
+Usa el estándar Model Context Protocol (MCP) mediante `npx -y @geek-fun/data-studio-mcp` y funciona con Claude Code, Cursor, Codex, Windsurf, OpenCode y cualquier otro cliente MCP.
+
+**¿Se envían las credenciales de la base de datos al LLM?**
+No. DocKit y SqlKit guardan las contraseñas en el llavero del sistema, el puente escucha solo en `127.0.0.1` y el agente recibe únicamente IDs de conexión opacos.
+
+**¿Cómo funcionan los permisos y la suscripción?**
+Arranca en modo solo lectura por defecto y espera tu confirmación antes de ejecutar comandos destructivos (`DELETE`, `DROP`, `TRUNCATE`). El paquete MCP tiene licencia Apache 2.0, y el puente integrado en las apps requiere GEEKFUN Data Studio Ultimate (USD 9,90/mes o USD 99,00/año, con prueba gratis de 7 días).

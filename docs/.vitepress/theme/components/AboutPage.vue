@@ -154,6 +154,25 @@ const content = computed(() => {
             imageAlt: 'WeChat group QR code'
           }
         ] as CommunityCard[],
+    backingLabel: isZh ? '商业支撑与生产实践' : 'Commercial Backing & Operations',
+    backingCards: [
+      {
+        title: isZh ? '由沃泰森（WENTSEN）支持运营' : 'Backed by WENTSEN',
+        details: isZh
+          ? 'GEEKFUN 由商业实体沃泰森（WENTSEN）运营和支撑，保障 DocKit、SqlKit、Data Studio Agent 与 ServerlessInsight 的长期迭代和维护。沃泰森同时面向企业提供 AI Agent 开发、企业上云迁移以及前线工程师（FDE）架构咨询服务。'
+          : 'GEEKFUN is operated and backed by WENTSEN (Wotisen (Kunming) Technology Co., Ltd.), supporting long-term maintenance for DocKit, SqlKit, Data Studio Agent, and ServerlessInsight. WENTSEN also provides enterprise AI agent development, cloud migration, and forward deployed engineering services.',
+        action: isZh ? '访问 WENTSEN 官网' : 'Visit WENTSEN',
+        link: isZh ? 'https://www.wentsen.com/zh/' : 'https://www.wentsen.com/'
+      },
+      {
+        title: isZh ? '生产服务基于 ServerlessInsight 部署运维' : 'Operated with ServerlessInsight',
+        details: isZh
+          ? '我们将自研工具直接用于自身生产环境。GEEKFUN 平台后端服务和 WENTSEN 官网均通过开源项目 ServerlessInsight 进行声明式部署与运维，当前静态文档站点则托管在 Cloudflare Pages 上。'
+          : 'We run our own tools in production. GEEKFUN backend services and the WENTSEN website are deployed and operated with ServerlessInsight, while this static documentation site is hosted on Cloudflare Pages.',
+        action: isZh ? '了解 ServerlessInsight' : 'Explore ServerlessInsight',
+        link: 'https://serverlessinsight.com/'
+      }
+    ] as SupportCard[],
     closing: isZh
       ? '感谢每一位支持者、贡献者和用户。你们的参与，让可持续的开源软件成为真正可以长期发生的事情。'
       : 'To every supporter, contributor, and user: thank you. Your support makes sustainable open source possible in practice, not just in principle.'
@@ -260,6 +279,31 @@ const content = computed(() => {
 <div v-if="card.image" class="qr-card">
                <img :src="card.image" :alt="card.imageAlt" class="qr-image" width="180" height="180" loading="lazy" />
              </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="backing" class="backing-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">{{ content.backingLabel }}</span>
+        </div>
+        <div class="support-grid">
+          <article v-for="card in content.backingCards" :key="card.title" class="support-card">
+            <div class="support-card__body">
+              <h2 class="card-title">{{ card.title }}</h2>
+              <p class="card-details">{{ card.details }}</p>
+              <a
+                v-if="card.link"
+                :href="card.link"
+                class="backing-link"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ card.action }} →
+              </a>
+            </div>
           </article>
         </div>
       </div>
@@ -526,6 +570,35 @@ const content = computed(() => {
 
   @media (min-width: 1440px) {
     padding: 120px 0;
+  }
+}
+
+.backing-section {
+  padding: 80px 0;
+  background: var(--vp-c-bg-alt);
+
+  @media (min-width: 1440px) {
+    padding: 100px 0;
+  }
+}
+
+.backing-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--vp-c-brand-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 

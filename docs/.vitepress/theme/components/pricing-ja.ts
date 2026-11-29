@@ -14,7 +14,7 @@ export const pricingJa = {
       description: 'さまざまなデータ基盤に対応する NoSQL デスクトップ GUI です。',
       screenshotAlt: 'DocKit の画面',
       features: [
-        'Elasticsearch、OpenSearch、DynamoDB に接続',
+        'MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch に接続',
         'DynamoDB Local への接続とローカルテスト',
         'PartiQL エディターで複雑なクエリを作成',
         'ビジュアルクエリビルダーで条件を設定',

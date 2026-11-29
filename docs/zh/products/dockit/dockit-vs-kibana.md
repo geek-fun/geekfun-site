@@ -42,12 +42,16 @@ head:
 
 # DocKit vs Kibana
 
+::: tip 核心结论
+日常写 Elasticsearch 查询、用 JSON5 编辑器、把查询存成本地文件放进 Git，或者同时操作 Elasticsearch、OpenSearch、MongoDB 和 DynamoDB 时，选 DocKit 就不用单独起 Kibana 服务。要做可视化大盘、APM 和告警，还是用 Kibana。DocKit 社区版永久免费（Apache 2.0），旗舰版（USD 9.90/月）提供 AI 查询和 MCP。
+:::
+
 Kibana 是做大盘和可观测的标准 UI，但用来写日常查询就太重了。你得额外跑一个服务，等它启动个 30 秒，还要让它吃掉 500MB 内存，就为了打开 Dev Tools 那个标签页。
 
 DocKit 是为 Elasticsearch 查询专门打造的原生桌面应用。两秒内启动，离线可用，查询保存成本地文件，可以直接纳入版本控制。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">GitHub 仓库</a>
 </div>
 

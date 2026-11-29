@@ -42,10 +42,14 @@ head:
 
 # OpenSearch GUI 客户端
 
+::: tip 核心结论
+DocKit 是开源（Apache 2.0）跨平台 OpenSearch 桌面客户端，支持 OpenSearch 1.x 到 3.x 及 AWS OpenSearch Service。不用部署 OpenSearch Dashboards，就能在本地使用 Monaco JSON5 编辑器、实时字段补全和本地查询持久化。旗舰版（USD 9.90/月）提供自带模型 AI 助手和集群管理。
+:::
+
 **DocKit** 是一款适用于 Mac、Windows 和 Linux 的开源桌面 **OpenSearch GUI 客户端**。它替代 OpenSearch Dashboards 承担日常查询工作——启动更快、内存更低，查询作为本地文件存储，可直接提交到 Git。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
 </div>
 

@@ -19,6 +19,12 @@ const products = [
 const featureIcons = ['impact', 'transparent', 'lasting'] as const
 const localLink = (path: string): string => withBase(getLocalizedSitePath(path, lang.value))
 
+const suiteMeta = {
+  sqlkit: { name: 'SqlKit', logo: '/sqlkit.png', url: '/products/sqlkit/' },
+  dockit: { name: 'DocKit', logo: '/dockit.png', url: '/products/dockit/' },
+  agent: { name: 'Data Studio Agent', logo: '/data-studio-agent.svg', url: '/products/data-studio-agent/' },
+} as const
+
 const content = computed(() => {
   const copy = getHomeCopy(lang.value)
   return {
@@ -38,6 +44,19 @@ const content = computed(() => {
       secondaryLink: 'https://github.com/geek-fun',
     },
     sections: { products: copy.productsLabel, values: copy.values, team: copy.team },
+    suite: {
+      label: copy.suite.label,
+      intro: copy.suite.intro,
+      summaryLine: copy.suite.summaryLine,
+      pricingLink: { text: copy.suite.pricingLink + ' →', url: localLink('/pricing') },
+      downloadLink: { text: copy.suite.downloadLink + ' →', url: localLink('/download') },
+      cards: copy.suite.cards.map((card) => ({
+        ...card,
+        ...suiteMeta[card.id],
+        url: localLink(suiteMeta[card.id].url),
+      })),
+    },
+    faq: copy.faq,
     products: products.map(({ id, url, ...product }) => ({
       ...product,
       description: copy.products[id],
@@ -97,6 +116,34 @@ const content = computed(() => {
             </a>
           </li>
         </ul>
+
+        <!-- Data Studio Suite concise overview (static, crawler-readable, DESIGN.md-aligned) -->
+        <div class="suite-block">
+          <p class="suite-intro">{{ content.suite.intro }}</p>
+          <div class="suite-grid">
+            <article v-for="card in content.suite.cards" :key="card.id" class="suite-card">
+              <div class="suite-card__head">
+                <img :src="card.logo" :alt="card.name + ' logo'" class="suite-card__logo" loading="lazy" />
+                <div>
+                  <span class="suite-card__badge">{{ card.badge }}</span>
+                  <h3 class="suite-card__title">{{ card.name }}</h3>
+                </div>
+              </div>
+              <p class="suite-card__summary">{{ card.summary }}</p>
+              <ul class="suite-card__list">
+                <li v-for="point in card.highlights" :key="point">{{ point }}</li>
+              </ul>
+              <a :href="card.url" class="suite-card__link">{{ card.cta }} →</a>
+            </article>
+          </div>
+          <div class="suite-footnote">
+            <p class="suite-footnote__text">{{ content.suite.summaryLine }}</p>
+            <div class="suite-footnote__links">
+              <a :href="content.suite.pricingLink.url" class="suite-card__link">{{ content.suite.pricingLink.text }}</a>
+              <a :href="content.suite.downloadLink.url" class="suite-card__link">{{ content.suite.downloadLink.text }}</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -107,6 +154,21 @@ const content = computed(() => {
           <h2 class="section-label">{{ content.sections.team }}</h2>
         </div>
         <TeamMembers />
+      </div>
+    </section>
+
+    <!-- FAQ Section (matches FAQPage JSON-LD) -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-label">{{ content.faq.label }}</h2>
+        </div>
+        <div class="faq-grid">
+          <article v-for="item in content.faq.items" :key="item.question" class="faq-card">
+            <h3 class="faq-question">{{ item.question }}</h3>
+            <p class="faq-answer">{{ item.answer }}</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -427,20 +489,200 @@ const content = computed(() => {
 
 /* Team Section */
 .team-section {
-  padding: 80px 0 120px;
+  padding: 80px 0;
   background-color: var(--vp-c-bg-alt);
 
   @media (min-width: 1440px) {
-    padding: 100px 0 140px;
+    padding: 100px 0;
   }
 
   @media (min-width: 1920px) {
-    padding: 120px 0 160px;
+    padding: 120px 0;
   }
 
   @media (min-width: 2560px) {
-    padding: 140px 0 180px;
+    padding: 140px 0;
   }
+}
+
+/* Data Studio Suite overview */
+.suite-block {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
+}
+
+.suite-intro {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.suite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: var(--gf-c-bg-card, var(--vp-c-bg-alt));
+  border: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--vp-shadow-1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--gf-c-border-hover, var(--vp-c-brand-1));
+    box-shadow: 0 10px 24px var(--gf-c-glow), var(--vp-shadow-2);
+  }
+}
+
+.suite-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.suite-card__logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+}
+
+.suite-card__badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-brand-1);
+}
+
+.suite-card__title {
+  margin: 2px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--vp-c-text-1);
+}
+
+.suite-card__summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.suite-card__list {
+  margin: 0;
+  padding-left: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+.suite-card__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--vp-c-brand-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.suite-footnote {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suite-footnote__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.suite-footnote__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 80px 0 112px;
+  background-color: var(--vp-c-bg);
+
+  @media (min-width: 1440px) {
+    padding: 96px 0 128px;
+  }
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faq-card {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-alt);
+}
+
+.faq-question {
+  margin: 0 0 0.625rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--vp-c-text-1);
+}
+
+.faq-answer {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
 }
 
 @media (prefers-reduced-motion: reduce) {

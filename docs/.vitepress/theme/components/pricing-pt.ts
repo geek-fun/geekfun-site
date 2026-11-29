@@ -14,7 +14,7 @@ export const pricingPt = {
       description: 'Cliente gráfico de desktop para bancos de dados NoSQL.',
       screenshotAlt: 'Captura da interface do DocKit',
       features: [
-        'Conecte-se ao Elasticsearch, OpenSearch e DynamoDB',
+        'Conecte-se ao MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch',
         'Use o DynamoDB Local para conexões e testes locais',
         'Escreva consultas avançadas no editor PartiQL',
         'Monte consultas com o editor visual',

@@ -41,3 +41,14 @@ install:
 SQL データベースには SqlKit で、Elasticsearch、OpenSearch、MongoDB、DynamoDB などの NoSQL データソースには DocKit で接続します。サーバーはローカルで動作し、デフォルトは読み取り専用です。
 
 [セットアップガイド（英語）](/docs/data-studio-agent/quick-start)
+
+## よくある質問
+
+**どの AI コーディングエージェントで使えますか？**
+標準の Model Context Protocol（MCP）を `npx -y @geek-fun/data-studio-mcp` で提供しており、Claude Code、Cursor、Codex、Windsurf、OpenCode などの MCP クライアントで使えます。
+
+**データベースの認証情報は LLM に送信されますか？**
+いいえ。認証情報は DocKit と SqlKit が OS のキーチェーンに暗号化保存し、ブリッジは `127.0.0.1` でのみ動作します。エージェントに渡されるのは不透明な接続 ID だけです。
+
+**権限管理と料金はどうなっていますか？**
+標準では読み取り専用で、`DELETE`、`DROP`、`TRUNCATE` などの破壊的操作は実行前に確認を求めます。MCP パッケージは Apache 2.0 で、アプリ内 MCP ブリッジは GEEKFUN Data Studio Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）に含まれます。

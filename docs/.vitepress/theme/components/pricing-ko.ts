@@ -14,7 +14,7 @@ export const pricingKo = {
       description: '다양한 데이터 플랫폼을 지원하는 NoSQL 데스크톱 GUI입니다.',
       screenshotAlt: 'DocKit 인터페이스 화면',
       features: [
-        'Elasticsearch, OpenSearch, DynamoDB에 연결',
+        'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch에 연결',
         'DynamoDB Local로 로컬 연결 및 테스트',
         'PartiQL 편집기에서 복잡한 쿼리 작성',
         '시각적 쿼리 빌더로 조건 구성',

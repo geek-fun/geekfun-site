@@ -37,3 +37,14 @@ SqlKit은 MySQL, PostgreSQL, SQL Server, SQLite용 드라이버를 기본으로 
 [SqlKit 기능 안내](/ko/docs/sqlkit/capabilities)에서 실제 화면과 함께 SQL 편집기, ER 다이어그램, 데이터 전송, AI, MCP 사용법을 확인하세요.
 
 [SqlKit을 설치](/ko/docs/sqlkit/installation)하고 [연결을 추가](/ko/docs/sqlkit/connect-to-database)한 뒤 [SQL 편집기](/ko/docs/sqlkit/query-editor)를 엽니다. 테이블은 객체 트리에서 엽니다. 조회한 행을 CSV 또는 JSON으로 내보내고 SQL을 파일로 저장할 수 있습니다. 다른 엔진은 [지원 데이터베이스와 드라이버 목록(영어)](/docs/sqlkit/supported-databases)에서 확인합니다.
+
+## 자주 묻는 질문
+
+**SqlKit은 어떤 데이터베이스를 지원하나요?**
+PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, BigQuery 등 68개 SQL 데이터베이스를 Rust 네이티브 드라이버, JDBC 브리지, HTTP 브리지로 지원합니다.
+
+**SqlKit은 무료인가요?**
+네. Apache 2.0 Community 에디션은 연결 수 제한 없이 영구 무료입니다. GEEKFUN Data Studio Ultimate 구독(월 USD 9.90 또는 연 USD 99.00, 7일 무료 체험)으로 자체 LLM 기반 AI 에이전트, MCP 브리지, ER 다이어그램, 일괄 전송을 쓸 수 있습니다.
+
+**로컬 LLM으로 오프라인에서도 사용할 수 있나요?**
+모든 데이터베이스 작업은 오프라인으로 동작합니다. Ollama나 LM Studio를 연결하면 AI 쿼리 작성도 오프라인으로 쓸 수 있고, 자격 증명은 OS 키체인에 보관됩니다.

@@ -40,14 +40,18 @@ head:
       }
 ---
 
-# dockit vs mongodb compass
+# DocKit vs MongoDB Compass
+
+::: tip TL;DR
+Use DocKit if you want a lightweight Rust and Tauri desktop client (Apache 2.0) with no telemetry, support for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch in one app, and AI queries using your own model or local Ollama and LM Studio (Ultimate, USD 9.90/mo). Keep MongoDB Compass if you rely on its visual aggregation builder, schema tab, or built-in Atlas tools.
+:::
 
 MongoDB Compass is the official GUI from MongoDB. It's decent for browsing collections and building basic queries. But if you've been using it daily, you've probably run into its limits — it's slow with large collections, the aggregation pipeline builder gets unwieldy, and there's zero AI assistance.
 
 DocKit is an open-source alternative with a free Community edition that covers the same MongoDB workflows and adds a Data AI Agent, Agentic Data Studio, and support for Elasticsearch, OpenSearch, and DynamoDB on top (the AI features require the paid Ultimate subscription).
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
+  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
@@ -103,7 +107,7 @@ Keep Compass if you need:
 - **Visual aggregation pipeline builder**: Compass has a drag-and-drop pipeline builder that's genuinely good for exploring aggregation stages visually.
 - **Schema analysis**: The "Schema" tab in Compass gives you a quick overview of field types and distributions across your collection.
 - **Performance profiling**: Compass has a built-in profiler for slow query analysis.
-- **Atpus integration**: Deep integration with MongoDB Atlas — cluster metrics, monitoring, and management from within the GUI.
+- **Atlas integration**: Deep integration with MongoDB Atlas — cluster metrics, monitoring, and management from within the GUI.
 - **Official support**: If your team has an enterprise license, Compass comes with MongoDB support.
 
 ## Pricing

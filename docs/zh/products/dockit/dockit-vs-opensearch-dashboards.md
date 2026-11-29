@@ -42,12 +42,16 @@ head:
 
 # DocKit vs OpenSearch Dashboards
 
+::: tip 核心结论
+日常查询 OpenSearch 1.x 到 3.x 或 AWS OpenSearch Service，想要 Monaco JSON5 编辑器和本地文件保存，选 DocKit 就不需要部署 Dashboards 服务。大盘图表、告警、可观测和安全插件配置仍然用 OpenSearch Dashboards。DocKit 社区版开源免费（Apache 2.0），旗舰版（USD 9.90/月）提供 AI 和 MCP。
+:::
+
 OpenSearch Dashboards 是 OpenSearch 的标准 Web 界面，主要用于可视化和监控，但日常查询开发用它太重了。它需要单独跑一个服务，10–30 秒的启动时间和 500MB+ 的内存开销，只是想快速跑个查询就显得很浪费。
 
 DocKit 是专为 OpenSearch 查询设计的原生桌面应用。两秒内启动，直接连到你的集群，查询本地存储，没有任何服务端依赖。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">GitHub 仓库</a>
 </div>
 

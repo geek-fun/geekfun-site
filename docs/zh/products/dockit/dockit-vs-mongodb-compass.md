@@ -42,12 +42,16 @@ head:
 
 # DocKit vs MongoDB Compass
 
+::: tip 核心结论
+如果你想要轻量的 Rust/Tauri 桌面客户端（Apache 2.0），无遥测，同时管理 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch，或者想用自有模型及本地 Ollama、LM Studio 生成查询（旗舰版 USD 9.90/月），选 DocKit。如果日常依赖拖拽聚合管道、Schema 分布分析或官方 Atlas 工具，保留 MongoDB Compass。
+:::
+
 MongoDB Compass 是 MongoDB 官方的 GUI 客户端。浏览集合、写写基础查询还算顺手。但如果你每天都在用，多半已经碰到它的天花板了：处理大集合时明显卡顿，聚合管道构建器越来越难驾驭，而且一点 AI 辅助都没有。
 
 DocKit 是免费开源的替代方案，覆盖同样的 MongoDB 工作流，还额外带来 Data AI Agent、Agentic Data Studio，以及对 Elasticsearch、OpenSearch 和 DynamoDB 的支持（AI 功能需要付费的 Ultimate 订阅）。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">GitHub 仓库</a>
 </div>
 

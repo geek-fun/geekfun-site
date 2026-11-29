@@ -37,3 +37,14 @@ SqlKit は MySQL、PostgreSQL、SQL Server、SQLite のドライバーを内蔵�
 [SqlKit の機能ガイド](/ja/docs/sqlkit/capabilities)で、画面を見ながら SQL エディター、ER 図、データ転送、AI、MCP の使い方を確認できます。
 
 [SqlKit をインストール](/ja/docs/sqlkit/installation)し、[接続を登録](/ja/docs/sqlkit/connect-to-database)したら、[SQL エディター](/ja/docs/sqlkit/query-editor)を開きます。テーブルの行はオブジェクトツリーから開けます。クエリの結果は CSV や JSON に出力でき、SQL はファイルに保存できます。ほかのエンジンについては[対応データベースとドライバー（英語）](/docs/sqlkit/supported-databases)を参照してください。
+
+## よくある質問
+
+**SqlKit はどのデータベースに対応していますか？**
+PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery を含む 68 種類の SQL データベースに対応し、Rust ネイティブドライバー、JDBC ブリッジ、HTTP ブリッジで接続できます。
+
+**SqlKit は無料で使えますか？**
+はい。Apache 2.0 の Community 版は接続数無制限で永久無料です。GEEKFUN Data Studio Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）で手持ちの LLM を使う AI エージェント、MCP ブリッジ、ER 図、一括転送が使えます。
+
+**ローカル LLM でオフライン利用できますか？**
+データベース操作はすべてオフラインで動作します。Ollama や LM Studio を接続すれば AI クエリ作成もオフラインで使え、認証情報は OS のキーチェーンに保存されます。

@@ -43,12 +43,16 @@ head:
 
 # DocKit vs Dynobase
 
+::: tip 核心结论
+需要开源（Apache 2.0）、本地运行的 DynamoDB 客户端，带 PartiQL 编辑器、可视化查询、DynamoDB Local 以及 MongoDB、Elasticsearch、OpenSearch 多库支持时，选 DocKit（社区版免费，旗舰版 USD 9.90/月包含 AI 和 MCP）。如果需要云端团队同步、托管 S3 导出或商业 SLA，选 Dynobase。
+:::
+
 Dynobase 是一款商业 DynamoDB 桌面客户端。其[官方更新日志](https://dynobase.dev/changelog/)记载，3.0.9 于 2026 年 10 月 28 日发布。**DocKit** 提供 Apache 2.0 开源社区版，可在同一应用中管理多种数据库。内置的 Agentic Data Studio 和 MCP 功能由付费旗舰版提供。
 
 *核对日期：{{ $frontmatter.reviewed }}。*
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--vp-c-brand-1);color:#fff;border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
+  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">GitHub 仓库</a>
 </div>
 
