@@ -29,3 +29,33 @@
 # Legacy DocKit docs stub
 /products/dockit/docs     /docs/dockit/     301
 /zh/products/dockit/docs  /zh/docs/dockit/  301
+
+# Legacy DB GUI blog URLs moved to DocKit product landing pages
+/blog/elasticsearch-gui             /products/dockit/elasticsearch-gui-client     301
+/blog/elasticsearch-gui/            /products/dockit/elasticsearch-gui-client     301
+/blog/elasticsearch-gui-client      /products/dockit/elasticsearch-gui-client     301
+/zh/blog/elasticsearch-gui          /zh/products/dockit/elasticsearch-gui-client  301
+/zh/blog/elasticsearch-gui/         /zh/products/dockit/elasticsearch-gui-client  301
+/zh/blog/elasticsearch-gui-client   /zh/products/dockit/elasticsearch-gui-client  301
+/blog/opensearch-gui                /products/dockit/opensearch-gui-client        301
+/blog/opensearch-gui/               /products/dockit/opensearch-gui-client        301
+/zh/blog/opensearch-gui             /zh/products/dockit/opensearch-gui-client     301
+/zh/blog/opensearch-gui/            /zh/products/dockit/opensearch-gui-client     301
+/blog/dynamodb-gui                  /products/dockit/dynamodb-gui-client          301
+/blog/dynamodb-gui/                 /products/dockit/dynamodb-gui-client          301
+/zh/blog/dynamodb-gui               /zh/products/dockit/dynamodb-gui-client       301
+/zh/blog/dynamodb-gui/              /zh/products/dockit/dynamodb-gui-client       301
+
+# Legacy Elasticsearch AI Assistant blog URLs
+/blog/elasticsearch-ai-assistant          /docs/dockit/agentic-datastudio     301
+/blog/elasticsearch-ai-assistant/         /docs/dockit/agentic-datastudio     301
+/blog/elasticsearch-ai-assistant.html     /docs/dockit/agentic-datastudio     301
+/zh/blog/elasticsearch-ai-assistant       /zh/docs/dockit/agentic-datastudio  301
+/zh/blog/elasticsearch-ai-assistant/      /zh/docs/dockit/agentic-datastudio  301
+/zh/blog/elasticsearch-ai-assistant.html  /zh/docs/dockit/agentic-datastudio  301
+
+# Legacy DocKit feature URLs
+/products/dockit/features/local-first          /products/dockit/                      301
+/zh/products/dockit/features/local-first       /zh/products/dockit/                   301
+/products/dockit/features/dynamodb-partiql     /products/dockit/dynamodb-gui-client   301
+/zh/products/dockit/features/dynamodb-partiql  /zh/products/dockit/dynamodb-gui-client 301
