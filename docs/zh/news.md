@@ -27,6 +27,18 @@ head:
 
 及时了解 GEEKFUN 社区的最新公告、发布和更新。在这里您将找到关于我们项目的新闻、新功能、社区活动和重要里程碑。
 
+## [DocKit v2.0.5 新增上下文感知的 MongoDB 补全与新版 Data Studio 侧边栏](/zh/news/dockit-v2-0-5-release)
+
+2026 年 12 月 1 日发布。MongoDB 补全现在会根据光标上下文提示，工具栏切换数据库会直接保存并刷新集合。Data Studio 换上了可折叠的新版会话侧边栏，AI 设置新增 Onomeo、LLMTR 和 Morse 预设。
+
+[GitHub 发布](https://github.com/geek-fun/dockit/releases/tag/v2.0.5) · [下载 DocKit](/zh/download#dockit)
+
+## [SqlKit v1.0.5 新增连接工作区、光标处执行计划与 Data Studio 会话管理](/zh/news/sqlkit-v1-0-5-release)
+
+2026 年 12 月 1 日发布。查询页支持把每个连接开在独立工作区标签里。按 `F6` 或右键就能在光标处运行 `EXPLAIN ANALYZE`，Data Studio 加入了会话管理，AI 设置新增 Onomeo 和 LLMTR 预设。
+
+[GitHub 发布](https://github.com/geek-fun/sqlkit/releases/tag/v1.0.5) · [下载 SqlKit](/zh/download#sqlkit)
+
 ## [DocKit v2.0.4 可在系统托盘查看 MCP 桥接状态](/zh/news/dockit-v2-0-4-release)
 
 2026 年 11 月 24 日发布。系统托盘可以查看 MCP 桥接是否在运行，设置中的「MCP」页提供 AI 客户端的配置说明。DocKit 也会提前刷新头像链接，避免头像因链接过期而消失。

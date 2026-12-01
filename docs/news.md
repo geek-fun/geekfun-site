@@ -27,6 +27,18 @@ Welcome to **GEEKFUN News!** :rocket::rocket::rocket:
 
 Product releases, feature updates, and community milestones from the GEEKFUN team.
 
+## [DocKit v2.0.5 adds context-aware MongoDB completion and a new Data Studio sidebar](/news/dockit-v2-0-5-release)
+
+Released December 1, 2026. MongoDB completion follows cursor context, and toolbar database switches save right away. Data Studio has a new collapsible conversation sidebar, and AI settings adds presets for Onomeo, LLMTR, and Morse.
+
+[GitHub release](https://github.com/geek-fun/dockit/releases/tag/v2.0.5) · [Download DocKit](/download#dockit)
+
+## [SqlKit v1.0.5 adds connection workspaces, cursor explain, and Data Studio conversations](/news/sqlkit-v1-0-5-release)
+
+Released December 1, 2026. Queries opens each connection in its own workspace tab. Press `F6` or right-click to run `EXPLAIN ANALYZE` at the cursor, manage Data Studio conversations in a collapsible sidebar, and pick new presets for Onomeo and LLMTR.
+
+[GitHub release](https://github.com/geek-fun/sqlkit/releases/tag/v1.0.5) · [Download SqlKit](/download#sqlkit)
+
 ## [DocKit v2.0.4 adds MCP Bridge controls to the tray](/news/dockit-v2-0-4-release)
 
 Released November 24, 2026. The tray shows whether the MCP Bridge is running. The MCP tab in Settings has setup instructions for AI clients. DocKit also refreshes your avatar link before it expires.
