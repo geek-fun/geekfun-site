@@ -1,8 +1,8 @@
 ---
 title: "介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端"
-description: "SqlKit 是一款轻快、开源的原生 SQL 桌面客户端，一个工具连接各类关系型数据库、云数仓与国产信创引擎，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 与本地 MCP 桥接。"
+description: "SqlKit 是一款轻量、开源的原生 SQL 桌面客户端，一个工具连接各类关系型数据库、云数仓与国产信创引擎，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 与本地 MCP 桥接。"
 date: 2026-12-02
-summary: "一款轻快、开源的原生 SQL 桌面客户端，一个工具连接你的所有 SQL 数据库，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 和本地 MCP 桥接。"
+summary: "一款轻量、开源的原生 SQL 桌面客户端，一个工具连接你的所有 SQL 数据库，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 和本地 MCP 桥接。"
 featured: true
 tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
@@ -21,7 +21,7 @@ head:
 
 # 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
 
-[SqlKit](/zh/products/sqlkit/) 是一款轻快、开源的原生 SQL 桌面客户端，支持 macOS、Windows 和 Linux。一个应用就能连上你的各类 SQL 数据库：PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse 开箱即连、无需配置 Java；Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等信创和企业级引擎在首次连接时自动安装驱动。
+[SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的原生 SQL 桌面客户端，支持 macOS、Windows 和 Linux。一个应用就能连上你的各类 SQL 数据库：PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse 开箱即连、无需配置 Java；Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等信创和企业级引擎在首次连接时自动安装驱动。
 
 装上就能拿到一套顺手的本地工作区。每个连接有独立的工作区标签、对象树和结果集；Monaco 编辑器支持实时 Schema 自动补全和多方言格式化；光标停在语句上按 `F6` 就能看到可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树；虚拟滚动表格支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出，日常排查不用在几个工具之间来回切。
 
