@@ -1,9 +1,9 @@
 ---
-title: "介绍 SqlKit：一款连接你所有 SQL 数据库的开源 AI 桌面客户端"
+title: "介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端"
 description: "SqlKit 是基于 Rust 和 Tauri v2 构建的开源 SQL 桌面客户端，一个工具覆盖关系型数据库、云数仓与国产信创引擎，集成 Monaco SQL 编辑器、可视化执行计划、Agentic Data Studio 与本地 MCP 桥接。"
-date: 2026-11-22
-cardTitle: "介绍 SqlKit"
+date: 2026-12-02
 summary: "基于 Rust + Tauri v2 的开源 SQL 桌面客户端，一个工具连接你的所有 SQL 数据库，集成 Monaco 编辑器、可视化执行计划、Agentic Data Studio 和本地 MCP 桥接。"
+featured: true
 tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
   src: /blog/covers/introducing-sqlkit.webp
@@ -19,7 +19,7 @@ head:
       href: https://www.geekfun.club/zh/blog/introducing-sqlkit
 ---
 
-# 介绍 SqlKit：一款连接你所有 SQL 数据库的开源 AI 桌面客户端
+# 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
 
 当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载，查询也能直接留在本地。到了 SQL 这边，日常折腾一点不少。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询。光记清哪个标签页连着哪个库就够烦了。
 

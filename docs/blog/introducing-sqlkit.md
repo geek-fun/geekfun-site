@@ -1,9 +1,9 @@
 ---
-title: "Introducing SqlKit: an open-source AI SQL client for all your SQL databases"
+title: "Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases"
 description: "SqlKit is an open-source Rust and Tauri desktop SQL client for all your SQL databases across native, wire-compatible, HTTP, and on-demand JDBC adapters, with a Monaco SQL editor, visual EXPLAIN plans, Agentic Data Studio, and a local MCP Bridge."
-date: 2026-11-22
-cardTitle: "Introducing SqlKit"
+date: 2026-12-02
 summary: "An open-source Rust and Tauri desktop client for all your SQL databases, built with a Monaco editor, visual EXPLAIN plans, Agentic Data Studio, and local MCP support."
+featured: true
 tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
   src: /blog/covers/introducing-sqlkit.webp
@@ -19,7 +19,7 @@ head:
       href: https://www.geekfun.club/blog/introducing-sqlkit
 ---
 
-# Introducing SqlKit: an open-source AI SQL client for all your SQL databases
+# Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
 When we started [DocKit](/products/dockit/), the goal was simple: a desktop app we could open in a second to check an Elasticsearch index, inspect a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same annoyance, just spread across even more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file left behind by a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab belongs to which connection gets old fast.
 
