@@ -53,9 +53,11 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 ### 五层安全防线
 
-让 AI 连真实数据库，不能靠提示词祈祷它别删库，边界必须写死在代码里。Agentic Data Studio、查询页 AI 侧边栏和外部 MCP 客户端发出的每一次调用，都会经过同一套默认拒绝的五层校验管道才会触达数据库。
+手写 SQL 或 NoSQL 查询语句很枯燥，但直接把数据库权限交给编程 Agent 又让人心里发怵：凭据泄露，或者未经确认就静默执行的破坏性查询，都很容易造成严重损失。生产库的安全不能靠提示词祈祷，SqlKit 和 DocKit 把边界直接写死在代码里。无论是 Agentic Data Studio、查询页 AI 侧边栏，还是外部 MCP 客户端发出的调用，在真正触达数据库前，都要先通过同一套默认拒绝的五层校验管道。
 
-![SqlKit 五层 AI 安全防线架构图：按风险拆分工具、默认拒绝策略链、sqlparser AST 与 CQL 写隔离、Ask 模式交互确认卡、数据库账号最小权限兜底以及系统密钥链凭据隔离](/blog/introducing-sqlkit/sqlkit-five-layer-safety-zh.png)
+![SqlKit 五层 AI 安全防线架构图：覆盖 Data Studio、SqlKit 与 DocKit 侧边栏及 MCP 客户端，包含工具拆分、默认拒绝策略链、sqlparser AST 与 CQL 写拦截、Ask 人工审批卡、数据库最小权限兜底与系统密钥链凭据隔离](/blog/introducing-sqlkit/sqlkit-five-layer-safety-zh.png)
+
+这套数据库工具从零设计，每个工具都有明确的风险等级，你也可以为每个已保存的连接设置细粒度权限，比如直接禁止生产库上的所有删除操作，避免误删线上数据。人工审批始终留在 Agent 循环里，破坏性操作不会在后台静默发生。和很多开发者一样，我们相信 AGI 终有一天能接管整套系统与服务，但在那之前，当 Agent 接触真实数据库时，依然需要像 DocKit 和 SqlKit 这样的数据库 Harness 作为护栏。
 
 完整的权限矩阵与审批模式见 [AI 权限与安全指南](/zh/docs/sqlkit/ai-permissions)。
 

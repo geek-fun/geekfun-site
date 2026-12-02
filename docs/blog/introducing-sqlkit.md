@@ -53,9 +53,11 @@ The agent inspects live metadata, finds the right tables and joins, writes SQL i
 
 ### Five layers of safety
 
-You cannot rely on a system prompt to stop an agent from running a bad write against production. The guardrails live in code instead, so every request from Agentic Data Studio, the Queries AI sidebar, and external MCP clients passes through the same five-layer fail-closed pipeline before touching a database.
+Writing SQL or NoSQL DSL by hand is boring, but giving a coding agent direct database access is worrisome: leaked credentials or unapproved destructive queries can cause serious damage. You cannot rely on a system prompt to protect production, so the guardrails in SqlKit and DocKit live in code. Every request from Agentic Data Studio, the AI sidebar, or external MCP clients passes through the same five-layer fail-closed gate before touching a real database.
 
-![SqlKit five-layer AI safety pipeline showing risk-separated tools, fail-closed per-connection policies, sqlparser AST and CQL write guards, interactive Ask-mode approval cards, database user grants, and OS keychain credential isolation](/blog/introducing-sqlkit/sqlkit-five-layer-safety.png)
+![SqlKit five-layer AI safety architecture covering Data Studio, the SqlKit and DocKit AI sidebar, and MCP clients through risk-separated tools, fail-closed per-connection policies, sqlparser AST and CQL write guards, interactive Ask-mode approval cards, database user grants, and OS keychain credential isolation](/blog/introducing-sqlkit/sqlkit-five-layer-safety.png)
+
+We built the database tools from scratch, each with a clear risk level, and you can set fine-grained permissions per saved connection (for example, blocking all deletes on production so data cannot be wiped by mistake). Human approval stays in the agent loop, so destructive actions never run silently. Like many developers, we believe AGI will eventually take care of the whole system, but on the way there, a database harness like DocKit and SqlKit is still needed as a guardrail when agents touch real databases.
 
 See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the full policy matrix and approval modes.
 
