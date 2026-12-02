@@ -125,9 +125,9 @@ For private networks, you can save reusable SSH tunnel profiles, reorder multi-h
 | --- | --- | --- | --- | --- |
 | Architecture | Native desktop (Rust + Tauri v2) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
 | Driver runtime | Native Rust core + on-demand JRE 25 for JDBC | Always JVM (built-in JDBC) | Always JVM (JDBC) | Native / engine drivers |
-| Database coverage | Relational, cloud warehouses, enterprise, and CQL across 5 adapter layers | Broad (NoSQL/cloud in paid tiers) | Major SQL engines | Broad (full set in Premium) |
-| AI and MCP workflow | Built-in Data Studio + Queries sidebar + 25-tool local MCP Bridge with AST guards (BYO LLM / Ollama) | Built-in AI assistant + paid tiers / MCP extension | JetBrains AI add-on + IDE MCP/ACP | Navicat AI Assistant (BYO LLM / Ollama) |
-| Open source | Apache 2.0 | Apache 2.0 (CE) | Closed source | Closed source |
+| Database coverage | Relational, cloud warehouses, enterprise, and CQL across 5 adapter layers | Broad (SQL, NoSQL, cloud) | Major SQL engines | Broad |
+| AI and MCP workflow | Built-in Data Studio + Queries sidebar + 25-tool local MCP Bridge with AST guards (BYO LLM / Ollama) | Built-in AI assistant + MCP extension | JetBrains AI add-on + IDE MCP/ACP | Navicat AI Assistant (BYO LLM / Ollama) |
+| Open source | Apache 2.0 | Apache 2.0 (open-source core) | Closed source | Closed source |
 
 ## Getting started
 
@@ -139,6 +139,5 @@ If you try SqlKit, tell us which database you connected and where you got stuck.
 
 - [SqlKit product page](/products/sqlkit/)
 - [Documentation](/docs/sqlkit/)
-- [Pricing and editions](/pricing)
 - [SqlKit on GitHub (Apache 2.0)](https://github.com/geek-fun/sqlkit)
 - [DocKit for NoSQL databases](/products/dockit/)

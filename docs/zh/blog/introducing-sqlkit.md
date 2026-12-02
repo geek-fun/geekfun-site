@@ -125,9 +125,9 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 | --- | --- | --- | --- | --- |
 | 客户端架构 | 原生桌面（Rust + Tauri v2） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
 | 驱动运行时 | 原生 Rust 核心 + JDBC 按需安装 JRE 25 | 常驻 JVM（内置 JDBC） | 常驻 JVM（JDBC） | 原生 / 驱动混合 |
-| 数据库覆盖 | 五层适配（关系型、云数仓、国产信创与 CQL） | 广泛（NoSQL/云数仓在付费版） | 主流 SQL 引擎 | 广泛（完整版需 Premium） |
-| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama） | 内置 AI 助手 + 付费版 / MCP 扩展 | JetBrains AI 付费插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
-| 开源协议 | Apache 2.0 | Apache 2.0（社区版） | 闭源 | 闭源 |
+| 数据库覆盖 | 五层适配（关系型、云数仓、国产信创与 CQL） | 广泛（SQL、NoSQL 与云数仓） | 主流 SQL 引擎 | 广泛 |
+| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama） | 内置 AI 助手 + MCP 扩展 | JetBrains AI 插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
+| 开源协议 | Apache 2.0 | Apache 2.0（开源核心） | 闭源 | 闭源 |
 
 ## 快速开始
 
@@ -139,6 +139,5 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 - [SqlKit 产品介绍页](/zh/products/sqlkit/)
 - [SqlKit 使用文档](/zh/docs/sqlkit/)
-- [定价与版本说明](/zh/pricing)
 - [GitHub 仓库（Apache 2.0）](https://github.com/geek-fun/sqlkit)
 - [配套 NoSQL 客户端：DocKit](/zh/products/dockit/)
