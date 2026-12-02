@@ -21,39 +21,39 @@ head:
 
 # Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
-[SqlKit](/products/sqlkit/) is a fast, open-source native desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines set up their JDBC drivers automatically when you need them.
+[SqlKit](/products/sqlkit/) is an open-source native desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines install their JDBC drivers automatically when you need them.
 
-Out of the box, you get a fast local workspace built for daily database work. Each connection keeps its own tab, schema tree, and query results; the Monaco editor handles live schema autocomplete and dialect formatting; pressing `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree; and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL without leaving the window.
+Each connection gets its own tab, schema tree, and query results inside a fast local workspace. The Monaco editor handles live schema autocomplete and dialect formatting, `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree, and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL in the same window.
 
-When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. Bring your own API key or point at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, telemetry stays at zero, and the Community edition is free forever under Apache 2.0 alongside our NoSQL companion [DocKit](/products/dockit/).
+When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. You can use your own API key or point it at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, SqlKit sends no telemetry, and the Community edition is free forever under Apache 2.0 alongside [DocKit](/products/dockit/), our NoSQL client.
 
 ## Why build another SQL client
 
-When we started [DocKit](/products/dockit/), the goal was a native desktop app we could open in a second to inspect an Elasticsearch index, browse a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same friction, only across even more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file from a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab hits which connection gets old fast.
+When we started [DocKit](/products/dockit/), the goal was a native desktop app we could open in a second to inspect an Elasticsearch index, browse a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same annoyance, just spread across more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file from a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab hits which connection gets old fast.
 
-DBeaver, DataGrip, and Navicat are mature tools with loyal users and working business models. Because those businesses already run well, they have little reason to tear up decade-old architectures. Years of additions left them heavy, with deep menus and AI bolted on as a chat sidebar where you still end up copying generated SQL out, pasting it into an editor, running it by hand, and pasting stack traces back when it breaks.
+DBeaver, DataGrip, and Navicat are mature tools with loyal users and healthy businesses, so they have little reason to tear up decade-old architectures. Years of additions left them heavy, with deep menus and AI bolted on as a chat sidebar where you still end up copying generated SQL out, pasting it into an editor, running it by hand, and pasting stack traces back when it breaks.
 
-Coding agents already read repositories and run test suites on their own. Database work moves in a tight loop of its own: inspect a schema, draft a query, check the execution plan or rows, adjust, and run again. We built SqlKit from scratch so the agent plugs directly into live metadata, AST write checks, and per-connection permissions, while the everyday SQL editor and table browser stay fast and local.
+Coding agents already read repositories and run test suites on their own. Database work follows a similar loop: inspect a schema, draft a query, check the execution plan or rows, adjust, and run again. We built SqlKit from scratch so agents can work directly against live metadata under AST write checks and per-connection permissions, while the everyday SQL editor and table browser stay fast and local.
 
 ## Agentic Data Studio and the Queries AI sidebar
 
 SqlKit includes two AI workspaces inside [Ultimate](/pricing), both built on `data-studio-agent` and your own model keys.
 
-Agentic Data Studio is a full-page workspace covering PostgreSQL, MySQL, SQL Server, SQLite, DuckDB, Oracle, Dameng DM8, and wire-compatible engines. You can attach multiple saved connections to a single session, keep conversation history in local SQLite grouped under Pinned, Recent, and Archived, watch context usage with automatic compaction, and set global or per-connection prompts for things like soft-delete columns or tenant filters.
+Agentic Data Studio is a full-page workspace covering PostgreSQL, MySQL, SQL Server, SQLite, DuckDB, Oracle, Dameng DM8, and wire-compatible engines. You can attach several saved connections to one session, and conversation history stays in local SQLite grouped under Pinned, Recent, and Archived. It tracks context usage with automatic compaction and lets you set global or per-connection prompts for rules like soft-delete columns or tenant filters.
 
 Inside Queries, the AI Assistant sidebar opens as a resizable right drawer. It already sees your active connection, current schema, and open SQL editor, so you can ask it to explain a query, track down an error, or rewrite a slow statement without leaving your tab.
 
-Ask for what you want in plain English:
+You can ask in plain English:
 
 > "Find the top 10 customers by revenue this quarter."
 
-The agent inspects live metadata, finds the right tables and joins, writes SQL in your database's dialect, and runs the read query. Hand it a slow query and it checks indexes and execution plans, proposes a rewrite, and points out where the time goes.
+The agent reads live metadata, finds the right tables and joins, writes SQL in your database's dialect, and runs the read query. Give it a slow query and it checks the indexes and execution plan, suggests a rewrite, and explains where the time goes.
 
 ![SqlKit Agentic Data Studio running multi-step schema and trigger checks before pausing on an Elevated Risk confirmation card with the exact SQL statement](/sqlkit-ai-approval-card.png)
 
 ### Five layers of safety
 
-Writing SQL or NoSQL DSL by hand is boring, but giving a coding agent direct database access is worrisome: leaked credentials or unapproved destructive queries can cause serious damage. You cannot rely on a system prompt to protect production, so the guardrails in SqlKit and DocKit live in code. Every request from Agentic Data Studio, the AI sidebar, or external MCP clients passes through the same five-layer fail-closed gate before touching a real database.
+Writing SQL or NoSQL DSL by hand is boring, but giving a coding agent direct database access is worrisome: leaked credentials or unapproved destructive queries can cause serious damage. You cannot rely on a system prompt to protect production, so the safety checks in SqlKit and DocKit live in code. Every request from Agentic Data Studio, the AI sidebar, or external MCP clients passes through the same five-layer fail-closed gate before touching a real database.
 
 ![SqlKit five-layer AI safety architecture covering Data Studio, the SqlKit and DocKit AI sidebar, and MCP clients through risk-separated tools, fail-closed per-connection policies, sqlparser AST and CQL write guards, interactive Ask-mode approval cards, database user grants, and OS keychain credential isolation](/blog/introducing-sqlkit/sqlkit-five-layer-safety.png)
 
@@ -63,7 +63,7 @@ See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the f
 
 ### Bring your own model
 
-Nothing ties SqlKit to a single model vendor. AI settings include 20+ presets (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay on your machine, each provider can use its own HTTP proxy, and pointing at Ollama or LM Studio keeps inference offline.
+SqlKit is not tied to any single model vendor. AI settings include 20+ presets (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay on your machine, each provider can use its own HTTP proxy, and pointing at Ollama or LM Studio keeps inference offline.
 
 ## Local MCP Bridge for coding agents
 
@@ -85,13 +85,13 @@ Core relational engines compile straight into the Rust binary, so day-to-day wor
 
 ![SqlKit five-layer adapter architecture splitting native Rust, PostgreSQL-wire, MySQL-wire, and HTTP SQL engines from the auto-managed on-demand JRE 25 JDBC bridge](/blog/introducing-sqlkit/sqlkit-adapter-architecture.png)
 
-Each database profile carries its own default port, formatter dialect, and capability flags so the UI only shows what that engine supports. Cassandra and ScyllaDB, for instance, map keyspaces to schemas, read `system_schema` directly, and skip foreign keys and views. Connection details for every engine live in the [supported databases and JDBC drivers catalog](/docs/sqlkit/supported-databases).
+Each database profile has its own default port, formatter dialect, and capability flags so the UI only shows what that engine supports. Cassandra and ScyllaDB, for instance, map keyspaces to schemas, read `system_schema` directly, and skip foreign keys and views. Connection details for every engine are in the [supported databases and JDBC drivers catalog](/docs/sqlkit/supported-databases).
 
 ## The SQL editor and execution plans
 
-Each connection in Queries opens in its own workspace tab with a dedicated object tree and database picker. Switching connections leaves your results, filters, scroll position, and editor history where you left them, and the toolbar always shows which connection and database a tab will hit before you run anything.
+Each connection in Queries opens in its own workspace tab with a dedicated object tree and database picker. Switching connections keeps your results, filters, scroll position, and editor history intact, and the toolbar always shows which connection and database a tab will hit before you run anything.
 
-The editor runs on Monaco, the same engine VS Code uses, synced to Light or Dark mode. Autocomplete pulls live schema metadata across 6 dialect profiles (`sql`, `mysql`, `pgsql`, `mssql`, `plsql`, `sqlite`), covering databases, schemas, tables, columns, keywords, functions, and data types. Formatting covers 17 SQL dialects via `Shift+Option+F` on macOS or `Shift+Alt+F` on Windows and Linux.
+The editor runs on Monaco, the same engine VS Code uses, synced to Light or Dark mode. Autocomplete pulls live schema metadata across 6 dialect profiles (`sql`, `mysql`, `pgsql`, `mssql`, `plsql`, `sqlite`) for databases, schemas, tables, columns, keywords, functions, and data types. Formatting supports 17 SQL dialects via `Shift+Option+F` on macOS or `Shift+Alt+F` on Windows and Linux.
 
 Press `Cmd+Enter` on macOS or `Ctrl+Enter` on Windows and Linux to run selected text or the statement under your cursor, or click the play icon in the gutter. The statement scanner splits multi-statement scripts properly, including PostgreSQL `$$` blocks and CQL batches, and lets you switch between multiple result sets from a dropdown. Save scripts as local `.sql` files with `Cmd/Ctrl + S`, or pull earlier runs back from searchable local history with status filters and favorites.
 
@@ -107,13 +107,13 @@ The grid uses virtual scrolling so large result sets stay snappy. You can search
 
 ![SqlKit table browser with virtual-scrolled data grid, SQL WHERE filtering, column types, and inline row actions](/sqlkit-data-view-table-ui.png)
 
-Ultimate adds two visual tools for schema and data work. Interactive ER diagrams plot live foreign-key links with Dagre layout, drag-to-arrange table cards, trackpad pinch zoom, connected-table highlighting, and double-click to jump straight to a table. Bulk Transfer gives you 4-step Export and Import wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
+Ultimate adds two visual tools for schema and data work. Interactive ER diagrams lay out live foreign-key links with Dagre; you can drag table cards, pinch to zoom on a trackpad, highlight connected tables, and double-click any card to open that table. Bulk Transfer includes 4-step Export and Import wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
 
 ![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.png)
 
 ## Security, SSL, and SSH tunnels
 
-Credentials live in your OS keychain (macOS Keychain, Windows Credential Manager, or Linux Secret Service). SqlKit supports five SSL/TLS modes (`disable` through `verify-full`) with custom CA and client certificates, recovers dropped connections through Connection Guardian without replaying writes, and sends no telemetry.
+Credentials are stored in your OS keychain (macOS Keychain, Windows Credential Manager, or Linux Secret Service). SqlKit supports five SSL/TLS modes (`disable` through `verify-full`) with custom CA and client certificates, recovers dropped connections through Connection Guardian without replaying writes, and sends no telemetry.
 
 In Ultimate, you can save reusable SSH tunnel profiles, reorder multi-hop bastion chains, pull host aliases from `~/.ssh/config`, route through the OS HTTP CONNECT proxy, and authenticate with passwords, private keys, SSH agent, or Windows Pageant.
 
@@ -132,9 +132,9 @@ In Ultimate, you can save reusable SSH tunnel profiles, reorder multi-hop bastio
 
 ### Community and Ultimate
 
-The Community edition is free forever under Apache 2.0 with no connection caps. It covers every supported database profile, native and auto-installed JDBC drivers, the Monaco editor, visual `EXPLAIN` and `EXPLAIN ANALYZE`, schema browsing, visual Create Table, DDL inspection, virtual-scrolled data editing, saved queries, query history, CSV/JSON/SQL export, SSL/TLS, and OS keychain storage.
+The Community edition is free forever under Apache 2.0 with no connection caps. It includes every supported database profile, native and auto-installed JDBC drivers, the Monaco editor, and visual `EXPLAIN` and `EXPLAIN ANALYZE`. Schema browsing, visual Create Table, DDL inspection, virtual-scrolled data editing, saved queries, query history, CSV/JSON/SQL export, SSL/TLS, and OS keychain storage are all in Community as well.
 
-GEEKFUN Data Studio Ultimate costs USD 9.90/month or USD 99.00/year (with a 7-day free trial) and covers SqlKit, DocKit, and Data Studio Agent together. On the SqlKit side, it adds Agentic Data Studio, the Queries AI Assistant sidebar, the local MCP Bridge and permission editor, interactive ER diagrams, SSH tunnels and jump chains, and Bulk Transfer. Any version released while your subscription is active stays usable locally even if you cancel later. Check the [Pricing page](/pricing) or the [Capabilities guide](/docs/sqlkit/capabilities) for the full matrix.
+GEEKFUN Data Studio Ultimate costs USD 9.90/month or USD 99.00/year (with a 7-day free trial) and covers SqlKit, DocKit, and Data Studio Agent together. In SqlKit, it adds Agentic Data Studio, the Queries AI Assistant sidebar, the local MCP Bridge and permission editor, interactive ER diagrams, SSH tunnels and jump chains, and Bulk Transfer. Any version released while your subscription is active stays usable locally even if you cancel later. Check the [Pricing page](/pricing) or the [Capabilities guide](/docs/sqlkit/capabilities) for the full matrix.
 
 ## Getting started
 

@@ -23,17 +23,17 @@ head:
 
 [SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的原生 SQL 桌面客户端，支持 macOS、Windows 和 Linux。一个应用就能连上你的各类 SQL 数据库：PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse 开箱即连、无需配置 Java；Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等信创和企业级引擎在首次连接时自动安装驱动。
 
-装上就能拿到一套顺手的本地工作区。每个连接有独立的工作区标签、对象树和结果集；Monaco 编辑器支持实时 Schema 自动补全和多方言格式化；光标停在语句上按 `F6` 就能看到可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树；虚拟滚动表格支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出，日常排查不用在几个工具之间来回切。
+装上就能用上一套顺手的本地工作区。每个连接都有独立的标签页、对象树和结果集，Monaco 编辑器自带实时 Schema 自动补全和多方言格式化。光标停在语句上按 `F6` 可以直接看可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树，虚拟滚动表格也支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出，日常排查不用在几个工具间来回切。
 
-需要 AI 帮忙时，SqlKit 把 Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接统一放进五层安全防线里。填自己的模型 Key 或接本地 Ollama 就能用，凭据存在系统密钥链中，不收集遥测数据。社区版按 Apache 2.0 协议永久免费，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 组成完整的极客范 Data Studio 套件。
+需要 AI 帮忙时，SqlKit 把 Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接统一放进五层安全防线里。填自己的模型 Key 或接本地 Ollama 就能用，凭据存在系统密钥链中，不收集遥测数据。社区版按 Apache 2.0 协议永久免费，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起组成极客范 Data Studio 套件。
 
 ## 为什么重做一个 SQL 客户端
 
 当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载。到了 SQL 这边，日常折腾一点不少，而且引擎更多。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询，光记清哪个标签页连着哪个库就够烦了。
 
-DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现有商业模式也运转得很稳，没什么动力为了 AI 时代去推翻十几年的老架构。多年堆功能下来，软件越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
+DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现有商业模式也运转得很稳，没什么动力为了 AI 工作流去推翻十几年的老架构。多年堆功能下来，软件越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
 
-现在的编程智能体已经能自己读代码库、查报错、跑测试。查数据库同样是短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。所以我们从头写了 SqlKit，让 Agent 直接调用结构化工具、AST 写保护和单连接权限，同时让日常编辑器和表浏览保持轻量、本地优先。
+现在的编程 Agent 已经能自己读代码库、查报错、跑测试。查数据库同样是短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。所以我们从头写了 SqlKit，让 Agent 直接通过结构化工具读实时元数据，同时由 AST 写保护和单连接权限兜住边界，日常的 SQL 编辑器和表浏览依然保持轻量、本地运行。
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
@@ -77,7 +77,7 @@ claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
 codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 ```
 
-编程智能体调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），受同一份单连接权限约束，全程碰不到数据库密码。关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。
+编程 Agent 调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），受同一份单连接权限约束，全程碰不到数据库密码。关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。
 
 ## 简洁架构，广泛兼容各类 SQL 数据库
 
@@ -85,7 +85,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 ![SqlKit 五层适配架构图：左侧零 Java 原生 Rust 运行时覆盖核心引擎、PG/MySQL 协议兼容与 HTTP SQL，右侧按需受管 JRE 25 JDBC 桥接覆盖企业级、国产信创、云数仓与 CQL 引擎](/blog/introducing-sqlkit/sqlkit-adapter-architecture-zh.png)
 
-每种数据库配置各自带了默认端口、格式化方言和能力开关，界面只显示当前引擎真正支持的东西。比如连 Cassandra 或 ScyllaDB 时，Keyspace 会直接映射成 Schema，元数据从 `system_schema` 读，不支持的外键和视图节点自动隐藏。全部引擎的连接说明在[支持的数据库与 JDBC 驱动文档](/zh/docs/sqlkit/supported-databases)里。
+每种数据库配置各自带了默认端口、格式化方言和能力开关，界面只显示当前引擎真正支持的功能。比如连 Cassandra 或 ScyllaDB 时，Keyspace 会直接映射成 Schema，元数据从 `system_schema` 读，不支持的外键和视图节点自动隐藏。全部引擎的连接说明在[支持的数据库与 JDBC 驱动文档](/zh/docs/sqlkit/supported-databases)里。
 
 ## SQL 编辑器与执行计划
 
@@ -93,7 +93,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 编辑器用的 Monaco，跟 VS Code 同源，会跟着浅色或深色主题切。自动补全覆盖 6 套方言（`sql`、`mysql`、`pgsql`、`mssql`、`plsql`、`sqlite`），按缓存的实时元数据提示库、Schema、表、字段、关键字、函数和类型。格式化覆盖 17 种 SQL 方言，快捷键是 `Shift+Option+F`（macOS）或 `Shift+Alt+F`（Windows/Linux）。
 
-按 `Cmd+Enter`（macOS）或 `Ctrl+Enter`（Windows/Linux）可以跑选中片段或光标所在的单条语句，也能直接点行号旁的运行图标。字符级语句拆分能正确处理 PostgreSQL 的 `$$` 块和 CQL 批处理，多结果集可以从下拉框里切换。按 `Cmd/Ctrl + S` 可以把常用查询存成本地 `.sql` 文件，历史记录也都在本地，能按状态筛选、加星收藏，随时重新打开。
+按 `Cmd+Enter`（macOS）或 `Ctrl+Enter`（Windows/Linux）可以跑选中片段或光标所在的单条语句，也能直接点行号旁的运行图标。语句拆分器能正确处理 PostgreSQL 的 `$$` 块和 CQL 批处理，多结果集可以从下拉框里切换。按 `Cmd/Ctrl + S` 可以把常用查询存成本地 `.sql` 文件，历史记录也都在本地，能按状态筛选、加星收藏，随时重新打开。
 
 光标停在语句上按 `F6`（或右键点 Explain），不用框选就能跑 `EXPLAIN` 或 `EXPLAIN ANALYZE`。结果同时提供三个视图：标出总预估成本和最高开销节点的交互式 Tree View、平铺的 Summary Table，以及引擎原始输出的 Raw Output。
 
@@ -107,7 +107,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 ![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.png)
 
-旗舰版另外加了两个高频可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，能拖拽表卡片、双指缩放平移、高亮关联表，双击卡片直接打开对应的表。Bulk Transfer 提供四步式导入导出向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
+旗舰版另外加了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，能拖拽表卡片、双指缩放平移、高亮关联表，双击卡片直接打开对应的表。Bulk Transfer 提供四步式导入导出向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
 ![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.png)
 
@@ -132,9 +132,9 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 ### 社区版与旗舰版
 
-社区版按 Apache 2.0 协议永久免费，不限连接数。全部受支持的数据库配置、原生与按需安装的 JDBC 驱动、Monaco 编辑器、可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE`、Schema 浏览、可视化建表与 DDL 查看、虚拟滚动表格和行编辑、保存的 `.sql` 文件、查询历史、CSV/JSON/SQL 导出、SSL/TLS 以及系统密钥链存储全都在里面。
+社区版按 Apache 2.0 协议永久免费，不限连接数。里面包含全部受支持的数据库配置、原生与按需安装的 JDBC 驱动、Monaco 编辑器以及可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE`；Schema 浏览、可视化建表与 DDL 查看、虚拟滚动表格和行编辑、保存的 `.sql` 文件、查询历史、CSV/JSON/SQL 导出、SSL/TLS 以及系统密钥链存储也都在社区版里。
 
-极客范 Data Studio 旗舰版定价 USD 9.90/月 或 USD 99.00/年（带 7 天免费试用），一份订阅同时覆盖 SqlKit、DocKit 和 Data Studio Agent。在 SqlKit 里解锁 Agentic Data Studio、查询页 AI Assistant 侧边栏、本地 MCP Bridge 和权限编辑、交互式 ER 图、SSH 隧道与多跳链，以及 Bulk Transfer 批量传输。订阅期间发过的版本享有版本锁定保障，以后取消订阅也能继续在本地用。具体对比看[定价页](/zh/pricing)和[功能指南](/zh/docs/sqlkit/capabilities)。
+极客范 Data Studio 旗舰版定价 USD 9.90/月 或 USD 99.00/年（带 7 天免费试用），一份订阅同时覆盖 SqlKit、DocKit 和 Data Studio Agent。在 SqlKit 里包含 Agentic Data Studio、查询页 AI Assistant 侧边栏、本地 MCP Bridge 和权限编辑、交互式 ER 图、SSH 隧道与多跳链，以及 Bulk Transfer 批量传输。订阅期间发过的版本享有版本锁定保障，以后取消订阅也能继续在本地用。具体对比看[定价页](/zh/pricing)和[功能指南](/zh/docs/sqlkit/capabilities)。
 
 ## 快速开始
 
