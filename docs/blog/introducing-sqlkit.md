@@ -1,8 +1,8 @@
 ---
 title: "Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases"
-description: "SqlKit is an open-source Rust and Tauri desktop SQL client for all your SQL databases across native, wire-compatible, HTTP, and on-demand JDBC adapters, with a Monaco SQL editor, visual EXPLAIN plans, Agentic Data Studio, and a local MCP Bridge."
+description: "SqlKit is an open-source, fast native desktop SQL client for all your SQL databases, with schema-aware query editing, visual EXPLAIN plans, Agentic Data Studio, and a local MCP Bridge for coding agents."
 date: 2026-12-02
-summary: "An open-source Rust and Tauri desktop client for all your SQL databases, built with a Monaco editor, visual EXPLAIN plans, Agentic Data Studio, and local MCP support."
+summary: "An open-source native desktop client for all your SQL databases, with schema-aware query editing, visual EXPLAIN plans, Agentic Data Studio, and local MCP support."
 featured: true
 tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
@@ -21,7 +21,7 @@ head:
 
 # Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
-[SqlKit](/products/sqlkit/) is an open-source, Rust and Tauri v2 desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse run natively with no JVM, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines load through an on-demand JDBC bridge.
+[SqlKit](/products/sqlkit/) is a fast, open-source native desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines set up their JDBC drivers automatically when you need them.
 
 Out of the box, you get a fast local workspace built for daily database work. Each connection keeps its own tab, schema tree, and query results; the Monaco editor handles live schema autocomplete and dialect formatting; pressing `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree; and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL without leaving the window.
 
