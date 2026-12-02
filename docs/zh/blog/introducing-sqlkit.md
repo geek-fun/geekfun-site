@@ -53,15 +53,11 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 ### 五层安全防线
 
-让 AI 连真实数据库，不能靠提示词祈祷它别删库，边界必须写死在代码里。Agentic Data Studio、查询页侧边栏和外部 MCP 客户端共用同一套五层校验：
+让 AI 连真实数据库，不能靠提示词祈祷它别删库，边界必须写死在代码里。Agentic Data Studio、查询页 AI 侧边栏和外部 MCP 客户端发出的每一次调用，都会经过同一套默认拒绝的五层校验管道才会触达数据库。
 
-1. 所有查询都用连接里保存的数据库账号去跑。账号本身是只读的，客户端怎么折腾也写不进去。
-2. 每次工具调用都按默认拒绝链检查（`单连接策略 -> 系统默认策略 -> 拒绝`）。每个连接可以设成 `No Access`（对 AI 和 MCP 完全隐藏）、`Read`、`Read & Modify Data`、`Full Access`，或者按 Read、Create、Update、Delete、Manage 五类动作逐项选 `Custom`。
-3. `sqlkit__execute_query` 执行前会先经过 `sqlparser` 做 AST 解析，挡住任何写语句，包括 `WITH ... UPDATE ... RETURNING *` 这种带写入的 CTE；Cassandra 和 ScyllaDB 由专门的 CQL 分类器把关。
-4. 只读查询（`execute_query`）、写入（`execute_write`）、删除（`execute_delete`）、DDL（`execute_ddl`）和 DBA 管理拆成独立工具，各自对应不同权限。
-5. 在 Ask 模式下，写入和高危语句会停在内联确认卡片上，把完整 SQL 摊出来，由你点 `Allow Once`、`Always Allow`、`Deny`、`Always Deny` 或 `Cancel`。数据库密码、SSH 私钥和 TLS 证书留在系统密钥链里，绝不会发给 LLM。
+![SqlKit 五层 AI 安全防线架构图：按风险拆分工具、默认拒绝策略链、sqlparser AST 与 CQL 写隔离、Ask 模式交互确认卡、数据库账号最小权限兜底以及系统密钥链凭据隔离](/blog/introducing-sqlkit/sqlkit-five-layer-safety-zh.png)
 
-完整规则见 [AI 权限与安全指南](/zh/docs/sqlkit/ai-permissions)。
+完整的权限矩阵与审批模式见 [AI 权限与安全指南](/zh/docs/sqlkit/ai-permissions)。
 
 ### 模型提供商自己选
 

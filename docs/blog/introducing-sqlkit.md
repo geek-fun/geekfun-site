@@ -53,15 +53,11 @@ The agent inspects live metadata, finds the right tables and joins, writes SQL i
 
 ### Five layers of safety
 
-You cannot rely on a system prompt to stop an agent from running a bad write against production. The guardrails have to live in code, so Agentic Data Studio, the Queries sidebar, and external MCP clients all pass through the same five checks:
+You cannot rely on a system prompt to stop an agent from running a bad write against production. The guardrails live in code instead, so every request from Agentic Data Studio, the Queries AI sidebar, and external MCP clients passes through the same five-layer fail-closed pipeline before touching a database.
 
-1. Queries execute under the database login saved in your connection. A read-only database user stays read-only no matter what the client asks for.
-2. Every tool call is checked fail-closed (`connection policy -> system default -> deny`). Each connection can be set to `No Access` (completely invisible to AI and MCP), `Read`, `Read & Modify Data`, `Full Access`, or `Custom` across five separate actions (Read, Create, Update, Delete, Manage).
-3. Before `sqlkit__execute_query` runs anything, `sqlparser` parses the SQL into an AST to block writes, including data-modifying CTEs (`WITH ... UPDATE ... RETURNING *`). Cassandra and ScyllaDB use a dedicated CQL classifier for the same check.
-4. Reads (`execute_query`), writes (`execute_write`), deletes (`execute_delete`), DDL (`execute_ddl`), and DBA operations are separate tools tied to separate permissions.
-5. In Ask mode, elevated writes and destructive calls stop on an inline confirmation card showing the exact SQL along with `Allow Once`, `Always Allow`, `Deny`, `Always Deny`, and `Cancel`. Database passwords, SSH keys, and TLS private keys stay in your OS keychain and never go to an LLM.
+![SqlKit five-layer AI safety pipeline showing risk-separated tools, fail-closed per-connection policies, sqlparser AST and CQL write guards, interactive Ask-mode approval cards, database user grants, and OS keychain credential isolation](/blog/introducing-sqlkit/sqlkit-five-layer-safety.png)
 
-See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the full policy matrix.
+See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the full policy matrix and approval modes.
 
 ### Bring your own model
 
