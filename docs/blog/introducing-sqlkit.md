@@ -21,11 +21,13 @@ head:
 
 # Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
-[SqlKit](/products/sqlkit/) is an open-source native desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines install their JDBC drivers automatically when you need them.
+[SqlKit](/products/sqlkit/) is an open-source native desktop SQL client for macOS, Windows, and Linux, built alongside [DocKit](/products/dockit/), our NoSQL client:
 
-Each connection gets its own tab, schema tree, and query results inside a fast local workspace. The Monaco editor handles live schema autocomplete and dialect formatting, `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree, and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL in the same window.
-
-When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. You can use your own API key or point it at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, SqlKit sends no telemetry, and the core desktop client is open source under Apache 2.0 alongside [DocKit](/products/dockit/), our NoSQL client.
+- One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines install their JDBC drivers automatically when you need them.
+- Each connection gets its own workspace tab, schema tree, and query results, with a Monaco editor for live schema autocomplete and dialect formatting.
+- Visual `EXPLAIN` and `EXPLAIN ANALYZE` trees open with `F6`, and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL in the same window.
+- Agentic Data Studio, the Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor all run behind one five-layer safety gate, using your own API key or local Ollama.
+- Credentials stay in your OS keychain, SqlKit sends no telemetry, and the core desktop client is open source under Apache 2.0.
 
 ## Why build another SQL client
 
