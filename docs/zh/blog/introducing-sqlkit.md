@@ -49,7 +49,7 @@ Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL S
 
 Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按当前数据库方言写出 SQL 并跑出只读结果。把慢查询丢给它，它会顺着索引和执行计划改写 SQL，顺带指出瓶颈出在哪。
 
-![SqlKit Agentic Data Studio 正在执行多步 Schema 与触发器检查，并在执行 INSERT 前停留在 Elevated Risk 确认卡片](/sqlkit-ai-approval-card.png)
+![SqlKit Agentic Data Studio 回答自然语言营收问题：并行调用只读 SQLite 查询工具，直接返回汇总结果表与生成的 SQL 语句](/blog/introducing-sqlkit/sqlkit-data-studio-query.png)
 
 ### 五层安全防线
 

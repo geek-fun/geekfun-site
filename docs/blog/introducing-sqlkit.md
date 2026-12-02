@@ -49,7 +49,7 @@ You can ask in plain English:
 
 The agent reads live metadata, finds the right tables and joins, writes SQL in your database's dialect, and runs the read query. Give it a slow query and it checks the indexes and execution plan, suggests a rewrite, and explains where the time goes.
 
-![SqlKit Agentic Data Studio running multi-step schema and trigger checks before pausing on an Elevated Risk confirmation card with the exact SQL statement](/sqlkit-ai-approval-card.png)
+![SqlKit Agentic Data Studio answering a plain-English revenue question by running parallel read-only SQLite queries, returning a formatted summary table, and showing the generated SQL](/blog/introducing-sqlkit/sqlkit-data-studio-query.png)
 
 ### Five layers of safety
 
