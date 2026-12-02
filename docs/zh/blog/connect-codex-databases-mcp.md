@@ -3,7 +3,6 @@ title: "通过 Data Studio Agent 将 Codex 连接到数据库"
 description: "用 MCP、SqlKit 和 DocKit 为 Codex 配置数据库访问，查看 SQL 与 NoSQL 数据结构、执行查询，并由桌面客户端管理连接凭据和操作权限。"
 date: 2026-10-22
 summary: "在 Codex 中通过 MCP、SqlKit 和 DocKit 查看 SQL 与 NoSQL 数据库结构并运行查询。"
-featured: true
 tags: ["Data Studio Agent", "MCP"]
 cover:
   src: /blog/covers/connect-codex-databases-mcp-zh.webp

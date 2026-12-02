@@ -100,11 +100,11 @@ export const upgradeSoftwareApplicationSchema = (
 export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string, unknown>[] => {
   const copy = getHomeCopy(lang)
   const isZh = lang === 'zh'
-  const suiteUrls: Record<'sqlkit' | 'dockit' | 'agent', { name: string; path: string }> = {
-    sqlkit: { name: 'SqlKit', path: '/products/sqlkit/' },
-    dockit: { name: 'DocKit', path: '/products/dockit/' },
-    agent: { name: 'Data Studio Agent', path: '/products/data-studio-agent/' },
-  }
+  const suiteItems = [
+    { id: 'sqlkit', name: 'SqlKit', path: '/products/sqlkit/' },
+    { id: 'dockit', name: 'DocKit', path: '/products/dockit/' },
+    { id: 'agent', name: 'Data Studio Agent', path: '/products/data-studio-agent/' },
+  ] as const
 
   const websiteSchema = {
     '@context': 'https://schema.org',
@@ -113,7 +113,7 @@ export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string
     alternateName: isZh ? 'GEEKFUN' : '极客范',
     url: pageUrl,
     inLanguage: lang,
-    description: copy.suite.intro,
+    description: copy.tagline,
     publisher: {
       '@type': 'Organization',
       name: isZh ? '极客范' : 'GEEKFUN',
@@ -124,38 +124,24 @@ export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: copy.suite.label,
+    name: 'GEEKFUN Data Studio',
     inLanguage: lang,
-    itemListElement: copy.suite.cards.map((card, index) => ({
+    itemListElement: suiteItems.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
         '@type': 'SoftwareApplication',
-        name: suiteUrls[card.id].name,
-        description: card.summary,
+        name: item.name,
+        description: copy.products[item.id],
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'macOS, Windows, Linux',
-        url: new URL(getLocalizedSitePath(suiteUrls[card.id].path, lang), siteUrl).href,
+        url: new URL(getLocalizedSitePath(item.path, lang), siteUrl).href,
         offers: getProductOffers(lang),
       },
     })),
   }
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    inLanguage: lang,
-    mainEntity: copy.faq.items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  }
-
-  return [websiteSchema, itemListSchema, faqSchema]
+  return [websiteSchema, itemListSchema]
 }
 
 export const extractMarkdownFaqSchema = (

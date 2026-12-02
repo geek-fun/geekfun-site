@@ -3,7 +3,6 @@ title: "Connect Codex to your databases with Data Studio Agent"
 description: "Set up Codex database access with MCP, SqlKit, and DocKit. Inspect SQL and NoSQL schemas, run queries, and keep connection credentials in your desktop apps."
 date: 2026-10-22
 summary: "Inspect SQL and NoSQL schemas and run queries from Codex using MCP, SqlKit, and DocKit."
-featured: true
 tags: ["Data Studio Agent", "MCP"]
 cover:
   src: /blog/covers/connect-codex-databases-mcp.webp

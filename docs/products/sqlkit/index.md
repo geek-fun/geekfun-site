@@ -4,7 +4,8 @@ showBody: true
 title: SqlKit | SQL Database GUI for MySQL, PostgreSQL, SQL Server & Oracle
 titleTemplate: false
 description: SqlKit is an open-source SQL database GUI for Mac, Windows, and Linux. Browse tables, run SQL, and export results from MySQL, PostgreSQL, SQL Server, Oracle, and more.
-ogImage: https://www.geekfun.club/og/sqlkit-en.png
+ogImage: https://www.geekfun.club/og/sqlkit-en-agentic.png
+ogImageAlt: SqlKit query editor, database explorer, and AI Assistant. SqlKit supports 70+ databases.
 head:
   - - meta
     - name: keywords
