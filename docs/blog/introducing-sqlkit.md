@@ -25,7 +25,7 @@ head:
 
 Each connection gets its own tab, schema tree, and query results inside a fast local workspace. The Monaco editor handles live schema autocomplete and dialect formatting, `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree, and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL in the same window.
 
-When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. You can use your own API key or point it at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, SqlKit sends no telemetry, and the Community edition is free forever under Apache 2.0 alongside [DocKit](/products/dockit/), our NoSQL client.
+When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. You can use your own API key or point it at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, SqlKit sends no telemetry, and the core desktop client is open source under Apache 2.0 alongside [DocKit](/products/dockit/), our NoSQL client.
 
 ## Why build another SQL client
 
@@ -37,7 +37,7 @@ Coding agents already read repositories and run test suites on their own. Databa
 
 ## Agentic Data Studio and the Queries AI sidebar
 
-SqlKit includes two AI workspaces inside [Ultimate](/pricing), both built on `data-studio-agent` and your own model keys.
+SqlKit includes two AI workspaces, both built on `data-studio-agent` and your own model keys.
 
 Agentic Data Studio is a full-page workspace covering PostgreSQL, MySQL, SQL Server, SQLite, DuckDB, Oracle, Dameng DM8, and wire-compatible engines. You can attach several saved connections to one session, and conversation history stays in local SQLite grouped under Pinned, Recent, and Archived. It tracks context usage with automatic compaction and lets you set global or per-connection prompts for rules like soft-delete columns or tenant filters.
 
@@ -67,7 +67,7 @@ SqlKit is not tied to any single model vendor. AI settings include 20+ presets (
 
 ## Local MCP Bridge for coding agents
 
-If you already spend most of your day in Claude Code, OpenAI Codex, Cursor, Windsurf, or OpenCode, turning on the local MCP Bridge (Ultimate) lets those tools query your saved connections through [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp):
+If you already spend most of your day in Claude Code, OpenAI Codex, Cursor, Windsurf, or OpenCode, turning on the local MCP Bridge lets those tools query your saved connections through [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp):
 
 ```bash
 # Claude Code
@@ -107,7 +107,7 @@ The grid uses virtual scrolling so large result sets stay snappy. You can search
 
 ![SqlKit table browser with virtual-scrolled data grid, SQL WHERE filtering, column types, and inline row actions](/sqlkit-data-view-table-ui.png)
 
-Ultimate adds two visual tools for schema and data work. Interactive ER diagrams lay out live foreign-key links with Dagre; you can drag table cards, pinch to zoom on a trackpad, highlight connected tables, and double-click any card to open that table. Bulk Transfer includes 4-step Export and Import wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
+For schema visualization and bulk data movement, SqlKit includes two dedicated tools. Interactive ER diagrams lay out live foreign-key links with Dagre; you can drag table cards, pinch to zoom on a trackpad, highlight connected tables, and double-click any card to open that table. Bulk Transfer includes 4-step Export and Import wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
 
 ![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.png)
 
@@ -115,7 +115,7 @@ Ultimate adds two visual tools for schema and data work. Interactive ER diagrams
 
 Credentials are stored in your OS keychain (macOS Keychain, Windows Credential Manager, or Linux Secret Service). SqlKit supports five SSL/TLS modes (`disable` through `verify-full`) with custom CA and client certificates, recovers dropped connections through Connection Guardian without replaying writes, and sends no telemetry.
 
-In Ultimate, you can save reusable SSH tunnel profiles, reorder multi-hop bastion chains, pull host aliases from `~/.ssh/config`, route through the OS HTTP CONNECT proxy, and authenticate with passwords, private keys, SSH agent, or Windows Pageant.
+For private networks, you can save reusable SSH tunnel profiles, reorder multi-hop bastion chains, pull host aliases from `~/.ssh/config`, route through the OS HTTP CONNECT proxy, and authenticate with passwords, private keys, SSH agent, or Windows Pageant.
 
 ![SqlKit Edit Connection dialog showing SSL/TLS modes, SSH tunnel hop settings, and per-connection AI permission controls](/sqlkit-ssh-tunnel-ui.png)
 
@@ -126,25 +126,19 @@ In Ultimate, you can save reusable SSH tunnel profiles, reorder multi-hop bastio
 | Architecture | Native desktop (Rust + Tauri v2) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
 | Driver runtime | Native Rust core + on-demand JRE 25 for JDBC | Always JVM (built-in JDBC) | Always JVM (JDBC) | Native / engine drivers |
 | Database coverage | Relational, cloud warehouses, enterprise, and CQL across 5 adapter layers | Broad (NoSQL/cloud in paid tiers) | Major SQL engines | Broad (full set in Premium) |
-| AI and MCP workflow | Built-in Data Studio + Queries sidebar + 25-tool local MCP Bridge with AST guards (BYO LLM / Ollama, Ultimate) | Built-in AI assistant + paid tiers / MCP extension | JetBrains AI add-on + IDE MCP/ACP | Navicat AI Assistant (BYO LLM / Ollama) |
+| AI and MCP workflow | Built-in Data Studio + Queries sidebar + 25-tool local MCP Bridge with AST guards (BYO LLM / Ollama) | Built-in AI assistant + paid tiers / MCP extension | JetBrains AI add-on + IDE MCP/ACP | Navicat AI Assistant (BYO LLM / Ollama) |
 | Open source | Apache 2.0 | Apache 2.0 (CE) | Closed source | Closed source |
-| Suite pricing | Community: free forever; Ultimate: USD 9.90/mo or USD 99/yr (covers SqlKit + DocKit + Data Studio Agent) | Free (CE) / Paid (Lite, EE, Ultimate) | Free non-commercial / Commercial subscription (+ AI add-on) | Lite free / Commercial subscription or perpetual |
-
-### Community and Ultimate
-
-The Community edition is free forever under Apache 2.0 with no connection caps. It includes every supported database profile, native and auto-installed JDBC drivers, the Monaco editor, and visual `EXPLAIN` and `EXPLAIN ANALYZE`. Schema browsing, visual Create Table, DDL inspection, virtual-scrolled data editing, saved queries, query history, CSV/JSON/SQL export, SSL/TLS, and OS keychain storage are all in Community as well.
-
-GEEKFUN Data Studio Ultimate costs USD 9.90/month or USD 99.00/year (with a 7-day free trial) and covers SqlKit, DocKit, and Data Studio Agent together. In SqlKit, it adds Agentic Data Studio, the Queries AI Assistant sidebar, the local MCP Bridge and permission editor, interactive ER diagrams, SSH tunnels and jump chains, and Bulk Transfer. Any version released while your subscription is active stays usable locally even if you cancel later. Check the [Pricing page](/pricing) or the [Capabilities guide](/docs/sqlkit/capabilities) for the full matrix.
 
 ## Getting started
 
 1. [Download SqlKit](/download#sqlkit) for macOS (Apple Silicon or Intel), Windows, or Linux.
 2. Connect a dev database (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, or another supported engine), run a query, and hit `F6` to look at its execution plan.
-3. Start the 7-day Ultimate trial if you want to try Agentic Data Studio, the Queries sidebar, or the MCP Bridge with your own API key or a local Ollama model.
+3. Add your own API key or point at a local Ollama model to try Agentic Data Studio, the Queries AI sidebar, or the local MCP Bridge.
 
 If you try SqlKit, tell us which database you connected and where you got stuck. Issues and pull requests are welcome on GitHub.
 
 - [SqlKit product page](/products/sqlkit/)
 - [Documentation](/docs/sqlkit/)
+- [Pricing and editions](/pricing)
 - [SqlKit on GitHub (Apache 2.0)](https://github.com/geek-fun/sqlkit)
 - [DocKit for NoSQL databases](/products/dockit/)

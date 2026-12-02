@@ -25,7 +25,7 @@ head:
 
 装上就能用上一套顺手的本地工作区。每个连接都有独立的标签页、对象树和结果集，Monaco 编辑器自带实时 Schema 自动补全和多方言格式化。光标停在语句上按 `F6` 可以直接看可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树，虚拟滚动表格也支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出，日常排查不用在几个工具间来回切。
 
-需要 AI 帮忙时，SqlKit 把 Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接统一放进五层安全防线里。填自己的模型 Key 或接本地 Ollama 就能用，凭据存在系统密钥链中，不收集遥测数据。社区版按 Apache 2.0 协议永久免费，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起组成极客范 Data Studio 套件。
+需要 AI 帮忙时，SqlKit 把 Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接统一放进五层安全防线里。填自己的模型 Key 或接本地 Ollama 就能用，凭据存在系统密钥链中，不收集遥测数据。核心桌面端按 Apache 2.0 协议开源，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起组成极客范 Data Studio 套件。
 
 ## 为什么重做一个 SQL 客户端
 
@@ -37,7 +37,7 @@ DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
-SqlKit 在[旗舰版](/zh/pricing)里提供了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
+SqlKit 内置了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
 
 Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL Server、SQLite、DuckDB、Oracle、达梦 DM8 及协议兼容引擎。一次会话可以同时挂几个已保存的连接，聊天记录存在本地 SQLite 里，按置顶、最近和归档分组，带上下文占用提示和自动压缩。你还可以分别写全局提示词和单连接业务说明，比如告诉它哪张表用 `deleted_at` 做软删除、金额按分存还是按元存。
 
@@ -67,7 +67,7 @@ SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 20+ 种预设，包括 
 
 ## 用本地 MCP 桥接连上编程工具
 
-如果你平时写代码主要待在 Claude Code、OpenAI Codex、Cursor、Windsurf 或 OpenCode 里，打开 SqlKit 的本地 MCP Bridge（旗舰版），就能通过 [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 让这些工具直接查你保存好的数据库连接：
+如果你平时写代码主要待在 Claude Code、OpenAI Codex、Cursor、Windsurf 或 OpenCode 里，打开 SqlKit 的本地 MCP Bridge，就能通过 [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 让这些工具直接查你保存好的数据库连接：
 
 ```bash
 # Claude Code
@@ -107,7 +107,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 ![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.png)
 
-旗舰版另外加了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，能拖拽表卡片、双指缩放平移、高亮关联表，双击卡片直接打开对应的表。Bulk Transfer 提供四步式导入导出向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
+针对表关系梳理和批量数据流转，SqlKit 还内置了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，能拖拽表卡片、双指缩放平移、高亮关联表，双击卡片直接打开对应的表。Bulk Transfer 提供四步式导入导出向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
 ![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.png)
 
@@ -115,7 +115,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 所有连接凭据都存在系统原生密钥链里（macOS Keychain、Windows Credential Manager、Linux Secret Service）。SqlKit 支持五种 SSL/TLS 模式（`disable` 到 `verify-full`）以及自定义 CA 和客户端证书，断线后由 Connection Guardian 自动重连（且不重放写语句），不收集任何遥测数据。
 
-在旗舰版里，你可以保存可复用的 SSH 隧道配置，拖拽编排多跳跳板机链路，直接解析 `~/.ssh/config` 里的主机别名，串联系统 HTTP CONNECT 代理，支持密码、私钥、SSH Agent 和 Windows Pageant 认证。
+面对内网与跳板机环境，你可以保存可复用的 SSH 隧道配置，拖拽编排多跳跳板机链路，直接解析 `~/.ssh/config` 里的主机别名，串联系统 HTTP CONNECT 代理，支持密码、私钥、SSH Agent 和 Windows Pageant 认证。
 
 ![SqlKit 编辑连接对话框，展示 SSL/TLS 模式、SSH 隧道配置与单连接 AI 权限控制](/sqlkit-ssh-tunnel-ui.png)
 
@@ -126,25 +126,19 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 | 客户端架构 | 原生桌面（Rust + Tauri v2） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
 | 驱动运行时 | 原生 Rust 核心 + JDBC 按需安装 JRE 25 | 常驻 JVM（内置 JDBC） | 常驻 JVM（JDBC） | 原生 / 驱动混合 |
 | 数据库覆盖 | 五层适配（关系型、云数仓、国产信创与 CQL） | 广泛（NoSQL/云数仓在付费版） | 主流 SQL 引擎 | 广泛（完整版需 Premium） |
-| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama，旗舰版） | 内置 AI 助手 + 付费版 / MCP 扩展 | JetBrains AI 付费插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
+| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama） | 内置 AI 助手 + 付费版 / MCP 扩展 | JetBrains AI 付费插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
 | 开源协议 | Apache 2.0 | Apache 2.0（社区版） | 闭源 | 闭源 |
-| 价格与套装 | 社区版永久免费；旗舰版 USD 9.90/月 或 USD 99/年（同时覆盖 SqlKit + DocKit + Data Studio Agent） | 社区版免费 / 付费版（Lite、EE、Ultimate） | 非商用免费 / 商用订阅（AI 另计） | Lite 免费 / 商用订阅或买断 |
-
-### 社区版与旗舰版
-
-社区版按 Apache 2.0 协议永久免费，不限连接数。里面包含全部受支持的数据库配置、原生与按需安装的 JDBC 驱动、Monaco 编辑器以及可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE`；Schema 浏览、可视化建表与 DDL 查看、虚拟滚动表格和行编辑、保存的 `.sql` 文件、查询历史、CSV/JSON/SQL 导出、SSL/TLS 以及系统密钥链存储也都在社区版里。
-
-极客范 Data Studio 旗舰版定价 USD 9.90/月 或 USD 99.00/年（带 7 天免费试用），一份订阅同时覆盖 SqlKit、DocKit 和 Data Studio Agent。在 SqlKit 里包含 Agentic Data Studio、查询页 AI Assistant 侧边栏、本地 MCP Bridge 和权限编辑、交互式 ER 图、SSH 隧道与多跳链，以及 Bulk Transfer 批量传输。订阅期间发过的版本享有版本锁定保障，以后取消订阅也能继续在本地用。具体对比看[定价页](/zh/pricing)和[功能指南](/zh/docs/sqlkit/capabilities)。
 
 ## 快速开始
 
 1. 去[下载 SqlKit](/zh/download#sqlkit)，选 macOS（Apple Silicon 或 Intel）、Windows 或 Linux 安装包。
 2. 连上一个开发库（PostgreSQL、MySQL、SQL Server、Oracle、SQLite 或任意信创和数仓引擎），跑条 SQL，顺手按一下 `F6` 看看执行计划。
-3. 想试 Agentic Data Studio、查询页侧边栏或者本地 MCP 桥接，开个 7 天旗舰版试用，填自己的 API Key 或连到本地 Ollama 就能直接用。
+3. 填上自己的 API Key 或连到本地 Ollama，试试 Agentic Data Studio、查询页侧边栏和本地 MCP 桥接。
 
 试完欢迎来 GitHub 提 Issue 聊聊，你连的是哪个库、在哪一步卡住了，Issue 和 PR 我们都会看。
 
 - [SqlKit 产品介绍页](/zh/products/sqlkit/)
 - [SqlKit 使用文档](/zh/docs/sqlkit/)
+- [定价与版本说明](/zh/pricing)
 - [GitHub 仓库（Apache 2.0）](https://github.com/geek-fun/sqlkit)
 - [配套 NoSQL 客户端：DocKit](/zh/products/dockit/)
