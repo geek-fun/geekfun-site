@@ -21,19 +21,19 @@ head:
 
 # Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
-When we started [DocKit](/products/dockit/), the goal was simple: a desktop app we could open in a second to check an Elasticsearch index, inspect a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same annoyance, just spread across even more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file left behind by a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab belongs to which connection gets old fast.
+[SqlKit](/products/sqlkit/) is an open-source, Rust and Tauri v2 desktop SQL client for macOS, Windows, and Linux. One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse run natively with no JVM, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines load through an on-demand JDBC bridge.
 
-DBeaver, DataGrip, and Navicat are mature tools with loyal users for good reason. Years of feature additions also made them heavy, with deep menus and AI bolted on as a sidebar chat box or paid add-on. Most of the time you still end up copying SQL out of a chat pane, pasting it into an editor, running it by hand, and pasting the error back when it fails.
+Out of the box, you get a fast local workspace built for daily database work. Each connection keeps its own tab, schema tree, and query results; the Monaco editor handles live schema autocomplete and dialect formatting; pressing `F6` turns any statement into a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree; and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL without leaving the window.
 
-So we built [SqlKit](/products/sqlkit/) from scratch in Rust and Tauri v2. It runs on macOS, Windows, and Linux, connects to all your SQL databases from one desktop app, and puts a regular SQL workspace next to an integrated AI agent and a local MCP bridge. It sits alongside DocKit in the GEEKFUN Data Studio suite: DocKit covers NoSQL, and SqlKit covers SQL.
+When you want AI in the loop, SqlKit puts Agentic Data Studio, a Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor behind one five-layer safety pipeline. Bring your own API key or point at local Ollama so nothing leaves your machine. Credentials stay in your OS keychain, telemetry stays at zero, and the Community edition is free forever under Apache 2.0 alongside our NoSQL companion [DocKit](/products/dockit/).
 
 ## Why build another SQL client
 
-DBeaver, DataGrip, and Navicat already have working business models, so they have little incentive to tear up old architectures for how developers work with AI today.
+When we started [DocKit](/products/dockit/), the goal was a native desktop app we could open in a second to inspect an Elasticsearch index, browse a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same friction, only across even more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file from a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab hits which connection gets old fast.
 
-Coding agents already read codebases and run tests on their own. Database work follows a tight loop of its own: inspect a schema, write a query, look at the plan or the rows, tweak it, run it again. A chat pane that cannot see live metadata or run read checks forces you to ferry context back and forth by hand.
+DBeaver, DataGrip, and Navicat are mature tools with loyal users and working business models. Because those businesses already run well, they have little reason to tear up decade-old architectures. Years of additions left them heavy, with deep menus and AI bolted on as a chat sidebar where you still end up copying generated SQL out, pasting it into an editor, running it by hand, and pasting stack traces back when it breaks.
 
-With SqlKit, we wanted the agent wired into the client itself, backed by structured tools, AST write checks, and per-connection permissions, while keeping the everyday SQL editor and table browser fast, local, and open source under Apache 2.0.
+Coding agents already read repositories and run test suites on their own. Database work moves in a tight loop of its own: inspect a schema, draft a query, check the execution plan or rows, adjust, and run again. We built SqlKit from scratch so the agent plugs directly into live metadata, AST write checks, and per-connection permissions, while the everyday SQL editor and table browser stay fast and local.
 
 ## Agentic Data Studio and the Queries AI sidebar
 

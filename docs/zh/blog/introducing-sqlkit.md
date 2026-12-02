@@ -21,19 +21,19 @@ head:
 
 # 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
 
-当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载，查询也能直接留在本地。到了 SQL 这边，日常折腾一点不少。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询。光记清哪个标签页连着哪个库就够烦了。
+[SqlKit](/zh/products/sqlkit/) 是一款基于 Rust 和 Tauri v2 构建的开源 SQL 桌面客户端，支持 macOS、Windows 和 Linux。一个应用就能连上你的各类 SQL 数据库：PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse 直接跑在原生 Rust 驱动上，不需要 JVM；Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等信创和企业级引擎通过按需安装的 JDBC 桥接接入。
 
-DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户。但这么多年一路堆功能下来，软件本身越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
+装上就能拿到一套顺手的本地工作区。每个连接有独立的工作区标签、对象树和结果集；Monaco 编辑器支持实时 Schema 自动补全和多方言格式化；光标停在语句上按 `F6` 就能看到可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树；虚拟滚动表格支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出，日常排查不用在几个工具之间来回切。
 
-所以我们用 Rust 和 Tauri v2 从头写了 [SqlKit](/zh/products/sqlkit/)。它支持 macOS、Windows 和 Linux，一个桌面客户端连接你的各类 SQL 数据库（包括常见国产信创引擎），把顺手的日常 SQL 工作区、内置 AI Agent 和本地 MCP 桥接放在同一个应用里。它和 DocKit 属于同一套极客范（GEEKFUN）Data Studio 工具：DocKit 管 NoSQL，SqlKit 管 SQL。
+需要 AI 帮忙时，SqlKit 把 Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接统一放进五层安全防线里。填自己的模型 Key 或接本地 Ollama 就能用，凭据存在系统密钥链中，不收集遥测数据。社区版按 Apache 2.0 协议永久免费，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 组成完整的极客范 Data Studio 套件。
 
 ## 为什么重做一个 SQL 客户端
 
-对 DBeaver、DataGrip、Navicat 来说，现有的商业模式运转得很稳，没什么动力为了 AI 时代的工作方式去推翻十几年的老架构。
+当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载。到了 SQL 这边，日常折腾一点不少，而且引擎更多。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询，光记清哪个标签页连着哪个库就够烦了。
 
-现在的编程智能体已经能自己读代码库、查报错、跑测试。查数据库其实也是同样短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。如果 AI 只是一个拿不到实时元数据、也不能自己跑只读查询的聊天框，人还得夹在中间来回复制粘贴。
+DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现有商业模式也运转得很稳，没什么动力为了 AI 时代去推翻十几年的老架构。多年堆功能下来，软件越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
 
-做 SqlKit 时，我们把 Agent 直接接进了客户端里的结构化工具、AST 写保护和连接权限上；同时让核心编辑器和表浏览保持轻量、本地优先，并按 Apache 2.0 协议开源。
+现在的编程智能体已经能自己读代码库、查报错、跑测试。查数据库同样是短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。所以我们从头写了 SqlKit，让 Agent 直接调用结构化工具、AST 写保护和单连接权限，同时让日常编辑器和表浏览保持轻量、本地优先。
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
