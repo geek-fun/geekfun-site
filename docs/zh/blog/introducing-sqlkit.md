@@ -21,13 +21,14 @@ head:
 
 # 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
 
-[SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的原生 SQL 桌面客户端，支持 macOS、Windows 和 Linux，与我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起组成极客范 Data Studio 套件：
+[SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的桌面 SQL 客户端，支持 macOS、Windows 和 Linux，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起覆盖日常数据工作：
 
-- 一个应用连接你的各类 SQL 数据库：PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse 开箱即连、无需配置 Java；Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等信创和企业级引擎在首次连接时自动安装驱动。
-- 每个连接都有独立的标签页、对象树和结果集，内置的 Monaco 编辑器提供实时 Schema 自动补全和多方言格式化。
-- 光标停在语句上按 `F6` 就能看到可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树，虚拟滚动表格支持跨列搜索、行内编辑、DDL 查看和 CSV/JSON/SQL 导出。
-- Agentic Data Studio、查询页 AI 侧边栏以及面向 Claude Code、Codex、Cursor 的本地 MCP 桥接共用同一套五层安全防线，填自己的模型 Key 或接本地 Ollama 就能用。
-- 连接凭据存在系统密钥链里，不收集遥测数据，核心桌面端按 Apache 2.0 协议开源。
+- 一个应用连上你的各类 SQL 数据库（PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等），不用手动折腾环境配置。
+- 每个连接都有独立的标签页、对象树、实时自动补全、格式化和查询结果，在多个库之间切换不会串状态。
+- 光标停在语句上按 `F6` 就能看到可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 成本树，在结果表格里可以直接筛选、行内改数据、看 DDL，或者导出 CSV、JSON 和 SQL。
+- 用 Agentic Data Studio 或查询页 AI 侧边栏，直接用自然语言查表结构、写 SQL 和排查慢查询，填自己的模型 Key 或接本地 Ollama 就能用。
+- 通过本地 MCP 桥接让 Claude Code、Codex、Cursor 等编程 Agent 查询你保存的数据库连接，按单连接权限管控，写入前由你确认放行。
+- 凭据只留在本地设备，不收集任何遥测数据。
 
 ## 为什么重做一个 SQL 客户端
 

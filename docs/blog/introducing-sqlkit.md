@@ -21,13 +21,14 @@ head:
 
 # Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
 
-[SqlKit](/products/sqlkit/) is an open-source native desktop SQL client for macOS, Windows, and Linux, built alongside [DocKit](/products/dockit/), our NoSQL client:
+[SqlKit](/products/sqlkit/) is an open-source desktop SQL client for macOS, Windows, and Linux, built alongside [DocKit](/products/dockit/), our NoSQL client:
 
-- One app connects to all your SQL databases: PostgreSQL, MySQL, SQL Server, SQLite, and ClickHouse work right away with no Java setup, while Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and enterprise engines install their JDBC drivers automatically when you need them.
-- Each connection gets its own workspace tab, schema tree, and query results, with a Monaco editor for live schema autocomplete and dialect formatting.
-- Visual `EXPLAIN` and `EXPLAIN ANALYZE` trees open with `F6`, and the virtual-scrolled grid lets you filter, edit rows inline, inspect DDL, and export CSV, JSON, or SQL in the same window.
-- Agentic Data Studio, the Queries AI Assistant sidebar, and a local MCP Bridge for Claude Code, Codex, and Cursor all run behind one five-layer safety gate, using your own API key or local Ollama.
-- Credentials stay in your OS keychain, SqlKit sends no telemetry, and the core desktop client is open source under Apache 2.0.
+- Connect to all your SQL databases in one app (PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and more) with no manual setup.
+- Keep each connection in its own tab with its own schema tree, live autocomplete, formatting, and results, so switching databases never mixes up your work.
+- Press `F6` on any query for a visual `EXPLAIN` or `EXPLAIN ANALYZE` tree, and filter, edit rows inline, inspect DDL, or export CSV, JSON, and SQL right from the grid.
+- Use Agentic Data Studio or the Queries AI sidebar to explore schemas, write queries, and troubleshoot slow SQL in plain English, with your own model key or local Ollama.
+- Let Claude Code, Codex, Cursor, and other coding agents query your saved databases through the local MCP Bridge, with per-connection permissions and human approval before any write runs.
+- Keep credentials on your own machine with no telemetry.
 
 ## Why build another SQL client
 
