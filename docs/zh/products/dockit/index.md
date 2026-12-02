@@ -3,7 +3,8 @@ layout: product
 showBody: true
 title: DocKit - Agentic NoSQL 数据库 GUI 客户端 — MongoDB、Elasticsearch、OpenSearch、DynamoDB
 description: 开源 NoSQL 桌面 GUI 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。社区版免费开源，旗舰版包含 AI 智能体与 MCP。
-ogImage: https://www.geekfun.club/og/dockit-zh.png
+ogImage: https://www.geekfun.club/og/dockit-zh-agentic.png
+ogImageAlt: DocKit 的查询编辑器、结果表格和 AI 助手，附五种受支持数据库的标志
 head:
   - - meta
     - name: keywords

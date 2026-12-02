@@ -3,7 +3,8 @@ layout: product
 showBody: true
 title: DocKit — Agentic NoSQL Desktop GUI for MongoDB, Elasticsearch, OpenSearch & DynamoDB
 description: Open-source desktop NoSQL GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch. Free Community edition; Ultimate adds AI agent and MCP.
-ogImage: https://www.geekfun.club/og/dockit-en.png
+ogImage: https://www.geekfun.club/og/dockit-en-agentic.png
+ogImageAlt: DocKit query editor, results table, and AI Assistant alongside five supported database logos
 head:
   - - meta
     - name: keywords
