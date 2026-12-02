@@ -70,7 +70,7 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
     if (pathname === '/' || /^\/(?:zh|pt-BR|ja|ko|es)\/$/.test(pathname)) {
       expect(schemas.some((schema) => schema['@type'] === 'WebSite'), url).toBe(true)
       expect(schemas.some((schema) => schema['@type'] === 'ItemList'), url).toBe(true)
-      expect(schemas.some((schema) => schema['@type'] === 'FAQPage'), url).toBe(true)
+      expect(schemas.some((schema) => schema['@type'] === 'FAQPage'), url).toBe(false)
     }
     for (const schema of schemas.filter((s) => s['@type'] === 'SoftwareApplication')) {
       const offers = Array.isArray(schema.offers) ? schema.offers : [schema.offers]
