@@ -8,7 +8,7 @@ tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
   src: /blog/covers/introducing-sqlkit.webp
   thumbnail: /blog/covers/introducing-sqlkit-thumb.webp
-  alt: "SqlKit desktop SQL client in dark mode showing the schema object tree, Monaco SQL editor, query results grid, and built-in AI Assistant sidebar."
+  alt: "SqlKit on a terracotta background with supported database logos, the light-mode query editor, and AI Assistant."
   height: 675
 head:
   - - meta

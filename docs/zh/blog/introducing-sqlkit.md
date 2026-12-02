@@ -6,9 +6,9 @@ summary: "一款轻量、开源的原生 SQL 桌面客户端，一个工具连�
 featured: true
 tags: ["SqlKit", "SQL", "AI Agent"]
 cover:
-  src: /blog/covers/introducing-sqlkit.webp
-  thumbnail: /blog/covers/introducing-sqlkit-thumb.webp
-  alt: "深色模式下的 SqlKit 桌面客户端，展示左侧 Schema 对象树、Monaco SQL 编辑器、查询结果网格和右侧内置 AI Assistant 侧边栏。"
+  src: /blog/covers/introducing-sqlkit-zh.webp
+  thumbnail: /blog/covers/introducing-sqlkit-zh-thumb.webp
+  alt: "赤陶色背景上的 SqlKit，展示支持的数据库标志、浅色查询编辑器和 AI 助手。"
   height: 675
 head:
   - - meta
