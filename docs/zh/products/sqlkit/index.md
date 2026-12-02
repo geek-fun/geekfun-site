@@ -5,7 +5,7 @@ title: SqlKit 开源 SQL 数据库客户端 | MySQL、PostgreSQL、SQL Server �
 titleTemplate: false
 description: SqlKit 是一款支持 macOS、Windows 和 Linux 的开源 SQL 数据库 GUI 客户端，可连接 MySQL、PostgreSQL、SQL Server、Oracle 等数据库，浏览数据表、执行 SQL 并导出查询结果。
 ogImage: https://www.geekfun.club/og/sqlkit-zh-agentic.png
-ogImageAlt: SqlKit 的查询编辑器、数据库浏览器和 AI 助手，以及五种数据库的标志
+ogImageAlt: SqlKit 的查询编辑器、数据库浏览器和 AI 助手。SqlKit 支持 70+ 种数据库。
 head:
   - - meta
     - name: keywords
