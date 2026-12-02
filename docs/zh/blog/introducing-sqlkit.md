@@ -63,6 +63,20 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 20+ 种预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio，也可以填任意 OpenAI 兼容或 Anthropic 兼容接口。Key 只存在本地，每个提供商可以单独配 HTTP 代理；指向本地 Ollama 或 LM Studio 就能完全离线跑。
 
+## 用本地 MCP 桥接连上编程工具
+
+如果你平时写代码主要待在 Claude Code、OpenAI Codex、Cursor、Windsurf 或 OpenCode 里，打开 SqlKit 的本地 MCP Bridge（旗舰版），就能通过 [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 让这些工具直接查你保存好的数据库连接：
+
+```bash
+# Claude Code
+claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+
+# OpenAI Codex
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+```
+
+编程智能体调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），受同一份单连接权限约束，全程碰不到数据库密码。关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。
+
 ## 五层适配架构，覆盖你的所有 SQL 数据库
 
 核心关系型引擎直接编译在 Rust 二进制里，平时连 PostgreSQL、MySQL、SQL Server、SQLite 或 ClickHouse 根本碰不到 JVM。需要连 Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra，或者达梦 DM8、人大金仓 KingbaseES 这类国产信创和企业级数据库时，SqlKit 会在 JRE & JDBC Drivers 设置里按需装好受管的 Eclipse Temurin JRE 25 并拉取验证过的 JDBC 驱动，不用自己满网找 JAR 包。
@@ -102,20 +116,6 @@ SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 20+ 种预设，包括 
 旗舰版另外加了两个高频可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，能拖拽表卡片、双指缩放平移、高亮关联表，双击卡片直接打开对应的表。Bulk Transfer 提供四步式导入导出向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
 ![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.png)
-
-## 用本地 MCP 桥接连上编程工具
-
-如果你平时写代码主要待在 Claude Code、OpenAI Codex、Cursor、Windsurf 或 OpenCode 里，打开 SqlKit 的本地 MCP Bridge（旗舰版），就能通过 [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 让这些工具直接查你保存好的数据库连接：
-
-```bash
-# Claude Code
-claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
-
-# OpenAI Codex
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
-```
-
-编程智能体调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），受同一份单连接权限约束，全程碰不到数据库密码。关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。
 
 ## 安全连接、SSL 与 SSH 隧道
 

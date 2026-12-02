@@ -63,6 +63,20 @@ See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the f
 
 Nothing ties SqlKit to a single model vendor. AI settings include 20+ presets (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay on your machine, each provider can use its own HTTP proxy, and pointing at Ollama or LM Studio keeps inference offline.
 
+## Local MCP Bridge for coding agents
+
+If you already spend most of your day in Claude Code, OpenAI Codex, Cursor, Windsurf, or OpenCode, turning on the local MCP Bridge (Ultimate) lets those tools query your saved connections through [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp):
+
+```bash
+# Claude Code
+claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+
+# OpenAI Codex
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+```
+
+Coding agents use the same 25 risk-separated tools (`list_connections`, `describe_table`, `execute_query`, `explain_query`, `list_sessions`, `get_slow_queries`, plus controlled write and DDL tools) under the exact per-connection permissions set in SqlKit. Your passwords never leave SqlKit, and closing the main window keeps the bridge running in the menu bar or system tray. See the [MCP Bridge guide](/docs/sqlkit/mcp-bridge) or the [Codex MCP walkthrough](/blog/connect-codex-databases-mcp) to wire it up.
+
 ## All your SQL databases across five adapter layers
 
 Core relational engines compile straight into the Rust binary, so day-to-day work with PostgreSQL, MySQL, SQL Server, SQLite, or ClickHouse never touches a JVM. When you need Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, or enterprise engines like Dameng DM8 and KingbaseES, SqlKit installs a managed Eclipse Temurin JRE 25 runtime and downloads the verified JDBC driver on demand from JRE & JDBC Drivers settings.
@@ -102,20 +116,6 @@ The grid uses virtual scrolling so large result sets stay snappy. You can search
 Ultimate adds two visual tools for schema and data work. Interactive ER diagrams plot live foreign-key links with Dagre layout, drag-to-arrange table cards, trackpad pinch zoom, connected-table highlighting, and double-click to jump straight to a table. Bulk Transfer gives you 4-step Export and Import wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
 
 ![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.png)
-
-## Local MCP Bridge for coding agents
-
-If you already spend most of your day in Claude Code, OpenAI Codex, Cursor, Windsurf, or OpenCode, turning on the local MCP Bridge (Ultimate) lets those tools query your saved connections through [`@geek-fun/data-studio-mcp`](https://www.npmjs.com/package/@geek-fun/data-studio-mcp):
-
-```bash
-# Claude Code
-claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
-
-# OpenAI Codex
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
-```
-
-Coding agents use the same 25 risk-separated tools (`list_connections`, `describe_table`, `execute_query`, `explain_query`, `list_sessions`, `get_slow_queries`, plus controlled write and DDL tools) under the exact per-connection permissions set in SqlKit. Your passwords never leave SqlKit, and closing the main window keeps the bridge running in the menu bar or system tray. See the [MCP Bridge guide](/docs/sqlkit/mcp-bridge) or the [Codex MCP walkthrough](/blog/connect-codex-databases-mcp) to wire it up.
 
 ## Security, SSL, and SSH tunnels
 
