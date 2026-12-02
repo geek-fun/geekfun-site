@@ -294,6 +294,10 @@ test.describe('language navigation', () => {
       await expect(page).toHaveURL('/docs/sqlkit/installation')
       await page.goto('/blog/introducing-sqlkit')
       await expect(page).toHaveURL('/blog/introducing-sqlkit')
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+      await page.getByRole('button', { name: 'Change language' }).hover()
+      await expect(page.getByRole('navigation', { name: 'Change language' }).getByRole('link', { name: '简体中文' })).toHaveAttribute('href', '/zh/blog/introducing-sqlkit')
+      await page.goto('/404')
       await expect(page.getByRole('button', { name: 'Change language' })).toHaveCount(0)
     })
 
