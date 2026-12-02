@@ -77,21 +77,13 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 编程智能体调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），受同一份单连接权限约束，全程碰不到数据库密码。关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。
 
-## 五层适配架构，覆盖你的所有 SQL 数据库
+## 简洁架构，广泛兼容各类 SQL 数据库
 
-核心关系型引擎直接编译在 Rust 二进制里，平时连 PostgreSQL、MySQL、SQL Server、SQLite 或 ClickHouse 根本碰不到 JVM。需要连 Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra，或者达梦 DM8、人大金仓 KingbaseES 这类国产信创和企业级数据库时，SqlKit 会在 JRE & JDBC Drivers 设置里按需装好受管的 Eclipse Temurin JRE 25 并拉取验证过的 JDBC 驱动，不用自己满网找 JAR 包。
+核心关系型引擎直接编译在 Rust 二进制里，平时连 PostgreSQL、MySQL、SQL Server、SQLite 或 ClickHouse 根本碰不到 JVM，协议兼容引擎和 HTTP SQL 引擎也直接复用原生 Rust 适配器。需要连 Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra，或者达梦 DM8、人大金仓 KingbaseES 这类国产信创和企业级数据库时，SqlKit 会在 JRE & JDBC Drivers 设置里按需装好受管的 Eclipse Temurin JRE 25 并拉取验证过的 JDBC 驱动，不用自己满网找 JAR 包。
 
-| 适配层 | 覆盖数据库 |
-| --- | --- |
-| 原生 Rust 驱动 | PostgreSQL、MySQL、SQL Server、SQLite、SQLCipher、ClickHouse（原生 HTTP） |
-| PostgreSQL 协议兼容 | CockroachDB、Amazon Redshift、YugabyteDB、TimescaleDB、AlloyDB、Cloud SQL for PostgreSQL、Greenplum、QuestDB、CrateDB、Materialize、EnterpriseDB、Fujitsu Enterprise Postgres、GaussDB、openGauss、HighGo DB（瀚高）、Vastbase（海量）、GBase 8c、UXDB（优炫） |
-| MySQL 协议兼容 | MariaDB、TiDB、OceanBase（MySQL 模式）、StarRocks、Apache Doris、SelectDB、PolarDB、TDSQL、GoldenDB、Databend、SingleStore、Manticore Search、Cloud SQL for MySQL |
-| HTTP SQL 引擎 | Trino、Presto、rqlite、Turso（libSQL） |
-| 按需 JDBC 桥接 | Oracle Database、DuckDB、Snowflake、Google BigQuery、Databricks SQL、IBM Db2、IBM Informix、SAP HANA、Teradata、Vertica、Exasol、Firebird、Apache Hive、Apache Kylin、H2、Apache Derby、InterSystems IRIS、Microsoft Access、Apache Cassandra、ScyllaDB、达梦 DM8、人大金仓 KingbaseES、OceanBase（Oracle 模式）、GBase 8a、虚谷 XuguDB、崖山 YashanDB、TDengine |
+![SqlKit 五层适配架构图：左侧零 Java 原生 Rust 运行时覆盖核心引擎、PG/MySQL 协议兼容与 HTTP SQL，右侧按需受管 JRE 25 JDBC 桥接覆盖企业级、国产信创、云数仓与 CQL 引擎](/blog/introducing-sqlkit/sqlkit-adapter-architecture-zh.png)
 
 每种数据库配置各自带了默认端口、格式化方言和能力开关，界面只显示当前引擎真正支持的东西。比如连 Cassandra 或 ScyllaDB 时，Keyspace 会直接映射成 Schema，元数据从 `system_schema` 读，不支持的外键和视图节点自动隐藏。全部引擎的连接说明在[支持的数据库与 JDBC 驱动文档](/zh/docs/sqlkit/supported-databases)里。
-
-![SqlKit 支持的 SQL 数据库列表，涵盖原生 Rust、协议兼容、HTTP SQL 与按需 JDBC 桥接](/sqlkit-database-list.png)
 
 ## SQL 编辑器与执行计划
 

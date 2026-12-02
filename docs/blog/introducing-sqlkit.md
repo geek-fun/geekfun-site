@@ -77,21 +77,13 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
 
 Coding agents use the same 25 risk-separated tools (`list_connections`, `describe_table`, `execute_query`, `explain_query`, `list_sessions`, `get_slow_queries`, plus controlled write and DDL tools) under the exact per-connection permissions set in SqlKit. Your passwords never leave SqlKit, and closing the main window keeps the bridge running in the menu bar or system tray. See the [MCP Bridge guide](/docs/sqlkit/mcp-bridge) or the [Codex MCP walkthrough](/blog/connect-codex-databases-mcp) to wire it up.
 
-## All your SQL databases across five adapter layers
+## Clean architecture, maximum database compatibility
 
-Core relational engines compile straight into the Rust binary, so day-to-day work with PostgreSQL, MySQL, SQL Server, SQLite, or ClickHouse never touches a JVM. When you need Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, or enterprise engines like Dameng DM8 and KingbaseES, SqlKit installs a managed Eclipse Temurin JRE 25 runtime and downloads the verified JDBC driver on demand from JRE & JDBC Drivers settings.
+Core relational engines compile straight into the Rust binary, so day-to-day work with PostgreSQL, MySQL, SQL Server, SQLite, or ClickHouse never touches a JVM. Wire-compatible and HTTP SQL engines reuse native Rust adapters as well. When you need Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, or enterprise engines like Dameng DM8 and KingbaseES, SqlKit installs a managed Eclipse Temurin JRE 25 runtime and downloads the verified JDBC driver on demand from JRE & JDBC Drivers settings.
 
-| Layer | Supported databases |
-| --- | --- |
-| Native Rust adapters | PostgreSQL, MySQL, SQL Server, SQLite, SQLCipher, ClickHouse (native HTTP) |
-| PostgreSQL-wire compatible | CockroachDB, Amazon Redshift, YugabyteDB, TimescaleDB, AlloyDB, Cloud SQL for PostgreSQL, Greenplum, QuestDB, CrateDB, Materialize, EnterpriseDB, Fujitsu Enterprise Postgres, GaussDB, openGauss, HighGo DB, Vastbase, GBase 8c, UXDB |
-| MySQL-wire compatible | MariaDB, TiDB, OceanBase (MySQL mode), StarRocks, Apache Doris, SelectDB, PolarDB, TDSQL, GoldenDB, Databend, SingleStore, Manticore Search, Cloud SQL for MySQL |
-| HTTP SQL engines | Trino, Presto, rqlite, Turso (libSQL) |
-| On-demand JDBC Bridge | Oracle Database, DuckDB, Snowflake, Google BigQuery, Databricks SQL, IBM Db2, IBM Informix, SAP HANA, Teradata, Vertica, Exasol, Firebird, Apache Hive, Apache Kylin, H2, Apache Derby, InterSystems IRIS, Microsoft Access, Apache Cassandra, ScyllaDB, Dameng (DM8), KingbaseES, OceanBase (Oracle mode), GBase 8a, XuguDB, YashanDB, TDengine |
+![SqlKit five-layer adapter architecture splitting native Rust, PostgreSQL-wire, MySQL-wire, and HTTP SQL engines from the auto-managed on-demand JRE 25 JDBC bridge](/blog/introducing-sqlkit/sqlkit-adapter-architecture.png)
 
 Each database profile carries its own default port, formatter dialect, and capability flags so the UI only shows what that engine supports. Cassandra and ScyllaDB, for instance, map keyspaces to schemas, read `system_schema` directly, and skip foreign keys and views. Connection details for every engine live in the [supported databases and JDBC drivers catalog](/docs/sqlkit/supported-databases).
-
-![SQL databases supported by SqlKit across native Rust, wire-compatible, HTTP SQL, and on-demand JDBC Bridge adapters](/sqlkit-database-list.png)
 
 ## The SQL editor and execution plans
 
