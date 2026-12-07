@@ -12,7 +12,7 @@ SqlKit 内嵌基于 Rust 和 Axum 的本地 HTTP **MCP 桥接**，让 Claude Cod
 
 <DocsFlowDiagram variant="mcp-bridge" />
 
-外部编程工具不会接触到数据库密码、SSH 私钥或 TLS 证书。连接管理、权限校验和 SQL 语法树检查都由本机 SqlKit 执行。
+外部编程工具不会接触到数据库密码、SSH 私钥或 TLS 证书。连接管理、权限校验和 SQL 语法树检查都由本机 SqlKit 执行。自 SqlKit `1.0.6` 起，桥接要求 `@geek-fun/data-studio-mcp` `>= 0.1.15`，每次启动生成 `mcp-token` 文件（Unix 权限 `0600`）做 Bearer 鉴权，并严格校验 `Host` 且拒绝浏览器 `Origin` 请求头。
 
 ## 准备 SqlKit 环境 {#prepare-sqlkit}
 
@@ -56,7 +56,7 @@ npx --version
 
 :::
 
-在 Codex 中执行 `codex mcp list` 核对 `data-studio` 是否已注册；在 Claude Code 会话中输入 `/mcp` 查看在线状态；在 Cursor 中将 JSON 写入项目级 `.cursor/mcp.json` 或用户级 `~/.cursor/mcp.json`（已有 `mcpServers` 时合并条目）后刷新 MCP 服务。Windsurf、OpenCode 等其他 stdio MCP 客户端请配置命令 `npx` 与参数 `["-y", "@geek-fun/data-studio-mcp"]`，更多示例见 [Data Studio Agent 快速开始](/zh/docs/data-studio-agent/quick-start)。
+在 Codex 中执行 `codex mcp list` 核对 `data-studio` 是否已注册；在 Claude Code 会话中输入 `/mcp` 查看在线状态；在 Cursor 中将 JSON 写入项目级 `.cursor/mcp.json` 或用户级 `~/.cursor/mcp.json`（已有 `mcpServers` 时合并条目）后刷新 MCP 服务。Windsurf、OpenCode 等其他 stdio MCP 客户端请配置命令 `npx` 与参数 `["-y", "@geek-fun/data-studio-mcp@latest"]`，更多示例见 [Data Studio Agent 快速开始](/zh/docs/data-studio-agent/quick-start)。
 
 ## 验证接入与监控活跃会话 {#verify}
 
@@ -83,7 +83,7 @@ npx --version
 | 现象 | 检查项 |
 | --- | --- |
 | 客户端无法启动 MCP 服务 | 确认 IDE 或 CLI 的 `PATH` 能找到 `npx`，且 npm 可下载 `@geek-fun/data-studio-mcp`；修改配置后重载客户端。 |
-| MCP 已启动，但提示 SqlKit 不可用 | 确认 SqlKit 正在运行（前台或系统托盘均可）、旗舰版有效，且**设置 → MCP 桥接**显示正在监听端口。编程客户端与 SqlKit 需在同一台机器运行以完成本地发现。 |
+| MCP 已启动，但提示 SqlKit 不可用或 HTTP `401` | 确认 SqlKit 正在运行（前台或系统托盘均可）、旗舰版有效，且**设置 → MCP 桥接**显示正在监听端口。SqlKit `>= 1.0.6` 请更新至 `@geek-fun/data-studio-mcp@latest`（`>= 0.1.15`），如设置了 `SQLKIT_MCP_PORT` 需与 `mcp-port` 一致。编程客户端与 SqlKit 需在同一台机器运行以完成本地发现。 |
 | 某个已保存连接未出现在列表中 | 检查该连接生效的[AI 权限](/zh/docs/sqlkit/ai-permissions)。只有至少允许一项操作的连接才会向 MCP 暴露。 |
 | 查询或变更被拒绝 | 核对该连接的 AI 权限（增、改、删、管理），同时确认数据库账号自身有相应权限。 |
 
