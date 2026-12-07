@@ -1,12 +1,12 @@
 <!-- #region codex -->
 ```bash [Codex]
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 <!-- #endregion codex -->
 
 <!-- #region claude -->
 ```bash [Claude Code]
-claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 <!-- #endregion claude -->
 
@@ -16,7 +16,7 @@ claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
   "mcpServers": {
     "data-studio": {
       "command": "npx",
-      "args": ["-y", "@geek-fun/data-studio-mcp"]
+      "args": ["-y", "@geek-fun/data-studio-mcp@latest"]
     }
   }
 }
