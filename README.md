@@ -1,5 +1,7 @@
 # GEEKFUN Official Website
 
+[![GEEKFUN open-source developer tools featuring SqlKit, DocKit, and Data Studio Agent](docs/public/og/geekfun-home-en-developer-tools.png)](https://www.geekfun.club/)
+
 [![generate page site](https://github.com/geek-fun/geekfun-site/actions/workflows/page-site.yml/badge.svg)](https://github.com/geek-fun/geekfun-site/actions/workflows/page-site.yml)
 
 **[GEEKFUN](https://www.geekfun.club)** is a sustainable open-source community, building tools for developers who ship. Built in public, engineered for the long term.
