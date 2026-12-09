@@ -92,7 +92,7 @@ Elasticsearch 从 2010 年发展至今，围绕它的 GUI 工具生态参差不�
 
 **价格：** 社区版免费（Apache 2.0）· 旗舰版 USD 9.90/月。
 
-**活跃度：** GitHub 1K+ Star，30 个版本。v1.0.1 于 2026 年 5 月 11 日发布。
+[查看 DocKit 最新版本](https://github.com/geek-fun/dockit/releases)
 
 **优点：** 社区版免费、多引擎、轻量、离线可用、内置 AI 查询（旗舰版）。
 
@@ -101,6 +101,8 @@ Elasticsearch 从 2010 年发展至今，围绕它的 GUI 工具生态参差不�
 **适合：** 同时管理多种数据库的开发者，或者想用 AI 辅助查询（自带 LLM）的团队。
 
 ![DocKit Features](/dockit-es-features.png)
+
+**试用免费社区版：** 连接开发环境中的 Elasticsearch 集群，浏览一个索引，然后在 DSL 编辑器中执行一次只读搜索。想用自然语言描述查询需求？旗舰版提供 AI 查询助手。
 
 [下载 DocKit](/zh/download) | [阅读 Elasticsearch GUI 指南](/zh/products/dockit/elasticsearch-gui-client)
 
