@@ -12,7 +12,7 @@ SqlKit embeds a local HTTP **MCP Bridge** (built with Rust and Axum) so external
 
 <DocsFlowDiagram variant="mcp-bridge" />
 
-Your coding client never sees database passwords, SSH keys, or TLS certificates. SqlKit handles connectivity, policy checks, and AST safety locally on your machine. Starting in SqlKit `1.0.6`, the bridge requires `@geek-fun/data-studio-mcp` `>= 0.1.15`, authenticating requests with a per-session `mcp-token` file (mode `0600` on Unix) and enforcing strict `Host` and absent-`Origin` checks on `127.0.0.1`.
+Your coding client never sees database passwords, SSH keys, or TLS certificates. SqlKit handles connectivity, policy checks, and AST safety locally on your machine. Starting in SqlKit `1.0.6`, the bridge requires `@geek-fun/data-studio-mcp` `>= 0.1.15`, authenticating requests with an atomic per-session `mcp-discovery.json` record (mode `0600` on Unix) and enforcing strict `Host` and absent-`Origin` checks on `127.0.0.1`.
 
 ## Prepare SqlKit {#prepare-sqlkit}
 
@@ -86,7 +86,7 @@ See the [Data Studio Agent tool reference](/docs/data-studio-agent/tools) for fu
 | Symptom | What to check |
 | --- | --- |
 | Coding client cannot launch the server | Confirm `npx` is on the `PATH` visible to your IDE or CLI and that npm can download `@geek-fun/data-studio-mcp`. Reload the client after changing MCP config. |
-| MCP server starts, but reports SqlKit unavailable or HTTP `401` | Make sure SqlKit is running (window open or in the system tray), Ultimate is active, and **Settings → MCP Bridge** shows **Running on port**. Update to `@geek-fun/data-studio-mcp@latest` (`>= 0.1.15`) for SqlKit `>= 1.0.6` and confirm `SQLKIT_MCP_PORT` (if set) matches `mcp-port`. Both the coding client and SqlKit must run on the same machine for local discovery. |
+| MCP server starts, but reports SqlKit unavailable or HTTP `401` | Make sure SqlKit is running (window open or in the system tray), Ultimate is active, and **Settings → MCP Bridge** shows **Running on port**. Update to `@geek-fun/data-studio-mcp@latest` (`>= 0.1.15`) for SqlKit `>= 1.0.6` and confirm `SQLKIT_MCP_PORT` (if set) matches `mcp-discovery.json`. Both the coding client and SqlKit must run on the same machine for local discovery. |
 | A saved connection is missing from `list_connections` | Check the connection's effective [AI permissions](/docs/sqlkit/ai-permissions). MCP discovery lists only connections with at least one permitted action. |
 | A query or schema change is denied | Check the connection's AI policy (Create, Update, Delete, Manage) and confirm the database login itself has the required privileges. |
 

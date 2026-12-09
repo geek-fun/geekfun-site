@@ -5,7 +5,7 @@ description: Start and troubleshoot the DocKit MCP bridge, connect a coding assi
 
 # Set up the local MCP bridge
 
-The DocKit MCP bridge makes your saved MongoDB, DynamoDB, and search database connections available to coding assistants through the [Data Studio Agent MCP package](/docs/data-studio-agent/). To use the bridge, sign in with access to Ultimate. The bridge listens on your machine at `127.0.0.1`, validates `Host` and rejects browser `Origin` headers, and authenticates requests with a per-session `mcp-token` file (mode `0600` on Unix) read automatically by `@geek-fun/data-studio-mcp` `>= 0.1.15`. DocKit `>= 2.0.6` requires this version of the MCP package.
+The DocKit MCP bridge makes your saved MongoDB, DynamoDB, and search database connections available to coding assistants through the [Data Studio Agent MCP package](/docs/data-studio-agent/). To use the bridge, sign in with access to Ultimate. The bridge listens on your machine at `127.0.0.1`, validates `Host` and rejects browser `Origin` headers, and authenticates requests with a per-session `mcp-discovery.json` record (mode `0600` on Unix) read automatically by `@geek-fun/data-studio-mcp` `>= 0.1.15`. DocKit `>= 2.0.6` requires this version of the MCP package.
 
 ## Connect a client
 
@@ -16,6 +16,6 @@ The DocKit MCP bridge makes your saved MongoDB, DynamoDB, and search database co
 ## When the client cannot see a connection
 
 - Check that DocKit is running and its session is eligible. Closing the main window keeps DocKit and the bridge running in the tray. Choosing **Quit** stops them.
-- Check **MCP Bridge** status for the actual listening port. Leave **Port** empty for automatic selection. Restart the bridge after changing the port. If you pin `DOCKIT_MCP_PORT`, it must match the running port in `mcp-port` or the shim withholds `mcp-token`.
+- Check **MCP Bridge** status for the actual listening port. Leave **Port** empty for automatic selection. Restart the bridge after changing the port. If you pin `DOCKIT_MCP_PORT`, it must match the running port in `mcp-discovery.json` or the shim withholds the token.
 - If the bridge returns HTTP `401`, update your MCP client config to `npx -y @geek-fun/data-studio-mcp@latest` (minimum `0.1.15`) or clear the `npx` cache, then restart your client.
 - If the bridge runs but a connection is missing, check its [effective AI permissions](/docs/dockit/ai-permissions). The client’s connection list includes only connections that allow at least one AI action. If a tool is denied, review the action-level permission and database account privileges.
