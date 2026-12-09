@@ -94,13 +94,15 @@ Free, open source. Handles Elasticsearch, OpenSearch, and DynamoDB in one app â€
 
 **Pricing:** Community: free (Apache 2.0) Â· Ultimate USD 9.90/mo.
 
-**Activity:** 1K+ GitHub stars, 30 releases. v1.0.1 dropped May 11, 2026.
+[Latest DocKit releases](https://github.com/geek-fun/dockit/releases)
 
 **Good:** free Community edition, multi-engine, lightweight, offline-capable, AI querying with the Ultimate subscription.
 
 **Not great:** newer project, no team sharing features, UI is practical rather than polished.
 
 **Best for:** developers managing more than one database type, anyone who wants AI-assisted querying with a bring-your-own-LLM setup.
+
+**Try the free Community edition:** Connect to an Elasticsearch dev cluster, browse an index, and run a read-only search in the DSL editor. Prefer to describe your query in plain language? Ultimate includes an AI query assistant.
 
 [Download DocKit](/download) | [Read the Elasticsearch GUI guide](/products/dockit/elasticsearch-gui-client)
 
