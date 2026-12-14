@@ -52,8 +52,10 @@ npx -y @geek-fun/data-studio-mcp@latest
 
 两种方式对下方所有 agent 配置都适用。`npx` 会自动解析包，如果已全局安装则优先使用全局版本，否则按需下载。所有进程都在本机运行，直接复用桌面应用中的本地连接，不依赖云端中转或额外 API key。
 
-::: tip DocKit 2.1.0 与 SqlKit 1.1.0 起的最低版本要求
-两个应用现在都要求 `@geek-fun/data-studio-mcp` 不低于 0.1.15，更早的版本会收到 HTTP `401`。升级桌面应用后如果客户端报 `401`，执行 `npm install -g @geek-fun/data-studio-mcp@latest`（或清理 npx 缓存），然后重启客户端。
+::: tip MCP 包版本要求
+DocKit 2.1.0 和 SqlKit 1.1.0 需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。旧版本连接时，桥接会返回 HTTP `401`。
+
+升级桌面应用后遇到 `401`，可以运行 `npm install -g @geek-fun/data-studio-mcp@latest` 更新全局安装的包，或清理 npx 缓存。然后重启编程客户端。
 :::
 
 ## 3. 在你的 AI 编码代理中注册
@@ -120,7 +122,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
 
 ### 其他 MCP 客户端
 
-注册一个 stdio 服务器，命令为 `npx`，参数为 `-y @geek-fun/data-studio-mcp@latest`。
+添加 stdio 服务器时，命令填 `npx`，参数填 `-y @geek-fun/data-studio-mcp@latest`。
 
 ## 4. 调整权限（可选）
 

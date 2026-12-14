@@ -184,7 +184,7 @@ Keep Read Only enabled for your first session, using a database account with rea
 | The connection you want is missing | Verify the connection in the desktop app and check its MCP access settings. |
 | An operation is denied | Check the account's MCP access and the app's permission mode. |
 | A remote session cannot reach the app | Run Codex locally on the machine hosting the desktop bridge. |
-| The bridge returns HTTP `401` | DocKit 2.1.0 and SqlKit 1.1.0 require `@geek-fun/data-studio-mcp` 0.1.15 or later. Register again with the `@latest` command above, or clear the npx cache, then restart Codex. |
+| The bridge returns HTTP `401` | DocKit 2.1.0 and SqlKit 1.1.0 require `@geek-fun/data-studio-mcp` 0.1.15 or later. Register the server again using the command above with `@latest`, or clear the npx cache. Then restart Codex. |
 
 After fixing the setup, ask Codex to call `data_studio__get_status` again. If the tools still don't appear, start a fresh local session.
 

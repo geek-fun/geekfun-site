@@ -29,13 +29,13 @@ head:
 
 ## [DocKit v2.1.0 换上全新三栏布局，并为 Data Studio 加入对话快速导航](/zh/news/dockit-v2-1-0-release)
 
-2026 年 12 月 14 日发布。DocKit 换上了三栏布局，Data Studio 新增对话快速导航、前进后退和对话搜索。SSH 连接会校验主机密钥，MCP 桥接现在需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
+2026 年 12 月 14 日发布。DocKit 改用三栏布局，从工作区标题栏就能打开 AI 助手或任务管理器。在 Data Studio 里，你可以预览和收藏消息、搜索对话，也可以用「后退」和「前进」切换对话。SSH 连接会在登录前校验主机密钥。使用 MCP 桥接需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
 
 [GitHub 发布](https://github.com/geek-fun/dockit/releases/tag/v2.1.0) · [下载 DocKit](/zh/download#dockit)
 
 ## [SqlKit v1.1.0 换上全新三栏工作区，并为 Data Studio 加入对话快速导航](/zh/news/sqlkit-v1-1-0-release)
 
-2026 年 12 月 14 日发布。SqlKit 的工作区重新设计为三栏布局，Data Studio 新增对话快速导航、前进后退和对话搜索。SSH 连接共用转发通道并校验主机密钥，MCP 桥接现在需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
+2026 年 12 月 14 日发布。路由和目标地址相同的连接可以共用 SSH 隧道。SqlKit 会在登录前校验主机密钥。连接断开后，你可以直接在新的三栏工作区里重新连接。在 Data Studio 里，点击预览就能跳到对应的消息。你也可以搜索对话，或用「后退」和「前进」在最近看过的对话之间切换。使用 MCP 桥接需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
 
 [GitHub 发布](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) · [下载 SqlKit](/zh/download#sqlkit)
 

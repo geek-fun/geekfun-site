@@ -342,7 +342,7 @@ cta:
 ## Frequently asked questions
 
 **Which AI coding agents work with Data Studio Agent?**
-Data Studio Agent runs the standard Model Context Protocol (MCP) over stdio (`npx -y @geek-fun/data-studio-mcp@latest`). It works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, and any other MCP client.
+You can use Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, or another MCP client. Data Studio Agent uses the Model Context Protocol (MCP) over stdio. Set the server command to `npx -y @geek-fun/data-studio-mcp@latest`.
 
 **Which SQL and NoSQL databases are supported?**
 One MCP server routes queries to both SqlKit (68 SQL databases, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).

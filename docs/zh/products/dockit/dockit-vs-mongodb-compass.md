@@ -155,7 +155,7 @@ DocKit 能给你：
 支持。在连接对话框里粘贴你的 Atlas 连接字符串即可。DocKit 支持 SRV 连接字符串、TLS 和所有 Atlas 认证方式。
 
 **可以用自己的 AI 模型吗？**
-可以。DocKit 内置 27 个 AI 提供商预设，包括 Ollama 和 LM Studio 的完全本地推理，也可以用自己的 API Key 接入 OpenAI、Anthropic、DeepSeek 等，还能添加自定义端点。
+可以。DocKit 内置了 27 个提供商预设。想让模型完全在本机运行，可以选 Ollama 或 LM Studio。如果用 OpenAI、Anthropic 或 DeepSeek 等云端服务，填入自己的 API Key 就行。你也可以添加自定义端点。
 
 **DocKit 支持聚合管道吗？**
 支持。你可以在 Monaco 编辑器里写聚合管道，带自动补全和语法高亮。如果你需要可视化的拖拽式构建器，Compass 有。同一个任务，两种做法。

@@ -155,7 +155,7 @@ Yes. The Community edition is free and open source (Apache 2.0), and it includes
 Yes. Enter your Atlas connection string in the connection dialog. DocKit supports SRV connection strings, TLS, and all Atlas authentication methods.
 
 **Can I use DocKit with my own AI model?**
-Yes. DocKit ships 27 AI provider presets including Ollama and LM Studio for fully local AI inference, plus OpenAI, Anthropic, DeepSeek, and others with your own API key. You can also add custom endpoints.
+Yes. To run a model entirely on your machine, choose Ollama or LM Studio. Both are among DocKit's 27 provider presets. For services such as OpenAI, Anthropic, or DeepSeek, enter your own API key. You can also add a custom endpoint.
 
 **Does DocKit support aggregation pipelines?**
 DocKit lets you write aggregation pipelines in the Monaco editor with autocomplete and syntax highlighting. If you need a visual drag-and-drop builder, Compass has that. Different approaches to the same task.

@@ -342,7 +342,7 @@ cta:
 ## 常见问题
 
 **Data Studio Agent 支持哪些 AI 编程智能体？**
-Data Studio Agent 使用标准 Model Context Protocol（MCP）stdio 协议（`npx -y @geek-fun/data-studio-mcp@latest`），可以接入 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 以及其他兼容 MCP 的客户端。
+可以使用 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 或其他 MCP 客户端。Data Studio Agent 通过 stdio 使用模型上下文协议（Model Context Protocol，MCP）。启动 MCP 服务器的命令是 `npx -y @geek-fun/data-studio-mcp@latest`。
 
 **支持哪些 SQL 和 NoSQL 数据库？**
 同一个 MCP 服务器可以同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种 SQL 数据库）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。

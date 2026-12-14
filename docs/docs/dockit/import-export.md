@@ -216,16 +216,13 @@ Choose import strategy:
 - **Append**: Add data to existing records (skip duplicates)
 - **Replace**: Overwrite existing records using upsert
 
-Click Import. The task runs as a **background task** — track progress in the Task Manager panel.
+Click Import to start the job.
 
 ## Background Tasks
 
-Both import and export run as **background tasks**. You can:
+You can keep working in DocKit during an import or export. Click **Task Manager** in the title bar to check progress in the panel on the right.
 
-- Monitor progress in the **Task Manager**. Select it in the title bar to open the task panel in the utility pane on the right
-- See real-time status: Pending → Running → Completed/Failed
-- View details: documents processed, errors encountered, elapsed time
-- Continue using DocKit normally while tasks execute
+The status changes from Pending to Running, then to Completed or Failed. Each task shows how many documents DocKit has processed, how long the job has run, and any errors.
 
 ## MongoDB Support
 

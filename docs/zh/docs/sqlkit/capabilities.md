@@ -78,7 +78,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 SqlKit 内置两套 AI 界面，都使用你自带的模型密钥或本地推理服务（内置 20 个预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 以及自定义 OpenAI / Anthropic 兼容端点）。
 
 - **Agentic Data Studio**（`/data-studio`）是全屏多数据源工作区，可同时挂载多个连接，对话持久化保存在本地 SQLite 中，支持上下文占用监控与自动压缩，以及按会话切换 `Ask` / `Auto` 模式。
-- **查询页 AI 助手侧边栏**是一个位于右侧的可拖拽窗格（宽 320-600 px），除 Data Studio 外的任何工作区都能从标题栏打开。在**查询**页，它会自动读取当前活动连接、模式与编辑器 SQL，适合解释语句、排查报错和改写慢查询。
+- 除 Data Studio 外，其他工作区都可以从标题栏打开 **AI 助手侧边栏**。在**查询**页，助手会自动读取当前连接、模式和编辑器里的 SQL，帮你解释语句、排查报错或改写慢查询。右侧栏的宽度可以在 320 到 600 px 之间调整。
 - 支持配置全局系统提示词以及单连接业务上下文提示词（如软删除字段、金额单位或表命名约定）。
 
 [配置 Agentic Data Studio](/zh/docs/sqlkit/agentic-datastudio)
@@ -89,7 +89,7 @@ SqlKit 内置两套 AI 界面，都使用你自带的模型密钥或本地推理
 
 <DocsBadge variant="ultimate">旗舰版</DocsBadge>
 
-在**设置 → MCP 桥接**启用本地桥接后，通过 `npx -y @geek-fun/data-studio-mcp@latest` 即可把已授权的 SqlKit 连接开放给 Claude Code、OpenAI Codex、Cursor 等 stdio MCP 客户端。
+在**设置 → MCP 桥接**中启用本地桥接，然后在 Claude Code、OpenAI Codex、Cursor 或其他 stdio MCP 客户端里，把 MCP 服务器的启动命令设为 `npx -y @geek-fun/data-studio-mcp@latest`。客户端就能使用你已授权的 SqlKit 连接。
 
 - 25 个注册工具覆盖连接发现、元数据查询、AST 校验只读查询、执行计划、受控写入/删除/DDL、会话列表与慢查询诊断。
 - 外部 MCP 客户端遵循与内置 AI 相同的单连接权限策略（无访问、只读、读写数据、完全访问、自定义）。

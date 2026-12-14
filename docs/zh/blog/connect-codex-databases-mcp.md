@@ -184,7 +184,7 @@ MCP 进程和桌面桥接服务在你的电脑上运行。SqlKit 或 DocKit 管�
 | 找不到需要的连接 | 在客户端中确认连接正常，再检查它的 MCP 访问设置。 |
 | 操作被拒绝 | 检查账号的 MCP 访问权限，以及客户端的权限模式。 |
 | 远程会话无法连接客户端 | 在桌面桥接服务所在的电脑上本地运行 Codex。 |
-| 桥接返回 HTTP `401` | DocKit 2.1.0 和 SqlKit 1.1.0 要求 `@geek-fun/data-studio-mcp` 不低于 0.1.15。用上文中带 `@latest` 的命令重新注册，或清理 npx 缓存，然后重启 Codex。 |
+| 桥接返回 HTTP `401` | DocKit 2.1.0 和 SqlKit 1.1.0 需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。用上面带 `@latest` 的命令重新注册服务，或清理 npx 缓存。然后重启 Codex。 |
 
 修正配置后，让 Codex 再调用一次 `data_studio__get_status`。工具仍未出现的话，重新打开一个本地会话。
 

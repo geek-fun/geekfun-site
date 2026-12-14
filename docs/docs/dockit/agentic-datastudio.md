@@ -44,11 +44,11 @@ Each tool has a **risk level** (Safe for read-only, Elevated for create/update, 
 
 ## Quick Start
 
-Open **Settings → AI** and add an AI provider (OpenAI, Anthropic, DeepSeek, or any of the 27 presets). Then open **Data Studio** from the Nav bar, click **Add Source** to attach a database connection, and type what you want to do in plain English.
+In **Settings → AI**, choose one of the 27 provider presets, such as OpenAI, Anthropic, or DeepSeek. Open **Data Studio** from the navigation bar and click **Add Source**. Select a database connection and describe what you want to do in plain English.
 
 ![DocKit Settings LLMs demo](/dockit-settings-llm.gif)
 
-For quick questions without leaving your editor, use the **Sidebar Assistant**. Click the chat icon (💬) in the title bar at the top of the workspace.
+To ask a question while you edit a query, click the chat icon (💬) in the workspace title bar. The **Sidebar Assistant** opens beside the editor.
 
 ## Safety & Permissions
 
@@ -78,11 +78,13 @@ Each Data Studio conversation is a **session** with its own history, attached so
 
 ## Sidebar Assistant
 
-Select **AI Assistant** in the title bar at the top of the workspace to open the chat panel in the utility pane on the right. Ask about a query, explain an error, or generate a request. The assistant can also run tools using the active connection's [AI permissions](/docs/dockit/ai-permissions). Data Studio works with the sources attached to its conversation and can use more than one connection in a session.
+Click **AI Assistant** in the workspace title bar to open the panel on the right. Ask about a query or have the assistant explain an error or generate a request. When it runs a tool, the active connection's [AI permissions](/docs/dockit/ai-permissions) apply.
+
+To work across several connections, attach them as sources in one Data Studio conversation.
 
 ## Providers & Models
 
-DocKit ships **27** AI provider presets plus custom endpoints, for cloud and local models. They include `OpenAI`, `Anthropic`, `DeepSeek`, `OpenRouter` (200+ models), `Google Gemini`, `Grok`, `Mistral`, `Azure OpenAI`, `Ollama` (fully offline), and `LM Studio` (fully offline), along with custom OpenAI-compatible and custom Anthropic-compatible endpoints.
+DocKit has 27 provider presets. Cloud options include `OpenAI`, `Anthropic`, `DeepSeek`, `OpenRouter` (200+ models), `Google Gemini`, `Grok`, `Mistral`, and `Azure OpenAI`. For fully offline use, choose `Ollama` or `LM Studio`. You can also add a custom endpoint compatible with OpenAI or Anthropic.
 
 To add a provider, go to **Settings → AI** and click **Add Provider**. Pick a type, give it a display name, enter the API endpoint (pre-filled for standard providers), paste your API key or token, and optionally configure an HTTP proxy URL. Click **Test Connection** to verify, then **Save**.
 

@@ -16,9 +16,11 @@ With DocKit Ultimate, you can connect through a bastion or use your system proxy
 
 ## Verify the SSH host key
 
-DocKit checks the SSH host key before it signs in. The first connection to a host saves its key fingerprint, and a later connection to that host is blocked if the key differs. When you create or edit an SSH profile, its **SSH host key** section shows the saved fingerprint, or a note that it is saved on first connection.
+Before signing in, DocKit checks the SSH host key. The first time you connect, it saves the fingerprint. On later connections, it blocks sign-in if the key has changed.
 
-If the key changed on purpose, select **Clear fingerprint** in that profile and connect again.
+When you create or edit a profile, look under **SSH host key**. It shows the saved fingerprint or a note that DocKit will save it on first connection.
+
+If the key changes, check with your administrator first. Once you've verified the change, select **Clear fingerprint** in the profile and reconnect.
 
 ## Attach the system proxy
 
@@ -28,5 +30,5 @@ When DocKit shows a detected system proxy under the SSH section, choose **Add** 
 
 - If the app reports that it skipped the tunnel, check your sign-in and Ultimate access. Community and signed-out sessions try a direct connection and keep the saved profile settings.
 - If an SSH profile works but the database test fails, confirm that the final bastion can resolve and reach the database address. Check database credentials and TLS settings separately.
-- If a connection is blocked because the SSH host key changed, confirm with your administrator that the server was rebuilt or its key was rotated. Then open the SSH profile and select **Clear fingerprint**.
+- If DocKit reports a different SSH host key, ask your administrator whether the server was rebuilt or the key was rotated. Only use **Clear fingerprint** in the SSH profile after you've verified the change.
 - For MongoDB **URI Auth** over SSH, use a single-host `mongodb://` URI. Connect directly if you need a multi-host URI or a `mongodb+srv://` URI.

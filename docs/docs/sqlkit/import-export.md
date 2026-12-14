@@ -87,7 +87,7 @@ If an import stops midway after writing earlier batches, check the target table 
 
 ## Background task manager
 
-Long-running exports and imports run in the background without blocking **Queries** or **Data Studio**. Select **Tasks** in the title bar anytime to open the task panel in the utility pane on the right and check running, completed, and failed jobs along with processed rows, skipped counts, error summaries, and elapsed time.
+Imports and exports run in the background, so you can keep working in **Queries** or **Data Studio**. Click **Tasks** in the title bar to see running, completed, and failed jobs in the panel on the right. Each job shows elapsed time, how many rows were processed or skipped, and a summary of any errors.
 
 ::: info Operational boundary
 Transfer is meant for working datasets, analytics extracts, and routine table imports or exports. For multi-gigabyte backups and disaster recovery, use native database tools such as `pg_dump`, `mysqldump`, `sqlcmd`, or Oracle Data Pump / RMAN.

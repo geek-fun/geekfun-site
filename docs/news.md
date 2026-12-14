@@ -29,13 +29,13 @@ Product releases, feature updates, and community milestones from the GEEKFUN tea
 
 ## [DocKit v2.1.0 adds a new app shell and a conversation quick view in Data Studio](/news/dockit-v2-1-0-release)
 
-Released December 14, 2026. DocKit has a new three-column app shell. Data Studio adds a quick view, back and forward navigation, and conversation search. SSH connections verify host keys, and the MCP Bridge now requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
+Released December 14, 2026. Open the AI Assistant or Task Manager from the title bar in DocKit's new three-column layout. In Data Studio, you can preview and bookmark messages, search conversations, and go back and forward between them. DocKit checks SSH host keys before sign-in. The MCP Bridge requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
 
 [GitHub release](https://github.com/geek-fun/dockit/releases/tag/v2.1.0) · [Download DocKit](/download#dockit)
 
 ## [SqlKit v1.1.0 adds a redesigned workspace and a conversation quick view in Data Studio](/news/sqlkit-v1-1-0-release)
 
-Released December 14, 2026. SqlKit has a redesigned three-column workspace. Data Studio adds a quick view, back and forward navigation, and conversation search. SSH connections share forwarding routes and verify host keys, and the MCP Bridge now requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
+Released December 14, 2026. SqlKit checks SSH host keys before sign-in and shares a tunnel when connections use the same route and destination. From the new three-column workspace you can reconnect to a database. In Data Studio, search conversations, move back and forward between them, or click a preview to jump to a message. The MCP Bridge requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
 
 [GitHub release](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) · [Download SqlKit](/download#sqlkit)
 

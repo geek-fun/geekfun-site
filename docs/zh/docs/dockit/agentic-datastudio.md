@@ -44,11 +44,11 @@ DocKit 的 Agentic Data Studio 是一个与您的数据库通过自然语言交�
 
 ## 快速开始
 
-打开**设置 → AI**，添加一个 AI 提供商（OpenAI、Anthropic、DeepSeek 或任意支持的提供商）。然后从导航栏打开 **Data Studio**，点**添加源**选一个数据库连接，再用自己的话描述要做什么。
+在**设置 → AI** 里添加一个提供商，比如 OpenAI、Anthropic 或 DeepSeek。然后从导航栏打开 **Data Studio**，点**添加源**，选好数据库连接后，用自己的话描述要做什么。
 
 ![DocKit Settings LLMs 演示](/dockit-settings-llm.gif)
 
-如需在不离开编辑器的情况下快速查询，请使用**侧边栏助手**：点击工作区顶部标题栏中的聊天图标（💬）。
+写查询时想提个问题，点工作区标题栏里的聊天图标（💬），就能在编辑器旁打开**侧边栏助手**。
 
 ## 安全与权限
 
@@ -78,11 +78,13 @@ DocKit 的 Agentic Data Studio 是一个与您的数据库通过自然语言交�
 
 ## 侧边栏助手
 
-在编辑器侧栏打开聊天面板，可以提问、解释查询错误或生成语句。侧边栏助手可对当前连接调用工具，实际操作受该连接的 [AI 权限](/zh/docs/dockit/ai-permissions)约束。Data Studio 则使用会话中挂载的数据源，可以在一次会话中使用多个连接。
+点击工作区标题栏里的 **AI 助手**，右侧就会打开聊天面板。你可以问某条查询是怎么执行的，也可以让助手解释报错或生成查询语句。助手调用工具时会遵守当前连接的 [AI 权限](/zh/docs/dockit/ai-permissions)。
+
+如果要同时使用多个连接，可以打开 Data Studio，把需要的数据源添加到同一个对话里。
 
 ## 提供商与模型
 
-DocKit 支持多种 AI 提供商类型——包括云端和本地：`OpenAI`、`Anthropic`、`DeepSeek`、`OpenRouter`（200+ 模型）、`Google Gemini`、`Grok`、`Mistral`、`Azure OpenAI`、`Ollama`（完全离线）、`LM Studio`（完全离线）、自定义 OpenAI 兼容端点、自定义 Anthropic 兼容端点。
+DocKit 有 27 个提供商预设。云端服务包括 `OpenAI`、`Anthropic`、`DeepSeek`、`OpenRouter`（200+ 个模型）、`Google Gemini`、`Grok`、`Mistral` 和 `Azure OpenAI`。要完全离线运行模型，可以选 `Ollama` 或 `LM Studio`。也可以添加兼容 OpenAI 或 Anthropic 接口的自定义端点。
 
 打开**设置 → AI**，点击**添加提供商**。选择类型、填写显示名称、输入 API 端点（标准提供商已预填）、粘贴 API Key，可选填 HTTP 代理 URL。点击**测试连接**验证后**保存**。
 
