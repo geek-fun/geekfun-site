@@ -11,7 +11,7 @@ outline: [2, 3]
 SqlKit includes two built-in AI workspaces powered by `data-studio-agent` and your own API key or local model server (BYOK):
 
 1. **Agentic Data Studio** (`/data-studio`) is a full-page, multi-source agent workspace where you attach one or more saved connections, keep SQLite-backed conversation sessions (`agent.sqlite`), and inspect schemas across databases.
-2. **AI Assistant Sidebar** is a resizable right drawer (320-600 px) inside **Queries** that reads your active connection, current schema, and open SQL editor contents automatically.
+2. Open the **AI Assistant Sidebar** from the title bar of any workspace except Data Studio. In **Queries**, it automatically reads the active connection, the current schema, and the SQL in your editor. You can resize the right sidebar from 320 to 600 px.
 
 To connect Claude Code, OpenAI Codex, or Cursor instead, see [MCP bridge & coding agents](/docs/sqlkit/mcp-bridge).
 
@@ -75,7 +75,9 @@ Check the drafted SQL, then copy or open it in **Queries** to run, inspect with 
 
 ## Use the AI Assistant beside a query {#assistant}
 
-In **Queries**, toggle **AI Assistant** from the top bar to open a resizable right sidebar (320-600 px) without leaving your active editor. The sidebar tracks your active connection, database/schema, and SQL editor contents, enforces the same per-connection [AI permission policy](/docs/sqlkit/ai-permissions) as Data Studio, and uses its own model selector (for instance, a fast model for quick SQL edits in the sidebar and a reasoning model in Data Studio).
+In **Queries**, click **AI Assistant** in the title bar. The assistant opens to the right of your current SQL tab. Drag the edge of the panel to adjust its width from 320 to 600 px.
+
+As you work, the assistant keeps track of the active connection, database or schema, and SQL in the editor. It follows the same [AI permission policy](/docs/sqlkit/ai-permissions) as Data Studio for that connection. Each has its own model selector, so you can use a fast model for quick edits and a reasoning model in Data Studio.
 
 ## Context compaction, budgets & custom prompts
 

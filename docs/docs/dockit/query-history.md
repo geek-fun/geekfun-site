@@ -142,12 +142,10 @@ To remove a single entry from history:
 
 ## Clear All History
 
-To delete all history entries for the current connection:
+1. At the top of the History panel, click **Clear All** (the trash icon to the right of the search box).
+2. Confirm that you want to delete all entries for the current connection.
 
-1. In the history panel header, click the **Clear All** button (or the ⋯ menu and select **Clear All**).
-2. A confirmation dialog appears — confirm to delete all history entries for this connection.
-
-**Note**: Clearing history cannot be undone. History for other connections is not affected.
+You can't undo this. Other connections keep their history.
 
 ## Stars and Bookmarks
 

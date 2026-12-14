@@ -68,7 +68,7 @@ We built Data Studio Agent so Codex can inspect schemas and run queries through 
 To give Codex database superpowers, paste this command into your Codex conversation:
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 ## How the connection works
@@ -106,7 +106,7 @@ Keep the desktop app running while Codex uses its tools. Start with a developmen
 Run this in your terminal:
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 Codex saves the configuration and starts the MCP process when it connects. It handles the process for you, so you can close the setup terminal.
@@ -114,7 +114,7 @@ Codex saves the configuration and starts the MCP process when it connects. It ha
 To expose only tools classified as safe, use this command instead:
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp --readonly
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest --readonly
 ```
 
 With `--readonly`, the MCP server restricts the available tools in addition to the desktop app's permissions.
@@ -184,6 +184,7 @@ Keep Read Only enabled for your first session, using a database account with rea
 | The connection you want is missing | Verify the connection in the desktop app and check its MCP access settings. |
 | An operation is denied | Check the account's MCP access and the app's permission mode. |
 | A remote session cannot reach the app | Run Codex locally on the machine hosting the desktop bridge. |
+| The bridge returns HTTP `401` | DocKit 2.1.0 and SqlKit 1.1.0 require `@geek-fun/data-studio-mcp` 0.1.15 or later. Register the server again using the command above with `@latest`, or clear the npx cache. Then restart Codex. |
 
 After fixing the setup, ask Codex to call `data_studio__get_status` again. If the tools still don't appear, start a fresh local session.
 

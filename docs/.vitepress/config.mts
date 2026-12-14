@@ -1,5 +1,6 @@
 import {defineConfig, type HeadConfig} from 'vitepress'
 import {blogDate, isBlogArticle, type BlogFrontmatter} from './blog'
+import {isNewsArticle} from './news'
 import {getDocsSidebar} from './docs-navigation'
 import {getLocalizedDocs, localizedDocs} from './docs-locales'
 import {getPricingSchemas} from './pricing-schema'
@@ -118,13 +119,19 @@ export default defineConfig({
                 md.renderer.rules[rule] = (tokens, index, options, env, renderer) => {
                     const heading = renderHeading?.(tokens, index, options, env, renderer)
                         ?? renderer.renderToken(tokens, index, options);
-                    if (tokens[index].tag !== 'h1' || !isBlogArticle(env.relativePath ?? '')
+                    const relativePath = env.relativePath ?? '';
+                    const wrapper = isBlogArticle(relativePath)
+                        ? 'BlogArticleHeader'
+                        : isNewsArticle(relativePath)
+                            ? 'NewsArticleHeader'
+                            : undefined;
+                    if (tokens[index].tag !== 'h1' || !wrapper
                         || tokens.findIndex((token) => token.type === rule && token.tag === 'h1') !== index) {
                         return heading;
                     }
                     return rule === 'heading_open'
-                        ? `<BlogArticleHeader>\n${heading}`
-                        : `${heading}</BlogArticleHeader>\n`;
+                        ? `<${wrapper}>\n${heading}`
+                        : `${heading}</${wrapper}>\n`;
                 };
             }
         }
@@ -445,7 +452,7 @@ export default defineConfig({
         }
 
         if (pageType === 'article') {
-            const pubDate = blogPost ? blogDate(blogPost.date) : pageData?.frontmatter?.date;
+            const pubDate = blogDate(blogPost ? blogPost.date : pageData?.frontmatter?.date);
             if (pubDate) {
                 head.push(['meta', {property: 'article:published_time', content: pubDate}]);
                 head.push(['meta', {property: 'article:modified_time', content: pubDate}]);

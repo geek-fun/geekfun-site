@@ -68,7 +68,7 @@ head:
 把下面的命令粘贴到 Codex 对话中，添加 Data Studio MCP 服务：
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 ## 连接如何工作
@@ -106,7 +106,7 @@ Codex 使用数据库工具时，保持桌面客户端运行。建议先拿开�
 在终端执行：
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 Codex 会保存配置，在连接服务时启动 MCP 进程，不需要单独开一个终端来运行它。
@@ -114,7 +114,7 @@ Codex 会保存配置，在连接服务时启动 MCP 进程，不需要单独开
 如果只想提供被标记为安全的工具，改用这条命令：
 
 ```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp --readonly
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest --readonly
 ```
 
 `--readonly` 会在 MCP 服务这一侧限制可用工具，桌面客户端原有的权限限制仍然生效。
@@ -184,6 +184,7 @@ MCP 进程和桌面桥接服务在你的电脑上运行。SqlKit 或 DocKit 管�
 | 找不到需要的连接 | 在客户端中确认连接正常，再检查它的 MCP 访问设置。 |
 | 操作被拒绝 | 检查账号的 MCP 访问权限，以及客户端的权限模式。 |
 | 远程会话无法连接客户端 | 在桌面桥接服务所在的电脑上本地运行 Codex。 |
+| 桥接返回 HTTP `401` | DocKit 2.1.0 和 SqlKit 1.1.0 需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。用上面带 `@latest` 的命令重新注册服务，或清理 npx 缓存。然后重启 Codex。 |
 
 修正配置后，让 Codex 再调用一次 `data_studio__get_status`。工具仍未出现的话，重新打开一个本地会话。
 

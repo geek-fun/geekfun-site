@@ -54,7 +54,6 @@ head:
           "Credentials never leave your machine"
         ],
         "downloadUrl": "https://www.npmjs.com/package/@geek-fun/data-studio-mcp",
-        "softwareVersion": "0.1.0",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
         "license": "https://github.com/geek-fun/data-studio-agent/blob/master/LICENSE",
         "sameAs": [
@@ -75,19 +74,19 @@ install:
   tabs:
     - label: Codex
       icon: /agent-logos/codex-logo.png
-      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Claude Code
       icon: /agent-logos/claude-code-logo.png
-      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Cursor
       icon: /agent-logos/cursor-logo.png
-      command: "// .cursor/mcp.json (project) or ~/.cursor/mcp.json (global)\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// .cursor/mcp.json (project) or ~/.cursor/mcp.json (global)\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: Windsurf
       icon: /agent-logos/windsurf-logo.png
-      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: OpenCode
       icon: /agent-logos/opencode-logo.png
-      command: "// opencode.json (project) or ~/.config/opencode/opencode.json (global)\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp\"],\n      \"enabled\": true\n    }\n  }\n}"
+      command: "// opencode.json (project) or ~/.config/opencode/opencode.json (global)\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp@latest\"],\n      \"enabled\": true\n    }\n  }\n}"
 
 
 
@@ -343,7 +342,7 @@ cta:
 ## Frequently asked questions
 
 **Which AI coding agents work with Data Studio Agent?**
-Data Studio Agent runs the standard Model Context Protocol (MCP) over stdio (`npx -y @geek-fun/data-studio-mcp`). It works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, and any other MCP client.
+You can use Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, or another MCP client. Data Studio Agent uses the Model Context Protocol (MCP) over stdio. Set the server command to `npx -y @geek-fun/data-studio-mcp@latest`.
 
 **Which SQL and NoSQL databases are supported?**
 One MCP server routes queries to both SqlKit (68 SQL databases, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).

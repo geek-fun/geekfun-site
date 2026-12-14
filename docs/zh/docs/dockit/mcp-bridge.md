@@ -5,7 +5,11 @@ description: 启动并排查 DocKit MCP 桥接，通过 Data Studio Agent 连接
 
 # 设置本地 MCP 桥接
 
-DocKit 可以通过 [Data Studio Agent MCP 包](/zh/docs/data-studio-agent/)将已保存的 MongoDB、DynamoDB 和搜索数据库连接提供给编程助手。登录有旗舰版权限的账号即可使用桥接。桥接服务监听本机的 `127.0.0.1`，会校验 `Host` 并拒绝携带浏览器 `Origin` 的请求，同时通过每次启动原子写入的 `mcp-discovery.json` 文件（Unix 权限 `0600`）进行 Bearer 鉴权。DocKit `>= 2.0.6` 需要搭配 `@geek-fun/data-studio-mcp` `>= 0.1.15`（自动读取该配置）。
+使用旗舰版账号登录 DocKit 后，编程助手就可以通过 [Data Studio Agent MCP 包](/zh/docs/data-studio-agent/)访问你保存的 MongoDB、DynamoDB 和搜索数据库连接。
+
+桥接服务监听本机的 `127.0.0.1`，校验 `Host` 请求头，并拒绝带有 `Origin` 请求头的请求。每次启动时，DocKit 都会把本次会话的令牌原子写入 `mcp-discovery.json`（Unix 文件权限为 `0600`）。MCP 包会自动读取文件中的令牌，用于 Bearer 认证。
+
+使用 DocKit `>= 2.1.0` 时，请安装 `@geek-fun/data-studio-mcp` `>= 0.1.15`。
 
 ## 连接客户端
 

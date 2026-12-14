@@ -78,7 +78,7 @@ Double-click any table in the sidebar to inspect and edit rows, or open **Transf
 SqlKit includes two AI workspaces backed by your own API keys or local model server (20 provider presets including OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and custom OpenAI/Anthropic-compatible endpoints).
 
 - **Agentic Data Studio** (`/data-studio`) is a full-page workspace where you attach one or more database connections, keep SQLite-backed conversation history, monitor context usage with auto-compaction, and set per-session `Ask` or `Auto` approval modes.
-- **AI Assistant Sidebar** is a resizable right drawer (320-600 px) inside **Queries** that reads your active connection, current schema, and open SQL editor so you can explain queries, diagnose errors, or rewrite slow SQL.
+- Open the **AI Assistant Sidebar** from the title bar in any workspace except Data Studio. In **Queries**, it reads the current connection, schema, and SQL in the editor. Ask it to explain a query, diagnose an error, or rewrite a slow statement. You can adjust the width of the right sidebar from 320 to 600 px.
 - You can set both a global system prompt and per-connection business context prompts (domain terms, soft-delete columns, reporting rules).
 
 [Set up Agentic Data Studio](/docs/sqlkit/agentic-datastudio)
@@ -89,7 +89,7 @@ SqlKit includes two AI workspaces backed by your own API keys or local model ser
 
 <DocsBadge variant="ultimate">Ultimate</DocsBadge>
 
-Enable **Settings → MCP Bridge** to share permitted SqlKit connections with external coding tools such as Claude Code, OpenAI Codex, Cursor, and other stdio MCP clients via `npx -y @geek-fun/data-studio-mcp`.
+Turn on **Settings → MCP Bridge** and configure Claude Code, OpenAI Codex, Cursor, or another stdio MCP client to run `npx -y @geek-fun/data-studio-mcp@latest`. The client can then use the SqlKit connections you've authorized.
 
 - 25 registered database and DBA tools cover connection discovery, schema inspection, AST-verified read-only queries, execution plans, controlled writes/deletes/DDL, session lists, and slow-query checks.
 - External MCP clients follow the same per-connection policy (`No Access`, `Read`, `Read & Modify Data`, `Full Access`, `Custom`) as in-app AI.

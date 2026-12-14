@@ -77,10 +77,10 @@ If you already spend most of your day in Claude Code, OpenAI Codex, Cursor, Wind
 
 ```bash
 # Claude Code
-claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 # OpenAI Codex
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 Coding agents use the same 25 risk-separated tools (`list_connections`, `describe_table`, `execute_query`, `explain_query`, `list_sessions`, `get_slow_queries`, plus controlled write and DDL tools), live schema resources, built-in prompts (`explore-database`, `inspect-table`, `debug-query`), and an optional `--readonly` flag under the exact per-connection permissions set in SqlKit. Your passwords never leave SqlKit, Settings shows active connected MCP clients, and closing the main window keeps the bridge running in the menu bar or system tray. See the [MCP Bridge guide](/docs/sqlkit/mcp-bridge) or the [Codex MCP walkthrough](/blog/connect-codex-databases-mcp) to wire it up.

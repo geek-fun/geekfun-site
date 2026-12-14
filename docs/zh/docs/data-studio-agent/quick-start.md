@@ -47,10 +47,16 @@ npm install -g @geek-fun/data-studio-mcp
 **方式 B：无需安装（npx 首次运行自动下载）**
 
 ```bash
-npx -y @geek-fun/data-studio-mcp
+npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 两种方式对下方所有 agent 配置都适用。`npx` 会自动解析包，如果已全局安装则优先使用全局版本，否则按需下载。所有进程都在本机运行，直接复用桌面应用中的本地连接，不依赖云端中转或额外 API key。
+
+::: tip MCP 包版本要求
+DocKit 2.1.0 和 SqlKit 1.1.0 需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。旧版本连接时，桥接会返回 HTTP `401`。
+
+升级桌面应用后遇到 `401`，可以运行 `npm install -g @geek-fun/data-studio-mcp@latest` 更新全局安装的包，或清理 npx 缓存。然后重启编程客户端。
+:::
 
 ## 3. 在你的 AI 编码代理中注册
 
@@ -71,7 +77,7 @@ npx -y @geek-fun/data-studio-mcp
 对所有项目生效（user 作用域）：
 
 ```bash
-claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 ### Cursor
@@ -89,7 +95,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
   "mcpServers": {
     "data-studio": {
       "command": "npx",
-      "args": ["-y", "@geek-fun/data-studio-mcp"]
+      "args": ["-y", "@geek-fun/data-studio-mcp@latest"]
     }
   }
 }
@@ -105,7 +111,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
   "mcp": {
     "data-studio": {
       "type": "local",
-      "command": ["npx", "-y", "@geek-fun/data-studio-mcp"],
+      "command": ["npx", "-y", "@geek-fun/data-studio-mcp@latest"],
       "enabled": true
     }
   }
@@ -116,7 +122,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
 
 ### 其他 MCP 客户端
 
-注册一个 stdio 服务器，命令为 `npx`，参数为 `-y @geek-fun/data-studio-mcp`。
+添加 stdio 服务器时，命令填 `npx`，参数填 `-y @geek-fun/data-studio-mcp@latest`。
 
 ## 4. 调整权限（可选）
 
