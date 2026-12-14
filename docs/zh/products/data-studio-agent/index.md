@@ -54,7 +54,6 @@ head:
           "凭据永不离开你的电脑"
         ],
         "downloadUrl": "https://www.npmjs.com/package/@geek-fun/data-studio-mcp",
-        "softwareVersion": "0.1.0",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
         "license": "https://github.com/geek-fun/data-studio-agent/blob/master/LICENSE",
         "sameAs": [
