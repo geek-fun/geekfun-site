@@ -27,6 +27,18 @@ head:
 
 及时了解 GEEKFUN 社区的最新公告、发布和更新。在这里您将找到关于我们项目的新闻、新功能、社区活动和重要里程碑。
 
+## [DocKit v2.1.0 换上全新三栏布局，并为 Data Studio 加入对话快速导航](/zh/news/dockit-v2-1-0-release)
+
+2026 年 12 月 14 日发布。DocKit 换上了三栏布局，Data Studio 新增对话快速导航、前进后退和对话搜索。SSH 连接会校验主机密钥，MCP 桥接现在需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
+
+[GitHub 发布](https://github.com/geek-fun/dockit/releases/tag/v2.1.0) · [下载 DocKit](/zh/download#dockit)
+
+## [SqlKit v1.1.0 换上全新三栏工作区，并为 Data Studio 加入对话快速导航](/zh/news/sqlkit-v1-1-0-release)
+
+2026 年 12 月 14 日发布。SqlKit 的工作区重新设计为三栏布局，Data Studio 新增对话快速导航、前进后退和对话搜索。SSH 连接共用转发通道并校验主机密钥，MCP 桥接现在需要 `@geek-fun/data-studio-mcp` 0.1.15 或更高版本。
+
+[GitHub 发布](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) · [下载 SqlKit](/zh/download#sqlkit)
+
 ## [DocKit v2.0.5 新增上下文感知的 MongoDB 补全与新版 Data Studio 侧边栏](/zh/news/dockit-v2-0-5-release)
 
 2026 年 12 月 1 日发布。MongoDB 补全现在会根据光标上下文提示，工具栏切换数据库会直接保存并刷新集合。Data Studio 换上了可折叠的新版会话侧边栏，AI 设置新增 Onomeo、LLMTR 和 Morse 预设。

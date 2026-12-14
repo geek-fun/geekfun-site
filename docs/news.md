@@ -27,6 +27,18 @@ Welcome to **GEEKFUN News!** :rocket::rocket::rocket:
 
 Product releases, feature updates, and community milestones from the GEEKFUN team.
 
+## [DocKit v2.1.0 adds a new app shell and a conversation quick view in Data Studio](/news/dockit-v2-1-0-release)
+
+Released December 14, 2026. DocKit has a new three-column app shell. Data Studio adds a quick view, back and forward navigation, and conversation search. SSH connections verify host keys, and the MCP Bridge now requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
+
+[GitHub release](https://github.com/geek-fun/dockit/releases/tag/v2.1.0) · [Download DocKit](/download#dockit)
+
+## [SqlKit v1.1.0 adds a redesigned workspace and a conversation quick view in Data Studio](/news/sqlkit-v1-1-0-release)
+
+Released December 14, 2026. SqlKit has a redesigned three-column workspace. Data Studio adds a quick view, back and forward navigation, and conversation search. SSH connections share forwarding routes and verify host keys, and the MCP Bridge now requires `@geek-fun/data-studio-mcp` 0.1.15 or later.
+
+[GitHub release](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) · [Download SqlKit](/download#sqlkit)
+
 ## [DocKit v2.0.5 adds context-aware MongoDB completion and a new Data Studio sidebar](/news/dockit-v2-0-5-release)
 
 Released December 1, 2026. MongoDB completion follows cursor context, and toolbar database switches save right away. Data Studio has a new collapsible conversation sidebar, and AI settings adds presets for Onomeo, LLMTR, and Morse.
