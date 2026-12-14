@@ -4,6 +4,7 @@ import './style.scss';
 import './editorial.scss';
 import './components/blog/blog.scss';
 import './components/docs/docs.scss';
+import './components/news/news.scss';
 import {Fragment, watchEffect, h, defineComponent} from "vue";
 import TeamMembers from './components/team-members.vue';
 import Footer from "./components/Footer.vue";
@@ -18,6 +19,8 @@ import LanguageLinks from "./components/LanguageLinks.vue";
 import ProductLayout from "./components/product/ProductLayout.vue";
 import NotFoundContent from "./components/NotFoundContent.vue";
 import BlogArticleHeader from "./components/blog/BlogArticleHeader.vue";
+import NewsArticleHeader from "./components/news/NewsArticleHeader.vue";
+import NewsArticlePager from "./components/news/NewsArticlePager.vue";
 import DocsBreadcrumb from "./components/docs/DocsBreadcrumb.vue";
 import DocsFigure from "./components/docs/DocsFigure.vue";
 import DocsCardGrid from "./components/docs/DocsCardGrid.vue";
@@ -29,6 +32,7 @@ import DocsFlowDiagram from "./components/docs/DocsFlowDiagram.vue";
 import DocsCheck from "./components/docs/DocsCheck.vue";
 import DocsDb from "./components/docs/DocsDb.vue";
 import { isBlogArticle } from "../blog";
+import { getNewsProductId, isNewsArticle } from "../news";
 import { getDocsProductId } from "../docs-navigation";
 import { getUnprefixedDocsPath } from "../docs-locales";
 
@@ -41,10 +45,13 @@ export default {
         const isProduct = frontmatter.value.layout === 'product'
         const pagePath = page.value.relativePath
         const isArticle = isBlogArticle(pagePath)
+        const isNews = isNewsArticle(pagePath)
         const sitePath = getUnprefixedDocsPath(pagePath)
         const isBlogIndex = sitePath === 'blog.md'
         const isDocsIndex = sitePath === 'docs.md'
+        const isNewsIndex = sitePath === 'news.md'
         const docsProductId = getDocsProductId(pagePath)
+        const newsProductId = isNews ? getNewsProductId(pagePath) : undefined
         const slots: Record<string, () => unknown> = {
             'nav-bar-content-after': () => [
                 h(LanguageLinks, {variant: 'bar'}),
@@ -60,17 +67,23 @@ export default {
         } else if (docsProductId) {
             slots['doc-before'] = () => h(DocsBreadcrumb, { productId: docsProductId })
         }
+        if (isNews) {
+            slots['doc-after'] = () => h(NewsArticlePager)
+        }
         if (!docsProductId) {
             slots['layout-bottom'] = () => h(Footer)
         }
         const layout = h(DefaultTheme.Layout, {
             class: {
-                'editorial-page': isArticle || isBlogIndex || isDocsIndex || docsProductId,
-                'editorial-index-page': isBlogIndex || isDocsIndex,
+                'editorial-page': isArticle || isBlogIndex || isDocsIndex || docsProductId || isNews || isNewsIndex,
+                'editorial-index-page': isBlogIndex || isDocsIndex || isNewsIndex,
                 'blog-page': isArticle || isBlogIndex,
                 'blog-article-page': isArticle,
+                'news-page': isNews || isNewsIndex,
+                'news-article-page': isNews,
                 'docs-guide-page': docsProductId,
                 [`docs-product--${docsProductId}`]: Boolean(docsProductId),
+                [`news-product--${newsProductId}`]: Boolean(newsProductId),
             }
         }, slots)
         return h(Fragment, null, [layout, docsProductId ? h(Footer) : null])
@@ -97,6 +110,7 @@ export default {
         app.component('PricingPage', PricingPage);
         app.component('NotFoundContent', NotFoundContent);
         app.component('BlogArticleHeader', BlogArticleHeader);
+        app.component('NewsArticleHeader', NewsArticleHeader);
         app.component('DocsFigure', DocsFigure);
         app.component('DocsCardGrid', DocsCardGrid);
         app.component('DocsCard', DocsCard);

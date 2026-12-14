@@ -6,7 +6,7 @@ lastUpdated: false
 ---
 
 <script setup>
-import LocalizedNews from '../.vitepress/theme/components/news/LocalizedNews.vue'
+import NewsIndex from '../.vitepress/theme/components/news/NewsIndex.vue'
 </script>
 
-<LocalizedNews />
+<NewsIndex />
