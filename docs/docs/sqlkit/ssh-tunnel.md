@@ -1,6 +1,6 @@
 ---
 title: SSH Tunnels, Multi-Hop Chains & System Proxy | SqlKit
-description: Connect SqlKit to private databases through reusable SSH profiles, drag-and-drop multi-hop jump chains, OS System HTTP CONNECT proxy chaining, ~/.ssh/config resolution, and SSH agent/Pageant authentication.
+description: Connect SqlKit to private databases through reusable SSH profiles, drag-and-drop multi-hop jump chains, OS System HTTP CONNECT proxy chaining, ~/.ssh/config resolution, SSH agent/Pageant authentication, and SSH host key verification.
 outline: [2, 3]
 ---
 
@@ -36,11 +36,17 @@ Manage shared SSH profiles from the **Connections** page (**Add SSH Profile**), 
 | SSH Host | Bastion hostname, IP address, or a `Host` alias from `~/.ssh/config`. At connect time, SqlKit resolves `HostName`, `Port`, `User`, and `IdentityFile` from `~/.ssh/config` for any fields left blank or default (wildcards and `Include` directives are skipped). |
 | SSH Port | Bastion SSH port (default `22`) |
 | Username | SSH login user on the bastion |
-| Authentication Method | **Password**, **Private Key** (browse for a key file plus optional passphrase), or **SSH Agent** (`$SSH_AUTH_SOCK`, custom socket path, or Pageant on Windows). SqlKit also probes SSH `none` authentication first for gateways that allow unauthenticated access. |
+| Authentication Method | **Password**, **Private Key** (browse for a key file plus optional passphrase), or **SSH Agent** (`$SSH_AUTH_SOCK`, a custom socket path, or on Windows the built-in OpenSSH agent and Pageant). SqlKit also probes SSH `none` authentication first for gateways that allow unauthenticated access. |
 
 Built-in runtime defaults apply automatically to every SSH hop: a `10s` connect timeout and a `30s` SSH keepalive heartbeat to prevent idle tunnels from being dropped by NAT gateways or firewalls.
 
-Click **Test Connection** inside the SSH profile dialog to check bastion reachability and authentication before attaching the profile to a database.
+Click **Test Connection** inside the SSH profile dialog to check that bastion's reachability and authentication before attaching the profile to a database.
+
+## Verify the SSH host key {#host-key}
+
+SqlKit checks the host key before it signs in to a bastion. The first connection saves the key's fingerprint, and every later connection to that host must present the same key. The **SSH host key** section of the SSH profile dialog shows the saved fingerprint, or a note that it is saved on first connection.
+
+If a host presents a different key, the connection fails with a host key changed error. Ask your administrator whether the server was rebuilt or its key was rotated. Once you have confirmed the change, select **Clear fingerprint** in that profile's **SSH host key** section, confirm, and connect again.
 
 ## Attach hops and optional System Proxy
 
@@ -68,7 +74,7 @@ Drag hops by their handle, or use the up and down arrow buttons, to reorder the 
 
 ### Test and save the connection
 
-Use the chain test button in the **SSH Tunnel** header to test the first hop, or click **Test Connection** on the database dialog to open the full SSH chain, bind a local forwarding socket, and validate the database login and TLS settings end to end.
+Select **Test SSH route** in the **SSH Tunnel** header to sign in to every hop in order, including the system proxy when it is attached. To check the database as well, click **Test Connection** on the database dialog: it opens the full SSH chain, binds a local forwarding socket, and validates the database login and TLS settings end to end.
 
 </DocsSteps>
 
@@ -81,8 +87,8 @@ If you have an older connection with an inline (connection-only) SSH configurati
 ## Tunnel behavior and current limitations
 
 - Local forwarding listeners always bind to `127.0.0.1` on an OS-assigned ephemeral port. Custom fixed local ports and `0.0.0.0` LAN exposure are not available in the UI.
-- Multiple database connections that use the same SSH hop chain and target `host:port` share a single active tunnel session automatically.
-- The current SSH UI connects in lenient host-key mode and does not prompt for interactive `known_hosts` fingerprint confirmation yet. Verify your bastion hostname and port carefully, and rely on key-based authentication and private network controls.
+- Multiple database connections that use the same SSH hop chain and target `host:port` share forwarding routes and one active tunnel, which SqlKit reconnects automatically when it drops.
+- Host keys are verified with trust on first use. SqlKit keeps its own fingerprint store in the app data directory and does not read `~/.ssh/known_hosts`, and it does not prompt inline: a changed key fails the connection until you [clear the saved fingerprint](#host-key).
 
 ## Plan behavior (Community downgrade)
 
@@ -92,11 +98,12 @@ If you configured SSH tunnels under Ultimate and later use SqlKit while signed o
 
 | Symptom | What to check |
 | --- | --- |
-| SSH profile test times out | Check that the first bastion host and port are reachable from your network, confirm VPN status, or attach **System Proxy** on the database connection if outbound SSH goes through a corporate HTTP CONNECT proxy. |
+| SSH profile test times out | Check that the profile's bastion host and port are reachable from your network, confirm VPN status, or attach **System Proxy** on the database connection if outbound SSH goes through a corporate HTTP CONNECT proxy. |
 | System Proxy shows "not detected" or fails | Confirm an `http://` proxy is active in your OS network settings and that your first bastion host is not listed in `NO_PROXY` or the OS bypass list. SOCKS proxy URLs are not supported for hop 0. If no OS proxy applies at connect time, SqlKit falls back to a direct connection to hop 1. |
-| First hop passes, but database `Test Connection` fails | The profile test and header test icon check only the first hop. Confirm hop `N` can reach hop `N+1`, and that the final hop can reach the database host and port entered in **Basic** (including security groups and `AllowTcpForwarding yes` in `sshd_config`). |
+| First hop passes, but database `Test Connection` fails | The profile test checks one hop, and **Test SSH route** checks the SSH hops without opening the database. Run **Test SSH route** to find the hop that fails, then confirm the final hop can reach the database host and port entered in **Basic** (including security groups and `AllowTcpForwarding yes` in `sshd_config`). |
+| Connection fails with a host key changed error | The bastion presented a different key than the one saved on first connection. Confirm with your administrator that the server was rebuilt or its key was rotated, then [clear the saved fingerprint](#host-key) and connect again. |
 | `~/.ssh/config` alias does not resolve | Check that the `Host` block uses an exact alias (wildcard patterns like `*` and `Include` directives are ignored) and that the file is readable at `~/.ssh/config`. |
-| SSH agent authentication fails | Confirm your key is loaded (`ssh-add -l` on macOS/Linux, or Pageant running on Windows) and verify the custom socket path if not using `$SSH_AUTH_SOCK`. |
+| SSH agent authentication fails | Confirm your key is loaded (`ssh-add -l` on macOS/Linux; on Windows, the OpenSSH agent service or Pageant is running) and verify the custom socket path if not using `$SSH_AUTH_SOCK`. |
 | TLS certificate hostname mismatch over tunnel | The tunnel forwards TCP through `127.0.0.1`, while the database still presents its own TLS certificate. Verify the hostname in **Basic** matches the certificate SAN/CN, or use `verify-ca` with your CA certificate if connecting by internal IP. |
 | SqlKit attempts a direct connection | Check **Settings → General → Account & Plan** to confirm Ultimate is active, and confirm the target engine is not a file-based database (SQLite, SQLCipher, DuckDB). |
 

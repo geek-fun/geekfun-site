@@ -77,10 +77,10 @@ SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 22 种预设，包括 O
 
 ```bash
 # Claude Code
-claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 # OpenAI Codex
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 编程 Agent 调的是同一套 25 个按风险拆分的工具（`list_connections`、`describe_table`、`execute_query`、`explain_query`、`list_sessions`、`get_slow_queries` 以及受控写入和 DDL 工具），同时支持实时 Schema 资源、内置提示词（`explore-database`、`inspect-table`、`debug-query`）和 `--readonly` 只读开关，全程受同一份单连接权限约束且碰不到数据库密码。设置页会显示当前在线的 MCP 客户端，关掉 SqlKit 主窗口后，桥接服务还会留在菜单栏或系统托盘里继续跑。配置细节见 [MCP 桥接指南](/zh/docs/sqlkit/mcp-bridge) 或 [用 Data Studio Agent 将 Codex 接入数据库](/zh/blog/connect-codex-databases-mcp)。

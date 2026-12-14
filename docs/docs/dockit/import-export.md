@@ -222,7 +222,7 @@ Click Import. The task runs as a **background task** — track progress in the T
 
 Both import and export run as **background tasks**. You can:
 
-- Monitor progress in the **Task Manager** (right sidebar panel)
+- Monitor progress in the **Task Manager**. Select it in the title bar to open the task panel in the utility pane on the right
 - See real-time status: Pending → Running → Completed/Failed
 - View details: documents processed, errors encountered, elapsed time
 - Continue using DocKit normally while tasks execute

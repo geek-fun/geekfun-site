@@ -5,7 +5,7 @@ description: Start and troubleshoot the DocKit MCP bridge, connect a coding assi
 
 # Set up the local MCP bridge
 
-The DocKit MCP bridge makes your saved MongoDB, DynamoDB, and search database connections available to coding assistants through the [Data Studio Agent MCP package](/docs/data-studio-agent/). To use the bridge, sign in with access to Ultimate. The bridge listens on your machine at `127.0.0.1`, validates `Host` and rejects browser `Origin` headers, and authenticates requests with a per-session `mcp-discovery.json` record (mode `0600` on Unix) read automatically by `@geek-fun/data-studio-mcp` `>= 0.1.15`. DocKit `>= 2.0.6` requires this version of the MCP package.
+The DocKit MCP bridge makes your saved MongoDB, DynamoDB, and search database connections available to coding assistants through the [Data Studio Agent MCP package](/docs/data-studio-agent/). To use the bridge, sign in with access to Ultimate. The bridge listens on your machine at `127.0.0.1`, validates `Host` and rejects browser `Origin` headers, and authenticates requests with a per-session `mcp-discovery.json` record (mode `0600` on Unix) read automatically by `@geek-fun/data-studio-mcp` `>= 0.1.15`. DocKit `>= 2.1.0` requires this version of the MCP package.
 
 ## Connect a client
 

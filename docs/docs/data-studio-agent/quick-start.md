@@ -47,10 +47,14 @@ npm install -g @geek-fun/data-studio-mcp
 **Option B: no install needed (npx downloads on first run)**
 
 ```bash
-npx -y @geek-fun/data-studio-mcp
+npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 Both work with every agent config below. `npx` resolves the package automatically (it prefers the global install when present, otherwise downloads it on demand). Everything runs locally on your machine without a hosted server or extra API keys.
+
+::: tip Minimum version after the DocKit 2.1.0 and SqlKit 1.1.0 releases
+Both apps now require `@geek-fun/data-studio-mcp` 0.1.15 or later and reject older clients with HTTP `401`. If your client reports a `401` after you upgrade a desktop app, run `npm install -g @geek-fun/data-studio-mcp@latest` (or clear the npx cache), then restart the client.
+:::
 
 ## 3. Register it in your AI coding agent
 
@@ -67,7 +71,7 @@ Verify with `codex mcp list`.
 For all projects (user scope):
 
 ```bash
-claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp
+claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 ```
 
 **Cursor.** Create `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
@@ -81,7 +85,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
   "mcpServers": {
     "data-studio": {
       "command": "npx",
-      "args": ["-y", "@geek-fun/data-studio-mcp"]
+      "args": ["-y", "@geek-fun/data-studio-mcp@latest"]
     }
   }
 }
@@ -95,7 +99,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
   "mcp": {
     "data-studio": {
       "type": "local",
-      "command": ["npx", "-y", "@geek-fun/data-studio-mcp"],
+      "command": ["npx", "-y", "@geek-fun/data-studio-mcp@latest"],
       "enabled": true
     }
   }
@@ -104,7 +108,7 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
 
 Or run `opencode mcp add` interactively.
 
-**Any other MCP client.** Register a stdio server with command `npx` and args `-y @geek-fun/data-studio-mcp`.
+**Any other MCP client.** Register a stdio server with command `npx` and args `-y @geek-fun/data-studio-mcp@latest`.
 
 ## 4. Tune permissions (optional)
 

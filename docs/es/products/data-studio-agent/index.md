@@ -23,19 +23,19 @@ install:
   tabs:
     - label: Codex
       icon: /agent-logos/codex-logo.png
-      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Claude Code
       icon: /agent-logos/claude-code-logo.png
-      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Cursor
       icon: /agent-logos/cursor-logo.png
-      command: "// .cursor/mcp.json (project) or ~/.cursor/mcp.json (global)\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// .cursor/mcp.json (project) or ~/.cursor/mcp.json (global)\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: Windsurf
       icon: /agent-logos/windsurf-logo.png
-      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: OpenCode
       icon: /agent-logos/opencode-logo.png
-      command: "// opencode.json (project) or ~/.config/opencode/opencode.json (global)\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp\"],\n      \"enabled\": true\n    }\n  }\n}"
+      command: "// opencode.json (project) or ~/.config/opencode/opencode.json (global)\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp@latest\"],\n      \"enabled\": true\n    }\n  }\n}"
 ---
 
 Conéctate a bases de datos SQL con SqlKit y a fuentes NoSQL como Elasticsearch, OpenSearch, MongoDB y DynamoDB con DocKit. El servidor se ejecuta localmente y usa acceso de solo lectura por defecto.
@@ -45,7 +45,7 @@ Conéctate a bases de datos SQL con SqlKit y a fuentes NoSQL como Elasticsearch,
 ## Preguntas frecuentes
 
 **¿Qué agentes de programación funcionan con Data Studio Agent?**
-Usa el estándar Model Context Protocol (MCP) mediante `npx -y @geek-fun/data-studio-mcp` y funciona con Claude Code, Cursor, Codex, Windsurf, OpenCode y cualquier otro cliente MCP.
+Usa el estándar Model Context Protocol (MCP) mediante `npx -y @geek-fun/data-studio-mcp@latest` y funciona con Claude Code, Cursor, Codex, Windsurf, OpenCode y cualquier otro cliente MCP.
 
 **¿Se envían las credenciales de la base de datos al LLM?**
 No. DocKit y SqlKit guardan las contraseñas en el llavero del sistema, el puente escucha solo en `127.0.0.1` y el agente recibe únicamente IDs de conexión opacos.

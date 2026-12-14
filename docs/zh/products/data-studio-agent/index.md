@@ -75,19 +75,19 @@ install:
   tabs:
     - label: Codex
       icon: /agent-logos/codex-logo.png
-      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Claude Code
       icon: /agent-logos/claude-code-logo.png
-      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp"
+      command: "claude mcp add --transport stdio data-studio -- npx -y @geek-fun/data-studio-mcp@latest"
     - label: Cursor
       icon: /agent-logos/cursor-logo.png
-      command: "// .cursor/mcp.json（项目）或 ~/.cursor/mcp.json（全局）\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// .cursor/mcp.json（项目）或 ~/.cursor/mcp.json（全局）\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: Windsurf
       icon: /agent-logos/windsurf-logo.png
-      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp\"]\n    }\n  }\n}"
+      command: "// ~/.codeium/windsurf/mcp_config.json\n{\n  \"mcpServers\": {\n    \"data-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@geek-fun/data-studio-mcp@latest\"]\n    }\n  }\n}"
     - label: OpenCode
       icon: /agent-logos/opencode-logo.png
-      command: "// opencode.json（项目）或 ~/.config/opencode/opencode.json（全局）\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp\"],\n      \"enabled\": true\n    }\n  }\n}"
+      command: "// opencode.json（项目）或 ~/.config/opencode/opencode.json（全局）\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"data-studio\": {\n      \"type\": \"local\",\n      \"command\": [\"npx\", \"-y\", \"@geek-fun/data-studio-mcp@latest\"],\n      \"enabled\": true\n    }\n  }\n}"
 
 
 
@@ -343,7 +343,7 @@ cta:
 ## 常见问题
 
 **Data Studio Agent 支持哪些 AI 编程智能体？**
-Data Studio Agent 使用标准 Model Context Protocol（MCP）stdio 协议（`npx -y @geek-fun/data-studio-mcp`），可以接入 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 以及其他兼容 MCP 的客户端。
+Data Studio Agent 使用标准 Model Context Protocol（MCP）stdio 协议（`npx -y @geek-fun/data-studio-mcp@latest`），可以接入 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 以及其他兼容 MCP 的客户端。
 
 **支持哪些 SQL 和 NoSQL 数据库？**
 同一个 MCP 服务器可以同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种 SQL 数据库）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。

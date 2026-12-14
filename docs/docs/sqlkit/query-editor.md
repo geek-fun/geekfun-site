@@ -96,7 +96,7 @@ SqlKit records every executed query in **History** with its SQL text, connection
 ::: info Current editor boundaries
 - SqlKit does not have toolbar buttons for autocommit, commit, or rollback; run `BEGIN`, `COMMIT`, and `ROLLBACK` in SQL when you need manual transaction control.
 - SqlKit does not yet cancel running queries mid-flight. Set **Query Timeout** (1-300 s, default `30 s`) in **Settings → Query** or per connection to bound long-running queries.
-- With Ultimate, open the **AI Assistant** right sidebar in Queries to explain SQL, diagnose errors, or rewrite slow queries using your active editor context.
+- With Ultimate, select **AI Assistant** in the title bar in Queries to open it in the utility pane on the right and explain SQL, diagnose errors, or rewrite slow queries using your active editor context.
 :::
 
 ## Next steps

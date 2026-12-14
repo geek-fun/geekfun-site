@@ -71,7 +71,7 @@ DocKit is an open-source alternative with a free Community edition that covers t
 | **Import / Export** | ✅ JSON, CSV, JSONL | ✅ JSON, CSV |
 | **Data AI Agent** | ✅ Natural language queries | ❌ |
 | **Agentic Data Studio** | ✅ 28+ tools, safety gates | ❌ |
-| **AI providers** | 12 (OpenAI, Anthropic, DeepSeek, Ollama, LM Studio, etc.) | ❌ |
+| **AI providers** | 27 presets (OpenAI, Anthropic, DeepSeek, Ollama, LM Studio, etc.) plus custom endpoints | ❌ |
 | **Query history** | ✅ 500 entries, favorites, persisted | ❌ |
 | **Multi-database support** | ✅ MongoDB + ES + OpenSearch + DynamoDB | ❌ Only MongoDB |
 | **Local-first privacy** | ✅ No telemetry, air-gap compatible | ❌ Telemetry on by default |
@@ -155,7 +155,7 @@ Yes. The Community edition is free and open source (Apache 2.0), and it includes
 Yes. Enter your Atlas connection string in the connection dialog. DocKit supports SRV connection strings, TLS, and all Atlas authentication methods.
 
 **Can I use DocKit with my own AI model?**
-Yes. DocKit supports 12 AI providers including Ollama and LM Studio for fully local AI inference, plus OpenAI, Anthropic, DeepSeek, and others with your own API key.
+Yes. DocKit ships 27 AI provider presets including Ollama and LM Studio for fully local AI inference, plus OpenAI, Anthropic, DeepSeek, and others with your own API key. You can also add custom endpoints.
 
 **Does DocKit support aggregation pipelines?**
 DocKit lets you write aggregation pipelines in the Monaco editor with autocomplete and syntax highlighting. If you need a visual drag-and-drop builder, Compass has that. Different approaches to the same task.

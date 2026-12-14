@@ -71,7 +71,7 @@ DocKit 是免费开源的替代方案，覆盖同样的 MongoDB 工作流，还�
 | **导入 / 导出** | ✅ JSON、CSV、JSONL | ✅ JSON、CSV |
 | **Data AI Agent** | ✅ 自然语言查询（Ultimate） | ❌ |
 | **Agentic Data Studio** | ✅ 28+ 工具、安全门禁（Ultimate） | ❌ |
-| **AI 提供商** | 12 家（OpenAI、Anthropic、DeepSeek、Ollama、LM Studio 等） | ❌ |
+| **AI 提供商** | 27 个预设（OpenAI、Anthropic、DeepSeek、Ollama、LM Studio 等），另支持自定义端点 | ❌ |
 | **查询历史** | ✅ 500 条、收藏、持久化 | ❌ |
 | **多数据库支持** | ✅ MongoDB + ES + OpenSearch + DynamoDB | ❌ 仅 MongoDB |
 | **本地优先隐私** | ✅ 无遥测、支持内网隔离 | ❌ 默认开启遥测 |
@@ -155,7 +155,7 @@ DocKit 能给你：
 支持。在连接对话框里粘贴你的 Atlas 连接字符串即可。DocKit 支持 SRV 连接字符串、TLS 和所有 Atlas 认证方式。
 
 **可以用自己的 AI 模型吗？**
-可以。DocKit 支持 12 家 AI 提供商，包括 Ollama 和 LM Studio 的完全本地推理，也可以用自己的 API Key 接入 OpenAI、Anthropic、DeepSeek 等。
+可以。DocKit 内置 27 个 AI 提供商预设，包括 Ollama 和 LM Studio 的完全本地推理，也可以用自己的 API Key 接入 OpenAI、Anthropic、DeepSeek 等，还能添加自定义端点。
 
 **DocKit 支持聚合管道吗？**
 支持。你可以在 Monaco 编辑器里写聚合管道，带自动补全和语法高亮。如果你需要可视化的拖拽式构建器，Compass 有。同一个任务，两种做法。

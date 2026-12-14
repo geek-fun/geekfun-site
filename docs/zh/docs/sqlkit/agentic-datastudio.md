@@ -11,7 +11,7 @@ outline: [2, 3]
 SqlKit 内置两套 AI 工作区，均基于 `data-studio-agent` 引擎并以 BYOK（自带 API 密钥或本地模型）方式运行：
 
 1. **Agentic Data Studio**（`/data-studio`）是全屏多数据源智能体工作区，可挂载一个或多个已保存连接，对话历史保存在本地 SQLite（`agent.sqlite`），适合跨表探索、指标分析和起草 SQL。
-2. **查询页 AI 助手侧边栏**位于**查询**页面右侧（宽 320-600 px，可拖拽调节），自动读取当前活动连接、模式以及编辑器中的 SQL，适合直接解释查询、排查报错和改写慢语句。
+2. **查询页 AI 助手侧边栏**是一个位于右侧的可拖拽窗格（宽 320-600 px），除 Data Studio 外的任何工作区都能从标题栏打开。在**查询**页面，它会自动读取当前活动连接、模式以及编辑器中的 SQL，适合直接解释查询、排查报错和改写慢语句。
 
 如果需要把连接开放给 Claude Code、OpenAI Codex 或 Cursor 等外部编程工具，请看[MCP 桥接与编程智能体](/zh/docs/sqlkit/mcp-bridge)。
 
@@ -75,7 +75,7 @@ Data Studio 支持 41+ 种 SQL 引擎，覆盖 PostgreSQL 及 PG 兼容引擎、
 
 ## 在查询页使用 AI 助手侧边栏 {#assistant}
 
-在**查询**工作区顶部点击 **AI 助手**即可打开右侧可拖拽抽屉（320-600 px），无需离开当前 SQL 标签页。侧边栏自动读取当前活动连接、数据库/模式和编辑器 SQL 上下文，严格执行该连接的 [AI 权限策略](/zh/docs/sqlkit/ai-permissions)，并且与 Data Studio 独立选择模型（例如侧边栏用响应更快的模型改写 SQL，Data Studio 用推理模型做跨表分析）。
+在**查询**工作区点击标题栏中的 **AI 助手**，即可在右侧功能窗格中打开助手（320-600 px，可拖拽调节），无需离开当前 SQL 标签页。助手自动读取当前活动连接、数据库/模式和编辑器 SQL 上下文，严格执行该连接的 [AI 权限策略](/zh/docs/sqlkit/ai-permissions)，并且与 Data Studio 独立选择模型（例如助手用响应更快的模型改写 SQL，Data Studio 用推理模型做跨表分析）。
 
 ## 上下文压缩、预算保护与自定义提示词
 
