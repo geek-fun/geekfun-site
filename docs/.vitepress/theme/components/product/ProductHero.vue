@@ -9,7 +9,7 @@ type Action = {
 }
 
 type HeroData = {
-  eyebrow: string
+  eyebrow?: string
   name: string
   headline: string
   tagline: string
@@ -66,6 +66,7 @@ function startTypewriter() {
 }
 
 onMounted(() => {
+  if (!props.hero.animatedText) return
   startTypewriter()
   blinkInterval = setInterval(() => {
     cursorVisible.value = !cursorVisible.value
@@ -119,7 +120,9 @@ onUnmounted(() => {
       </div>
       <div v-if="hero.screenshot" class="hero-visual">
         <div class="glow-bg"></div>
-        <img :src="hero.screenshot" :alt="hero.name" class="hero-image" fetchpriority="high" width="1280" height="720" />
+        <slot name="preview">
+          <img :src="hero.screenshot" :alt="hero.name" class="hero-image" fetchpriority="high" width="1280" height="720" />
+        </slot>
       </div>
     </div>
   </section>

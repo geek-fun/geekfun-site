@@ -1,7 +1,9 @@
 ---
-title: DynamoDB GUI 客户端 — DocKit 桌面版 Mac / Windows / Linux
-description: DocKit 是一款开源 DynamoDB GUI 客户端，提供表生命周期管理、PartiQL 编辑器、AI 查询助手、可视化查询构建器、导入导出和本地化持久化存储。Dynobase 的开源替代方案。
-sidebar: false
+title: "DynamoDB GUI 客户端 | DocKit"
+description: "用 PartiQL 或可视化查询构建器访问 AWS 上的表和 DynamoDB Local。DocKit 社区版支持 macOS、Windows 和 Linux。"
+layout: dockit-client
+database: DynamoDB
+preview: "在 PartiQL 语句下方逐行查看返回的属性。右侧的 AI 助手需要旗舰版。"
 head:
   - - meta
     - name: keywords
@@ -29,257 +31,82 @@ head:
         "@type": "SoftwareApplication",
         "name": "DocKit",
         "alternateName": ["DynamoDB GUI 客户端", "Dynobase 替代方案"],
-        "description": "开源桌面 DynamoDB GUI 客户端，支持 PartiQL 编辑器、AI 查询生成、可视化查询构建器、导入导出和本地化持久化存储。Dynobase 和 NoSQL Workbench 的免费替代方案。",
+        "description": "用 PartiQL 或可视化查询构建器访问 AWS 上的表和 DynamoDB Local。DocKit 社区版支持 macOS、Windows 和 Linux。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/zh/download",
+        "downloadUrl": "https://www.geekfun.club/zh/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
         "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "DocKit 是 Dynobase 的替代方案吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "是的。DocKit 覆盖相同的核心工作流——浏览表、运行 PartiQL、导入导出数据——并额外提供 AI 助手和 Elasticsearch/OpenSearch 支持。且完全开源（Apache 2.0）。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "DocKit 支持 DynamoDB Local 吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "支持。创建连接时将自定义端点设置为 http://localhost:8000。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "可以替代 NoSQL Workbench 吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "在查询开发和数据操作方面可以。NoSQL Workbench 有更强大的数据建模器。如果需要进行大量数据建模，可以两者并用。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "AWS 凭据存储在哪里？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "存储在您的本地设备上，不会传输给包括 DocKit 维护者在内的任何第三方。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "DocKit 可以管理 DynamoDB 表吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可以。DocKit 提供完整的表生命周期管理——4 步向导创建表、修改计费模式/索引/流/TTL/PITR/加密等配置、清空和删除表，并可直接在应用内查看 CloudWatch 监控指标。"
-            }
-          }
-        ]
-      }
 ---
 
-# DynamoDB GUI 客户端
+## 为什么用 DocKit 查询 DynamoDB？ {#features}
 
-::: tip 核心结论
-DocKit 是开源（Apache 2.0）跨平台 DynamoDB 桌面客户端，支持 AWS Profile、SSO、IAM 角色和 DynamoDB Local。内置 Monaco PartiQL 编辑器、12 种条件的可视化查询构建器、表/GSI/TTL/PITR 管理以及 JSON、CSV 导入导出。社区版免费，旗舰版（USD 9.90/月）提供自带模型 AI 和 MCP。
-:::
+可以先在 DynamoDB Local 上复现问题，再到 AWS 上验证同一条查询。为每个环境单独保存连接，切换后核对表名、区域和键名，避免查错环境。
 
-**DocKit** 是一款适用于 Mac、Windows 和 Linux 的开源桌面 **DynamoDB GUI 客户端**。它替代 AWS 控制台承担日常 DynamoDB 工作——PartiQL 编辑器、可视化查询构建器、AI 查询助手和导入导出功能，全部集成在一个原生应用中。
+### 按键查找记录
 
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
-</div>
+在[可视化查询构建器](/zh/docs/dockit/dynamodb-query-editor)里选择表或索引，填写分区键，再通过排序键缩小范围。留空分区键时，构建器会提示需要扫描。属性筛选发生在读取之后，无法代替键条件。
 
-## 为什么需要 DynamoDB GUI 客户端？
+![在 DynamoDB 查询构建器中填写分区键并查看匹配的记录](/dockit-dynamodb-query-ui.webp)
 
-AWS 控制台能处理简单查询，但并非为开发工作而设计：单标签页导航、无查询历史、无离线模式，在小文本框中编写过滤表达式容易出错。DynamoDB 专用 GUI 客户端正是为解决这些痛点而生。
+### 复用 PartiQL 语句
 
-DocKit 还提供大多数 DynamoDB 客户端所没有的功能：**了解您表结构的 Data AI Agent**。用自然语言描述查询需求——Agent 读你的表结构，生成 PartiQL，直接在你的表上执行。
+下面的只读查询适用于以字符串 `OrderId` 为分区键的 `Orders` 表。请根据实际表结构替换表名、键名和键值。
 
-## 看 DocKit 的实际效果
+```sql
+SELECT * FROM "Orders" WHERE "OrderId" = 'ORD#10001';
+```
 
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
-  <iframe
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    src="https://www.youtube.com/embed/UE1hDLXvxuo"
-    title="DocKit DynamoDB GUI 客户端演示"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-</div>
+在 macOS 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter** 执行。编辑器可以补全表名和属性名。以前运行过的语句和可视化查询都可以从[查询历史](/zh/docs/dockit/query-history)重新打开。
 
-## DocKit 中的 DynamoDB 功能
+### 导出查询结果或迁移整张表
 
-### PartiQL 编辑器
+导出本次查询返回的记录，用结果工具栏即可。要迁移整张表，可以使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)，选择 JSON 或 CSV。导入前先核对数字、列表和映射等属性类型。
 
-专为 DynamoDB PartiQL 设计的 Monaco 编辑器：
+![在 DynamoDB 导入向导中核对来源字段和目标字段](/dockit-dynamodb-import-export.webp)
 
-![DocKit DynamoDB PartiQL 编辑器](/dockit-dynamodb-partiql-editor.png)
+### 检查容量与权限
 
-- PartiQL 语句的语法高亮和验证
-- **Schema 感知自动补全** — 来自您实时表的表名、属性名和类型
-- 多语句支持：在一个会话中运行多个查询
-- `Cmd/Ctrl + Enter` 执行；结果在结构化表格视图中显示
+在[旗舰版](/zh/pricing)的管理面板里查看索引、容量和 CloudWatch 指标。让 Agentic Data Studio 起草查询前，先检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到表结构和工具返回的结果。
 
-### 可视化查询构建器
+## DocKit 和 Dynobase 怎么选？ {#comparison}
 
-不熟悉 PartiQL？可视化查询构建器让您：
+| 任务 | DocKit | Dynobase |
+| --- | --- | --- |
+| 查找记录 | 使用可视化查询构建器或编写 PartiQL。 | 打开表，在网格中筛选记录。 |
+| 设计数据模型 | 检查现有表的键和索引。 | 在[建模工具](https://dynobase.dev/)中设计单表模型。 |
+| 导出数据 | 导出查询结果，或用旗舰版进行批量传输。 | 导出选中的记录，或安排本地定时导出。 |
+| 跨服务核对订单 | 在同一客户端连接 DynamoDB 和搜索集群。 | 专门处理 DynamoDB 数据。 |
 
-![DocKit DynamoDB 可视化查询构建器](/dockit-dynamodb-query-ui.png)
+如果需要先建模再建表，也可以看看 AWS NoSQL Workbench。[五款 DynamoDB 客户端对比](/zh/blog/best-dynamodb-gui-client-2026)还介绍了 DynamoDB Admin 和 Dynomate。
 
-- 从侧边栏选择表
-- 通过表单字段设置分区键、排序键条件和过滤表达式
-- 运行前预览生成的查询
-- 切换到 PartiQL 视图查看（并编辑）底层语句
+[查看 DocKit 和 Dynobase 的详细对比](/zh/products/dockit/dockit-vs-dynobase)
 
-通过可视化方式构建的每个查询也会保存到查询历史中。
+## 连接 DynamoDB {#getting-started}
 
- ### Data AI Agent — Agentic Data Studio
+1. [下载 DocKit](/zh/download#dockit)，打开**新建连接**，选择 DynamoDB。
+2. 连接 [DynamoDB Local](/zh/blog/setup-dynamodb-local) 时，填写本地端点（通常为 `http://localhost:8000`）、区域和非空的占位凭据。连接 AWS 时，选择表所在区域和账号要求的[认证方式](/zh/docs/dockit/connect-to-server)。
+3. 测试并保存连接，选择一张表。编辑数据前，先按分区键查一条记录。
 
-侧边栏 AI 助手和 Agentic Data Studio 能读到你的连接、表结构、索引和查询历史。你提出需求时，它们从 DynamoDB 拉实时上下文，生成 PartiQL，然后通过验证过的工具直接在表上执行。
+<video controls playsinline preload="none" width="1382" height="864" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="在 DocKit 中连接 DynamoDB"></video>
 
-例如"查找上周超过 500 美元的订单"——Agent 读表结构，构造查询，执行，返回结果。读操作自动执行，写操作（更新、删除）需要你确认。凭据不会发给 LLM。
+[在 YouTube 上观看 DynamoDB 操作演示](https://www.youtube.com/watch?v=UE1hDLXvxuo)
 
-![DocKit AI 查询助手](/dockit-ai-assistant.png)
-
-### 导入与导出
-
-完整保真地导入导出 DynamoDB 数据：
-
-![DocKit DynamoDB 导入与导出](/dockit-dynamodb-import-export.png)
-
-- **JSON** — 保留所有 DynamoDB 类型（S、N、BOOL、L、M 等）
-- **CSV** — 用于电子表格工作流和分析工具
-- 使用 `BatchWriteItem` API 进行批量写入，自动限速和重试
-- 基于游标分页导出大型表，无内存限制
-
-### 查询历史
-
-每条 PartiQL 语句和可视化查询均自动保存。支持搜索历史、重新执行或一键加载回编辑器。历史记录本地存储，按连接隔离。
-
-![DocKit 查询历史](/dockit-query-history.png)
-
-### 一个应用管理多个数据库
-
-DocKit 同样支持在同一应用中使用 **Elasticsearch** 和 **OpenSearch**，无需切换工具即可在 DynamoDB 表、Elasticsearch 索引和 OpenSearch 集群之间自由切换。
-
-<div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin: 24px 0;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-dynamodb.svg" alt="DynamoDB" style="width: 32px; height: 32px;" />
-    <span>DynamoDB</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-elasticsearch.svg" alt="Elasticsearch" style="width: 32px; height: 32px;" />
-    <span>Elasticsearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-opensearch.png" alt="OpenSearch" style="width: 32px; height: 32px;" />
-    <span>OpenSearch</span>
-  </div>
-</div>
-
-## 对比：DocKit 与其他 DynamoDB GUI 客户端
-
-| | DocKit | AWS 控制台 | NoSQL Workbench | Dynobase |
-|---|---|---|---|---|
-| **平台** | 桌面（原生） | Web（浏览器） | 桌面 | 桌面 |
-| **PartiQL 编辑器** | ✅ Monaco | ✅ 基础版 | ✅ | ✅ |
-| **可视化查询构建器** | ✅ | 有限 | ✅ | ✅ |
-| **AI 助手** | ✅ | ❌ | ❌ | ❌ |
-| **查询历史** | ✅ 自动 | ❌ | ❌ | ✅ |
-| **导入 / 导出** | ✅ JSON, CSV | 有限 | 有限 | ✅ |
-| **离线模式** | ✅ | ❌ | ✅ | ✅ |
-| **Elasticsearch 支持** | ✅ | ❌ | ❌ | ❌ |
-| **开源协议** | ✅ Apache 2.0 | ❌ | ❌ | ❌ |
-| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费 | 免费 | $12–30/月 |
-
-## 快速开始
-
-1. **[下载 DocKit](/zh/download)**（macOS Apple Silicon + Intel、Windows 或 Linux）
-2. 打开 DocKit → 点击**新建连接** → 选择 DynamoDB
-3. 输入 AWS 区域、Access Key ID 和 Secret Access Key（或使用 IAM 配置文件）
-4. 点击**连接** — 您的表出现在侧边栏
-5. 打开 **PartiQL 编辑器**或**可视化查询构建器**开始查询
-
-连接 DynamoDB Local 时，将端点设置为 `http://localhost:8000`，凭据填写任意非空值即可。详见[连接指南](/zh/docs/dockit/connect-to-server)。
-
-## 表管理
-
-DocKit 在**管理**面板中提供完整的 DynamoDB 表生命周期管理功能。
-
-### 查看表
-
-浏览所有表及其关键元数据：项目数、表大小、状态、计费模式、分区键、排序键和索引数量。
-
-### 创建表
-
-通过 **4 步创建表向导**完成：
-
-1. **基本信息** — 表名、分区键（类型可选字符串/二进制/数字）、排序键（可选）
-2. **容量设置** — 按需或预置模式（RCU/WCU）
-3. **索引与流** — 配置 GSI（键结构、投影类型、吞吐量）、LSI 和 DynamoDB Streams（键仅/新镜像/旧镜像/新旧镜像）
-4. **确认** — 创建前概览所有设置
-
-### 修改表
-
-- **计费模式**：按需与预置模式间切换
-- **表类**：Standard 或 Standard-IA（低频访问）
-- **Auto Scaling**：配置读写容量的最小值/最大值/目标值
-- **GSI 管理**：创建、更新吞吐量或删除全局二级索引
-- **TTL**：启用/禁用生存时间，选择属性字段
-- **Point-in-Time Recovery**：启用/禁用持续备份（PITR）
-- **流**：启用/禁用/更改流视图类型
-- **加密**：AWS 自有密钥、KMS 或客户托管 CMK
-- **删除保护**：防止意外删除表
-- **标签**：管理键值元数据标签
-
-### 监控
-
-直接在应用内查看过去 24 小时的 **CloudWatch 指标**：
-
-- 读/写容量使用率
-- 节流事件
-- 已消耗的 RCU/WCU
-
-### 高级操作
-
-- **清空表**：删除所有项目，保留表结构和设置
-- **删除表**：永久移除表和所有数据
-
-## GSI 与 LSI
-
-DocKit 支持创建、查看和删除索引。每个索引可查看：
-
-- 索引名、类型（GSI/LSI）、状态（活跃/创建中/删除中/更新中）
-- 键结构（分区键 + 可选排序键）
-- 投影类型（ALL、KEYS_ONLY、INCLUDE）
-- 吞吐量设置（仅预置模式）
-- 项目数和存储空间
-
-通过对话框在一个流程内完成键结构、投影和吞吐量的配置。
+<details>
+<summary>查看更多 PartiQL 示例、分页和行内编辑</summary>
 
 ## PartiQL 查询模式
 
-DocKit 的 DynamoDB 编辑器同时支持可视化查询构建器和 PartiQL SQL 编辑器。下面的实用模式展示了何时使用哪种方式。
+临时查一条记录，可以直接在可视化查询构建器里填入键值。经常按不同日期或键值查询时，可以把 PartiQL 语句保存下来复用。
 
 ### 基本表查询
 
-以一个 `Orders` 表为例，`OrderId` 为分区键，`CreatedAt` 为排序键：
+下面的示例使用 `Orders` 表，分区键为 `OrderId`，排序键为 `CreatedAt`，两者均为字符串。
 
-**按分区键查询** — 最高效的访问模式：
+**按分区键查询**
 
 ```sql
 SELECT *
@@ -287,7 +114,7 @@ FROM "Orders"
 WHERE "OrderId" = 'ORD#10001';
 ```
 
-**按分区键和排序键条件查询** — 窄范围读取：
+**用排序键把查询范围限定在 2026 年 5 月**
 
 ```sql
 SELECT "OrderId", "CreatedAt", "Status", "Total"
@@ -296,7 +123,7 @@ WHERE "OrderId" = 'ORD#10001'
   AND "CreatedAt" BETWEEN '2026-05-01T00:00:00Z' AND '2026-05-31T23:59:59Z';
 ```
 
-**带过滤表达式的扫描** — 当访问模式未被建模为键时使用：
+**扫描小型测试表，筛选待处理的订单**
 
 ```sql
 SELECT *
@@ -305,11 +132,11 @@ WHERE "Status" = 'PENDING'
   AND "Total" >= 500;
 ```
 
-如果 `Status` 和 `Total` 不是任何键的一部分，DynamoDB 必须扫描然后过滤。适用于小表或本地开发，但应避免在生产热路径中使用。
+这条语句没有指定分区键，DynamoDB 会先扫描表再筛选结果。即使只匹配到几条记录，也可能消耗大量读取容量。
 
 ### GSI 查询
 
-全局二级索引查询需要显式的索引提示。如果 `Orders` 有一个名为 `CustomerId-CreatedAt-index` 的 GSI：
+要按客户查询订单，请在表名后面指定全局二级索引（GSI）。这里假设索引的分区键为 `CustomerId`，排序键为 `CreatedAt`，投影属性包含 `Status` 和 `Total`。
 
 ```sql
 SELECT "OrderId", "CustomerId", "CreatedAt", "Status", "Total"
@@ -318,11 +145,9 @@ WHERE "CustomerId" = 'CUST#42'
   AND "CreatedAt" >= '2026-05-01T00:00:00Z';
 ```
 
-DynamoDB 需要知道使用哪个存储路径。索引提示让它明确。
+### 插入、更新和删除测试记录 {#批量操作}
 
-### 批量操作
-
-PartiQL 非常适合维护任务——填充数据、修复记录或清理测试数据：
+请在空的测试表上逐条执行。第二条[更新语句](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.html)会修改刚插入记录的两个属性，最后一条会删除该记录。
 
 ```sql
 INSERT INTO "Orders" VALUE {
@@ -334,7 +159,8 @@ INSERT INTO "Orders" VALUE {
 };
 
 UPDATE "Orders"
-SET "Status" = 'PAID', "Total" = 159.99
+SET "Status" = 'PAID'
+SET "Total" = 159.99
 WHERE "OrderId" = 'ORD#10002'
   AND "CreatedAt" = '2026-05-15T09:30:00Z';
 
@@ -343,43 +169,68 @@ WHERE "OrderId" = 'ORD#10002'
   AND "CreatedAt" = '2026-05-15T09:30:00Z';
 ```
 
-可以在一个会话中运行多条语句来完成维护任务。
-
-### 可视化查询构建器操作示例
-
-通过直观的 UI 表单构建 DynamoDB 查询——设置分区键、排序键条件和过滤条件，无需手写代码。
-
-![DocKit DynamoDB 可视化查询构建器](/dockit-dynamodb-query-ui.png)
-
 ## 分页
 
-查询结果支持分页浏览，可配置每页显示 10、25、50、100、200 或 300 条记录。支持在结果集间前后翻页。
+用翻页按钮前后浏览查询结果。每页可以显示 10、25、50、100、200 或 300 条记录。
 
-## 行内 CRUD
+## 行内编辑 {#行内-crud}
 
-在结果表中直接编辑项目：
+可以直接在结果表里修改属性值，也可以打开属性编辑器新增记录。新增属性时要选择类型，例如字符串、数字、布尔值、列表或映射。确认删除前，先核对分区键和排序键。
 
-- **新增**：通过属性编辑器添加新项目（支持类型选择：S、N、BOOL、L、M 等）
-- **编辑**：直接在行内修改属性值
-- **删除**：通过确认对话框删除项目
+</details>
 
-## 常见问题
+<details>
+<summary>查看表管理和二级索引</summary>
 
-**DocKit 是 Dynobase 的替代方案吗？**
-是的。DocKit 覆盖相同的核心工作流——浏览表、运行 PartiQL、导入导出数据——并额外提供 AI 助手和 Elasticsearch/OpenSearch 支持。且完全开源（Apache 2.0）。
+## 表管理
 
-**支持 DynamoDB Local 吗？**
-支持。创建连接时将自定义端点设置为 `http://localhost:8000`。
+打开[旗舰版的管理面板](/zh/docs/dockit/dynamodb-manage-metrics)，先核对 AWS 账号和区域。每项操作都需要相应的 AWS 权限。
 
-**可以替代 NoSQL Workbench 吗？**
-在查询开发和数据操作方面可以。NoSQL Workbench 有更强大的数据建模器。如果您进行大量数据建模，可以两者并用。
+### 查看表
 
-**AWS 凭据存储在哪里？**
-存储在您的本地设备上，不会传输给包括 DocKit 维护者在内的任何第三方。
+可以逐表查看记录数、存储占用、状态、计费模式、分区键、排序键和索引数量。
 
-**DocKit 可以管理 DynamoDB 表吗？**
-可以。DocKit 提供完整的表生命周期管理——通过 4 步向导创建表、修改计费模式和索引/流/TTL/PITR/加密等配置、清空和删除表，并可直接在应用内查看 CloudWatch 监控指标。
+### 创建表
 
----
+1. 输入表名和分区键，按需添加排序键。键的类型可以是字符串、数字或二进制。
+2. 选择按需模式，或指定预置的读写容量。
+3. 配置二级索引。如果启用 DynamoDB Streams，还需选择要记录的变更内容。
+4. 核对键、容量和数据流设置后创建表。
 
-→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [2026 年最佳 DynamoDB GUI 客户端](/zh/blog/best-dynamodb-gui-client-2026) · [导入导出指南](/zh/blog/dockit-import-export)
+### 修改表
+
+- 切换计费模式和表类别，为预置容量设置自动扩缩范围。
+- 管理全局二级索引，指定过期时间（TTL）属性，配置数据流。
+- 检查加密、时间点恢复和删除保护设置。用标签标记负责人或所属环境。
+
+### 监控
+
+对照过去 24 小时的 CloudWatch 指标，查看发生限流时读写容量的使用情况。
+
+### 高级操作
+
+**清空表**会删除所有记录，保留表结构和设置。**删除表**会一并移除表本身。操作前请核对区域、表名和可用备份。
+
+## GSI 与 LSI
+
+本地二级索引（LSI）需要在建表时定义，全局二级索引（GSI）可以在建表后增删。打开索引可以查看状态、键、投影属性、记录数和存储占用。预置模式下还可以查看吞吐量设置。
+
+</details>
+
+## 常见问题 {#faq}
+
+### 没有 AWS 账号也能使用 DynamoDB Local 吗？
+
+可以。启动本地实例，在 DocKit 中填入本地端点和占位凭据。多个客户端连接同一个实例时，请使用相同的区域和端点。
+
+### 社区版包含哪些功能？
+
+开源社区版提供可视化查询构建器、PartiQL 编辑器和查询历史。使用 AWS 配置文件、SSO、角色切换、表管理、批量传输和 AI 工具需要旗舰版。
+
+### AWS 凭据保存在哪里？
+
+DocKit 把连接配置保存在本机，发送请求时使用配置的凭据进行认证。请勿把凭据写进要分享的查询或 AI 提示词。
+
+### 可以管理表和索引吗？
+
+可以。使用旗舰版且具备相应的 AWS 权限时，可以创建表、检查索引、调整容量并查看 CloudWatch 指标。

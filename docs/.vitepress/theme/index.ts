@@ -106,6 +106,7 @@ export default {
         }));
         // register your custom global components
         app.component('product', ProductLayout);
+        app.component('dockit-client', defineAsyncComponent(() => import('./components/product/DocKitClient.vue')));
         app.component('TeamMembers', TeamMembers);
         app.component('HomePage', HomePage);
         app.component('AboutPage', AboutPage);
