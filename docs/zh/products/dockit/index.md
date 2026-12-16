@@ -70,7 +70,7 @@ head:
           "name": "GEEKFUN",
           "url": "https://www.geekfun.club"
         },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE"
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE"
       }
 
 hero:
@@ -118,14 +118,14 @@ showcase:
     video: /dockit-import-export-demo.mp4
     align: left
   - title: "本地优先，隐私安全"
-    body: "厌倦了浏览器工具刷新一下就把工作成果弄丢？DocKit 是桌面端应用——凭证、查询和 LLM 配置都存本地，无云端依赖。查询历史跨会话持久保存。支持 Ollama 和 LM Studio 完全离线运行。"
+    body: "请求文件和查询历史保存在本机。执行远程查询时需要连接数据库。使用 Ollama 或 LM Studio 可以在本机运行模型。"
     image: /dockit-query-history.webp
     align: right
 
 features:
-  - { title: "Agentic Data Studio", body: "用自然语言与数据库对话。Data AI Agent 编写查询、查看表结构、创建索引、更新文档——支持按源权限控制，破坏性操作需安全确认。支持 Ollama 和 LM Studio 完全离线运行。", icon: "sparkles" }
+  - { title: "Agentic Data Studio", body: "用自然语言与数据库对话。Data AI Agent 编写查询、查看表结构、创建索引、更新文档——支持按源权限控制，破坏性操作需安全确认。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "sparkles" }
   - { title: "桌面级编辑器", body: "Monaco Editor 将 VS Code 的编辑能力带入查询——语法高亮、自动补全、格式化和熟悉的快捷键。", icon: "edit" }
-  - { title: "本地优先，隐私安全", body: "凭证、查询和 LLM 配置保存在本地。查询历史自动追踪。支持 Ollama 和 LM Studio 完全离线运行。", icon: "history" }
+  - { title: "本地优先，隐私安全", body: "凭证、查询和 LLM 配置保存在本地。查询历史自动追踪。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "history" }
   - { title: "多数据库支持", body: "统一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。数据库之间即时无缝切换。", icon: "database" }
   - { title: "导入与导出", body: "支持 JSON、CSV、JSONL 格式导入导出大数据集。批量操作稳定可靠地处理百万级记录。", icon: "import" }
   - { title: "集群管理", body: "监控节点健康状态、管理分片、追踪索引信息、控制集群别名——统统内置在可视化集群工具中。", icon: "cluster" }
@@ -158,9 +158,9 @@ DocKit 是一款功能完备的 **Elasticsearch GUI 客户端**，专为在查�
 
 ## OpenSearch GUI 客户端
 
-DocKit 是一款开源 **OpenSearch GUI 客户端**，也是面向日常查询工作的 OpenSearch Dashboards 桌面替代方案。启动仅需 2 秒以内，内存占用约 150 MB，所有内容均存储在本地——无需运行 Dashboards 实例。
+DocKit 是一款开源 **OpenSearch GUI 客户端**。你可以直接连接集群，在本地编辑和保存查询，无需部署 OpenSearch Dashboards。
 
-相同的 Monaco 编辑器、AI 助手、集群管理和导入导出功能，完全兼容 OpenSearch 1.x、2.x 和 3.x，包括 AWS OpenSearch Service 托管集群。
+访问托管域前请确认网络和认证方式。参阅[Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。
 
 → [OpenSearch GUI 客户端详细介绍](/zh/products/dockit/opensearch-gui-client)
 
@@ -186,7 +186,7 @@ DocKit 原生支持 **EasySearch** 作为独立的连接类型，与 Elasticsear
 
 ## Agentic Data Studio
 
-DocKit 的 **Agentic Data Studio** 让你通过自然语言与数据库交互。描述你的需求——代理会编写查询、检查表结构、更新文档、删除记录、创建索引并返回结果。每个操作都通过经过验证的工具执行，内置细粒度按源权限、破坏性操作需显式确认的安全门，以及不会向 LLM 暴露连接凭据的安全架构。支持 OpenAI、Anthropic 和 DeepSeek。
+旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
 
 → [Agentic Data Studio 指南](/zh/docs/dockit/agentic-datastudio)
 
@@ -210,7 +210,7 @@ DocKit 的 **Agentic Data Studio** 让你通过自然语言与数据库交互。
 ## 常见问题
 
 **DocKit 支持离线使用吗？**
-支持。所有连接、查询和历史记录均存储在本地。AI 助手和 Agentic Data Studio 仅在发送提示词时需要联网。
+可以离线编辑本地保存的请求。执行查询和获取映射时，目标集群必须可达。AI 功能还需要能访问所选的模型端点。
 
 **DocKit 支持 MongoDB 吗？**
 支持。DocKit 完全支持 MongoDB，包括连接管理、带自动补全的查询编辑器、文档浏览器（支持内联 CRUD）、索引和集合元数据管理视图、批量写入、查询历史星标收藏以及导入导出功能。同时也支持 EasySearch 作为独立连接类型。

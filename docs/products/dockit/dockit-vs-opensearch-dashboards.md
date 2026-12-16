@@ -31,7 +31,7 @@ head:
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "downloadUrl": "https://www.geekfun.club/download",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
@@ -39,52 +39,37 @@ head:
 # DocKit vs OpenSearch Dashboards
 
 ::: tip TL;DR
-Use DocKit as a desktop client for OpenSearch 1.x to 3.x and AWS OpenSearch Service when you want Monaco JSON5 editing, local query files, and multi-engine support without running a Dashboards server. Keep OpenSearch Dashboards for charts, alerting, observability, and security plugin management. Community is free under Apache 2.0; Ultimate (USD 9.90/mo) adds AI queries and MCP.
+Use DocKit to send requests directly to OpenSearch and save them as local `.search` files. Keep OpenSearch Dashboards for charts and shared dashboards.
 :::
 
-OpenSearch Dashboards is the standard web interface for OpenSearch. It's built for visualizations and monitoring, but it's often too heavy for daily query development. Running it requires a dedicated service, and the 10-30 second startup time and 500MB+ RAM overhead can get in the way when you just need to run a quick query.
-
-DocKit is a native desktop app designed specifically for querying OpenSearch. It starts in under 2 seconds, connects directly to your cluster, and keeps your queries stored locally without any server-side dependencies.
+Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to inspect fields and write Query DSL. The OpenSearch cluster must be reachable when you run a request.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
+  <a href="/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
-## head-to-head comparison
+## Head-to-head comparison
 
-| | DocKit | OpenSearch Dashboards |
-|---|---|---|
-| **Type** | Native desktop app | Web app (requires server) |
-| **Startup time** | < 2 s | 10–30 s |
-| **RAM usage** | ~150 MB | 500 MB+ |
-| **Requires Dashboards server** | ❌ | ✅ |
-| **Offline mode** | ✅ | ❌ |
-| **Query editor** | Monaco + JSON5 + autocomplete | Basic Dev Tools console |
-| **AI query assistant** | ✅ (OpenAI, Anthropic, DeepSeek, and more) | ❌ |
-| **Query persistence** | ✅ Local files (Git-friendly) | ✅ Saved queries (server-side) |
-| **Index & cluster management** | ✅ | ✅ |
-| **Visualizations / dashboards** | ❌ | ✅ |
-| **Observability / tracing** | ❌ | ✅ |
-| **Alerting** | ❌ | ✅ |
-| **DynamoDB / Elasticsearch** | ✅ | ❌ |
-| **AWS OpenSearch Service** | ✅ | ✅ (hosted) |
-| **Open source** | ✅ Apache 2.0 | ✅ Apache 2.0 |
-| **OS version support** | 1.x – 3.x+ | Version-locked to cluster |
+| Task | DocKit | OpenSearch Dashboards |
+| --- | --- | --- |
+| Run a query | Choose a saved connection in the [desktop search editor](/docs/dockit/search-editor) | Open [Dev Tools](https://docs.opensearch.org/latest/dashboards/dev-tools/index/) in the browser |
+| Check a request | Save a `.search` file and reopen it against a selected connection | Run a REST request in the console and inspect the response |
+| Share work | Remove sensitive values before sharing a query file | Use a [dashboard](https://docs.opensearch.org/latest/dashboards/dashboard/index/) to share charts and filters |
 
-## when dockit is the better choice
+## When DocKit is the better choice
 
-### working with aws opensearch service
+### Working with AWS OpenSearch Service
 
-AWS OpenSearch Service gives you a managed Dashboards endpoint that can be frustrating to configure and is always version-locked to your cluster. DocKit skips the Dashboards setup by connecting directly to the OpenSearch REST API using your AWS credentials (access keys, IAM roles, or profiles).
+For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4. [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch)
 
-### faster query loops
+### Repeat a query on a test cluster {#faster-query-loops}
 
-Browser-based tools have inherent friction. The Dashboards Dev Tools tab has to load inside a Dashboards instance within your browser. DocKit is a native app that's ready to use in about 2 seconds. If you're running dozens of queries every day, that's a lot of waiting you don't have to do.
+Save the request in the editor. Before running it on another cluster, check the active connection, index name and mapping.
 
 ### ai-assisted query generation
 
-DocKit lets you describe a query in plain English and generates the OpenSearch DSL for you. It uses your actual index mapping as context so the results are relevant. It works with OpenAI, Anthropic, DeepSeek, and more AI providers using your own API key. OpenSearch Dashboards has no equivalent for this.
+With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
 
 ### queries in version control
 
@@ -94,7 +79,7 @@ DocKit stores your history and saved queries as local files. This makes it easy 
 
 You can manage OpenSearch, Elasticsearch, and DynamoDB in the same app. You don't have to juggle multiple tools when switching between different cluster types.
 
-## when opensearch dashboards is the better choice
+## When OpenSearch Dashboards is the better choice
 
 Stick with OpenSearch Dashboards when you need:
 
@@ -119,7 +104,7 @@ Open Dev Tools in Dashboards and gather the requests your team reruns during dev
 Install DocKit and create connection profiles for each environment — local, staging, production. Use named profiles so switching environments is explicit and repeatable:
 
 - **Self-hosted**: host, port, and credentials (Basic Auth, API Key, or none)
-- **AWS OpenSearch Service**: domain endpoint + AWS credentials (access keys or IAM profile)
+- **Amazon OpenSearch Service** — [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch)
 
 ### 3. Recreate queries in JSON5
 
@@ -158,63 +143,51 @@ GET /orders/_search
 
 ### 4. Run both tools side-by-side
 
-Keep Dashboards available for visualizations, alerting, and shared views. Use DocKit for daily query authoring and environment switching. Run both for one to two weeks — that overlap is enough to confirm whether the lighter workflow fits your team.
+Keep Dashboards available for visualizations, alerting, and shared views. Use DocKit for daily query authoring and environment switching. Compare the results on a fixed dataset before switching your daily workflow.
 
-## the query editor difference
+## The query editor difference
 
-The Dev Tools console in OpenSearch Dashboards is functional but limited. It's essentially the same tool inherited from Kibana:
+Choose the same cluster in both tools. Replace `orders` with an index you can read. Compare the hit counts on a stable index with the same permissions. Setting `size` to zero omits document hits from the response.
 
-- Strict JSON is required, which means no inline comments or trailing commas.
-- Autocomplete for fields can be slow to update after mapping changes.
-- There's no AI support.
-- Saved queries are stored on the server and tied to a specific instance.
-- You can't easily export queries as curl commands.
-
-DocKit uses a Monaco-based editor that's much more flexible:
-
-- **JSON5 support**: add comments to your queries and use trailing commas without breaking things.
-- **Live autocomplete**: field suggestions are pulled from your mapping as soon as you connect.
-- **DSL validation**: the editor checks your syntax against the OpenSearch Query DSL.
-- **One-click exports**: auto-formats on save and lets you copy any query as a `curl` command.
-- **Multi-tabbing**: keep several queries open and run them simultaneously.
-- **Local history**: your entire execution history is saved locally and is fully searchable.
+```http
+GET /orders/_search
+{
+  "size": 0,
+  "query": { "match_all": {} }
+}
+```
 
 ## connecting dockit to opensearch
 
 ### self-hosted opensearch
 
-1. **[Download DocKit](/download)** for your OS.
+1. **[Download DocKit](/download#dockit)** for your OS.
 2. Go to **New Connection** and select **OpenSearch**.
 3. Enter your host, port, and credentials (Basic Auth, API Key, or none).
 4. Click **Connect**.
 
-### aws opensearch service
+### AWS OpenSearch Service
 
-1. Go to **New Connection** and select **OpenSearch**.
-2. Enter your domain endpoint (the `https://...` URL).
-3. Select **AWS credentials** authentication. DocKit will use your `~/.aws/credentials` or environment variables.
-4. Click **Connect**.
-
-For VPC clusters or fine-grained access control, check the [connection guide](/docs/dockit/connect-to-server).
+Check the [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch). If the domain allows HTTP Basic authentication, enter the HTTPS domain endpoint and test **Basic** with an internal user that can read the index.
 
 ## opensearch version support
 
 DocKit works with **OpenSearch 1.x, 2.x, and 3.x** because it uses the standard REST API. Unlike OpenSearch Dashboards, it isn't version-locked to the cluster it's talking to.
 
-## frequently asked questions
+## Frequently asked questions
 
 **Is DocKit a full OpenSearch Dashboards replacement?**
-For query development and index management, yes. For dashboards, observability, and alerting, no. Most teams use both.
+DocKit handles desktop query editing. Keep Dashboards for shared visualizations, observability and alerting.
 
 **Does it work with Amazon OpenSearch Service?**
-Yes. DocKit connects to the AWS OpenSearch Service REST endpoint using your AWS credentials. Use Basic Auth for HTTP-level credentials or AWS SigV4 signing (roadmap — check [GitHub](https://github.com/geek-fun/dockit/issues) for status).
+For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4.
 
 **Can I use DocKit with OpenSearch behind a VPN?**
-Yes. As long as DocKit can reach the OpenSearch REST port (default 9200), it works. You can point DocKit at `localhost` if you have a VPN or SSH tunnel running.
+Yes. As long as DocKit can reach the OpenSearch REST port (default 9200), it works. Use the internal endpoint over a VPN, or the local forwarded port if you have configured a tunnel.
 
 **Does it support OpenSearch Serverless?**
-OpenSearch Serverless requires SigV4 signing for every request. Standard credential auth isn't enough. Check the [GitHub issues](https://github.com/geek-fun/dockit/issues) for the current status.
+The OpenSearch connection in DocKit 2.1.0 cannot sign requests directly for Serverless collections. Use a client with signing support for that service.
 
 ---
 
-→ **[DocKit full feature overview](/products/dockit/)** · [OpenSearch GUI client page](/products/dockit/opensearch-gui-client) · [OpenSearch GUI deep-dive](/products/dockit/opensearch-gui-client)
+→ **[DocKit full feature overview](/products/dockit/)** · [OpenSearch GUI client page](/products/dockit/opensearch-gui-client)

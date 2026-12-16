@@ -21,9 +21,9 @@ head:
 
 # Introducing SqlKit, an open-source desktop SQL client
 
-[SqlKit](/products/sqlkit/) is an open-source desktop SQL client for macOS, Windows, and Linux, built alongside [DocKit](/products/dockit/), our NoSQL client:
+[SqlKit](/products/sqlkit/) is an open-source desktop SQL client for macOS, Windows and Linux. Community includes database connections, SQL editing, schema browsing and result export. SSH tunnels, ER diagrams, bulk transfer, AI and the MCP Bridge require [Ultimate or its trial](/docs/sqlkit/capabilities).
 
-- Connect to all your SQL databases in one app (PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Oracle, DuckDB, Snowflake, BigQuery, Databricks, Cassandra, and more) with no manual setup.
+- Connect to PostgreSQL, MySQL, SQL Server or SQLite with built-in drivers. Some [database profiles](/docs/sqlkit/supported-databases) require a Java runtime and JDBC driver on first use.
 - Keep each connection in its own tab with its own schema tree, live autocomplete, formatting, saved `.sql` files, and searchable query history with favorites and one-click re-runs.
 - Press `F6` on any query for visual `EXPLAIN` and `EXPLAIN ANALYZE` trees, edit rows inline, explore interactive ER diagrams, and move data in or out with guided CSV, JSONL, SQL, and Excel wizards.
 - Reach private databases through SSL/TLS or reusable single-hop and multi-hop SSH tunnels, with `~/.ssh/config` alias support and system HTTP proxy routing.
@@ -35,13 +35,11 @@ head:
 
 When we started [DocKit](/products/dockit/), the goal was a native desktop app we could open in a second to inspect an Elasticsearch index, browse a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same annoyance, just spread across more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file from a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab hits which connection gets old fast.
 
-DBeaver, DataGrip, and Navicat are mature tools with loyal users and healthy businesses, so they have little reason to tear up decade-old architectures. Years of additions left them heavy, with deep menus and AI bolted on as a chat sidebar where you still end up copying generated SQL out, pasting it into an editor, running it by hand, and pasting stack traces back when it breaks.
-
-Coding agents already read repositories and run test suites on their own. Database work follows a similar loop: inspect a schema, draft a query, check the execution plan or rows, adjust, and run again. We built SqlKit from scratch so agents can work directly against live metadata under AST write checks and per-connection permissions, while the everyday SQL editor and table browser stay fast and local.
+We wanted to check a schema, draft a query and inspect its plan without switching connections. For an order report, that means you can check whether the generated SQL excludes refunds before trusting the totals.
 
 ## Agentic Data Studio and the Queries AI sidebar
 
-SqlKit includes two AI workspaces, both built on `data-studio-agent` and your own model keys.
+SqlKit Ultimate includes two AI workspaces, both built on `data-studio-agent` and your own model keys.
 
 Agentic Data Studio is a full-page workspace covering PostgreSQL, MySQL, SQL Server, SQLite, DuckDB, Oracle, Dameng DM8, and wire-compatible engines. You can attach several saved connections to one session, keep conversation history in local SQLite grouped under Pinned, Recent, and Archived (with configurable archive retention), and pick separate default models for Data Studio and the Queries sidebar.
 
@@ -69,7 +67,7 @@ See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the f
 
 ### Bring your own model
 
-SqlKit is not tied to any single model vendor. AI settings include 22 presets (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay local on your machine, each provider supports its own HTTP proxy and live model sync, and pointing at Ollama or LM Studio keeps inference offline.
+SqlKit includes presets for several model providers (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay local on your machine, each provider supports its own HTTP proxy and live model sync, and pointing at Ollama or LM Studio keeps inference offline.
 
 ## Local MCP Bridge for coding agents
 
@@ -127,19 +125,13 @@ For private networks, you can save reusable SSH tunnel profiles, drag to reorder
 
 ## How SqlKit compares
 
-| Feature | SqlKit | DBeaver | DataGrip | Navicat |
-| --- | --- | --- | --- | --- |
-| Architecture | Native desktop (Rust + Tauri v2) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
-| Driver runtime | Native Rust core + on-demand JRE 25 for JDBC | Always JVM (built-in JDBC) | Always JVM (JDBC) | Native / engine drivers |
-| Database coverage | Relational, cloud warehouses, enterprise, and CQL across 5 adapter layers | Broad (SQL, NoSQL, cloud) | Major SQL engines | Broad |
-| AI and MCP workflow | Built-in Data Studio + Queries sidebar + 25-tool local MCP Bridge with AST guards (BYO LLM / Ollama) | Built-in AI assistant + MCP extension | JetBrains AI add-on + IDE MCP/ACP | Navicat AI Assistant (BYO LLM / Ollama) |
-| Open source | Apache 2.0 | Apache 2.0 (open-source core) | Closed source | Closed source |
+If you use DBeaver Community, try [the same query and CSV export in both clients](/blog/dbeaver-alternative). A comma in a store name can reveal an export setting that a simple row count misses. The guide includes the SQL, expected results and driver requirements.
 
 ## Getting started
 
 1. [Download SqlKit](/download#sqlkit) for macOS (Apple Silicon or Intel), Windows, or Linux.
 2. Connect a dev database (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, or another supported engine), run a query, and hit `F6` to look at its execution plan.
-3. Add your own API key or point at a local Ollama model to try Agentic Data Studio, the Queries AI sidebar, or the local MCP Bridge.
+3. With Ultimate, connect a model for in-app AI or [configure the MCP Bridge](/docs/sqlkit/mcp-bridge) for an external coding client.
 
 If you try SqlKit, tell us which database you connected and where you got stuck. Issues and pull requests are welcome on GitHub.
 

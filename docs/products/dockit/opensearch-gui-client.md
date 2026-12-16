@@ -35,7 +35,7 @@ head:
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "downloadUrl": "https://www.geekfun.club/download",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
@@ -43,21 +43,19 @@ head:
 # OpenSearch GUI Client
 
 ::: tip TL;DR
-DocKit is an open-source (Apache 2.0) desktop OpenSearch client for macOS, Windows, and Linux covering OpenSearch 1.x to 3.x and AWS OpenSearch Service. It runs locally without an OpenSearch Dashboards server, with a Monaco JSON5 editor, live mapping autocomplete, and bulk JSON, CSV, and JSONL export. Ultimate (USD 9.90/mo) adds AI assistance with your own model.
+DocKit is an open-source OpenSearch GUI client for macOS, Windows and Linux. It supports JSON5, field autocomplete and local query files. AI assistance, cluster management and bulk transfers require [Ultimate](/pricing).
 :::
 
-DocKit is an open source desktop client for OpenSearch. It works on Mac, Windows, and Linux. Most engineers use it as a faster alternative to OpenSearch Dashboards for daily query work. It starts in seconds, uses very little memory, and saves your queries as local files so you can keep them in Git.
+Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to inspect fields and write Query DSL. The OpenSearch cluster must be reachable when you run a request.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
 ## Why a desktop client?
 
-OpenSearch Dashboards is fine for visualization, but it is heavy for writing queries. It usually takes 10 to 30 seconds to load and eats up over 500 MB of RAM. Plus, you have to run a Dashboards instance just to use the Dev Tools. DocKit starts in under 2 seconds, stays around 150 MB of RAM, and works entirely offline.
-
-If you spend most of your time in the query editor rather than looking at charts, a dedicated client is a better fit.
+You can draft a request in a local file and run it when the cluster is reachable. If your team already uses a browser console, open [OpenSearch Dashboards Dev Tools](https://docs.opensearch.org/latest/dashboards/dev-tools/index/).
 
 ## Video demo
 
@@ -86,9 +84,7 @@ The editor is built on Monaco, the same engine in VS Code.
 
 ### Data AI agent — Agentic Data Studio
 
-The sidebar AI assistant and Agentic Data Studio have access to your connection, index mappings, cluster state, and query history. When you ask for something, they read live context from your cluster, build the DSL, and can run it against OpenSearch through verified tools.
-
-Ask "find the slowest queries from the last hour" — the agent reads your cluster metadata, constructs the query, runs it, and shows you results. Read operations run automatically. Destructive operations require explicit confirmation. Your credentials are never sent to the LLM.
+With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
 
 ### Cluster management
 
@@ -96,7 +92,7 @@ Browse your indices to check health, document counts, and storage stats. You can
 
 ### Import and export
 
-Export indices to JSON, CSV, or JSONL for the bulk API. You can also import data files into any index. The app uses the scroll API, so it handles indices with millions of documents without crashing.
+Export the documents returned by a query from the result panel. For a whole index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate. Check field types and record counts on a test index first.
 
 ### Query history
 
@@ -108,25 +104,15 @@ Save as many connection profiles as you need. You can jump between local, stagin
 
 ## Comparison
 
-| | DocKit | OpenSearch Dashboards | Elasticvue |
-|---|---|---|---|
-| **Platform** | Desktop (native) | Web (browser) | Web / extension |
-| **Startup** | < 2 s | 10–30 s | < 5 s |
-| **RAM** | ~150 MB | 500 MB+ | ~200 MB |
-| **Editor** | Monaco + JSON5 | Basic | Basic |
-| **AI assistant** | ✅ | ❌ | ❌ |
-| **Offline mode** | ✅ | ❌ | ❌ |
-| **Persistence** | Local files | Limited | ❌ |
-| **DynamoDB** | ✅ | ❌ | ❌ |
-| **Elasticsearch** | ✅ | ❌ | ✅ |
-| **License** | Apache 2.0 | Apache 2.0 | MIT |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free | Free |
+Keep Dashboards for shared charts and filters. If you routinely check the same request against two test clusters, save a profile for each in DocKit. Verify the active connection and index name before each run.
+
+[Try the same request in DocKit and OpenSearch Dashboards](/products/dockit/dockit-vs-opensearch-dashboards)
 
 ## Usage scenarios
 
 ### AWS OpenSearch workflow
 
-Teams often start by developing queries against a local OpenSearch container then move to an AWS OpenSearch Service staging cluster. Since connection details are in saved profiles rather than browser tabs, you can switch environments without re-entering settings or rewriting queries.
+Check the [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch) before moving a query from a local container to a managed domain. Confirm the endpoint and index permissions on each saved connection.
 
 ### Log analysis
 
@@ -154,11 +140,11 @@ If you manage separate clusters for dev, staging, and prod, switching between th
 
 ## Compatibility
 
-DocKit uses the standard OpenSearch REST API. It supports OpenSearch versions 1.x through 3.x, including AWS OpenSearch Service. It works with both self-hosted and cloud deployments.
+DocKit uses the OpenSearch REST API. Check the endpoint and supported authentication method for managed deployments.
 
 ## Getting started
 
-1. Download DocKit for macOS, Windows, or Linux.
+1. [Download DocKit](/download#dockit) for macOS, Windows or Linux.
 2. Click New Connection and select OpenSearch.
 3. Put in your host, port, and credentials.
 4. Hit Connect to see your indices.
@@ -172,13 +158,13 @@ Check the connection guide for more details.
 For query development and index management, yes. You still need Dashboards for visualizations and security settings.
 
 **Does it work with AWS OpenSearch?**
-Yes. You can connect over HTTPS using IAM credentials or API keys.
+For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4.
 
 **Does it work with Elasticsearch?**
 Yes. DocKit supports Elasticsearch, OpenSearch, and DynamoDB in the same app.
 
 **Where are my credentials?**
-They are stored on your machine. They are never sent anywhere else.
+DocKit stores credentials locally and uses them to authenticate to the server. Remove sensitive values before sharing a query or support request.
 
 ---
 

@@ -218,4 +218,4 @@ DocKit is Apache 2.0. The Community edition is fully functional for core workflo
 
 [View on GitHub](https://github.com/geek-fun/dockit).
 
-[Read the full changelog](https://github.com/geek-fun/dockit/blob/main/CHANGELOG.md).
+[Read the full changelog](https://github.com/geek-fun/dockit/blob/master/CHANGELOG.md).

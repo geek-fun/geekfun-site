@@ -78,4 +78,4 @@ We welcome contributions. If you find a bug or have a feature request, [open an 
 - [DocKit 1.0 - The NoSQL desktop client developers deserved](/blog/introducing-dockit-v1)
 - [DocKit Official Website](/products/dockit/)
 - [GitHub Repository](https://github.com/geek-fun/dockit)
-- [Full Changelog](https://github.com/geek-fun/dockit/blob/main/CHANGELOG.md)
+- [Full Changelog](https://github.com/geek-fun/dockit/blob/master/CHANGELOG.md)

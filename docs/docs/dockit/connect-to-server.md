@@ -64,6 +64,15 @@ You can also append custom query parameters to every request, like `pretty=true`
 
 Choose **OpenSearch** as the connection type. Enter the server URL and port, then select Basic or API key authentication according to the cluster's settings.
 
+### Amazon OpenSearch Service authentication {#amazon-opensearch}
+
+Check network access to the domain, its access policy and its fine-grained access control settings. Use the HTTPS domain endpoint. The Dashboards URL opens the browser interface.
+
+- If the domain permits HTTP Basic authentication with an internal user database, choose **Basic** and use an internal account with read access to the target index.
+- If the domain requires requests signed by an IAM user or role, use a client that supports AWS SigV4. The OpenSearch connection in DocKit 2.1.0 has no SigV4 option. Keep AWS access keys out of the **API Key** field. The AWS profile options for DynamoDB apply only to DynamoDB.
+
+Keep the existing domain access policy in place. See [AWS authentication options](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html).
+
 ## Connect to EasySearch
 
 Choose **EasySearch** as the connection type. Enter the server URL and its port, then choose Basic or API key authentication as configured on the server. Keep certificate verification enabled for HTTPS connections. Test and save the connection, then open the [search query editor](/docs/dockit/search-editor).

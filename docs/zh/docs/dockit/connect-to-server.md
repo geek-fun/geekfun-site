@@ -64,6 +64,15 @@ SSL 验证在 `https://` 连接下默认开启。点击主机字段旁的锁图�
 
 选择 **OpenSearch**，填写服务器地址和端口，然后根据集群设置选择基础认证或 API Key 认证。
 
+### Amazon OpenSearch Service 的认证要求 {#amazon-opensearch}
+
+先确认域端点可达，再查看域访问策略和细粒度访问控制配置。请使用 OpenSearch 域的 HTTPS 端点，避免把 Dashboards 的浏览器地址当成数据库地址。
+
+- 如果域允许通过内部用户数据库进行 HTTP Basic 认证，请在 DocKit 中选 **Basic**，填写具有目标索引读取权限的内部用户名和密码。
+- 如果访问策略要求 IAM 用户或角色签名，请使用支持 AWS SigV4 的客户端。DocKit 2.1.0 的 OpenSearch 连接没有 SigV4 选项，**API Key** 栏也不能用来填写 AWS 访问密钥。DynamoDB 的 AWS 配置不适用于这里。
+
+请保留域现有的访问控制策略。参阅 [AWS 的认证方式说明](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html)。
+
 ## 连接到 EasySearch
 
 选择 **EasySearch**，填写服务器地址和端口，再根据服务器的配置选择基础认证或 API Key 认证。使用 HTTPS 时请保持证书验证开启。测试并保存后，打开[搜索查询编辑器](/zh/docs/dockit/search-editor)。

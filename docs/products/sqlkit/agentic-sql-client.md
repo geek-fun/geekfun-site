@@ -29,7 +29,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "SqlKit",
         "alternateName": "Agentic SQL GUI Client",
-        "description": "Desktop SQL client with schema-aware query generation, natural language to SQL, and execution plan visualization on supported engines.",
+        "description": "SqlKit Community includes SQL editing and result export. Ultimate adds AI query assistance and the MCP Bridge.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,70 +42,52 @@ head:
 
 # SqlKit desktop SQL client with Agentic Data Studio {#sqlkit-—-agentic-sql-gui-client-for-all-your-sql-databases}
 
-SqlKit is an open-source SQL desktop client for macOS, Windows, and Linux. Agentic Data Studio can use your database schema to write SQL and help you troubleshoot query errors.
+SqlKit is a desktop SQL client for macOS, Windows and Linux. Community includes the SQL editor, schema browser and result export for free. With [Ultimate or its trial](/pricing), you can connect a model to Agentic Data Studio to draft SQL from a schema, explain plans and investigate errors.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download#sqlkit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download SqlKit</a>
   <a href="https://github.com/geek-fun/sqlkit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
-## AI-powered client vs traditional SQL tools
+## Try a read-only query first {#ai-powered-client-vs-traditional-sql-tools}
 
-DBeaver and DataGrip make you write every JOIN yourself, stare at slow queries until something clicks, and read stack traces when things break. SqlKit's Agentic Data Studio flips that: tell it what you need, it reads your schema, writes the query, explains the plan, and fixes errors when they happen.
+1. Use a read-only database account on a test database. Set the connection's [AI permissions](/docs/sqlkit/ai-permissions#connection-permissions) to **Read**. Attach only that connection.
+2. In **Data Studio**, choose a configured model. Ask for a draft so you can check the columns and filters before running it.
+3. Try this request and check how the model handles order status and currency units.
 
-Starts in under 2 seconds, sits at about 150 MB of RAM, works offline for everything except AI. Bring your own key — OpenAI, Anthropic, DeepSeek, Ollama, LM Studio. Whatever you prefer.
+> Inspect the orders schema. Count paid orders and sum the amount in cents by sales channel. Exclude refunds and cancellations. Show me the SQL first and ask if a column is missing.
 
-![SqlKit Agentic Data Studio](/sqlkit-client-ui.png)
+Use the [five sample orders](/blog/dbeaver-alternative) to check the arithmetic by hand. Only three orders qualify. The two channels should total 1,300 cents and 1,200 cents respectively.
 
 ## Key features
 
 ### Agentic Data Studio
 
-The Agentic Data Studio is an AI agent plugged into your database schema, indexes, and query history. Ask for something and it reads live context from your database, builds the SQL, and runs it through verified tools.
+Choose the data sources available to the current conversation in Data Studio. When you're editing a statement in Queries, open the sidebar to ask about a filter using the active connection, schema and SQL in the editor.
 
-"Find the top 10 customers by revenue this quarter" — it finds the right tables and columns, constructs the query, executes it. "Optimize this slow query" — it rewrites the SQL and shows you the execution plan with cost highlights.
-
-Reads run automatically. Destructive operations (DELETE, DROP, mass UPDATE) ask for confirmation first. Your credentials never reach the LLM.
-
-![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.png)
+![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
 
 ### Natural language to SQL
 
-Generic AI tools hallucinate table names. SqlKit reads your actual schema — real table definitions, column types, indexes, relationships — and generates SQL that actually runs. Against PostgreSQL, MySQL, SQL Server, or whatever dialect you're on.
-
-- Ask follow-ups to tweak sorting, filters, or grouping
-- Explain mode previews the SQL before executing
-- Dialect-aware output for your specific database
+Specify the date range, time zone and grouping rules. Check that a join doesn't count the same order twice, particularly when one order has several line items.
 
 ### SQL optimization and execution plan visualization
 
-Got a slow query? SqlKit rewrites it — better JOINs, smarter index use, cleaner WHERE clauses. The execution plan viewer shows structured trees with cost highlighting. You see the bottleneck, not a wall of EXPLAIN output.
+On supported databases, compare the original and revised plans with [EXPLAIN](/docs/sqlkit/query-editor#explain-plans). Review the statement before using `EXPLAIN ANALYZE`, which actually runs it.
 
-![SqlKit data view table](/sqlkit-data-view-table-ui.png)
+### Diagnose a SQL error {#automatic-error-fixing}
 
-### Automatic error fixing
-
-SqlKit reads the error, your schema, and the failing query, then suggests the fix. Syntax errors, missing columns, type mismatches, permission issues — it handles most of what you'd normally Google.
+For a missing column, ask the assistant to compare the identifier and alias against the current schema. Check the active connection before applying a suggestion from a different database.
 
 ### Bring your own AI provider
 
-Not locked into any AI vendor. Pick one in Settings:
-
-| Provider | Type |
-|---|---|
-| OpenAI | GPT-4o, GPT-4o-mini, o-series |
-| Anthropic | Claude 3.5 Sonnet, Claude 3 Opus |
-| DeepSeek | DeepSeek V2, DeepSeek Coder |
-| OpenRouter | Unified access to 100+ models |
-| Ollama | Fully offline with local models |
-| LM Studio | Run models from Hugging Face locally |
-| Custom endpoint | Any OpenAI-compatible API |
+In [model settings](/docs/sqlkit/agentic-datastudio#configure-a-provider), choose a cloud provider or a local Ollama or LM Studio endpoint. Check which data you're allowed to share before connecting a cloud model.
 
 ### Monaco-powered SQL editor
 
 The editor is Monaco — same engine VS Code uses. Syntax highlighting for every dialect, autocomplete from live schema metadata, multiple tabs, configurable formatting with `Shift+Alt+F`.
 
-![SqlKit SQL editor](/sqlkit-sql-editor-ui.png)
+![SqlKit SQL editor](/sqlkit-sql-editor-ui.webp)
 
 Run selected SQL or the statement at the cursor with `⌘ + Enter` or `Ctrl + Enter`. Use **Explain** for an execution plan on supported engines. See the [SQL editor shortcuts](/docs/sqlkit/keyboard-shortcuts).
 
@@ -125,23 +107,19 @@ Tree view of databases, schemas, tables, and columns. Virtual-scrolled data grid
 
 ### ER diagram visualization
 
-Entity-relationship diagrams drawn on a canvas. See table relationships, foreign keys, and indexes visually. Zoom, pan, click around. Powered by Dagre for the graph layout.
+In Ultimate, open an ER diagram to trace foreign keys between tables. Pan or zoom to inspect connected tables and indexes.
 
-![SqlKit ER diagram](/sqlkit-er-diagram-ui.png)
+![SqlKit ER diagram](/sqlkit-er-diagram-ui.webp)
 
-## Comparison
+## Which edition do I need? {#comparison}
 
-| | SqlKit | DBeaver | DataGrip | Navicat |
-|---|---|---|---|---|
-| **AI agent** | ✅ Native | ❌ Plugin | ❌ | ❌ |
-| **Natural language to SQL** | ✅ Schema-aware | ❌ | ❌ | ❌ |
-| **SQL optimization** | ✅ Auto + explain | ❌ | ❌ | ❌ |
-| **Error auto-fix** | ✅ | ❌ | ❌ | ❌ |
-| **Platform** | Desktop (Rust + Tauri) | Java/Electron | JVM | C++ |
-| **Startup** | < 2 s | 5–15 s | 10–20 s | 3–8 s |
-| **RAM** | ~150 MB | ~400 MB | ~500 MB | ~200 MB |
-| **Open source** | Apache 2.0 | GPL | ❌ | ❌ |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free | $199/yr | $199+ |
+| Task | Edition |
+| --- | --- |
+| Write SQL, inspect schemas and export query results | Community |
+| Use the AI sidebar, Agentic Data Studio or the MCP Bridge | Ultimate, with your own model or external coding client |
+| Use SSH tunnels, ER diagrams or bulk transfer | Ultimate |
+
+For local files, try the [same SQLite example in SqlKit and DBeaver Community](/blog/dbeaver-alternative) before switching.
 
 ## Version compatibility
 
@@ -158,25 +136,17 @@ Questions: email [support@geekfun.club](mailto:support@geekfun.club).
 ## FAQ
 
 **Is SqlKit's AI agent free?**
-It's part of the paid Ultimate subscription. You also cover your own LLM usage if you use cloud models (OpenAI, Anthropic, etc.); running local models via Ollama or LM Studio has no LLM cost.
+The AI sidebar, Agentic Data Studio and MCP Bridge require Ultimate or an active trial. A cloud model provider may bill you separately.
 
 **Does SqlKit work offline?**
-Everything except AI works offline. For AI you need network access to your model, or run one locally.
-
-**What AI providers are supported?**
-OpenAI, Anthropic, DeepSeek, OpenRouter, Ollama, LM Studio, or any OpenAI-compatible endpoint. Configure your key in Settings — it stays on your machine.
+You can open a local SQLite file offline. Prepare any JDBC runtime and drivers in advance. Remote databases and model endpoints must be reachable.
 
 **Is my data sent to the AI provider?**
-Schema context (table names, column names, types) and your query go to the LLM. Database credentials and row data do not.
-
-**How is this different from GitHub Copilot for SQL?**
-Copilot autocompletes. SqlKit reads your schema, generates queries from descriptions, optimizes slow SQL, explains plans, and fixes errors. Agent, not autocomplete.
-
-**Does SqlKit support PostgreSQL?**
-Yes — native Rust driver. Schema browsing, EXPLAIN, DDL viewer, Agentic Data Studio. The whole stack.
+Your model can receive prompts, SQL, schema metadata and query results returned by tools. SqlKit keeps saved database passwords, SSH keys and TLS private keys out of the model. Read-only access still allows data to be read, so limit which tables and columns the database account can access.
 
 **Can I use my own Ollama model?**
-Point SqlKit at any Ollama endpoint. Llama, CodeLlama, Mistral, DeepSeek Coder — anything Ollama runs.
+Yes. Set the Ollama endpoint and select an installed model in Settings. Check support for tool calling before asking it to use database tools.
+
 
 ---
 

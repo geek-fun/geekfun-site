@@ -410,37 +410,29 @@ export default defineConfig({
             }
         }
 
-        return {titleTemplate, frontmatter: {...frontmatter, head, languageLinks}};
-    },
-    transformHead({page, title, description, pageData, head: initialHead}) {
-        // Let the first text paint before the theme hydrates these static landing pages.
-        // The app entry still imports the theme. Keep eager loading on interactive pages.
-        const landing = languages.some(({prefix}) => page === prefix + 'index.md' || page === prefix + 'docs.md');
-        if (landing) {
-            const theme = initialHead.findIndex(([tag, attrs]) =>
-                tag === 'link' && attrs.rel === 'modulepreload' && /\/chunks\/theme\.[^/]+\.js$/.test(attrs.href)
-            );
-            if (theme >= 0) initialHead.splice(theme, 1);
-        }
-        const isZhPage = page.startsWith('zh/');
-        const pageUrl = getPageUrl(page);
+        // VitePress updates frontmatter.head on client-side navigation.
+        const isZhPage = lang === 'zh';
         const siteName = isZhPage ? siteNameZh : siteNameEn;
+        const locale = siteConfig.site.locales[lang === 'en' ? 'root' : lang];
+        const template = titleTemplate ?? locale?.titleTemplate;
+        const title = typeof template === 'string' ? template.replace(':title', pageData.title) : pageData.title;
+        const description = pageData.description || locale?.description || '';
         const masterOg = isZhPage ? ogImageZh : ogImageEn;
-        const blogPost: BlogFrontmatter | undefined = isBlogArticle(page) ? pageData?.frontmatter : undefined;
+        const blogPost: BlogFrontmatter | undefined = isBlogArticle(relativePath) ? frontmatter : undefined;
         const cover = blogPost?.cover;
-        const ogImageUrl = cover?.src ? new URL(cover.src, siteUrl).href : pageData?.frontmatter?.ogImage ?? masterOg;
-        const pageType = getPageType(page);
-        const ogImageAlt = cover?.alt ?? pageData?.frontmatter?.ogImageAlt ?? (isZhPage ? '极客范 - 可持续的开源软件社区' : 'GEEKFUN - Sustainable Open Source Community');
+        const ogImageUrl = cover?.src ? new URL(cover.src, siteUrl).href : frontmatter.ogImage ?? masterOg;
+        const pageType = getPageType(relativePath);
+        const ogImageAlt = cover?.alt ?? frontmatter.ogImageAlt ?? (isZhPage ? '极客范 - 可持续的开源软件社区' : 'GEEKFUN - Sustainable Open Source Community');
         const openGraphLocales: Record<string, string> = {
             en: 'en_US', zh: 'zh_CN', 'pt-BR': 'pt_BR', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES',
         };
-        const ogLocale = openGraphLocales[page.split('/')[0]] ?? 'en_US';
+        const ogLocale = openGraphLocales[lang] ?? 'en_US';
 
-        const head: HeadConfig[] = [
+        head.push(
             ['meta', {property: 'og:title', content: title}],
             ['meta', {property: 'og:description', content: description}],
             ['meta', {property: 'og:image', content: ogImageUrl}],
-            ['meta', {property: 'og:image:width', content: '1200'}],
+            ['meta', {property: 'og:image:width', content: String(cover?.width ?? 1200)}],
             ['meta', {property: 'og:image:height', content: cover?.src ? String(cover.height ?? 675) : '630'}],
             ['meta', {property: 'og:image:alt', content: ogImageAlt}],
             ['meta', {property: 'og:url', content: pageUrl}],
@@ -451,9 +443,9 @@ export default defineConfig({
             ['meta', {name: 'twitter:title', content: title}],
             ['meta', {name: 'twitter:description', content: description}],
             ['meta', {name: 'twitter:image', content: ogImageUrl}],
-        ];
+        );
 
-        for (const {lang} of pageData?.frontmatter.languageLinks ?? []) {
+        for (const {lang} of languageLinks) {
             const alternate = openGraphLocales[lang];
             if (alternate && alternate !== ogLocale) {
                 head.push(['meta', {property: 'og:locale:alternate', content: alternate}]);
@@ -461,7 +453,7 @@ export default defineConfig({
         }
 
         if (pageType === 'article') {
-            const pubDate = blogDate(blogPost ? blogPost.date : pageData?.frontmatter?.date);
+            const pubDate = blogDate(frontmatter.date);
             if (pubDate) {
                 head.push(['meta', {property: 'article:published_time', content: pubDate}]);
                 head.push(['meta', {property: 'article:modified_time', content: pubDate}]);
@@ -471,12 +463,23 @@ export default defineConfig({
                 for (const tag of blogPost.tags?.length ? blogPost.tags : ['blog']) {
                     head.push(['meta', {property: 'article:tag', content: tag}]);
                 }
-            } else if (page.startsWith('news/') || page.startsWith('zh/news/')) {
+            } else if (path.startsWith('news/')) {
                 head.push(['meta', {property: 'article:tag', content: 'release'}]);
             }
         }
 
-        return head;
+        return {titleTemplate, frontmatter: {...frontmatter, head, languageLinks}};
+    },
+    transformHead({page, head: initialHead}) {
+        // Let the first text paint before the theme hydrates these static landing pages.
+        // The app entry still imports the theme. Keep eager loading on interactive pages.
+        const landing = languages.some(({prefix}) => page === prefix + 'index.md' || page === prefix + 'docs.md');
+        if (landing) {
+            const theme = initialHead.findIndex(([tag, attrs]) =>
+                tag === 'link' && attrs.rel === 'modulepreload' && /\/chunks\/theme\.[^/]+\.js$/.test(attrs.href)
+            );
+            if (theme >= 0) initialHead.splice(theme, 1);
+        }
     },
     vite: {
         build: {

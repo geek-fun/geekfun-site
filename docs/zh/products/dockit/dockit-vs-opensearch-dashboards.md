@@ -1,6 +1,6 @@
 ---
 title: DocKit vs OpenSearch Dashboards — 桌面客户端 vs Dashboards Dev Tools
-description: DocKit 与 OpenSearch Dashboards 的查询开发对比。DocKit 是轻量的开源桌面替代方案——启动更快、支持离线模式、AI 助手加持，无需服务器。
+description: 比较 DocKit 和 OpenSearch Dashboards 的查询流程。用一条只读请求核对 OpenSearch 的查询结果，了解本地查询文件、连接要求和共享仪表板的适用场景。
 sidebar: false
 head:
   - - meta
@@ -35,7 +35,7 @@ head:
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "downloadUrl": "https://www.geekfun.club/zh/download",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
@@ -43,52 +43,37 @@ head:
 # DocKit vs OpenSearch Dashboards
 
 ::: tip 核心结论
-日常查询 OpenSearch 1.x 到 3.x 或 AWS OpenSearch Service，想要 Monaco JSON5 编辑器和本地文件保存，选 DocKit 就不需要部署 Dashboards 服务。大盘图表、告警、可观测和安全插件配置仍然用 OpenSearch Dashboards。DocKit 社区版开源免费（Apache 2.0），旗舰版（USD 9.90/月）提供 AI 和 MCP。
+用 DocKit 可以在桌面上直接向 OpenSearch 发送请求，把常用查询保存为本地 `.search` 文件。如需分享图表和仪表板，可以继续使用 OpenSearch Dashboards。
 :::
 
-OpenSearch Dashboards 是 OpenSearch 的标准 Web 界面，主要用于可视化和监控，但日常查询开发用它太重了。它需要单独跑一个服务，10–30 秒的启动时间和 500MB+ 的内存开销，只是想快速跑个查询就显得很浪费。
-
-DocKit 是专为 OpenSearch 查询设计的原生桌面应用。两秒内启动，直接连到你的集群，查询本地存储，没有任何服务端依赖。
+在 [DocKit 查询编辑器](/zh/docs/dockit/search-editor)中选择连接，查看索引字段并编写 Query DSL。运行查询时需要能访问 OpenSearch 集群。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
+  <a href="/zh/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">GitHub 仓库</a>
 </div>
 
 ## 功能对比
 
-| | DocKit | OpenSearch Dashboards |
-|---|---|---|
-| **类型** | 原生桌面应用 | Web 应用（需要服务器） |
-| **启动时间** | < 2 秒 | 10–30 秒 |
-| **内存占用** | ~150 MB | 500 MB+ |
-| **需要 Dashboards 服务器** | ❌ | ✅ |
-| **离线模式** | ✅ | ❌ |
-| **查询编辑器** | Monaco + JSON5 + 自动补全 | 基础 Dev Tools 控制台 |
-| **AI 查询助手** | ✅（OpenAI、DeepSeek） | ❌ |
-| **查询持久化** | ✅ 本地文件（Git 友好） | ✅ 服务端保存 |
-| **索引与集群管理** | ✅ | ✅ |
-| **可视化 / 大盘** | ❌ | ✅ |
-| **可观测 / 链路追踪** | ❌ | ✅ |
-| **告警** | ❌ | ✅ |
-| **DynamoDB / Elasticsearch** | ✅ | ❌ |
-| **AWS OpenSearch Service** | ✅ | ✅（托管版） |
-| **开源** | ✅ Apache 2.0 | ✅ Apache 2.0 |
-| **OS 版本支持** | 1.x – 3.x+ | 与集群版本强绑定 |
+| 任务 | DocKit | OpenSearch Dashboards |
+| --- | --- | --- |
+| 运行查询 | 在[桌面查询编辑器](/zh/docs/dockit/search-editor)中选择已保存的连接 | 在浏览器中打开 [Dev Tools](https://docs.opensearch.org/latest/dashboards/dev-tools/index/) |
+| 复用请求 | 以 `.search` 文件保存查询，重新打开后核对目标连接 | 在控制台中执行 REST 请求并查看响应 |
+| 团队共享 | 先去掉敏感参数，再分享查询文件 | 用[仪表板](https://docs.opensearch.org/latest/dashboards/dashboard/index/)展示图表和筛选结果 |
 
 ## 什么时候 DocKit 更合适
 
 ### 用 AWS OpenSearch Service
 
-AWS OpenSearch Service 提供了一个托管的 Dashboards 入口，但配置起来经常很麻烦，而且版本永远跟着集群走。DocKit 绕过 Dashboards，直接用你的 AWS 凭证（Access Key、IAM Role 或 Profile）连 OpenSearch REST API。
+仅适用于允许 HTTP Basic 认证且网络可达的域。DocKit 2.1.0 的 OpenSearch 连接不提供 AWS SigV4 签名。 [Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)
 
-### 更快的查询节奏
+### 在本地复用查询 {#更快的查询节奏}
 
-浏览器工具有固有的摩擦感。Dashboards Dev Tools 标签页要等 Dashboards 实例在浏览器里加载完。DocKit 是原生应用，两秒就能用。如果你每天要跑几十条查询，省下来的时间很可观。
+在编辑器中保存请求，切换到测试集群后，先确认索引名称和字段映射，再运行同一份文件。
 
 ### AI 辅助写查询
 
-用自然语言描述查询需求，DocKit 把你的索引 Mapping 作为上下文，生成对应的 OpenSearch DSL。支持 OpenAI 和 DeepSeek，用你自己的 API Key。OpenSearch Dashboards 没有对等的功能。
+旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
 
 ### 查询纳入版本控制
 
@@ -123,7 +108,7 @@ DocKit 把历史和保存的查询存成本地文件，可以直接提交到 Git
 安装 DocKit 并为每个环境——本地、预发布、生产——创建连接配置。使用命名配置，让环境切换变得明确且可重复：
 
 - **自建 OpenSearch**：主机、端口和认证信息（Basic Auth、API Key 或无）
-- **AWS OpenSearch Service**：域端点 + AWS 凭据（访问密钥或 IAM 配置）
+- **Amazon OpenSearch Service** — [Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)
 
 ### 3. 用 JSON5 重建查询
 
@@ -162,44 +147,32 @@ GET /orders/_search
 
 ### 4. 两个工具并行使用
 
-保留 Dashboards 用于可视化、告警和共享视图。使用 DocKit 进行日常查询编写和环境切换。并行运行一到两周——这段时间足以确认轻量级工作流是否适合你的团队。
+保留 Dashboards 用于可视化、告警和共享视图。使用 DocKit 进行日常查询编写和环境切换。切换日常工作流之前，先用固定数据集核对结果。
 
 ## 编辑器的区别
 
-OpenSearch Dashboards 里的 Dev Tools 控制台功能够用，但有局限——其实跟从 Kibana 继承来的那套差不多：
+先在两个工具中选择同一集群，用有读取权限的索引名替换 `orders`。在索引内容和账号权限一致的情况下对照命中数。`size` 为 0 时，响应中不包含匹配文档的正文。
 
-- 必须用严格 JSON，不支持内联注释和尾随逗号。
-- Mapping 变更后字段自动补全更新慢。
-- 没有 AI 支持。
-- 保存的查询存在服务器上，绑定特定实例。
-- 不能方便地导出成 curl 命令。
-
-DocKit 用的 Monaco 编辑器灵活得多：
-
-- **JSON5 支持**：查询里可以加注释，尾随逗号不会报错。
-- **实时自动补全**：连接时直接从 Mapping 里拉字段建议。
-- **DSL 校验**：编辑器检查语法是否符合 OpenSearch Query DSL。
-- **一键导出**：保存时自动格式化，任何查询一键复制成 `curl`。
-- **多标签**：同时开多条查询，并行运行。
-- **本地历史**：完整的执行历史保存在本地，完全可搜索。
+```http
+GET /orders/_search
+{
+  "size": 0,
+  "query": { "match_all": {} }
+}
+```
 
 ## 连接 DocKit 到 OpenSearch
 
 ### 自建 OpenSearch
 
-1. **[下载 DocKit](/zh/download)**。
+1. **[下载 DocKit](/zh/download#dockit)**。
 2. 点 **新建连接**，选 **OpenSearch**。
 3. 填入地址、端口和认证方式（Basic Auth、API Key 或无认证）。
 4. 点 **连接**。
 
 ### AWS OpenSearch Service
 
-1. 点 **新建连接**，选 **OpenSearch**。
-2. 填入 Domain Endpoint（`https://...` 那段 URL）。
-3. 选 **AWS 凭证** 认证方式，DocKit 会自动读取 `~/.aws/credentials` 或环境变量。
-4. 点 **连接**。
-
-VPC 集群或细粒度访问控制，参考[连接指南](/zh/docs/dockit/connect-to-server)。
+先检查[Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。如果域支持 HTTP Basic，填写 HTTPS 域端点，选择 **Basic**，使用有索引读取权限的内部账号测试连接。
 
 ## OpenSearch 版本支持
 
@@ -208,17 +181,17 @@ DocKit 使用标准 REST API，支持 **OpenSearch 1.x、2.x 和 3.x**。和 Ope
 ## 常见问题
 
 **DocKit 是完整的 OpenSearch Dashboards 替代方案吗？**
-在查询开发和索引管理上，是的。在大盘、可观测和告警方面，不是。大多数团队两个都用。
+DocKit 支持桌面查询开发。团队需要共享图表、可观测性分析或告警时，建议保留 Dashboards。
 
 **支持 Amazon OpenSearch Service 吗？**
-支持。DocKit 用你的 AWS 凭证连接 AWS OpenSearch Service 的 REST Endpoint。Basic Auth 适用于 HTTP 层认证；AWS SigV4 签名在路线图上，可以去 [GitHub](https://github.com/geek-fun/dockit/issues) 跟进进展。
+仅适用于允许 HTTP Basic 认证且网络可达的域。DocKit 2.1.0 的 OpenSearch 连接不提供 AWS SigV4 签名。
 
 **可以在 VPN 后面的 OpenSearch 上用 DocKit 吗？**
-可以，只要 DocKit 能访问 OpenSearch REST 端口（默认 9200）就行。建好 VPN 或 SSH 隧道后，把 DocKit 指向 `localhost` 即可。
+可以，只要 DocKit 能访问 OpenSearch REST 端口（默认 9200）就行。使用 VPN 时填写可达的内网地址，使用端口转发时填写本地转发地址和端口。
 
 **支持 OpenSearch Serverless 吗？**
-OpenSearch Serverless 要求每个请求都做 SigV4 签名，普通凭证认证不够。可以去 [GitHub Issues](https://github.com/geek-fun/dockit/issues) 了解当前进展。
+DocKit 2.1.0 的 OpenSearch 连接不支持直接签名访问 Serverless 集合。请使用支持该服务签名的客户端。
 
 ---
 
-→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [OpenSearch GUI 客户端页面](/zh/products/dockit/opensearch-gui-client) · [OpenSearch GUI 深度解析](/zh/products/dockit/opensearch-gui-client)
+→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [OpenSearch GUI 客户端页面](/zh/products/dockit/opensearch-gui-client)

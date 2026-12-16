@@ -21,9 +21,9 @@ head:
 
 # SqlKit 开源桌面 SQL 客户端与 AI 查询助手
 
-[SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的桌面 SQL 客户端，支持 macOS、Windows 和 Linux，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起覆盖日常数据工作：
+[SqlKit](/zh/products/sqlkit/) 是一款适用于 macOS、Windows 和 Linux 的开源桌面 SQL 客户端。社区版可以免费连接数据库、写 SQL、浏览表结构和导出查询结果。SSH 隧道、ER 图、批量传输、AI 和 MCP 桥接需要[旗舰版或试用版](/zh/docs/sqlkit/capabilities)。
 
-- 一个应用连上你的各类 SQL 数据库（PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等），不用手动折腾环境配置。
+- PostgreSQL、MySQL、SQL Server、SQLite 等使用内置驱动。部分[数据库连接](/zh/docs/sqlkit/supported-databases)需要首次下载 Java 运行时和 JDBC 驱动。
 - 每个连接都有独立的标签页、对象树、实时自动补全、格式化、本地 `.sql` 保存文件，以及支持搜索、收藏和一键重跑的查询历史。
 - 按 `F6` 查看可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 执行计划树，在结果表格里直接筛选和行内改数据，也能用交互式 ER 图梳理表关系，或通过向导批量导入导出 CSV、JSONL、SQL 和 Excel。
 - 支持 SSL/TLS 加密连接以及可复用的单跳与多跳 SSH 隧道，可直接读取 `~/.ssh/config` 并串联系统 HTTP 代理。
@@ -35,13 +35,11 @@ head:
 
 当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载。到了 SQL 这边，日常折腾一点不少，而且引擎更多。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询，光记清哪个标签页连着哪个库就够烦了。
 
-DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现有商业模式也运转得很稳，没什么动力为了 AI 工作流去推翻十几年的老架构。多年堆功能下来，软件越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
-
-现在的编程 Agent 已经能自己读代码库、查报错、跑测试。查数据库同样是短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。所以我们从头写了 SqlKit，让 Agent 直接通过结构化工具读实时元数据，同时由 AST 写保护和单连接权限兜住边界，日常的 SQL 编辑器和表浏览依然保持轻量、本地运行。
+查库时，我们经常在表结构、编辑器和执行计划之间来回切换。SqlKit 把这些操作放在同一个工作区，方便逐步检查生成的 SQL。例如让助手按渠道汇总订单后，先检查退款单是否被排除，再查看结果。
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
-SqlKit 内置了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
+SqlKit 旗舰版内置了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
 
 Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL Server、SQLite、DuckDB、Oracle、达梦 DM8 及协议兼容引擎。一次会话可以同时挂几个已保存的连接，聊天记录存在本地 SQLite 里，按置顶、最近和归档分组（支持自定义归档保留周期），也能分别为 Data Studio 和查询页侧边栏指定默认模型。
 
@@ -69,7 +67,7 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 ### 模型提供商自己选
 
-SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 22 种预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等，也可以填任意 OpenAI 兼容或 Anthropic 兼容接口。Key 只保存在本地设备，每个提供商支持单独配置 HTTP 代理和实时拉取模型列表；指向本地 Ollama 或 LM Studio 就能完全离线跑。
+SqlKit 的 AI 设置提供多种预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等，也可以填任意 OpenAI 兼容或 Anthropic 兼容接口。Key 只保存在本地设备，每个提供商支持单独配置 HTTP 代理和实时拉取模型列表；指向本地 Ollama 或 LM Studio 就能完全离线跑。
 
 ## 用本地 MCP 桥接连上编程工具
 
@@ -125,21 +123,15 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ![SqlKit 编辑连接对话框，展示 SSL/TLS 模式、SSH 隧道配置与单连接 AI 权限控制](/sqlkit-ssh-tunnel-ui.png)
 
-## 与主流 SQL 客户端对比
+## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-| 维度 | SqlKit | DBeaver | DataGrip | Navicat |
-| --- | --- | --- | --- | --- |
-| 客户端架构 | 原生桌面（Rust + Tauri v2） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
-| 驱动运行时 | 原生 Rust 核心 + JDBC 按需安装 JRE 25 | 常驻 JVM（内置 JDBC） | 常驻 JVM（JDBC） | 原生 / 驱动混合 |
-| 数据库覆盖 | 五层适配（关系型、云数仓、国产信创与 CQL） | 广泛（SQL、NoSQL 与云数仓） | 主流 SQL 引擎 | 广泛 |
-| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama） | 内置 AI 助手 + MCP 扩展 | JetBrains AI 插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
-| 开源协议 | Apache 2.0 | Apache 2.0（开源核心） | 闭源 | 闭源 |
+用同一个文件查出两行数据还不够。试着把含有逗号的店名导出为 CSV，再用电子表格打开，检查列有没有错位。[SQLite 对比指南](/zh/blog/dbeaver-alternative)提供了可运行的 SQL 和预期结果，还列出了换工具前值得核对的驱动和版本要求。
 
 ## 快速开始
 
 1. 去[下载 SqlKit](/zh/download#sqlkit)，选 macOS（Apple Silicon 或 Intel）、Windows 或 Linux 安装包。
 2. 连上一个开发库（PostgreSQL、MySQL、SQL Server、Oracle、SQLite 或任意信创和数仓引擎），跑条 SQL，顺手按一下 `F6` 看看执行计划。
-3. 填上自己的 API Key 或连到本地 Ollama，试试 Agentic Data Studio、查询页侧边栏和本地 MCP 桥接。
+3. 使用旗舰版时，可为应用内的 AI 助手连接模型，或为外部编程工具[配置 MCP 桥接](/zh/docs/sqlkit/mcp-bridge)。
 
 试完欢迎来 GitHub 提 Issue 聊聊，你连的是哪个库、在哪一步卡住了，Issue 和 PR 我们都会看。
 

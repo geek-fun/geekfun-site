@@ -250,6 +250,8 @@ For day-to-day SQL work, try the same read-only task in both clients. Use a deve
 | Query and export | Community includes the SQL editor and [result export](/docs/sqlkit/query-editor#browse-and-export-data). Bulk transfer requires Ultimate. | The [data transfer wizard](https://dbeaver.com/docs/dbeaver/Data-transfer/) supports configurable exports. |
 | Existing workflows | Choose SqlKit if you want a desktop SQL editor with optional [MCP access](/docs/sqlkit/mcp-bridge) through Ultimate. | Keep DBeaver if you depend on a driver or saved transfer configuration you have yet to reproduce in SqlKit. |
 
+[Compare SqlKit and DBeaver Community on one SQLite file](/blog/dbeaver-alternative) before moving your saved reports.
+
 On a Mac, follow the [SQL Server connection steps](/docs/sqlkit/sql-server-gui-client) or [inspect a PostgreSQL query plan](/docs/sqlkit/postgresql-gui-client). For a disconnected network, prepare any required drivers first and verify the database is reachable.
 
 ## Everyday features

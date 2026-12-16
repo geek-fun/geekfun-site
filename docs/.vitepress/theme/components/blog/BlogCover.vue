@@ -19,8 +19,8 @@ const thumbnail = computed(() => props.variant === 'thumbnail' ? image.value.thu
     <img
       :src="withBase(thumbnail ?? image.src)"
       :alt="variant === 'article' ? image.alt : ''"
-      :width="thumbnail ? 320 : 1200"
-      :height="thumbnail ? 180 : 675"
+      :width="thumbnail ? 320 : image.width ?? 1200"
+      :height="thumbnail ? 180 : image.height ?? 675"
       :loading="isPriority ? 'eager' : 'lazy'"
       :fetchpriority="isPriority ? 'high' : undefined"
       decoding="async"

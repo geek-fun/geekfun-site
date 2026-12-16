@@ -31,7 +31,7 @@ head:
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "downloadUrl": "https://www.geekfun.club/download",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
@@ -39,39 +39,25 @@ head:
 # DocKit vs Kibana
 
 ::: tip TL;DR
-Use DocKit for daily Elasticsearch queries, JSON5 editing, local Git-friendly query files, and multi-database work across Elasticsearch, OpenSearch, MongoDB, and DynamoDB without running a Kibana server. Keep Kibana for dashboards, APM, and alerting. DocKit Community is free under Apache 2.0; Ultimate (USD 9.90/mo) adds AI query generation and MCP.
+Use DocKit to send requests directly to Elasticsearch and save them as local `.search` files. Keep Kibana for charts and shared dashboards.
 :::
 
-Kibana is the standard UI for dashboards and observability, but for daily query development, it's overkill. You have to run an extra service, wait 30 seconds for it to boot, and let it eat 500MB of RAM just to reach the Dev Tools tab.
-
-DocKit is a native desktop app built for Elasticsearch queries. It starts in under two seconds, works offline, and saves your queries as local files so you can actually version control them.
+Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to inspect fields and write Query DSL. The Elasticsearch cluster must be reachable when you run a request.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
+  <a href="/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
 ## Head-to-head comparison
 
-| | DocKit | Kibana |
-|---|---|---|
-| **Type** | Native desktop app | Web app (requires server) |
-| **Startup time** | < 2 s | 10–30 s |
-| **RAM usage** | ~150 MB | 500 MB+ |
-| **Requires Kibana server** | ❌ | ✅ |
-| **Offline mode** | ✅ | ❌ |
-| **Query editor** | Monaco + JSON5 + autocomplete | Basic Dev Tools console |
-| **AI query assistant** | ✅ (OpenAI, Anthropic, DeepSeek, and more) | ❌ |
-| **Query persistence** | ✅ Local files (Git-friendly) | ✅ Saved queries (server-side) |
-| **Index & cluster management** | ✅ | ✅ |
-| **Visualizations / dashboards** | ❌ | ✅ |
-| **APM / observability** | ❌ | ✅ |
-| **Alerting** | ❌ | ✅ |
-| **DynamoDB / OpenSearch** | ✅ | ❌ |
-| **Open source** | ✅ Apache 2.0 | Mixed (Basic free, paid tiers) |
-| **ES version support** | 1.x – 9.x | Version-locked to stack |
+| Task | DocKit | Kibana |
+| --- | --- | --- |
+| Run a query | Choose a saved connection in the [desktop search editor](/docs/dockit/search-editor) | Open [Dev Tools](https://www.elastic.co/docs/explore-analyze/query-filter/tools/console) in the browser |
+| Check a request | Save a `.search` file and reopen it against a selected connection | Run a REST request in the console and inspect the response |
+| Share work | Remove sensitive values before sharing a query file | Use a [dashboard](https://www.elastic.co/docs/explore-analyze/dashboards) to share charts and filters |
 
-## When dockit is the better choice
+## When DocKit is the better choice
 
 ### You just need the query editor
 
@@ -83,17 +69,17 @@ DocKit stores connection profiles so you can switch between dev, staging, and pr
 
 ### You want ai-assisted query generation
 
-You can describe what you need in plain English and DocKit uses your actual index mapping as context to generate the DSL. Kibana doesn't have an equivalent for this. It works with OpenAI, Anthropic, DeepSeek, and more AI providers using your own API key, so your data stays on your machine.
+With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
 
 ### You need offline capability
 
-DocKit works without an internet connection once it's installed. Your queries, history, and credentials stay local. Kibana requires a network path to both its own server and the Elasticsearch cluster, which is a pain when you're on a VPN or working locally.
+You can edit saved requests offline. Running a query or retrieving a mapping requires access to the cluster. AI features also require a reachable model endpoint.
 
 ### Your team uses dynamodb or opensearch too
 
 DocKit supports MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch in one app. If you're touching more than one type of database, DocKit can replace two or three other tools.
 
-## When kibana is the better choice
+## When Kibana is the better choice
 
 Keep Kibana if you need:
 
@@ -103,17 +89,23 @@ Keep Kibana if you need:
 - **Machine learning**: Elastic ML anomaly detection lives in Kibana.
 - **Shared browser access**: If non-developers need a UI, the web interface is the way to go.
 
-Most engineers I know use both. DocKit handles query development and index management, while Kibana handles the dashboards and observability.
+You can write requests in DocKit and keep the dashboards your team already uses.
 
 ## The query editor difference
 
-Kibana Dev Tools uses a CodeMirror console. It works, but it's got some annoying limits. No JSON5 means you have to be strict about double quotes and you can't add inline comments. Field autocomplete is often slow or partial, and there's no AI help. Plus, your saved queries are stuck on the server.
+Choose the same cluster in both tools. Replace `orders` with an index you can read. Compare the hit counts on a stable index with the same permissions. Setting `size` to zero omits document hits from the response.
 
-DocKit's editor is built on Monaco. It supports JSON5, so you can use comments and trailing commas. Autocomplete is drawn directly from your cluster mapping when you connect. It also includes DSL syntax validation, auto-formatting, and a one-click copy as `curl`. Since it supports multiple tabs, you can run independent queries in parallel without losing your spot. Your full history is also saved locally so you can search and replay anything you've run.
+```http
+GET /orders/_search
+{
+  "size": 0,
+  "query": { "match_all": {} }
+}
+```
 
 ## Setup: connecting dockit to your elasticsearch cluster
 
-1. **[Download DocKit](/download)** for macOS, Windows, or Linux.
+1. **[Download DocKit](/download#dockit)** for macOS, Windows, or Linux.
 2. Open DocKit, go to **New Connection**, and select **Elasticsearch**.
 3. Enter your host, port, and credentials.
 4. Click **Connect**. Your indices will show up in the sidebar.
@@ -128,10 +120,10 @@ DocKit uses the standard REST API and works with **Elasticsearch 1.x through 9.x
 ## Frequently asked questions
 
 **Is DocKit a full Kibana replacement?**
-No — and it doesn't try to be. For query development and index management it covers the same ground (and adds AI + offline). For dashboards, APM, and alerting, Kibana has no equivalent in DocKit. Most teams keep both.
+DocKit can edit and run Elasticsearch requests independently. Keep Kibana for dashboards, APM and alerting.
 
 **Does DocKit support Kibana's saved queries format?**
-No. DocKit stores queries as local files (JSON). You can copy DSL from Kibana Dev Tools into DocKit and vice versa — the query language is identical.
+DocKit does not import Kibana saved objects. Copy the REST request, check the index and parameters, then save it locally as a .search file.
 
 **Can I use DocKit with Elastic Cloud?**
 Yes. Enter your Elastic Cloud endpoint and API key in the connection dialog. Works with all Elastic Cloud tiers.
