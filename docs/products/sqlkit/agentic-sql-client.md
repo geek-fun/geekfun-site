@@ -55,9 +55,9 @@ SqlKit is a desktop SQL client for macOS, Windows and Linux. You can write SQL, 
 2. In **Data Studio**, choose a configured model. Ask for a draft so you can check the columns and filters before running it.
 3. Try this request and check how the model handles order status and currency units.
 
-> Inspect the orders schema. Count paid orders and sum the amount in cents by sales channel. Exclude refunds and cancellations. Show me the SQL first and ask if a column is missing.
+> Check the sales schema. For orders placed in November 2026, count each paid order once and sum captured payments in cents. Deduct refunds settled before December 1. Show me the SQL before you run it.
 
-Of the [five sample orders](/blog/dbeaver-alternative), only three were paid. You can check the sums by hand. "Store, East" should come to 1,300 cents and "Web" to 1,200 cents.
+With the [sample sales database](/blog/dbeaver-alternative), expect 5,717 paid orders and 68,911,301 net cents. Check order 10001 if the totals differ. It has two equal payments and two refunds.
 
 ## Key features
 

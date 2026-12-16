@@ -285,6 +285,41 @@
   }
 }
 
+.vp-doc .blog-screenshot {
+  display: block;
+  cursor: zoom-in;
+
+  .blog-cover {
+    aspect-ratio: auto;
+    border: 0;
+    background: transparent;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+.vp-doc .report-table {
+  table {
+    display: table;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 540px) {
+    th, td {
+      padding: 8px 4px;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    th:nth-child(2), td:last-child {
+      white-space: nowrap;
+    }
+  }
+}
+
 .blog-article-meta {
   display: flex;
   flex-wrap: wrap;

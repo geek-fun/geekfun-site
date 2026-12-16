@@ -1,13 +1,19 @@
-WITH orders(channel, status, cents) AS (
-  VALUES
-    ('Web', 'paid', 1200),
-    ('Web', 'refunded', 400),
-    ('Store, East', 'paid', 750),
-    ('Store, East', 'paid', 550),
-    ('Store, East', 'cancelled', 900)
+WITH paid AS (
+  SELECT order_id, SUM(cents) AS gross
+  FROM payments WHERE status = 'captured'
+  GROUP BY order_id
+), refunded AS (
+  SELECT order_id, SUM(cents) AS credit
+  FROM refunds WHERE status = 'settled' AND refunded_on < '2026-12-01'
+  GROUP BY order_id
 )
-SELECT channel, COUNT(*) AS paid_orders, SUM(cents) AS paid_cents
-FROM orders
-WHERE status = 'paid'
-GROUP BY channel
-ORDER BY paid_cents DESC, channel;
+SELECT o.order_day, s.name AS store, COUNT(*) AS paid_orders,
+       SUM(p.gross) AS gross_cents,
+       SUM(COALESCE(r.credit, 0)) AS refund_cents,
+       SUM(p.gross - COALESCE(r.credit, 0)) AS net_cents
+FROM orders o JOIN stores s ON s.id = o.store_id
+JOIN paid p ON p.order_id = o.id
+LEFT JOIN refunded r ON r.order_id = o.id
+WHERE o.order_day >= '2026-11-01' AND o.order_day < '2026-12-01'
+GROUP BY o.order_day, s.id, s.name
+ORDER BY o.order_day, s.id;

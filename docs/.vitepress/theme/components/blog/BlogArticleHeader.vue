@@ -28,6 +28,10 @@ const formattedDate = computed(() => date.value && blogDateFormatter(lang.value)
         <li v-for="tag in article.tags" :key="tag">{{ tag }}</li>
       </ul>
     </div>
-    <BlogCover :cover="article.cover" variant="article" />
+    <a v-if="article.cover?.screenshot" class="blog-screenshot" :href="withBase(article.cover.src)"
+       target="_blank" rel="noopener">
+      <BlogCover :cover="article.cover" variant="article" />
+    </a>
+    <BlogCover v-else :cover="article.cover" variant="article" />
   </header>
 </template>

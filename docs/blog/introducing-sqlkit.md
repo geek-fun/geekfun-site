@@ -125,7 +125,7 @@ For private networks, you can save reusable SSH tunnel profiles, drag to reorder
 
 ## How SqlKit compares
 
-If you use DBeaver Community, try [the same query and CSV export in both clients](/blog/dbeaver-alternative). A comma in a store name can reveal an export setting that a simple row count misses. The guide includes the SQL, expected results and driver requirements.
+Our November sales report had 360 rows, but one export ended on November 17. [Compare SqlKit and DBeaver Community on the same SQLite file](/blog/dbeaver-alternative) and download the query and CSV files to check the results.
 
 ## Getting started
 

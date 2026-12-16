@@ -17,9 +17,24 @@ for (const prefix of ['', '/zh']) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.geekfun.club' + path)
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', await page.title())
     await expect(article.locator('h1')).toContainText('DBeaver')
-    await expect(article.locator('.language-sql code')).toHaveText(sql.trim())
-    await expect(article.locator('a[download]')).toHaveAttribute('href', '/examples/sqlite-sales.sql')
-    await expect(article.locator('.language-csv code')).toContainText('"Store, East",2,1300')
+    const detail = await readFile(new URL('../dist/examples/order-10001.sql', import.meta.url), 'utf8')
+    await expect(article.locator('.language-sql code')).toHaveText([sql.trim(), detail.trim()])
+    for (const file of ['sales.sqlite', 'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql',
+      'sqlkit-november.csv', 'dbeaver-november.csv', 'dbeaver-fetched.csv']) {
+      await expect(article.locator(`a[download][href="/examples/${file}"]`)).toHaveCount(1)
+    }
+    await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
+    await expect(article).toContainText('68,911,301')
+    for (const name of ['dbeaver-report', 'dbeaver-extraction', 'sqlkit-order']) {
+      const example = article.locator(`figure img[src="/blog/sqlite/${name}.webp"]`)
+      await expect(example).toHaveAttribute('alt', /.+/)
+      await example.evaluate(img => {
+        img.loading = 'eager'
+        return img.decode()
+      })
+      expect(await example.evaluate(img => img.naturalWidth === Number(img.getAttribute('width')))).toBe(true)
+    }
+    await expect(article.locator('.blog-screenshot')).toHaveAttribute('href', '/blog/sqlite/sqlkit-report.webp')
     const image = page.locator('.blog-cover--article img')
     await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
     for (const [key, size] of Object.entries(await image.evaluate(img => ({
@@ -27,7 +42,11 @@ for (const prefix of ['', '/zh']) {
     })))) {
       await expect(page.locator(`meta[property="og:image:${key}"]`)).toHaveAttribute('content', String(size))
     }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      expect(await article.locator('.report-table').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    }
     await article.locator(`a[href="${prefix}/download#sqlkit"]`).click()
     await expect(page.locator('#sqlkit')).toBeInViewport()
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')

@@ -125,7 +125,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-同一个文件在两个客户端里都查出了两行数据，导出时也可能出错。比如店名里有逗号，用电子表格打开 CSV 后，店名会不会被拆成两列？[SQLite 对比指南](/zh/blog/dbeaver-alternative)里有可以直接运行的 SQL、预期结果，以及换工具前要核对的驱动和版本要求。
+在 DBeaver 里只导出已加载的行，会不会漏掉月底几天的记录？我们用同一份 SQLite 月报[对比了 SqlKit 和 DBeaver 的 CSV 导出](/zh/blog/dbeaver-alternative)，附上样本库、SQL 和两份完整的 CSV，方便你逐行核对。
 
 ## 快速开始
 
