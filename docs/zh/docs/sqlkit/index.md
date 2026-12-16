@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # 什么是 SqlKit？
 
-SqlKit 是一款开源、跨平台的桌面 SQL 客户端，基于 Rust、Tauri v2 和 Vue 3 构建，运行在 macOS、Windows 和 Linux 上。它支持 68 种连接配置，在同一个本地窗口里提供对象浏览、Monaco SQL 编辑器、可视化执行计划、数据表格与行编辑、交互式 ER 图、批量导入导出，以及应用内 AI 智能体（Agentic Data Studio）和本地 MCP 桥接。
+SqlKit 是开源的桌面 SQL 客户端，基于 Rust、Tauri v2 和 Vue 3 开发，支持 macOS、Windows 和 Linux。你可以从 68 种连接配置中选择需要的数据库，在同一个窗口里浏览对象、用 Monaco 编辑器写 SQL、查看执行计划图，或在表格里编辑数据行。SqlKit 还提供交互式 ER 图、批量导入导出、应用内 AI 智能体（Agentic Data Studio）和本地 MCP 桥接。
 
 <div class="docs-section-links">
 
@@ -109,7 +109,7 @@ SqlKit 在本地运行，不发送任何遥测数据。
 
 ## 使用边界
 
-- 能够连接某个数据库，不代表所有 68 种连接配置拥有一致的高级功能。对象树节点、执行计划和行编辑取决于对应引擎、驱动和数据库账号权限。例如 Cassandra 和 ScyllaDB 使用 CQL，没有外键和视图，表格标签页只做数据预览，不支持网格侧过滤、排序或分页。
+- 68 种连接配置支持的功能各有不同。对象树里能看到哪些节点、能否查看执行计划或编辑数据行，取决于引擎、驱动和账号权限。例如，Cassandra 和 ScyllaDB 使用 CQL，没有外键和视图。表格标签页只能预览数据，不能在网格里筛选、排序或分页。
 - 如果你使用 MongoDB、DynamoDB、Elasticsearch、OpenSearch 或 EasySearch，可以使用同一团队维护的开源桌面客户端 [DocKit](/zh/docs/dockit/)。
 - 批量传输面向日常工作数据集与常规表级迁移。大规模生产库的整库备份和灾难恢复仍建议使用原生工具（如 `pg_dump`、`mysqldump` 或 Oracle RMAN）。
 - SqlKit 是本地桌面客户端，不经云端中转。使用云端 LLM 时，提问以及工具返回的元数据与查询结果会发往你配置的模型 API；如需离线推理，请选择 Ollama 或 LM Studio。

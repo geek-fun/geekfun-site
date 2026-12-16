@@ -71,7 +71,7 @@ Dev Tools 编辑器基于 Monaco（VS Code 引擎）构建：
 
 ### Data AI Agent — Agentic Data Studio
 
-旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
+旗舰版的 AI 助手和 Agentic Data Studio 能根据 OpenSearch 索引映射写查询。模型服务商可能收到这份映射、你的提示词和工具返回的数据。使用前先设置好[连接权限](/zh/docs/dockit/ai-permissions)，确认哪些数据可以发给云端模型。
 
 ### 集群管理
 
@@ -91,7 +91,7 @@ Dev Tools 编辑器基于 Monaco（VS Code 引擎）构建：
 
 ## 对比：DocKit 与其他 OpenSearch GUI 客户端
 
-如果已有 Dashboards，并且团队要共享带筛选条件的图表，请保留它。日常在多个测试集群之间重复运行同一份请求时，可以在 DocKit 里分别保存连接。每次运行前核对当前连接和索引名。
+同一条请求经常要在几个测试集群上跑，可以在 DocKit 里给每个集群各存一个连接。每次执行前核对当前连接和索引名。团队共享的图表和筛选条件可以继续放在 Dashboards 里。
 
 [用同一条请求对比 DocKit 和 OpenSearch Dashboards](/zh/products/dockit/dockit-vs-opensearch-dashboards)
 
@@ -115,7 +115,7 @@ DocKit 使用 OpenSearch REST API。连接托管域前，请检查[Amazon OpenSe
 在查询开发和索引管理方面，可以。在可视化、可观测性和安全管理方面，仍需要 Dashboards。许多团队两者并用。
 
 **支持 AWS OpenSearch Service 吗？**
-仅适用于允许 HTTP Basic 认证且网络可达的域。DocKit 2.1.0 的 OpenSearch 连接不提供 AWS SigV4 签名。
+可以，前提是能访问域端点，而且域允许 HTTP Basic 认证。DocKit 2.1.0 无法给 OpenSearch 请求加上 AWS SigV4 签名。
 
 **同样支持 Elasticsearch 吗？**
 是的——DocKit 在同一应用中支持 Elasticsearch、OpenSearch 和 DynamoDB。请参阅 [Elasticsearch GUI 客户端页面](/zh/products/dockit/elasticsearch-gui-client)。

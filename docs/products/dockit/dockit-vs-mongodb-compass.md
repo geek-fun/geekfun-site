@@ -42,7 +42,7 @@ head:
 
 # DocKit vs MongoDB Compass
 
-Use [DocKit](/download#dockit) when you switch between MongoDB, Elasticsearch, OpenSearch and DynamoDB. Keep [MongoDB Compass](https://www.mongodb.com/products/tools/compass) if your workflow depends on its visual aggregation builder or schema analysis. GEEKFUN develops DocKit.
+We build [DocKit](/download#dockit) at GEEKFUN for developers who switch between MongoDB, Elasticsearch, OpenSearch and DynamoDB. If you rely on a visual aggregation builder or schema analysis, [MongoDB Compass](https://www.mongodb.com/products/tools/compass) is a good fit.
 
 ## Head-to-head comparison
 
@@ -55,15 +55,15 @@ Use [DocKit](/download#dockit) when you switch between MongoDB, Elasticsearch, O
 
 ## Trying a MongoDB Compass alternative on Linux
 
-On x86-64 Linux, [choose the DocKit installer](/download#dockit) for your distribution. Use `.deb` for Debian or Ubuntu, `.rpm` for Fedora, or AppImage for a portable build. Keep Compass installed while you compare a test connection.
+On x86-64 Linux, [choose a DocKit installer](/download#dockit) for your distribution. Debian and Ubuntu use `.deb` packages, Fedora uses `.rpm` and AppImage gives you a portable build. Leave Compass installed so you can try the same test connection in both clients.
 
-Use the same read-only account and database in both clients. In the Compass filter bar for `orders` enter `{ "status": "open" }`. In DocKit run the following statement.
+Connect to the same database with the same read-only account in both clients. In Compass, open `orders` and enter `{ "status": "open" }` in the filter bar. In DocKit, run the following query.
 
 ```javascript
 db.orders.find({ status: "open" }).limit(20)
 ```
 
-Check that each returned document has the expected status. Apply the same sort and limit in both clients before comparing IDs. Recreate saved filters and verify TLS and authentication settings separately. If you use a cloud model, check which query results your provider may receive before enabling AI.
+Check the status of each document. Before comparing IDs, make sure both clients use the same sort order and limit. Recreate any saved filters and verify TLS and authentication settings separately. If you plan to use a cloud model, check which query results the provider could receive before turning on AI.
 
 ## Setup: connecting DocKit to MongoDB
 
@@ -84,7 +84,7 @@ For core workflows — browsing collections, running queries, managing indexes, 
 Yes. The Community edition is free and open source (Apache 2.0), and it includes the full local database workflow with no connection limits. Advanced capabilities (AI agent with your own LLM, MCP, cluster management, ER diagrams, bulk import/export, and cross-device sync) are part of the paid GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial). Every version released while you're subscribed stays yours even if you cancel later.
 
 **Does DocKit support MongoDB Atlas?**
-Yes. Enter your Atlas connection string in the connection dialog. DocKit supports SRV connection strings, and TLS. Check that your authentication method is supported before migrating.
+Yes. Paste your Atlas connection string into the connection dialog. DocKit supports SRV connection strings and TLS. Before switching, check that DocKit supports the authentication method you use.
 
 **Can I use DocKit with my own AI model?**
 Yes. To run a model entirely on your machine, choose Ollama or LM Studio. Both are among DocKit's 27 provider presets. For services such as OpenAI, Anthropic, or DeepSeek, enter your own API key. You can also add a custom endpoint.

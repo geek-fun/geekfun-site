@@ -62,10 +62,9 @@ head:
 
 # 2026 年最佳 DynamoDB GUI 客户端：5 款工具对比
 
-做可视化数据建模，可以先看 AWS NoSQL Workbench。只想在浏览器查看本地表，可以试试 DynamoDB Admin。需要在同一桌面客户端中写 PartiQL、查询 MongoDB 和 Elasticsearch，可以试用 DocKit。本文还对比了 Dynomate 和 Dynobase，由 DocKit 开发团队 GEEKFUN 编写。
+还在设计表结构时，可以用 AWS NoSQL Workbench 建模。已经有了 DynamoDB Local 实例，只想在浏览器里看表里的数据，用 DynamoDB Admin 就够了。我们在 GEEKFUN 开发的 DocKit 适合既要写 PartiQL，又要查 MongoDB 和 Elasticsearch 的开发者。Dynomate 和 Dynobase 则专门面向 DynamoDB。
 
 ![DynamoDB GUI 工具](/dynamodb-gui-tools.png)
-
 
 ## 快速对比表
 
@@ -77,14 +76,12 @@ head:
 | DynamoDB Admin | 免费 | 浏览器（本地） | 本地开发、CI/CD 测试 | ✅ MIT |
 | Dynobase | $12-30/月 | Mac、Win、Linux | DynamoDB 专用团队 | ❌ |
 
-
 ## 1. [DocKit](/zh/products/dockit/)
 
-免费、开源。支持 DynamoDB 以及 Elasticsearch 和 OpenSearch——如果你的技术栈不只是 DDB 会很方便。基于 Tauri/Rust 构建，快速且轻量。
+DocKit 是用 Tauri 和 Rust 开发的轻量桌面客户端。免费的开源社区版可以在同一个应用里查询 DynamoDB、Elasticsearch 和 OpenSearch。
 
 ![DocKit](/dockit-dynamodb-partiql-editor.png)
 
-**功能：**
 - PartiQL 编辑器（自动补全、格式化）
 - 可视化查询构建器（无需写代码即可扫描、查询、过滤）
 - AI 助手（用自然语言描述需求，生成查询）
@@ -92,74 +89,51 @@ head:
 - 导入导出：JSON、CSV
 - Elasticsearch/OpenSearch 集群管理（节点、分片、索引）
 
-**价格：** 社区版免费（Apache 2.0）· 旗舰版 USD 9.90/月。
+社区版免费，采用 Apache 2.0 许可。旗舰版价格为 USD 9.90/月，可以给 AI 助手接入自己的模型。
 
-**活跃度：** 1K+ GitHub stars，数十个版本（2026 年 1 月以来 14+ 个）。每月大概发 3 个版本——活跃。
+项目在 GitHub 上有 1K+ 个星标，已发布数十个版本。自 2026 年 1 月以来发布了 14+ 个版本，平均每月约 3 个。
 
-**优点：** 社区版免费、多引擎、轻量、本地优先、真正的开源、内置 AI 助手（旗舰版）。
-
-**缺点：** 项目较新、无团队共享功能、UI 实用但不精美。
-
-**最适合：** 需要多数据库支持的团队、预算有限的开发者、想要用 AI 辅助查询（自带 LLM）的人。
+DocKit 还比较新，界面实用，设计上朴素了些。预算有限、又要用多种数据库的团队可以先用社区版。目前还不能直接在应用里和同事共享查询。
 
 [下载 DocKit](/zh/download#dockit) | [阅读 DynamoDB GUI 指南](/zh/products/dockit/dynamodb-gui-client)
 
-
 ## 2. [Dynomate](https://www.dynomate.io/)
 
-开发最活跃的付费选项。$199 一次性买断。2026 年 4 月发布 v1.15.0 — DynamoDB Local 支持、SQL 控制台、过滤自动补全、S3 导入导出、Git 原生查询集合。
+Dynomate 是付费的 DynamoDB 桌面客户端。团队可以用 Git 共享查询集合。2026 年 4 月发布的 v1.15.0 加入了 DynamoDB Local 支持，可以在本地试跑这些查询。
 
 ![Dynomate](/dynomate-screenshort.png)
 
-**功能：** SSO 支持、多标签查询、DynamoDB SQL 控制台、导入导出（JSON、CSV、S3）、跨账户支持、请求链、Git 原生查询共享、DynamoDB Local 支持。
+经常跨账号操作时，SSO 登录和 SQL 控制台很实用。可以在多个标签页里查询，输入筛选条件时有自动补全，也能把请求串起来执行。导入导出支持 JSON、CSV 和 S3。
 
-**价格：** $199 一次性。7 天免费试用。
+Dynomate 只支持 DynamoDB，买断价为 $199，可以先免费试用 7 天。
 
-**活跃度：** 非常活跃。2026 年就发布了 15+ 版本（v1.0 到 v1.15）。最新版本：2026 年 4 月 28 日。
-
-**优点：** 非常活跃、SSO 好用、SQL 控制台实用、2026 年 4 月加了 DynamoDB Local 支持、Git 原生查询集合。
-
-**缺点：** 仅付费、仅 DynamoDB、不支持多引擎。
-
-**最适合：** 使用 SSO 的团队、想要 Git 原生查询共享的开发者、愿意为精美桌面客户端付费的人。
-
+在这几款付费工具中，Dynomate 更新最频繁。2026 年已发布 15+ 个版本（v1.0 到 v1.15），本次对比时最近一次更新是 2026 年 4 月 28 日。
 
 ## 3. [AWS NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html)
 
-用数据建模器设计分区键和排序键，在可视化界面查看示例数据，再用操作构建器访问表。AWS 提供了 [NoSQL Workbench 和 DynamoDB Local 安装指南](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.settingup.html)。
+先用数据建模器设计分区键和排序键，在可视化界面里看看示例数据怎么分布。要直接操作表，可以用操作构建器。安装步骤见 AWS 的 [NoSQL Workbench 和 DynamoDB Local 安装指南](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.settingup.html)。
 
 ![AWS NoSQL Workbench](/NoSQL-workbench-screenshort.png)
 
 ## 4. [DynamoDB Admin](https://github.com/aaronshaf/dynamodb-admin)
 
-轻量级 Node.js 网页 UI，配合 DynamoDB Local 运行。
+DynamoDB Admin 是一个轻量的 Node.js 网页工具，和 DynamoDB Local 一起在本地运行。项目采用 MIT 许可开源，近期仍有更新。
 
 ![DynamoDB Admin](/dynamodb-admin-screenshort.png)
 
-**功能：** 基础 CRUD 操作、简单的表浏览、开源（MIT）。
-
-**活跃度：** 近期已更新。活跃。
-
-**优点：** 轻量、开源、本地开发测试很合适。
-
-**缺点：** 仅本地、功能非常基础、无查询构建器、无 AI。
-
-**最适合：** 用 DynamoDB Local 进行本地开发、CI/CD 测试环境、只需要 CRUD 的极简主义者。
-
+在浏览器里就能查看表，对数据做增删改查。本地开发或核对 CI/CD 测试数据时，这些功能通常就够用了。它没有查询构建器，也没有 AI 助手。
 
 ## 5. [Dynobase](https://dynobase.dev/)
 
-专业的 DynamoDB 客户端，UI 精美。$12-30/月。在偏好桌面应用而非浏览器工具的开发者中很受欢迎。
+Dynobase 是专门用于 DynamoDB 的桌面客户端，每月收费 $12-30。
 
 ![Dynobase](/dynobase-screenshot.png)
 
-**功能：** 精美 UI、可视化查询构建器、云同步、团队协作、导出/导入、DynamoDB Streams 监控、DynamoDB Local 支持。
+你可以在界面上构建查询、导入导出数据、监控 DynamoDB Streams，也可以连接 DynamoDB Local。
 
-**优点：** UI 精美、云同步、团队协作功能、DynamoDB Local 支持。
+对习惯用桌面应用的开发者来说，Dynobase 的界面比较精致，还支持云同步和团队协作。
 
-**缺点：** 仅付费、仅 DynamoDB、不支持多引擎、无 AI 助手。
-
-**最适合：** 愿意为精美 UI 付费的个人、仅用 DynamoDB 的团队。
+Dynobase 需要付费，没有 AI 助手。
 
 ## 用同一张本地表对比查询流程
 
@@ -173,7 +147,7 @@ SELECT * FROM "Users" WHERE "userId" = 'demo-1'
 
 预期返回一条数据。看不到表时先检查本地端点和数据库设置。具体操作见 [DocKit 查询编辑器指南](/zh/docs/dockit/dynamodb-query-editor)。
 
-在全新的 DynamoDB Local 实例上按本地搭建指南建表、设置占位凭证后，可以用 AWS CLI 生成这条测试数据。仅在临时测试表上执行，`put-item` 会覆盖同键数据。
+如果想用 AWS CLI 添加这条数据，先按搭建指南在新的 DynamoDB Local 实例上建表，设置好占位凭证。下面的 `put-item` 命令会覆盖同键数据，请只在临时测试表里执行。
 
 ```bash
 aws dynamodb put-item --table-name Users \
@@ -183,10 +157,10 @@ aws dynamodb put-item --table-name Users \
 
 ## 该选哪个？
 
-- **设计访问模式**时，用 AWS NoSQL Workbench 建模并检查示例数据。
-- **在浏览器查看本地数据**时，可以用 DynamoDB Admin。
-- **需要跨数据库工作**时，可以[下载 DocKit](/zh/download#dockit)。社区版包含查询编辑器，AI 辅助需要[旗舰版](/zh/pricing)。
-- **需要 DynamoDB 专用桌面工具**时，可以试用 Dynomate 和 Dynobase。选型前核实当前许可和团队使用的认证方式。
+- 导入数据前，用 AWS NoSQL Workbench 设计访问模式，检查示例数据。
+- 在浏览器里查看本地测试数据，可以用 DynamoDB Admin。
+- 经常切换数据库的话，[DocKit](/zh/download#dockit) 社区版就有查询编辑器。AI 助手需要[旗舰版](/zh/pricing)。
+- 只用 DynamoDB，想要桌面客户端，可以试试 Dynomate 和 Dynobase。选型前确认许可条款和团队用的认证方式。
 
 ## 其他值得了解的 DynamoDB 工具
 

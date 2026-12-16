@@ -39,7 +39,7 @@ head:
 # DocKit vs Kibana
 
 ::: tip TL;DR
-Use DocKit to send requests directly to Elasticsearch and save them as local `.search` files. Keep Kibana for charts and shared dashboards.
+In DocKit you can send requests straight to Elasticsearch and save them locally as `.search` files. Kibana is where your team can share charts and dashboards.
 :::
 
 Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to inspect fields and write Query DSL. The Elasticsearch cluster must be reachable when you run a request.
@@ -69,11 +69,11 @@ DocKit stores connection profiles so you can switch between dev, staging, and pr
 
 ### You want ai-assisted query generation
 
-With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
+Before you ask for a draft, set the [connection permissions](/docs/dockit/ai-permissions). In DocKit Ultimate, the AI assistant and Agentic Data Studio can use the index mapping to write Query DSL. Your prompt, the mapping and any data the tools return may go to your model provider.
 
 ### You need offline capability
 
-You can edit saved requests offline. Running a query or retrieving a mapping requires access to the cluster. AI features also require a reachable model endpoint.
+You can edit saved requests offline. To run one or fetch a mapping, you need a connection to the cluster. The AI tools also need access to your model endpoint.
 
 ### Your team uses dynamodb or opensearch too
 
@@ -93,7 +93,7 @@ You can write requests in DocKit and keep the dashboards your team already uses.
 
 ## The query editor difference
 
-Choose the same cluster in both tools. Replace `orders` with an index you can read. Compare the hit counts on a stable index with the same permissions. Setting `size` to zero omits document hits from the response.
+Connect both tools to the same cluster with the same permissions. Replace `orders` with the name of an index you can read. Choose one that won't change during the test. Compare the hit counts. With `size` set to zero, the response omits the matching documents.
 
 ```http
 GET /orders/_search
@@ -123,7 +123,7 @@ DocKit uses the standard REST API and works with **Elasticsearch 1.x through 9.x
 DocKit can edit and run Elasticsearch requests independently. Keep Kibana for dashboards, APM and alerting.
 
 **Does DocKit support Kibana's saved queries format?**
-DocKit does not import Kibana saved objects. Copy the REST request, check the index and parameters, then save it locally as a .search file.
+DocKit can't import Kibana saved objects. Copy the REST request into the editor, check the index and parameters, then save it as a local .search file.
 
 **Can I use DocKit with Elastic Cloud?**
 Yes. Enter your Elastic Cloud endpoint and API key in the connection dialog. Works with all Elastic Cloud tiers.

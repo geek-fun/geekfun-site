@@ -349,10 +349,10 @@ cta:
 You can use Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, or another MCP client. Data Studio Agent uses the Model Context Protocol (MCP) over stdio. Set the server command to `npx -y @geek-fun/data-studio-mcp@latest`.
 
 **Which SQL and NoSQL databases are supported?**
-One MCP server routes queries to both SqlKit (68 connection profiles, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
+One MCP server handles queries for both apps. SqlKit has 68 connection profiles, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake and BigQuery. DocKit connects to MongoDB, Elasticsearch, OpenSearch, DynamoDB and EasySearch.
 
 **Are database passwords or API keys sent to the LLM?**
-No. DocKit and SqlKit keep your credentials in your OS keychain and never send them over MCP. The local bridge listens only on `127.0.0.1`, and the agent uses connection IDs. Schema metadata and query results can reach the model provider.
+No. DocKit and SqlKit store credentials in your operating system's keychain. The agent uses connection IDs, so the credentials never travel over MCP. The local bridge listens only on `127.0.0.1`. Your model provider may still receive schema metadata and query results.
 
 **How does it stop destructive queries?**
 Data Studio Agent starts in Read Only mode. You can set three permission levels (Read Only, Data Read/Write, Full Access) with per-connection overrides, and statements like `DELETE`, `DROP`, and `TRUNCATE` always wait for your confirmation before running.

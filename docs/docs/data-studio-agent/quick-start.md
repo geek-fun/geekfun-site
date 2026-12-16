@@ -24,11 +24,11 @@ head:
 
 # Set up Data Studio Agent for database access
 
-The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. To use the desktop MCP Bridge, sign in to **GEEKFUN Data Studio Ultimate** or start the [7-day trial](/pricing#trial). Run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
+The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. The desktop MCP Bridge requires a **GEEKFUN Data Studio Ultimate** account or a [7-day trial](/pricing#trial). Sign in and run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
 
 ## 1. Prerequisites: install the desktop apps
 
-Open a development connection and test it in the app. In **Settings → MCP Bridge**, enable the bridge and select **Read Only**. Allow only the connection you plan to use. Keep the app open.
+Test your development connection in the app. Open **Settings → MCP Bridge**, turn on the bridge and select **Read Only**. Allow just that connection and leave the app running.
 
 - For a SqlKit-only setup, see [SqlKit MCP setup](/docs/sqlkit/mcp-bridge) for the bridge, client configuration, and a first connection check.
 - **SQL** databases need SqlKit; **NoSQL** databases need DocKit. Install both for the full tool set.
@@ -120,11 +120,11 @@ In each desktop app, open **Settings → MCP Bridge → Default AI permissions**
 
 ## 5. Start asking
 
-For a first PostgreSQL check, grant [read-only access](/docs/data-studio-agent/safety) to one development connection named `demo_pg`. Use a database role with read-only privileges. Ask the agent:
+To test PostgreSQL, use a database role with read-only privileges. Give the agent [read-only access](/docs/data-studio-agent/safety) to just one development connection named `demo_pg`. Try this prompt.
 
 > List the connections I can use. If demo_pg is available, run only `SELECT 1 AS connected` on that connection. Otherwise stop.
 
-Expect one row with `connected = 1`. If the connection is missing, check that SqlKit is running, the bridge is enabled and the connection is allowed. The agent can receive query results, so use sample data.
+The query should return one row with `connected = 1`. If the agent can't find the connection, check that SqlKit is running and the bridge is on, then look for the connection in the list of allowed connections. Stick to sample data because the agent can receive query results.
 
 Use plain language. The agent queries your databases for you:
 

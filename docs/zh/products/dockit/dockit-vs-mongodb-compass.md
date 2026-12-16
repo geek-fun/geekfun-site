@@ -42,7 +42,7 @@ head:
 
 # DocKit vs MongoDB Compass
 
-如果日常工作需要在 MongoDB、Elasticsearch、OpenSearch 和 DynamoDB 间切换，可以试试 [DocKit](/zh/download#dockit)。如果依赖可视化聚合管道或 Schema 分析，可以继续使用 [MongoDB Compass](https://www.mongodb.com/products/tools/compass)。本文由 DocKit 开发团队 GEEKFUN 编写。
+我们在 GEEKFUN 开发的 [DocKit](/zh/download#dockit) 可以在同一个应用里查询 MongoDB、Elasticsearch、OpenSearch 和 DynamoDB。如果你更常在图形界面里搭建聚合管道或分析表结构，可以继续用 [MongoDB Compass](https://www.mongodb.com/products/tools/compass)。
 
 ## 功能对比
 
@@ -55,7 +55,7 @@ head:
 
 ## 在 Linux 上试用 DocKit
 
-在 x86-64 Linux 上，根据发行版[选择 DocKit 安装包](/zh/download#dockit)。Debian 或 Ubuntu 可以选择 `.deb`，Fedora 可以选择 `.rpm`，也可以使用便携版 AppImage。建议保留 Compass，先用测试连接对照查询。
+在 x86-64 Linux 上，按发行版[选择 DocKit 安装包](/zh/download#dockit)。Debian 和 Ubuntu 用 `.deb`，Fedora 用 `.rpm`，想用便携版就选 AppImage。先别卸载 Compass，方便用同一个测试连接对照两边的结果。
 
 两端使用同一个只读账号和同一个数据库。在 Compass 的 `orders` 集合查询栏输入 `{ "status": "open" }`，在 DocKit 执行下面的语句。
 
@@ -63,7 +63,7 @@ head:
 db.orders.find({ status: "open" }).limit(20)
 ```
 
-检查各文档的状态是否符合条件。比较文档 ID 前，先设置相同的排序和返回条数。逐项核对已保存的筛选条件、TLS 和认证配置。启用云端 AI 前，确认模型服务商可能收到哪些查询结果。
+核对每条文档的状态。比较文档 ID 时，两边的排序规则和返回条数要一致。原来保存的筛选条件需要重新设置，TLS 和认证配置也要分别核对。打算用云端模型的话，在启用 AI 前确认服务商可能收到哪些查询结果。
 
 ## 连接 DocKit 到 MongoDB
 

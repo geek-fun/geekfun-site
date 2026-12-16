@@ -11,7 +11,7 @@ SqlKit 在**连接管理 → 添加新连接**中提供 68 种数据库配置。
 <DocsFigure src="/sqlkit-database-list.png" alt="SqlKit 支持的 68 种连接配置总览，涵盖原生 Rust、兼容协议、HTTP SQL 与 JDBC 桥接" caption="SqlKit 支持的 68 种数据库配置总览：内置原生驱动、兼容协议、HTTP SQL 与按需 JDBC 桥接。" :width="1280" :height="720" />
 
 ::: info 连接支持与功能差异
-“能建立连接”不等于所有 68 种连接配置拥有一致的元数据视图或 SQL 语法。SqlKit 按引擎能力标记只启用可靠的对象树节点、执行计划和编辑入口。
+这 68 种连接配置支持的元数据视图和 SQL 语法各有不同。SqlKit 根据引擎的能力标记，只显示该引擎能可靠支持的对象树节点、执行计划和编辑入口。
 :::
 
 ## 1. 核心原生 Rust 驱动（6 种）

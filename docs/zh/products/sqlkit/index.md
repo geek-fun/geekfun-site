@@ -244,7 +244,7 @@ SqlKit 的 **Agentic Data Studio** 重新定义了数据库工作方式。无需
 
 迁移已保存的报表前，可以[用同一个 SQLite 文件对比 SqlKit 和 DBeaver 社区版](/zh/blog/dbeaver-alternative)。
 
-先让两个客户端用同一个只读账号连接开发库，执行 `SELECT 1 AS connected;`，将结果导出为 CSV，确认只有一行数据且值为 `1`。再换成工作中常用的查询，核对导出格式和行数限制。
+用同一个只读账号在两个客户端里连接开发库，分别执行 `SELECT 1 AS connected;`，把结果导出为 CSV。两份文件都应该只有一行数据，值为 `1`。再换成平时常跑的查询，核对导出格式和行数限制。
 
 | 选择依据 | SqlKit | DBeaver 社区版 |
 |---|---|---|
@@ -252,7 +252,7 @@ SqlKit 的 **Agentic Data Studio** 重新定义了数据库工作方式。无需
 | 查询与导出 | 社区版提供 SQL 编辑器和[结果导出](/zh/docs/sqlkit/query-editor#browse-and-export-data)，批量传输需要旗舰版。 | [数据传输向导](https://dbeaver.com/docs/dbeaver/Data-transfer/)支持配置导出任务。 |
 | 已有工作流 | 如果需要在桌面 SQL 编辑器中通过旗舰版[开启 MCP](/zh/docs/sqlkit/mcp-bridge)，可以试用 SqlKit。 | 如果现有工作依赖特定驱动或已保存的传输配置，请先保留 DBeaver，验证迁移效果。 |
 
-Mac 用户可以按指南[连接 SQL Server](/zh/docs/sqlkit/sql-server-gui-client) 或[查看 PostgreSQL 查询计划](/zh/docs/sqlkit/postgresql-gui-client)。在离线环境使用前，先准备好需要的驱动并确认目标数据库可访问。
+在 Mac 上，可以按指南[连接 SQL Server](/zh/docs/sqlkit/sql-server-gui-client) 或[查看 PostgreSQL 查询计划](/zh/docs/sqlkit/postgresql-gui-client)。打算离线使用时，提前装好驱动，并检查断网后能否访问目标数据库。
 
 ## 为你的工作流而生
 
@@ -287,7 +287,7 @@ SqlKit 可以连接 PostgreSQL、MySQL、SQL Server、Oracle、SQLite 等 SQL �
 可以。安装好驱动后，可以离线使用本地数据库。连接远程数据库时，需要能访问目标服务器。AI 功能需要网络连接（或通过 Ollama/LM Studio 使用本地模型）。
 
 **SqlKit 会收集数据吗？**
-不会。SqlKit 不收集任何遥测数据。自动更新功能仅检查 GitHub Releases 新版本 — 可在设置中关闭。SqlKit 使用本机保存的凭据连接数据库。开启 AI 功能后，所选模型服务商可能收到提示词、表结构和查询结果。
+不会。SqlKit 不收集遥测数据。它会检查 GitHub Releases 上有没有新版本，你可以在设置里关闭自动更新。SqlKit 使用本机保存的凭据连接数据库。开启 AI 功能后，模型服务商可能收到提示词、表结构和查询结果。
 
 **SqlKit 与 DBeaver、DataGrip 有何不同？**
 SqlKit 是基于 Rust 和 Tauri 的桌面应用，内置 Agentic Data Studio。连接凭据保存在系统密钥链中。连接 JDBC 数据库时，SqlKit 可按需配置 Java 运行环境。

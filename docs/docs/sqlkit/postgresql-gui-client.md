@@ -65,7 +65,7 @@ ORDER BY tablename
 LIMIT 10;
 ```
 
-Compare the estimated rows in the tree with the JSON view. An empty `public` schema can still produce a plan. **EXPLAIN ANALYZE** executes the statement, so check the SQL first.
+Compare the row estimates in the plan tree and the JSON view. You can get a plan even if the `public` schema is empty. Review the SQL before choosing **EXPLAIN ANALYZE** because it runs the statement.
 
 ## Working with schemas & `search_path`
 

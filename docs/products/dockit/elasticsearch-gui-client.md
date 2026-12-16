@@ -84,7 +84,7 @@ The query editor uses the same engine as VS Code.
 
 ### Data AI agent — Agentic Data Studio
 
-With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
+With Ultimate, you can ask the AI assistant or Agentic Data Studio to write Query DSL using the field mappings in your Elasticsearch index. Check the [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive those mappings along with your prompt and any data the tools return.
 
 ![DocKit AI query generation](/dockit-ai-assistant.png)
 
@@ -125,7 +125,7 @@ Save multiple connection profiles to switch between dev, staging, and production
 
 ## Comparison
 
-For a code review, save the request in a `.search` file and remove sensitive values before committing it alongside the application. For a metric that the whole team needs to monitor, build a Kibana dashboard.
+To review a request alongside your application code, save it in a `.search` file and remove sensitive values before committing it. If the whole team needs to monitor a metric, put it on a Kibana dashboard.
 
 [Try the same request in DocKit and Kibana](/products/dockit/dockit-vs-kibana)
 

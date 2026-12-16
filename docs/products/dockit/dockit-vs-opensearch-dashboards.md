@@ -39,7 +39,7 @@ head:
 # DocKit vs OpenSearch Dashboards
 
 ::: tip TL;DR
-Use DocKit to send requests directly to OpenSearch and save them as local `.search` files. Keep OpenSearch Dashboards for charts and shared dashboards.
+DocKit sends requests directly to OpenSearch and saves them in local `.search` files. You can keep sharing charts with your team in OpenSearch Dashboards.
 :::
 
 Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to inspect fields and write Query DSL. The OpenSearch cluster must be reachable when you run a request.
@@ -61,7 +61,7 @@ Choose a connection in the [DocKit search editor](/docs/dockit/search-editor) to
 
 ### Working with AWS OpenSearch Service
 
-For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4. [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch)
+Check the [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch) before connecting. If you can reach the domain and it accepts HTTP Basic authentication, sign in with an account from the domain's internal user database. DocKit 2.1.0 can't sign OpenSearch requests with AWS SigV4.
 
 ### Repeat a query on a test cluster {#faster-query-loops}
 
@@ -69,7 +69,7 @@ Save the request in the editor. Before running it on another cluster, check the 
 
 ### ai-assisted query generation
 
-With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
+Before you ask for a draft, set the [connection permissions](/docs/dockit/ai-permissions). In DocKit Ultimate, the AI assistant and Agentic Data Studio can use the index mapping to write Query DSL. Your prompt, the mapping and any data the tools return may go to your model provider.
 
 ### queries in version control
 
@@ -104,7 +104,7 @@ Open Dev Tools in Dashboards and gather the requests your team reruns during dev
 Install DocKit and create connection profiles for each environment — local, staging, production. Use named profiles so switching environments is explicit and repeatable:
 
 - **Self-hosted**: host, port, and credentials (Basic Auth, API Key, or none)
-- **Amazon OpenSearch Service** — [Amazon OpenSearch authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch)
+- For Amazon OpenSearch Service, check the [authentication requirements](/docs/dockit/connect-to-server#amazon-opensearch).
 
 ### 3. Recreate queries in JSON5
 
@@ -143,11 +143,11 @@ GET /orders/_search
 
 ### 4. Run both tools side-by-side
 
-Keep Dashboards available for visualizations, alerting, and shared views. Use DocKit for daily query authoring and environment switching. Compare the results on a fixed dataset before switching your daily workflow.
+Run the same queries against a fixed dataset in both tools and compare the results. If you move everyday queries to DocKit, you can switch environments there and keep using Dashboards for shared views, visualizations and alerts.
 
 ## The query editor difference
 
-Choose the same cluster in both tools. Replace `orders` with an index you can read. Compare the hit counts on a stable index with the same permissions. Setting `size` to zero omits document hits from the response.
+Connect both tools to the same cluster with the same permissions. Replace `orders` with the name of an index you can read. Choose one that won't change during the test. Compare the hit counts. With `size` set to zero, the response omits the matching documents.
 
 ```http
 GET /orders/_search
@@ -180,13 +180,13 @@ DocKit works with **OpenSearch 1.x, 2.x, and 3.x** because it uses the standard 
 DocKit handles desktop query editing. Keep Dashboards for shared visualizations, observability and alerting.
 
 **Does it work with Amazon OpenSearch Service?**
-For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4.
+If the domain is reachable and accepts HTTP Basic authentication, sign in with an account from its internal user database. DocKit 2.1.0 can't sign OpenSearch requests with AWS SigV4.
 
 **Can I use DocKit with OpenSearch behind a VPN?**
 Yes. As long as DocKit can reach the OpenSearch REST port (default 9200), it works. Use the internal endpoint over a VPN, or the local forwarded port if you have configured a tunnel.
 
 **Does it support OpenSearch Serverless?**
-The OpenSearch connection in DocKit 2.1.0 cannot sign requests directly for Serverless collections. Use a client with signing support for that service.
+DocKit 2.1.0 can't sign requests for OpenSearch Serverless collections. Use a client that supports request signing for that service.
 
 ---
 

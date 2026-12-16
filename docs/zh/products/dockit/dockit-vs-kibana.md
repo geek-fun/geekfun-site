@@ -43,7 +43,7 @@ head:
 # DocKit vs Kibana
 
 ::: tip 核心结论
-用 DocKit 可以在桌面上直接向 Elasticsearch 发送请求，把常用查询保存为本地 `.search` 文件。如需分享图表和仪表板，可以继续使用 Kibana。
+用 DocKit 直接向 Elasticsearch 发送请求，常用的查询可以存为本地 `.search` 文件。团队共享图表和仪表板时，仍然可以用 Kibana。
 :::
 
 在 [DocKit 查询编辑器](/zh/docs/dockit/search-editor)中选择连接，查看索引字段并编写 Query DSL。运行查询时需要能访问 Elasticsearch 集群。
@@ -73,11 +73,11 @@ DocKit 保存连接配置，在 dev、staging 和 prod 之间一键切换。Kiba
 
 ### 你想用 AI 辅助写查询
 
-旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
+先设置好[连接权限](/zh/docs/dockit/ai-permissions)，再让旗舰版的 AI 助手或 Agentic Data Studio 根据索引映射写查询。模型服务商可能收到提示词、映射和工具返回的数据。使用云端模型前，请确认哪些数据可以发送。
 
 ### 你需要离线使用
 
-可以离线编辑本地保存的请求。执行查询和获取映射时，目标集群必须可达。AI 功能还需要能访问所选的模型端点。
+本地保存的请求可以离线编辑。执行查询或获取索引映射时，需要连上集群。使用 AI 功能还得能访问所选模型的端点。
 
 ### 你的团队还用 DynamoDB 或 OpenSearch
 
@@ -89,7 +89,7 @@ DocKit 在同一个应用里支持 Elasticsearch、OpenSearch 和 DynamoDB。如
 
 ## 编辑器的区别
 
-先在两个工具中选择同一集群，用有读取权限的索引名替换 `orders`。在索引内容和账号权限一致的情况下对照命中数。`size` 为 0 时，响应中不包含匹配文档的正文。
+用相同的权限在两个工具里连接同一集群。把 `orders` 换成你有权读取的索引名，确保测试期间索引内容不变，再对照两边的命中数。`size` 设为 0 时，响应里不包含匹配文档的正文。
 
 ```http
 GET /orders/_search
@@ -119,7 +119,7 @@ DocKit 使用标准 REST API，支持 **Elasticsearch 1.x 到 9.x**，Apache 2.0
 DocKit 可以独立编辑和运行 Elasticsearch 请求。需要共享仪表板、告警或 APM 时，请继续使用 Kibana。
 
 **DocKit 支持 Kibana 的保存查询格式吗？**
-不直接导入 Kibana 保存的对象。请复制 REST 请求，检查索引和参数，再保存为本地 .search 文件。
+DocKit 不能直接导入 Kibana 保存的对象。可以把 REST 请求复制到编辑器里，核对索引名和参数，再存为本地 .search 文件。
 
 **可以在 Elastic Cloud 上用 DocKit 吗？**
 可以。在连接对话框里填入 Elastic Cloud 的 endpoint 和 API Key 就行，所有 Elastic Cloud 套餐都支持。

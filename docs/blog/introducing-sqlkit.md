@@ -35,11 +35,11 @@ head:
 
 When we started [DocKit](/products/dockit/), the goal was a native desktop app we could open in a second to inspect an Elasticsearch index, browse a DynamoDB table, or run a MongoDB query without waiting on a browser tool. Daily SQL work has the same annoyance, just spread across more engines. In the morning you are digging into a partitioned table in PostgreSQL; by afternoon you are checking a MySQL report, opening a SQLite file from a test run, or troubleshooting an Oracle or Snowflake query. Keeping track of which tab hits which connection gets old fast.
 
-We wanted to check a schema, draft a query and inspect its plan without switching connections. For an order report, that means you can check whether the generated SQL excludes refunds before trusting the totals.
+When we ask the assistant for an order report, we check the generated SQL for one detail before trusting the totals. Did it exclude refunded orders? In SqlKit we can look up the schema, edit the query and inspect its plan on the same connection.
 
 ## Agentic Data Studio and the Queries AI sidebar
 
-SqlKit Ultimate includes two AI workspaces, both built on `data-studio-agent` and your own model keys.
+SqlKit Ultimate has two AI workspaces. Both use `data-studio-agent` and connect to your model with your own API key.
 
 Agentic Data Studio is a full-page workspace covering PostgreSQL, MySQL, SQL Server, SQLite, DuckDB, Oracle, Dameng DM8, and wire-compatible engines. You can attach several saved connections to one session, keep conversation history in local SQLite grouped under Pinned, Recent, and Archived (with configurable archive retention), and pick separate default models for Data Studio and the Queries sidebar.
 
@@ -67,7 +67,7 @@ See the [AI permissions and safety guide](/docs/sqlkit/ai-permissions) for the f
 
 ### Bring your own model
 
-SqlKit includes presets for several model providers (OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio, and more) alongside custom OpenAI-compatible and Anthropic-compatible endpoints. API keys stay local on your machine, each provider supports its own HTTP proxy and live model sync, and pointing at Ollama or LM Studio keeps inference offline.
+SqlKit has presets for OpenAI, Anthropic, Google Gemini, DeepSeek, Grok, Mistral, Azure OpenAI, OpenRouter, Ollama, LM Studio and other providers. You can also enter a custom OpenAI-compatible or Anthropic-compatible endpoint. API keys stay on your machine. Each provider has its own HTTP proxy settings and can fetch the current model list. For offline inference, point SqlKit at a local Ollama or LM Studio instance.
 
 ## Local MCP Bridge for coding agents
 

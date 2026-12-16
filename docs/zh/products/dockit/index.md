@@ -186,7 +186,7 @@ DocKit 原生支持 **EasySearch** 作为独立的连接类型，与 Elasticsear
 
 ## Agentic Data Studio
 
-旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
+旗舰版的 AI 助手和 Agentic Data Studio 可以根据索引映射生成查询。请先设置好[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、索引映射和工具返回的数据，使用云端模型前请确认哪些数据可以发送。
 
 → [Agentic Data Studio 指南](/zh/docs/dockit/agentic-datastudio)
 
@@ -210,7 +210,7 @@ DocKit 原生支持 **EasySearch** 作为独立的连接类型，与 Elasticsear
 ## 常见问题
 
 **DocKit 支持离线使用吗？**
-可以离线编辑本地保存的请求。执行查询和获取映射时，目标集群必须可达。AI 功能还需要能访问所选的模型端点。
+本地保存的请求可以离线编辑。执行查询或获取索引映射时，需要连上集群。使用 AI 功能还得能访问所选模型的端点。
 
 **DocKit 支持 MongoDB 吗？**
 支持。DocKit 完全支持 MongoDB，包括连接管理、带自动补全的查询编辑器、文档浏览器（支持内联 CRUD）、索引和集合元数据管理视图、批量写入、查询历史星标收藏以及导入导出功能。同时也支持 EasySearch 作为独立连接类型。

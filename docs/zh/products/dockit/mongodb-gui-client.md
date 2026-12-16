@@ -98,7 +98,7 @@ DocKit 是基于 Rust 和 Tauri 的开源（Apache 2.0）MongoDB 桌面客户端
 
 ## 为什么需要专门的 MongoDB GUI？
 
-[MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) 支持可视化构建聚合管道，也可以用自然语言生成查询。DocKit 适用于习惯编写查询代码、需要在 MongoDB 与其他数据库之间切换的用户。
+在 [MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) 里，可以用图形界面搭建聚合管道，也可以用自然语言生成查询。如果你习惯在编辑器里写查询，可以用 DocKit 在 MongoDB 和其他数据库之间切换。
 
 使用旗舰版 AI 功能时，所选模型服务商可能收到表结构和查询结果。处理敏感数据前，请先确认权限和模型配置。
 

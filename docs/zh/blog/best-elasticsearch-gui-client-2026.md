@@ -63,7 +63,7 @@ head:
 
 # 2026年最佳Elasticsearch GUI客户端：5款工具对比
 
-如果团队要共享仪表盘，可以先看 Kibana。临时查看索引可以用 Elasticvue。如果你需要一个同时连接 Elasticsearch 和 OpenSearch 的桌面查询编辑器，可以试用 DocKit。下表还列出了两款用途更专门的工具。本文由 DocKit 的开发团队 GEEKFUN 编写。
+团队要共享仪表盘，Kibana 很合适。临时看一眼索引里的数据，用 Elasticvue 就够了。我们在 GEEKFUN 开发的 DocKit 适合在桌面上同时查询 Elasticsearch 和 OpenSearch。五款工具里，另外两款各有侧重，Elastron 可以监控集群，Elasticsearch Head 可以查看集群拓扑。
 
 ![Elasticsearch GUI Tools](/elasticsearch-gui-tools.png)
 
@@ -77,7 +77,7 @@ head:
 | Elastron | 免费 | Mac, Win, Linux | 原生桌面、集群监控 | ✅ MIT |
 | Elasticsearch Head | 免费 | 浏览器（旧版插件） | 经典集群拓扑视图 | ✅ Apache 2.0 |
 
-**先试一次只读请求。** [下载 DocKit](/zh/download#dockit)，连接测试集群，在[查询编辑器](/zh/docs/dockit/search-editor)执行 `GET /_cluster/health`。返回结果中的 `status` 和 `number_of_nodes` 分别表示集群状态和节点数。账号需要集群监控权限。
+[下载 DocKit](/zh/download#dockit) 后，用有集群监控权限的账号连接测试集群。在[查询编辑器](/zh/docs/dockit/search-editor)里执行只读请求 `GET /_cluster/health`，返回的 `status` 是集群状态，`number_of_nodes` 是节点数。
 
 ## 1. [DocKit](/zh/products/dockit/)
 

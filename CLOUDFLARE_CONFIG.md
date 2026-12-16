@@ -1,6 +1,6 @@
 # Legacy links and canonical URLs
 
-Keep published links reachable when a product moves. A redirecting URL can appear as a redirect in Search Console while its destination is indexed normally. Removing the old hostname prevents readers and crawlers from receiving that redirect.
+Keep the old hostname active when a product moves so readers and crawlers can follow the redirect. Search Console may list the old URL as a redirect even when it has indexed the destination.
 
 | Previous address | Permanent destination |
 | --- | --- |
@@ -15,6 +15,6 @@ For a moved page on the current site, check `docs/public/_redirects`. Add a spec
 
 ## Verify
 
-Run `bash scripts/check-legacy-redirects.sh` from the repository root. The script checks HTTPS, the first status and Location, and the final response without following extra redirects. Run it separately from the local build because it checks public endpoints.
+Run `bash scripts/check-legacy-redirects.sh` from the repository root. It checks HTTPS, the initial status and Location header, and the final response. It won't follow a second redirect. Run it separately from the local build because it contacts public endpoints.
 
 After a migration, inspect the destination in Search Console and compare referral traffic over equivalent periods. Use the original URL when reporting a broken link.

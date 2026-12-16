@@ -219,7 +219,7 @@ aws dynamodb describe-table \
 ```
 
 ## Connect DynamoDB Local from DocKit
-The CLI works, but remembering `--endpoint-url` on every command gets tedious fast. DocKit connects directly — point it at `http://127.0.0.1:8000` and you can browse tables, run PartiQL, and inspect data without typing a single flag. For everything you can do once connected, see **[Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally)**.
+The AWS CLI needs `--endpoint-url` on each command. In DocKit, set the endpoint to `http://127.0.0.1:8000` when you connect. You can then browse tables, run PartiQL and inspect items as described in [Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally).
 
 
 
@@ -240,7 +240,7 @@ docker run -d --name dynamodb-local -p 8001:8000 amazon/dynamodb-local:latest
 
 **Set a region** — even locally, most SDKs and the CLI expect something. `us-east-1` works fine.
 
-**Prefer a GUI?** Use **[DocKit](/products/dockit/)** to browse tables, run PartiQL, and inspect data visually. Point it at `http://127.0.0.1:8000` — same as the CLI.
+If [DocKit](/products/dockit/) can't see your tables, check that it uses the same endpoint as the CLI (`http://127.0.0.1:8000`).
 
 ## Learn More
 

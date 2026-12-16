@@ -43,7 +43,7 @@ head:
 # DocKit vs OpenSearch Dashboards
 
 ::: tip 核心结论
-用 DocKit 可以在桌面上直接向 OpenSearch 发送请求，把常用查询保存为本地 `.search` 文件。如需分享图表和仪表板，可以继续使用 OpenSearch Dashboards。
+在 DocKit 里可以直接向 OpenSearch 发送请求，把常用查询存为本地 `.search` 文件。团队要看同一组图表时，仍然可以在 OpenSearch Dashboards 里共享仪表板。
 :::
 
 在 [DocKit 查询编辑器](/zh/docs/dockit/search-editor)中选择连接，查看索引字段并编写 Query DSL。运行查询时需要能访问 OpenSearch 集群。
@@ -65,7 +65,7 @@ head:
 
 ### 用 AWS OpenSearch Service
 
-仅适用于允许 HTTP Basic 认证且网络可达的域。DocKit 2.1.0 的 OpenSearch 连接不提供 AWS SigV4 签名。 [Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)
+连接前先核对 [Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。确认网络能访问域端点、域允许 HTTP Basic 认证后，用域内的用户账号登录。DocKit 2.1.0 无法给 OpenSearch 请求加上 AWS SigV4 签名。
 
 ### 在本地复用查询 {#更快的查询节奏}
 
@@ -73,7 +73,7 @@ head:
 
 ### AI 辅助写查询
 
-旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
+先设置好[连接权限](/zh/docs/dockit/ai-permissions)，再让旗舰版的 AI 助手或 Agentic Data Studio 根据索引映射写查询。模型服务商可能收到提示词、映射和工具返回的数据。使用云端模型前，请确认哪些数据可以发送。
 
 ### 查询纳入版本控制
 
@@ -108,7 +108,7 @@ DocKit 把历史和保存的查询存成本地文件，可以直接提交到 Git
 安装 DocKit 并为每个环境——本地、预发布、生产——创建连接配置。使用命名配置，让环境切换变得明确且可重复：
 
 - **自建 OpenSearch**：主机、端口和认证信息（Basic Auth、API Key 或无）
-- **Amazon OpenSearch Service** — [Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)
+- 连接 Amazon OpenSearch Service 前，先核对[认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。
 
 ### 3. 用 JSON5 重建查询
 
@@ -147,11 +147,11 @@ GET /orders/_search
 
 ### 4. 两个工具并行使用
 
-保留 Dashboards 用于可视化、告警和共享视图。使用 DocKit 进行日常查询编写和环境切换。切换日常工作流之前，先用固定数据集核对结果。
+先用两个工具查询同一批固定的数据，核对结果。以后可以在 DocKit 里编写查询、切换环境，团队原来用的共享视图、图表和告警仍然留在 Dashboards 里。
 
 ## 编辑器的区别
 
-先在两个工具中选择同一集群，用有读取权限的索引名替换 `orders`。在索引内容和账号权限一致的情况下对照命中数。`size` 为 0 时，响应中不包含匹配文档的正文。
+用相同的权限在两个工具里连接同一集群。把 `orders` 换成你有权读取的索引名，确保测试期间索引内容不变，再对照两边的命中数。`size` 设为 0 时，响应里不包含匹配文档的正文。
 
 ```http
 GET /orders/_search
@@ -184,13 +184,13 @@ DocKit 使用标准 REST API，支持 **OpenSearch 1.x、2.x 和 3.x**。和 Ope
 DocKit 支持桌面查询开发。团队需要共享图表、可观测性分析或告警时，建议保留 Dashboards。
 
 **支持 Amazon OpenSearch Service 吗？**
-仅适用于允许 HTTP Basic 认证且网络可达的域。DocKit 2.1.0 的 OpenSearch 连接不提供 AWS SigV4 签名。
+可以，前提是能访问域端点，而且域允许 HTTP Basic 认证。DocKit 2.1.0 无法给 OpenSearch 请求加上 AWS SigV4 签名。
 
 **可以在 VPN 后面的 OpenSearch 上用 DocKit 吗？**
 可以，只要 DocKit 能访问 OpenSearch REST 端口（默认 9200）就行。使用 VPN 时填写可达的内网地址，使用端口转发时填写本地转发地址和端口。
 
 **支持 OpenSearch Serverless 吗？**
-DocKit 2.1.0 的 OpenSearch 连接不支持直接签名访问 Serverless 集合。请使用支持该服务签名的客户端。
+DocKit 2.1.0 无法为访问 OpenSearch Serverless 集合的请求签名。请改用支持该服务签名方式的客户端。
 
 ---
 

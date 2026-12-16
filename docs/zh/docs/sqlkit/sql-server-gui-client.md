@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # 在 Mac 上连接 SQL Server 并执行查询
 
-**Mac 上可以直接安装 SSMS 吗？** [微软提供的 SQL Server Management Studio 支持 Windows](https://learn.microsoft.com/en-us/ssms/install/install)。在 macOS 上，可以[下载 SqlKit](/zh/download#sqlkit)，连接已有的 SQL Server 或 Azure SQL 实例、浏览表并执行 T-SQL。需要使用 SSMS 特有的 SQL Server Agent 作业管理界面时，仍需 Windows 环境。以下连接步骤也适用于 Windows 和 Linux。
+[SQL Server Management Studio（SSMS）支持 Windows](https://learn.microsoft.com/en-us/ssms/install/install)。在 Mac 上，可以[下载 SqlKit](/zh/download#sqlkit) 连接已有的 SQL Server 或 Azure SQL 实例，浏览表、执行 T-SQL。如果你要用 SSMS 里的 SQL Server Agent 作业管理界面，仍然需要 Windows。下面的连接步骤也适用于 Windows 和 Linux。
 
 <DocsBadge variant="native">原生 Rust 驱动（TDS 7.3）</DocsBadge> <DocsBadge variant="community">社区版</DocsBadge>
 
@@ -47,7 +47,7 @@ SELECT
 
 ### 检查结果并导出样例
 
-上面的只读查询会返回一行。先核对当前数据库名。为了避免导出服务器和登录信息，可单独执行 `SELECT 1 AS connected;`，再从结果工具栏[导出 CSV](/zh/docs/sqlkit/query-editor#browse-and-export-data)。文件应包含列名 `connected` 和数值 `1`。
+这条只读查询会返回一行。先核对库名，再操作表。测试导出时，可以单独执行 `SELECT 1 AS connected;`，再从结果工具栏[导出 CSV](/zh/docs/sqlkit/query-editor#browse-and-export-data)。这样文件里只有列名 `connected` 和数值 `1`，不会带上服务器或登录信息。
 
 </DocsSteps>
 

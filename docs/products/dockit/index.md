@@ -213,14 +213,14 @@ DocKit natively supports **EasySearch** as a dedicated connection type alongside
 
 ## Agentic Data Studio
 
-With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
+In Ultimate, the AI assistant and Agentic Data Studio can draft Query DSL from your index mappings. Review the [connection permissions](/docs/dockit/ai-permissions) first. Your model provider may receive the prompt, the mappings and any data the tools return.
 
 → [Agentic Data Studio Guide](/docs/dockit/agentic-datastudio)
 
 ## Frequently asked questions
 
 **Does DocKit work offline?**
-You can edit saved requests offline. Running a query or retrieving a mapping requires access to the cluster. AI features also require a reachable model endpoint.
+You can edit saved requests offline. To run one or fetch a mapping, you need a connection to the cluster. The AI tools also need access to your model endpoint.
 
 **Does DocKit support MongoDB?**
 Yes. DocKit fully supports MongoDB with connection management, a query editor with autocomplete, document browser with inline CRUD, Manage view for indexes and collection metadata, bulk write, query history with star/bookmark support, and import/export. EasySearch is also supported as a dedicated connection type.

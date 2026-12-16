@@ -90,7 +90,7 @@ One MCP server discovers the running desktop apps and makes their database tools
 
 You'll need Codex CLI and Node.js with npm/npx installed. Run Codex locally on the same computer as the desktop apps.
 
-The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. To use the desktop MCP Bridge, sign in to **GEEKFUN Data Studio Ultimate** or start the [7-day trial](/pricing#trial). Run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
+The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. The desktop MCP Bridge requires a **GEEKFUN Data Studio Ultimate** account or a [7-day trial](/pricing#trial). Sign in and run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
 
 ### 1. Prepare SqlKit or DocKit
 
@@ -137,11 +137,11 @@ Ask:
 
 Codex can call `data_studio__get_status` to check the backends and `data_studio__list_connections` to find connections. Check the returned connection name before asking it to run a query.
 
-For a first PostgreSQL check, grant [read-only access](/docs/data-studio-agent/safety) to one development connection named `demo_pg`. Use a database role with read-only privileges. Ask the agent:
+To test PostgreSQL, use a database role with read-only privileges. Give the agent [read-only access](/docs/data-studio-agent/safety) to just one development connection named `demo_pg`. Try this prompt.
 
 > List the connections I can use. If demo_pg is available, run only `SELECT 1 AS connected` on that connection. Otherwise stop.
 
-Expect one row with `connected = 1`. If the connection is missing, check that SqlKit is running, the bridge is enabled and the connection is allowed. The agent can receive query results, so use sample data.
+The query should return one row with `connected = 1`. If the agent can't find the connection, check that SqlKit is running and the bridge is on, then look for the connection in the list of allowed connections. Stick to sample data because the agent can receive query results.
 
 ## Try it on an API bug
 

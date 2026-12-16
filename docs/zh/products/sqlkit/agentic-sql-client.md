@@ -42,7 +42,7 @@ head:
 
 # 支持 AI 辅助查询的 SqlKit 桌面客户端 {#sqlkit-覆盖所有-sql-数据库的-ai-智能体-sql-桌面客户端}
 
-SqlKit 是一款支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。社区版可以免费编写 SQL、浏览表结构和导出查询结果。使用[旗舰版](/zh/pricing)或试用版时，可在 Agentic Data Studio 中接入自己的模型，根据表结构起草 SQL、解释执行计划和排查报错。
+SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区版就能免费写 SQL、浏览表结构、导出查询结果。开通[旗舰版](/zh/pricing)或试用后，可以在 Agentic Data Studio 里接入自己的模型，让它根据表结构写 SQL、解释执行计划，或帮你找出报错的原因。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
   <a href="/zh/download#sqlkit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 SqlKit</a>
@@ -51,19 +51,19 @@ SqlKit 是一款支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。社�
 
 ## 用只读连接检查一条查询 {#ai-原生-vs-传统-sql-工具}
 
-1. 用只读数据库账号连接测试库，在[连接的 AI 权限](/zh/docs/sqlkit/ai-permissions#connection-permissions)中选 **Read**。只挂载这次要查的连接。
+1. 用只读账号连接测试库，把[连接的 AI 权限](/zh/docs/sqlkit/ai-permissions#connection-permissions)设为 **Read**。这次会话只用这一个连接。
 2. 打开 **Data Studio**，选择已配置的模型。先要求它起草 SQL，核对字段和筛选条件后再决定是否运行。
 3. 试试这条请求，看看它是否会先核实订单的状态字段和金额单位。
 
 > 先检查订单表的结构，按渠道统计已付款订单数和实付金额。排除退款单和取消单，金额以分为单位。先展示 SQL，缺少字段就问我。
 
-用[五笔示例订单](/zh/blog/dbeaver-alternative)可以手工复核汇总结果。示例里只有三笔已付款，两个渠道应分别得到 1300 分和 1200 分。
+可以用[五笔示例订单](/zh/blog/dbeaver-alternative)手算一遍。只有三笔已付款，"Store, East" 应该合计 1300 分，"Web" 合计 1200 分。
 
 ## 核心功能
 
 ### Agentic Data Studio
 
-在 Data Studio 里为当前会话选择数据源。若已在查询页编辑 SQL，可打开侧边栏，让助手结合当前连接、表结构和编辑器里的语句解释条件。
+在 Data Studio 里，你可以为每次会话选择助手能用的数据源。如果已经在查询页写好了 SQL，可以直接在侧边栏问某个筛选条件是什么意思。助手会结合当前连接、表结构和编辑器里的 SQL 来解释。
 
 ![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
 
@@ -73,11 +73,11 @@ SqlKit 是一款支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。社�
 
 ### SQL 优化与执行计划可视化
 
-对支持的数据库，先用 [EXPLAIN](/zh/docs/sqlkit/query-editor#explain-plans) 比较原始语句与改写后的计划。`EXPLAIN ANALYZE` 会实际执行语句，请先核对影响范围。
+如果数据库支持 [EXPLAIN](/zh/docs/sqlkit/query-editor#explain-plans)，可以用它对照改写前后的执行计划。`EXPLAIN ANALYZE` 会执行查询，使用前请先确认这条 SQL 会影响哪些数据。
 
 ### 排查 SQL 错误 {#自动错误修复}
 
-如果报错说列不存在，请让助手对照当前 schema 找出列名或别名的差异。切换连接或 schema 后重新核对，避免把另一个库的字段带进来。
+遇到“列不存在”的报错，可以让助手对照当前 schema 检查列名和别名。刚切换过连接或 schema 时，先确认助手建议的字段在当前库里也存在。
 
 ### 自备 AI 提供商
 
@@ -139,10 +139,10 @@ SqlKit 是一款支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。社�
 AI 助手、Agentic Data Studio 和 MCP 桥接需要旗舰版或有效试用。云端模型服务商可能另外收费。
 
 **SqlKit 支持离线使用吗？**
-本地 SQLite 文件可以离线使用。需要 JDBC 的数据库要先备好运行时和驱动。远程数据库和模型端点必须可达。
+本地 SQLite 文件可以离线打开。需要 JDBC 的话，先装好运行时和驱动。使用远程数据库或模型时，仍需连上对应的服务。
 
 **我的数据会发给 AI 吗？**
-模型可能收到提示词、SQL、表结构和工具返回的查询结果。SqlKit 不会把保存的数据库密码、SSH 密钥或 TLS 私钥交给模型。只读权限仍允许读取数据，请限制账号可访问的表和列。
+模型可能收到你的提示词、SQL、表结构和工具返回的查询结果。SqlKit 不会把保存的数据库密码、SSH 密钥或 TLS 私钥发给模型。只读账号也能查到敏感数据，建议只开放这次查询需要的表和列。
 
 **可以使用自己的 Ollama 模型吗？**
 可以。在设置中指定 Ollama 端点和已安装的模型。需要调用数据库工具时，先确认模型支持工具调用。

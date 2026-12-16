@@ -242,7 +242,7 @@ Check [supported databases and drivers](/docs/sqlkit/supported-databases) to see
 
 ## Is SqlKit a DBeaver alternative?
 
-For day-to-day SQL work, try the same read-only task in both clients. Use a development database and the same account. Run `SELECT 1 AS connected;`, export the result to CSV and check that the file contains a single row with the value `1`. Then repeat with a representative query and your usual export settings.
+Try a read-only query in both clients using the same account on a development database. Run `SELECT 1 AS connected;` and export the result to CSV. Each file should have one data row with the value `1`. Repeat the test with a query you run often and your usual export settings.
 
 | Decision | SqlKit | DBeaver Community |
 |---|---|---|
@@ -252,7 +252,7 @@ For day-to-day SQL work, try the same read-only task in both clients. Use a deve
 
 [Compare SqlKit and DBeaver Community on one SQLite file](/blog/dbeaver-alternative) before moving your saved reports.
 
-On a Mac, follow the [SQL Server connection steps](/docs/sqlkit/sql-server-gui-client) or [inspect a PostgreSQL query plan](/docs/sqlkit/postgresql-gui-client). For a disconnected network, prepare any required drivers first and verify the database is reachable.
+On a Mac, you can [connect to SQL Server](/docs/sqlkit/sql-server-gui-client) or [inspect a PostgreSQL query plan](/docs/sqlkit/postgresql-gui-client). If you'll be working offline, install the drivers in advance and check that you can still reach the database.
 
 ## Everyday features
 
@@ -287,7 +287,7 @@ Yes. The Community edition is free and open source (Apache 2.0), and it includes
 Local databases work offline once the required drivers are installed. Remote databases must be reachable. AI features need network access to your model endpoint, or you can run a local model via Ollama or LM Studio.
 
 **Does SqlKit collect telemetry?**
-It does not. The auto-update feature checks GitHub Releases for new versions, but you can turn that off in settings. SqlKit uses stored credentials to connect to your database. If you enable AI, the selected provider may receive prompts, schema information and query results.
+No. SqlKit checks GitHub Releases for updates. You can turn off those checks in Settings. SqlKit uses saved credentials to connect to your database. If you enable AI, your model provider may receive prompts, schema information and query results.
 
 **How is SqlKit different from DBeaver or DataGrip?**
 SqlKit is a desktop app built with Rust and Tauri. It includes Agentic Data Studio and stores connection credentials in your OS keychain. JDBC connections use a Java runtime that SqlKit can set up on demand.

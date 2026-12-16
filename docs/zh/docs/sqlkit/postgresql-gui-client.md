@@ -65,7 +65,7 @@ ORDER BY tablename
 LIMIT 10;
 ```
 
-核对树状视图和 JSON 中的估算行数。即使 `public` 模式为空，也可以生成计划。**EXPLAIN ANALYZE** 会真正执行语句，使用前请先检查 SQL。
+对照计划树和 JSON 视图里的估算行数。即使 `public` 模式里没有表，也能生成计划。选择 **EXPLAIN ANALYZE** 会执行这条语句，请先检查 SQL。
 
 ## 切换模式与 `search_path`
 

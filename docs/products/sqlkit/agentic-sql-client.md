@@ -42,7 +42,7 @@ head:
 
 # SqlKit desktop SQL client with Agentic Data Studio {#sqlkit-—-agentic-sql-gui-client-for-all-your-sql-databases}
 
-SqlKit is a desktop SQL client for macOS, Windows and Linux. Community includes the SQL editor, schema browser and result export for free. With [Ultimate or its trial](/pricing), you can connect a model to Agentic Data Studio to draft SQL from a schema, explain plans and investigate errors.
+SqlKit is a desktop SQL client for macOS, Windows and Linux. You can write SQL, browse schemas and export query results for free in Community. With [Ultimate or its trial](/pricing), you can connect your model to Agentic Data Studio and ask it to draft SQL from your schema, explain a query plan or help trace an error.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
   <a href="/download#sqlkit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download SqlKit</a>
@@ -51,19 +51,19 @@ SqlKit is a desktop SQL client for macOS, Windows and Linux. Community includes 
 
 ## Try a read-only query first {#ai-powered-client-vs-traditional-sql-tools}
 
-1. Use a read-only database account on a test database. Set the connection's [AI permissions](/docs/sqlkit/ai-permissions#connection-permissions) to **Read**. Attach only that connection.
+1. Connect to a test database with a read-only account. Set the connection's [AI permissions](/docs/sqlkit/ai-permissions#connection-permissions) to **Read** and attach only that connection.
 2. In **Data Studio**, choose a configured model. Ask for a draft so you can check the columns and filters before running it.
 3. Try this request and check how the model handles order status and currency units.
 
 > Inspect the orders schema. Count paid orders and sum the amount in cents by sales channel. Exclude refunds and cancellations. Show me the SQL first and ask if a column is missing.
 
-Use the [five sample orders](/blog/dbeaver-alternative) to check the arithmetic by hand. Only three orders qualify. The two channels should total 1,300 cents and 1,200 cents respectively.
+Of the [five sample orders](/blog/dbeaver-alternative), only three were paid. You can check the sums by hand. "Store, East" should come to 1,300 cents and "Web" to 1,200 cents.
 
 ## Key features
 
 ### Agentic Data Studio
 
-Choose the data sources available to the current conversation in Data Studio. When you're editing a statement in Queries, open the sidebar to ask about a filter using the active connection, schema and SQL in the editor.
+In Data Studio, choose which data sources the assistant can use in this conversation. If you're already working in Queries, ask about a filter in the sidebar. The assistant can see your active connection, the schema and the SQL in the editor.
 
 ![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
 
@@ -73,11 +73,11 @@ Specify the date range, time zone and grouping rules. Check that a join doesn't 
 
 ### SQL optimization and execution plan visualization
 
-On supported databases, compare the original and revised plans with [EXPLAIN](/docs/sqlkit/query-editor#explain-plans). Review the statement before using `EXPLAIN ANALYZE`, which actually runs it.
+On databases that support [EXPLAIN](/docs/sqlkit/query-editor#explain-plans), compare the plans before and after the rewrite. Check the SQL before using `EXPLAIN ANALYZE` because it runs the query.
 
 ### Diagnose a SQL error {#automatic-error-fixing}
 
-For a missing column, ask the assistant to compare the identifier and alias against the current schema. Check the active connection before applying a suggestion from a different database.
+If the database reports a missing column, ask the assistant to check the column name and alias against the current schema. If you've switched databases, confirm which connection is active before applying the suggested fix.
 
 ### Bring your own AI provider
 
@@ -139,10 +139,10 @@ Questions: email [support@geekfun.club](mailto:support@geekfun.club).
 The AI sidebar, Agentic Data Studio and MCP Bridge require Ultimate or an active trial. A cloud model provider may bill you separately.
 
 **Does SqlKit work offline?**
-You can open a local SQLite file offline. Prepare any JDBC runtime and drivers in advance. Remote databases and model endpoints must be reachable.
+You can open a local SQLite file offline. If you use JDBC, install the runtime and drivers before you go offline. You'll need a connection to reach a remote database or model endpoint.
 
 **Is my data sent to the AI provider?**
-Your model can receive prompts, SQL, schema metadata and query results returned by tools. SqlKit keeps saved database passwords, SSH keys and TLS private keys out of the model. Read-only access still allows data to be read, so limit which tables and columns the database account can access.
+Your model may receive your prompts, SQL, schema metadata and the query results that tools return. SqlKit doesn't send it saved database passwords, SSH keys or TLS private keys. A read-only account can still expose sensitive data, so restrict it to the tables and columns the model needs.
 
 **Can I use my own Ollama model?**
 Yes. Set the Ollama endpoint and select an installed model in Settings. Check support for tool calling before asking it to use database tools.

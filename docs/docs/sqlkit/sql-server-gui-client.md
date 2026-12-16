@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Connect to SQL Server on Mac without SSMS
 
-**Is SQL Server Management Studio available for Mac?** [Microsoft supports SSMS on Windows](https://learn.microsoft.com/en-us/ssms/install/install). On macOS, [download SqlKit](/download#sqlkit) to connect to an existing SQL Server or Azure SQL instance, browse tables and run T-SQL. Keep access to Windows for SSMS-specific workflows such as its SQL Server Agent job dialogs. The connection steps below also work on Windows and Linux.
+[SQL Server Management Studio (SSMS) runs on Windows](https://learn.microsoft.com/en-us/ssms/install/install). On a Mac, [download SqlKit](/download#sqlkit) to connect to an existing SQL Server or Azure SQL instance. You can browse tables and run T-SQL on macOS. You'll still need Windows for SSMS features such as the SQL Server Agent job dialogs. The connection steps below also work on Windows and Linux.
 
 <DocsBadge variant="native">Native Rust Driver (TDS 7.3)</DocsBadge> <DocsBadge variant="community">Community</DocsBadge>
 
@@ -47,7 +47,7 @@ SELECT
 
 ### Check the result and export a sample
 
-The read-only query returns one row. Verify the database name before working with any tables. To test [CSV export](/docs/sqlkit/query-editor#browse-and-export-data) without sharing server or login details, run `SELECT 1 AS connected;` and export that result from the toolbar. Check for the header `connected` and the value `1`.
+This read-only query returns one row. Check the database name before you work with any tables. To test [CSV export](/docs/sqlkit/query-editor#browse-and-export-data) without including server or login details, run `SELECT 1 AS connected;` and export the result from the toolbar. The file should have a column named `connected` and one value, `1`.
 
 </DocsSteps>
 

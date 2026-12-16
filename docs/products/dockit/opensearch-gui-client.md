@@ -84,7 +84,7 @@ The editor is built on Monaco, the same engine in VS Code.
 
 ### Data AI agent — Agentic Data Studio
 
-With Ultimate, the AI assistant and Agentic Data Studio can use index mappings to draft Query DSL. Set [connection permissions](/docs/dockit/ai-permissions) first. Prompts, mappings and data returned by tools can reach the selected model provider.
+Check the [connection permissions](/docs/dockit/ai-permissions) before sharing an OpenSearch index mapping with a model. In Ultimate, the AI assistant and Agentic Data Studio can use that mapping to draft Query DSL. The provider may receive your prompt, the mapping and data returned by tools.
 
 ### Cluster management
 
@@ -104,7 +104,7 @@ Save as many connection profiles as you need. You can jump between local, stagin
 
 ## Comparison
 
-Keep Dashboards for shared charts and filters. If you routinely check the same request against two test clusters, save a profile for each in DocKit. Verify the active connection and index name before each run.
+If you run the same request on two test clusters, save a DocKit profile for each one. Check the active connection and index name before each run. You can still share charts and filters in Dashboards.
 
 [Try the same request in DocKit and OpenSearch Dashboards](/products/dockit/dockit-vs-opensearch-dashboards)
 
@@ -158,7 +158,7 @@ Check the connection guide for more details.
 For query development and index management, yes. You still need Dashboards for visualizations and security settings.
 
 **Does it work with AWS OpenSearch?**
-For a reachable domain that allows HTTP Basic authentication, use its internal database credentials. The OpenSearch connection in DocKit 2.1.0 does not sign requests with AWS SigV4.
+If the domain is reachable and accepts HTTP Basic authentication, sign in with an account from its internal user database. DocKit 2.1.0 can't sign OpenSearch requests with AWS SigV4.
 
 **Does it work with Elasticsearch?**
 Yes. DocKit supports Elasticsearch, OpenSearch, and DynamoDB in the same app.

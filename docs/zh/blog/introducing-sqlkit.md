@@ -35,11 +35,11 @@ head:
 
 当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载。到了 SQL 这边，日常折腾一点不少，而且引擎更多。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询，光记清哪个标签页连着哪个库就够烦了。
 
-查库时，我们经常在表结构、编辑器和执行计划之间来回切换。SqlKit 把这些操作放在同一个工作区，方便逐步检查生成的 SQL。例如让助手按渠道汇总订单后，先检查退款单是否被排除，再查看结果。
+让助手按渠道汇总订单时，我们会先看它写的 SQL 有没有排除退款单，再核对金额。在 SqlKit 里，查表结构、改语句和看执行计划都可以在同一个工作区里完成。
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
-SqlKit 旗舰版内置了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
+SqlKit 旗舰版的两个 AI 工作区都基于 `data-studio-agent`。在设置里填入自己的模型 API 密钥就能使用。
 
 Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL Server、SQLite、DuckDB、Oracle、达梦 DM8 及协议兼容引擎。一次会话可以同时挂几个已保存的连接，聊天记录存在本地 SQLite 里，按置顶、最近和归档分组（支持自定义归档保留周期），也能分别为 Data Studio 和查询页侧边栏指定默认模型。
 
@@ -67,7 +67,7 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 ### 模型提供商自己选
 
-SqlKit 的 AI 设置提供多种预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等，也可以填任意 OpenAI 兼容或 Anthropic 兼容接口。Key 只保存在本地设备，每个提供商支持单独配置 HTTP 代理和实时拉取模型列表；指向本地 Ollama 或 LM Studio 就能完全离线跑。
+在 SqlKit 的 AI 设置里，可以选用 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等预设，也可以填写兼容 OpenAI 或 Anthropic 的接口地址。API 密钥只保存在本机。每个服务商都能单独设置 HTTP 代理，实时获取模型列表。要离线运行模型，可以连接本机的 Ollama 或 LM Studio。
 
 ## 用本地 MCP 桥接连上编程工具
 
@@ -125,7 +125,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-用同一个文件查出两行数据还不够。试着把含有逗号的店名导出为 CSV，再用电子表格打开，检查列有没有错位。[SQLite 对比指南](/zh/blog/dbeaver-alternative)提供了可运行的 SQL 和预期结果，还列出了换工具前值得核对的驱动和版本要求。
+同一个文件在两个客户端里都查出了两行数据，导出时也可能出错。比如店名里有逗号，用电子表格打开 CSV 后，店名会不会被拆成两列？[SQLite 对比指南](/zh/blog/dbeaver-alternative)里有可以直接运行的 SQL、预期结果，以及换工具前要核对的驱动和版本要求。
 
 ## 快速开始
 

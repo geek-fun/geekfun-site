@@ -71,7 +71,7 @@ DocKit 是适用于 macOS、Windows 和 Linux 的开源 Elasticsearch GUI 客户
 
 ### Data AI Agent — Agentic Data Studio
 
-旗舰版中的 AI 助手和 Agentic Data Studio 可以根据索引映射起草查询。请先限制[连接权限](/zh/docs/dockit/ai-permissions)。提示词、映射和工具返回的数据可能发送给所选模型，使用云端模型前请确认数据范围。
+用旗舰版时，可以让 AI 助手或 Agentic Data Studio 根据 Elasticsearch 索引里的字段映射写查询。先检查[连接权限](/zh/docs/dockit/ai-permissions)。提示词、字段映射和工具返回的数据都可能发给模型服务商，使用云端模型前请核对允许发送的数据范围。
 
 ![DocKit AI 查询助手](/dockit-ai-assistant.png)
 

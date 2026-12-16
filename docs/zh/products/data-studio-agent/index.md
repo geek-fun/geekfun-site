@@ -349,10 +349,10 @@ cta:
 可以使用 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 或其他 MCP 客户端。Data Studio Agent 通过 stdio 使用模型上下文协议（Model Context Protocol，MCP）。启动 MCP 服务器的命令是 `npx -y @geek-fun/data-studio-mcp@latest`。
 
 **支持哪些 SQL 和 NoSQL 数据库？**
-同一个 MCP 服务器可以同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种连接配置）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。
+两个应用共用一个 MCP 服务器。SqlKit 有 68 种连接配置，包括 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake 和 BigQuery。DocKit 可以连接 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。
 
 **数据库密码或密钥会发给大语言模型吗？**
-不会。密码和密钥保存在操作系统的钥匙串里，由 DocKit 和 SqlKit 本地读取，不会通过 MCP 发给模型。桥接服务只监听 `127.0.0.1`，AI 智能体通过连接 ID 调用工具。模型服务商可以收到表结构和查询结果。
+不会。DocKit 和 SqlKit 从操作系统的钥匙串里读取密码和密钥。智能体用连接 ID 调用工具，密码和密钥不会通过 MCP 发给模型。桥接服务只监听 `127.0.0.1`。模型服务商仍可能收到表结构和查询结果。
 
 **怎么防止 AI 误删数据？**
 Data Studio Agent 默认处于只读模式。你可以按连接设置三级权限（只读、数据读写、完全访问）和白名单，执行 `DELETE`、`DROP`、`TRUNCATE` 等破坏性语句前都会等待你确认。

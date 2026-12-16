@@ -63,7 +63,7 @@ head:
 
 # Best Elasticsearch GUI Clients in 2026: 5 Tools Compared
 
-Choose Kibana for shared dashboards, Elasticvue for a quick look at an index, or DocKit for a desktop query editor that also connects to OpenSearch. The table covers five options, including two more specialized clients. GEEKFUN develops DocKit.
+Kibana works well when the team shares dashboards. If you just need to look inside an index, try Elasticvue. We build DocKit at GEEKFUN for people who want to query both Elasticsearch and OpenSearch from a desktop editor. Of the five clients, Elastron focuses on cluster monitoring and Elasticsearch Head shows the cluster topology.
 
 ![Elasticsearch GUI Tools](/elasticsearch-gui-tools.png)
 
@@ -77,7 +77,7 @@ Choose Kibana for shared dashboards, Elasticvue for a quick look at an index, or
 | Elastron | Free | Mac, Win, Linux | Native desktop, cluster monitoring | ✅ MIT |
 | Elasticsearch Head | Free | Browser (legacy plugin) | Classic cluster topology view | ✅ Apache 2.0 |
 
-**Try a read-only request.** [Download DocKit](/download#dockit), connect to a test cluster and run `GET /_cluster/health` in the [search editor](/docs/dockit/search-editor). Look for `status` and `number_of_nodes` in the response. The account needs permission to monitor the cluster.
+To try a read-only request, [download DocKit](/download#dockit) and connect to a test cluster with an account that can monitor it. Run `GET /_cluster/health` in the [search editor](/docs/dockit/search-editor). The response includes the cluster's `status` and `number_of_nodes`.
 
 ## 1. [DocKit](/products/dockit/)
 

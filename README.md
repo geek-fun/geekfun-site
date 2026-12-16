@@ -68,13 +68,13 @@ See [legacy URL checks](CLOUDFLARE_CONFIG.md) for the public redirect test.
 
 ## Measuring installer clicks
 
-The download page emits `installer_click` on activation of an installer link. Changing the package selection does not count. The event measures download intent. A successful transfer or installation requires separate evidence.
+The download page sends `installer_click` when someone clicks an installer link or activates it with the keyboard. Selecting a different package doesn't trigger the event. A click tells you someone intended to download the app. You'll need separate evidence to confirm that the transfer finished or the app was installed.
 
-The event parameters are `product`, `os`, `package_format`, `release_version`, `site_language` and `source_path`. The source is the previous site path without its query string or fragment. Direct and external entries use fixed labels.
+Each event includes `product`, `os`, `package_format`, `release_version`, `site_language` and `source_path`. For visitors who came from another page on this site, the source is the previous path without its query string or fragment. Direct visits and external referrals use fixed labels.
 
 Run `npm run docs:build` and `npm run test:downloads` before publishing. The browser checks intercept analytics traffic and verify each installer against the published release. After publishing, verify a single event in GA4 DebugView, then mark `installer_click` as a key event and register the parameters needed as event-scoped dimensions. Exclude the automatic outbound and file download events when counting installer clicks.
 
-To assess an article, divide organic sessions that landed on it and activated a matching installer by all organic sessions that landed on it. Compare equal windows with tracking enabled throughout both. A simultaneous change to the article and tracking establishes a new baseline.
+For each article, count organic search sessions that started there and included a click on the relevant installer. Divide that count by all organic search sessions that started on the article. Compare periods of equal length with tracking active throughout. If you change the article and its tracking together, use the first period as a new baseline.
 
 ## Contributing
 

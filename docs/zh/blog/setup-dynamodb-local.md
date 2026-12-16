@@ -228,7 +228,7 @@ aws dynamodb describe-table \
 
 ## 从 DocKit 连接 DynamoDB Local
 
-CLI 当然能用，但每次敲 `--endpoint-url` 总有几次会忘。DocKit 直接连接——指向 `http://127.0.0.1:8000` 就能浏览表、运行 PartiQL、查看数据，一个参数都不用记。连接后的完整操作流程请参考 **[使用 DocKit 访问和管理本地 DynamoDB](/zh/blog/query-dynamodb-locally)**。
+用 AWS CLI 时，每条命令都要带上 `--endpoint-url`。在 DocKit 里，只需在连接时填入 `http://127.0.0.1:8000`，就能浏览表、执行 PartiQL 和查看数据。具体操作见[使用 DocKit 访问和管理本地 DynamoDB](/zh/blog/query-dynamodb-locally)。
 
 ---
 
@@ -249,7 +249,7 @@ docker run -d --name dynamodb-local -p 8001:8000 amazon/dynamodb-local:latest
 
 **必须设置 region** — 即使连接本地，大多数 SDK 和 CLI 仍要求配置。`us-east-1` 即可。
 
-**更倾向 GUI？** 使用 **[DocKit](/zh/products/dockit/)** 浏览表、运行 PartiQL、可视化查看数据。指向 `http://127.0.0.1:8000` 即可，与 CLI 方式相同。
+如果 [DocKit](/zh/products/dockit/) 里看不到表，检查连接端点是否和 CLI 一致（`http://127.0.0.1:8000`）。
 
 ## Learn More
 

@@ -98,7 +98,7 @@ DocKit is an open-source (Apache 2.0) desktop MongoDB client built with Rust and
 
 ## Why a dedicated MongoDB GUI?
 
-Use [MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) for visual pipelines or natural language queries. DocKit suits developers who write queries in an editor and switch between MongoDB and other engines.
+[MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) lets you build pipelines visually or describe a query in plain language. If you prefer to write queries in an editor, DocKit lets you switch between MongoDB and your other databases in the same app.
 
 With AI features enabled in Ultimate, your chosen model provider can receive schema information and query results. Check permissions and model settings before working with sensitive data.
 
