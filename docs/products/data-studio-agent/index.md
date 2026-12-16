@@ -1,8 +1,8 @@
 ---
 layout: product
 showBody: true
-title: Data Studio Agent. Your DBA. – Talk to your databases in plain language
-description: Open-source MCP server letting AI coding agents like Claude Code and Cursor query SQL and NoSQL databases locally through SqlKit and DocKit.
+title: Data Studio Agent | Database MCP Server
+description: Connect Codex, Claude Code or Cursor to SQL and NoSQL databases with the open-source GEEKFUN MCP server and the Ultimate bridge in SqlKit or DocKit.
 ogImage: https://www.geekfun.club/og/master-en.png
 head:
   - - meta
@@ -31,7 +31,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "Data Studio Agent",
         "alternateName": ["data-studio-mcp", "Data Studio MCP Server", "database MCP server", "AI database assistant"],
-        "description": "Data Studio Agent. Your DBA. An open-source (Apache 2.0) MCP server that lets AI coding agents talk to your databases in plain language, securely. It understands your schema, runs queries, and walks you through what it did. Connect to SQL databases through SqlKit and NoSQL databases through DocKit.",
+        "description": "Connect Codex, Claude Code or Cursor to SQL and NoSQL databases with the open-source GEEKFUN MCP server and the Ultimate bridge in SqlKit or DocKit.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Windows, Linux",
         "url": "https://www.geekfun.club/products/data-studio-agent/",
@@ -63,14 +63,18 @@ head:
       }
 
 hero:
-  name: Data Studio Agent.
-  headline: Your DBA.
-  tagline: Talk to your databases in plain language. Your agent understands your schema, runs the query, and walks you through what it did. Your 24/7 database engineer.
+  name: Data Studio Agent
+  headline: Database MCP server
+  tagline: Connect Codex, Claude Code or Cursor to SQL and NoSQL databases with the open-source GEEKFUN MCP server and the Ultimate bridge in SqlKit or DocKit.
+
+  actions:
+    - { text: "Set up MCP", link: "/docs/data-studio-agent/quick-start", theme: "brand" }
+    - { text: "Compare plans", link: "/pricing", theme: "alt" }
 
 install:
   eyebrow: "Quick Start"
   title: "Get started in one command"
-  note: "Requires DocKit and/or SqlKit installed, running, connected to a database, and an active GEEKFUN Data Studio Ultimate subscription. The server auto-discovers running backends."
+  note: Keep SqlKit or DocKit open with a working database connection. Enable MCP Bridge with GEEKFUN Data Studio Ultimate or the 7-day trial.
   tabs:
     - label: Codex
       icon: /agent-logos/codex-logo.png
@@ -282,10 +286,10 @@ security:
   title: "Built for security-first teams"
   items:
     - title: "Credentials never leave the apps"
-      body: "The LLM only ever sees an opaque connection_id. Real credentials are resolved inside DocKit/SqlKit and never cross the MCP boundary. Your passwords and keys stay on your machine, in your app."
+      body: "The agent addresses a connection by ID and can read authorized tool results. Real credentials are resolved inside DocKit/SqlKit and never cross the MCP boundary. Your passwords and keys stay on your machine, in your app."
       icon: "lock"
     - title: "ID-based resource access"
-      body: "Agents access databases strictly by connection ID, never by embedding credentials in prompts or tool arguments. There is no path for the model to obtain or exfiltrate connection secrets."
+      body: "Select a database by connection ID. Keep passwords and tokens out of prompts, tool arguments and query results."
       icon: "id"
     - title: "Three-tier permission model"
       body: "Read Only / Data Read-Write / Full Access modes gate every capability by risk level. Plus per-connection overrides: mark any connection read-only, or allowlist specific actions."
@@ -335,7 +339,7 @@ cta:
   title: "Give your coding agent access to your data"
   body: "Install the MCP server, point it at DocKit and SqlKit, and start asking questions in plain language. Open source (Apache 2.0), available in-app with a GEEKFUN Data Studio Ultimate subscription."
   actions:
-    - { text: "Get Started", link: "https://www.npmjs.com/package/@geek-fun/data-studio-mcp", theme: "brand", external: true }
+    - { text: "Get Started", link: "/docs/data-studio-agent/quick-start", theme: "brand" }
     - { text: "View on GitHub", link: "https://github.com/geek-fun/data-studio-agent", theme: "alt", external: true }
 ---
 
@@ -345,10 +349,10 @@ cta:
 You can use Claude Code, Cursor, Codex, Windsurf, OpenCode, Cline, GitHub Copilot, or another MCP client. Data Studio Agent uses the Model Context Protocol (MCP) over stdio. Set the server command to `npx -y @geek-fun/data-studio-mcp@latest`.
 
 **Which SQL and NoSQL databases are supported?**
-One MCP server routes queries to both SqlKit (68 SQL databases, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
+One MCP server routes queries to both SqlKit (68 connection profiles, including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake, and BigQuery) and DocKit (MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch).
 
 **Are database passwords or API keys sent to the LLM?**
-No. DocKit and SqlKit keep your credentials in your OS keychain and never send them over MCP. The local bridge listens only on `127.0.0.1`, and the agent sees only opaque connection IDs.
+No. DocKit and SqlKit keep your credentials in your OS keychain and never send them over MCP. The local bridge listens only on `127.0.0.1`, and the agent uses connection IDs. Schema metadata and query results can reach the model provider.
 
 **How does it stop destructive queries?**
 Data Studio Agent starts in Read Only mode. You can set three permission levels (Read Only, Data Read/Write, Full Access) with per-connection overrides, and statements like `DELETE`, `DROP`, and `TRUNCATE` always wait for your confirmation before running.

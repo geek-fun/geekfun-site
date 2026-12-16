@@ -1,6 +1,6 @@
 ---
-title: DocKit Documentation - Free MongoDB DynamoDB Elasticsearch OpenSearch GUI Client Guide
-description: Complete DocKit documentation for free MongoDB, DynamoDB, Elasticsearch, OpenSearch GUI client. Installation guides, connection setup, query editor, query history, import/export tutorials, and Agentic Data Studio for NoSQL database management.
+title: "DocKit documentation and setup guides"
+description: "Install DocKit, connect to MongoDB, DynamoDB, Elasticsearch or OpenSearch, and learn the query editors, import and export tools and AI permissions."
 head:
   - - meta
     - name: keywords

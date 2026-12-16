@@ -1,6 +1,6 @@
 ---
-title: What is SqlKit? | Open-Source Desktop SQL Database GUI
-description: SqlKit is an open-source, Rust + Tauri desktop SQL client for 68+ databases with Monaco SQL editing, visual EXPLAIN plans, ER diagrams, bulk transfer, Agentic Data Studio, and MCP.
+title: "SqlKit desktop SQL client | Getting started"
+description: "Explore SqlKit’s 68 connection profiles, query editor, execution plans and data grid. Learn which features are in Community and which require Ultimate."
 outline: [2, 3]
 ---
 
@@ -12,7 +12,7 @@ SqlKit is an open-source desktop SQL client built with Rust, Tauri v2, and Vue 3
 
 - [Install SqlKit](/docs/sqlkit/installation)
 - [Connect to a database](/docs/sqlkit/connect-to-database)
-- [Supported databases (68+)](/docs/sqlkit/supported-databases)
+- [Supported databases (68 profiles)](/docs/sqlkit/supported-databases)
 - [Feature tour & editions](/docs/sqlkit/capabilities)
 
 </div>
@@ -23,7 +23,7 @@ SqlKit is an open-source desktop SQL client built with Rust, Tauri v2, and Vue 3
 
 <DocsCardGrid :cols="2">
   <DocsCard
-    title="Connect to 68+ SQL engines"
+    title="Choose from 68 connection profiles"
     description="Built-in Rust drivers for PostgreSQL, MySQL, SQL Server, SQLite, SQLCipher, and ClickHouse, wire-compatible profiles, HTTP SQL adapters, and an on-demand JDBC bridge."
     href="/docs/sqlkit/supported-databases"
     icon="database"

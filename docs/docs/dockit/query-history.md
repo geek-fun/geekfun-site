@@ -1,6 +1,6 @@
 ---
-title: "DocKit Query History - Save Elasticsearch DynamoDB Queries Automatically"
-description: "DocKit automatically saves every MongoDB, Elasticsearch, DynamoDB query you execute. View query history, copy, re-execute, manage past queries. Never lose queries again with automatic local persistence in desktop GUI client."
+title: "Find and reuse previous queries | DocKit"
+description: "Open query history in DocKit, find a previous request and reuse it in the editor. Learn how to manage saved entries and clear history."
 head:
   - - meta
     - name: keywords

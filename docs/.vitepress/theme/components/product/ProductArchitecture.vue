@@ -88,7 +88,7 @@ onUnmounted(() => observer?.disconnect())
           <div class="arch-bridges">
             <div class="arch-node arch-bridge">
               <div class="arch-bridge-head">
-                <img class="arch-icon arch-icon--product" src="/dockit.png" alt="DocKit" loading="lazy" />
+                <img class="arch-icon arch-icon--product" src="/dockit-icon.webp" alt="DocKit" loading="lazy" />
                 <div class="arch-bridge-copy">
                   <div class="arch-node-title">dockit</div>
                   <div class="arch-node-sub">NoSQL bridge · :9120</div>
@@ -99,7 +99,7 @@ onUnmounted(() => observer?.disconnect())
 
             <div class="arch-node arch-bridge">
               <div class="arch-bridge-head">
-                <img class="arch-icon arch-icon--product" src="/sqlkit.png" alt="SqlKit" loading="lazy" />
+                <img class="arch-icon arch-icon--product" src="/sqlkit-icon.webp" alt="SqlKit" loading="lazy" />
                 <div class="arch-bridge-copy">
                   <div class="arch-node-title">sqlkit</div>
                   <div class="arch-node-sub">SQL bridge · :9121</div>

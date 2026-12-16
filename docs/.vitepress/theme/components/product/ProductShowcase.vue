@@ -17,6 +17,7 @@ type ShowcaseItem = {
   title: string
   body: string
   image?: string
+  video?: string
   visual?: 'image' | 'terminal'
   terminal?: TerminalData
   align: 'left' | 'right'
@@ -586,12 +587,24 @@ onBeforeUnmount(() => {
                 </div>
               </template>
               <template v-else>
+                <video
+                  v-if="item.video"
+                  class="showcase-image"
+                  :src="item.video"
+                  :poster="item.image"
+                  :aria-label="item.title"
+                  preload="none"
+                  controls
+                  playsinline
+                >
+                  <a :href="item.video">{{ item.title }}</a>
+                </video>
                 <img
+                  v-else
                   :src="item.image"
                   :alt="item.title"
                   class="showcase-image"
-                  :loading="index === 0 ? 'eager' : 'lazy'"
-                  :fetchpriority="index === 0 ? 'high' : undefined"
+                  loading="lazy"
                 />
               </template>
             </div>

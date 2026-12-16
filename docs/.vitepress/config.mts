@@ -9,7 +9,7 @@ import {getSiteNavigation} from './site-navigation'
 import {DATA_STUDIO_AGENT_VERSION, DOCKIT_VERSION, SQLKIT_VERSION} from './theme/version'
 
 const icon = '/favicon.ico';
-const logo = '/geekfun.png';
+const logo = '/geekfun-icon.webp';
 const ogImageEn = 'https://www.geekfun.club/og/master-en.png';
 const ogImageZh = 'https://www.geekfun.club/og/master-zh.png';
 const siteUrl = 'https://www.geekfun.club';
@@ -412,7 +412,16 @@ export default defineConfig({
 
         return {titleTemplate, frontmatter: {...frontmatter, head, languageLinks}};
     },
-    transformHead({page, title, description, pageData}) {
+    transformHead({page, title, description, pageData, head: initialHead}) {
+        // Let the first text paint before the theme hydrates these static landing pages.
+        // The app entry still imports the theme. Keep eager loading on interactive pages.
+        const landing = languages.some(({prefix}) => page === prefix + 'index.md' || page === prefix + 'docs.md');
+        if (landing) {
+            const theme = initialHead.findIndex(([tag, attrs]) =>
+                tag === 'link' && attrs.rel === 'modulepreload' && /\/chunks\/theme\.[^/]+\.js$/.test(attrs.href)
+            );
+            if (theme >= 0) initialHead.splice(theme, 1);
+        }
         const isZhPage = page.startsWith('zh/');
         const pageUrl = getPageUrl(page);
         const siteName = isZhPage ? siteNameZh : siteNameEn;

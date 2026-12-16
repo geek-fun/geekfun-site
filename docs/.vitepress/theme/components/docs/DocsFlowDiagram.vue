@@ -67,7 +67,7 @@ const mcpCopy = computed(() =>
         edge3Protocol: '原生 / SSH / JDBC',
         edge3Detail: '加密 TLS 与本地数据库驱动',
         dbTitle: '目标数据库',
-        dbSubtitle: '本地、云端或私有 VPC，支持 68+ SQL 引擎',
+        dbSubtitle: '本地、云端或私有 VPC，支持 68 种连接配置',
         dbStackLabel: '支持的 SQL 数据库引擎',
         caption: 'Data Studio Agent 在本机以 stdio 模式运行，经由 SqlKit 内嵌 MCP 桥接完成权限与 AST 校验后再访问目标数据库。',
       }
@@ -91,7 +91,7 @@ const mcpCopy = computed(() =>
         edge3Protocol: 'Native / SSH / JDBC',
         edge3Detail: 'Encrypted TLS & local drivers',
         dbTitle: 'Your Database',
-        dbSubtitle: 'Local, cloud, or private VPC across 68+ SQL engines',
+        dbSubtitle: 'Local, cloud, or private VPC across 68 connection profiles',
         dbStackLabel: 'Supported SQL database engines',
         caption: 'Data Studio Agent runs locally over stdio and routes every database tool call through SqlKit\'s embedded MCP Bridge for policy and AST checks.',
       },
@@ -217,7 +217,7 @@ const multiDriverCopy = computed(() =>
         ariaLabel: 'SqlKit 多驱动双通道架构图',
         coreTitle: 'SqlKit 桌面内核（Rust + Tauri v2）',
         coreSubtitle: '统一管理 68 种数据库配置、SSL/TLS、SSH 隧道、SQL 方言与 AI 权限',
-        coreBadge: '68+ 引擎',
+        coreBadge: '68 种配置',
         splitLabel: '按数据库协议自动路由适配器',
         nativeEyebrow: '内置原生 Rust · 零外部依赖',
         nativeCount: '41 种引擎',
@@ -240,7 +240,7 @@ const multiDriverCopy = computed(() =>
         ariaLabel: 'SqlKit multi-driver architecture diagram',
         coreTitle: 'SqlKit Desktop Core (Rust + Tauri v2)',
         coreSubtitle: 'Unified workspace for 68 profiles, SSL/TLS, SSH tunnels, SQL dialects & AI policies',
-        coreBadge: '68+ Engines',
+        coreBadge: '68 Profiles',
         splitLabel: 'Routes each connection to its protocol adapter',
         nativeEyebrow: 'BUILT-IN RUST · ZERO JAVA REQUIRED',
         nativeCount: '41 engines',
@@ -345,7 +345,7 @@ const multiDriverCopy = computed(() =>
 
         <div class="docs-flow__node docs-flow__node--blue docs-flow__node--step-3">
           <div class="docs-flow__visual docs-flow__visual--logo">
-            <img :src="withBase('/sqlkit.png')" alt="" width="40" height="40" />
+            <img :src="withBase('/sqlkit-icon.webp')" alt="" width="40" height="40" />
           </div>
           <div class="docs-flow__body">
             <div class="docs-flow__title">{{ mcpCopy.bridgeTitle }}</div>
@@ -406,7 +406,7 @@ const multiDriverCopy = computed(() =>
     <div class="docs-flow__canvas">
       <div class="docs-flow__node docs-flow__node--blue docs-flow__node--outer docs-flow__node--step-1">
         <div class="docs-flow__visual docs-flow__visual--logo">
-          <img :src="withBase('/sqlkit.png')" alt="" width="40" height="40" />
+          <img :src="withBase('/sqlkit-icon.webp')" alt="" width="40" height="40" />
         </div>
         <div class="docs-flow__body">
           <div class="docs-flow__title">{{ sshCopy.clientTitle }}</div>
@@ -689,7 +689,7 @@ const multiDriverCopy = computed(() =>
     <div class="docs-flow__canvas">
       <div class="docs-flow__node docs-flow__node--blue docs-flow__node--step-1">
         <div class="docs-flow__visual docs-flow__visual--logo">
-          <img :src="withBase('/sqlkit.png')" alt="" width="40" height="40" />
+          <img :src="withBase('/sqlkit-icon.webp')" alt="" width="40" height="40" />
         </div>
         <div class="docs-flow__body">
           <div class="docs-flow__title">{{ multiDriverCopy.coreTitle }}</div>

@@ -138,4 +138,4 @@ DocKit 使用标准 OpenSearch REST API，支持 **OpenSearch 1.x 至 3.x**，�
 
 ---
 
-→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [OpenSearch GUI 深度解析](/zh/products/dockit/opensearch-gui-client) · [Elasticsearch AI 助手](/zh/products/dockit/elasticsearch-gui-client)
+→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [DocKit 与 OpenSearch Dashboards 对比](/zh/products/dockit/dockit-vs-opensearch-dashboards) · [Elasticsearch AI 助手](/zh/products/dockit/elasticsearch-gui-client)

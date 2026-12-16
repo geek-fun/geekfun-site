@@ -1,6 +1,6 @@
 ---
-title: AI Permissions & Safety Model | SqlKit Data Studio & MCP
-description: Understand SqlKit's shared AI permission chain, 5 granular action controls, sqlparser AST and CQL write guards, Ask vs. Auto approval modes, and credential isolation.
+title: "AI permissions and approvals | SqlKit"
+description: "Set default AI permissions in SqlKit and override them for individual connections. Check which operations an agent can perform and when approval is needed."
 outline: [2, 3]
 ---
 

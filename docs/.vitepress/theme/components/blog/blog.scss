@@ -336,3 +336,11 @@
     grid-template-columns: 64px minmax(0, 1fr);
   }
 }
+
+.blog-article-page {
+  --vp-code-color: #92400e;
+}
+
+.dark .blog-article-page {
+  --vp-code-color: #fdba74;
+}

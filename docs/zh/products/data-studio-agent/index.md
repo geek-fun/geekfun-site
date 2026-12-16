@@ -1,8 +1,8 @@
 ---
 layout: product
 showBody: true
-title: Data Studio Agent。你的 DBA。– 用自然语言和数据库对话
-description: 开源 MCP 服务器，让 Claude Code、Cursor 等 AI 编程代理通过 SqlKit 和 DocKit 在本地安全查询 SQL 与 NoSQL 数据库。
+title: Data Studio Agent | SQL 与 NoSQL 数据库 MCP 服务器
+description: 通过 GEEKFUN 开源数据库 MCP 服务器和 SqlKit 或 DocKit 旗舰版桥接，将 Codex、Claude Code 或 Cursor 连接到 SQL 和 NoSQL 数据库。
 ogImage: https://www.geekfun.club/og/master-zh.png
 head:
   - - meta
@@ -31,7 +31,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "Data Studio Agent",
         "alternateName": ["data-studio-mcp", "Data Studio MCP Server", "数据库 MCP 服务器", "AI 数据库助手"],
-        "description": "Data Studio Agent。你的 DBA。一个开源（Apache 2.0）的 MCP 服务器，让 AI 编程智能体用自然语言、安全地和你的数据库对话。它读懂你的 schema、执行查询、一步步讲给你听。通过 SqlKit 连接 SQL 数据库，通过 DocKit 连接 NoSQL 数据库。",
+        "description": "通过 GEEKFUN 开源数据库 MCP 服务器和 SqlKit 或 DocKit 旗舰版桥接，将 Codex、Claude Code 或 Cursor 连接到 SQL 和 NoSQL 数据库。",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Windows, Linux",
         "url": "https://www.geekfun.club/zh/products/data-studio-agent/",
@@ -63,14 +63,18 @@ head:
       }
 
 hero:
-  name: Data Studio Agent。
-  headline: 你的 DBA。
-  tagline: 用自然语言和你的数据库对话。你的智能体读懂你的 schema、执行查询，一步步讲给你听。你的 7×24 小时数据库工程师。
+  name: Data Studio Agent
+  headline: 数据库 MCP 服务器
+  tagline: 通过 GEEKFUN 开源数据库 MCP 服务器和 SqlKit 或 DocKit 旗舰版桥接，将 Codex、Claude Code 或 Cursor 连接到 SQL 和 NoSQL 数据库。
+
+  actions:
+    - { text: "配置 MCP", link: "/zh/docs/data-studio-agent/quick-start", theme: "brand" }
+    - { text: "查看版本", link: "/zh/pricing", theme: "alt" }
 
 install:
   eyebrow: "快速开始"
   title: "一条命令开始使用"
-  note: "需要先安装并启动 DocKit 和/或 SqlKit、连接到数据库，并拥有有效的 GEEKFUN Data Studio 旗舰版订阅。服务器会自动发现正在运行的后端。"
+  note: 保持 SqlKit 或 DocKit 运行，确认数据库连接可用。使用 GEEKFUN Data Studio 旗舰版或 7 天试用权限开启 MCP Bridge。
   tabs:
     - label: Codex
       icon: /agent-logos/codex-logo.png
@@ -282,10 +286,10 @@ security:
   title: "为安全优先的团队而生"
   items:
     - title: "凭据永不离开应用"
-      body: "LLM 只能看到一个不透明的 connection_id。真实凭据在 DocKit/SqlKit 内部解析，绝不跨越 MCP 边界。你的密码和密钥始终留在本机、留在应用里。"
+      body: "智能体通过连接 ID 使用已授权的工具。DocKit 和 SqlKit 在本地读取连接凭据，工具返回的表结构和查询结果可能会发送给模型服务商。"
       icon: "lock"
     - title: "基于 ID 的资源访问"
-      body: "代理严格通过连接 ID 访问数据库。凭据不会出现在提示词或工具参数中，模型没有途径获取或泄露连接密钥。"
+      body: "通过连接 ID 选择要访问的数据库。请勿将密码或密钥放入提示词、工具参数或查询结果。"
       icon: "id"
     - title: "三级权限模型"
       body: "只读 / 数据读写 / 完全访问三种模式按风险等级管控每个能力，外加连接级覆盖。你可以将任意连接标记为只读，或按操作白名单放行。"
@@ -335,7 +339,7 @@ cta:
   title: "让编码代理访问你的数据"
   body: "安装 MCP 服务器，指向 DocKit 和 SqlKit，然后用自然语言开始提问。开源（Apache 2.0），需订阅 GEEKFUN Data Studio 旗舰版后在应用内使用。"
   actions:
-    - { text: "开始使用", link: "https://www.npmjs.com/package/@geek-fun/data-studio-mcp", theme: "brand", external: true }
+    - { text: "开始使用", link: "/zh/docs/data-studio-agent/quick-start", theme: "brand" }
     - { text: "查看 GitHub", link: "https://github.com/geek-fun/data-studio-agent", theme: "alt", external: true }
 ---
 
@@ -345,10 +349,10 @@ cta:
 可以使用 Claude Code、Cursor、Codex、Windsurf、OpenCode、Cline、GitHub Copilot 或其他 MCP 客户端。Data Studio Agent 通过 stdio 使用模型上下文协议（Model Context Protocol，MCP）。启动 MCP 服务器的命令是 `npx -y @geek-fun/data-studio-mcp@latest`。
 
 **支持哪些 SQL 和 NoSQL 数据库？**
-同一个 MCP 服务器可以同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种 SQL 数据库）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。
+同一个 MCP 服务器可以同时路由到 SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery 等 68 种连接配置）和 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch）。
 
 **数据库密码或密钥会发给大语言模型吗？**
-不会。密码和密钥保存在操作系统的钥匙串里，由 DocKit 和 SqlKit 本地读取，不会通过 MCP 发给模型。桥接服务只监听 `127.0.0.1`，AI 智能体只能看到连接 ID。
+不会。密码和密钥保存在操作系统的钥匙串里，由 DocKit 和 SqlKit 本地读取，不会通过 MCP 发给模型。桥接服务只监听 `127.0.0.1`，AI 智能体通过连接 ID 调用工具。模型服务商可以收到表结构和查询结果。
 
 **怎么防止 AI 误删数据？**
 Data Studio Agent 默认处于只读模式。你可以按连接设置三级权限（只读、数据读写、完全访问）和白名单，执行 `DELETE`、`DROP`、`TRUNCATE` 等破坏性语句前都会等待你确认。

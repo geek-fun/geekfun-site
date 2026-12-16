@@ -1,6 +1,6 @@
 ---
-title: DynamoDB GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source DynamoDB GUI client with table lifecycle management, PartiQL editor, AI query assistant, visual query builder, import/export, and local-first persistence. Free Dynobase alternative for Mac, Windows, Linux.
+title: "DynamoDB GUI Client for Desktop | DocKit"
+description: "Use DocKit to browse DynamoDB tables, run PartiQL queries and work with DynamoDB Local on macOS, Windows and Linux. Explore the free Community edition."
 sidebar: false
 head:
   - - meta
@@ -381,4 +381,4 @@ Yes. DocKit provides full table lifecycle management — create with a 4-step wi
 
 ---
 
-→ **[DocKit full feature overview](/products/dockit/)** · [DynamoDB query patterns guide](/products/dockit/dynamodb-gui-client) · [Best DynamoDB GUI clients 2026](/blog/best-dynamodb-gui-client-2026) · [Import & Export guide](/blog/dockit-import-export)
+→ **[DocKit full feature overview](/products/dockit/)** · [DynamoDB query patterns guide](/docs/dockit/dynamodb-query-editor) · [Best DynamoDB GUI clients 2026](/blog/best-dynamodb-gui-client-2026) · [Import & Export guide](/blog/dockit-import-export)

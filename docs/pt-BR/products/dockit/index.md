@@ -91,8 +91,8 @@ hero:
   headline: "Cliente GUI para bancos de dados NoSQL"
   animatedText: "Agentic"
   tagline: "Conecte-se ao MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch com a edição Community, gratuita e de código aberto. A edição Ultimate inclui Agentic Data Studio e MCP para trabalhar com seus dados em linguagem natural."
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: Iniciar teste grátis
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -114,19 +114,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "Trabalhe com seus bancos de dados em linguagem natural. O agente de IA de dados do DocKit escreve consultas, inspeciona esquemas, cria índices, atualiza documentos e retorna resultados, com permissões por fonte e confirmação explícita antes de ações destrutivas. Por exemplo, peça 'encontre pedidos acima de $500 da última semana' para gerar a consulta. Funciona com OpenAI, Anthropic e DeepSeek, além de Ollama e LM Studio para uso offline."
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "Gerenciamento de dados em múltiplos bancos de dados"
     body: "Gerencie MongoDB, DynamoDB, Elasticsearch, OpenSearch e EasySearch em uma interface. No DynamoDB, execute PartiQL ou monte consultas visuais com 12 operadores de filtro, gerencie índices secundários globais e configure a recuperação pontual (PITR)."
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "Importação e exportação"
     body: "Importe e exporte seus dados por uma interface interativa. Escolha a origem e o destino, mapeie os campos visualmente e selecione quais incluir. As operações rodam em segundo plano com progresso em tempo real e suportam JSON, CSV e JSONL."
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "Privacidade local-first"
     body: "O DocKit roda como aplicativo desktop, então atualizar uma aba do navegador não apaga seu trabalho. Credenciais, consultas e configurações de LLM ficam na sua máquina sem depender da nuvem, e o histórico de consultas permanece salvo entre sessões. Com Ollama e LM Studio funciona completamente offline."
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

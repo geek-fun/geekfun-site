@@ -1,6 +1,6 @@
 ---
-title: DocKit vs Kibana — Elasticsearch Desktop Client vs Kibana Dev Tools
-description: Comparing DocKit and Kibana for Elasticsearch query development. DocKit is a lightweight open-source desktop alternative to Kibana Dev Tools — faster startup, lower RAM, offline mode, AI query assistant.
+title: "DocKit vs Kibana for Elasticsearch"
+description: "Compare the DocKit desktop query editor with Kibana Dev Tools. Decide when to use a local client for queries and when to keep shared Kibana dashboards."
 sidebar: false
 head:
   - - meta

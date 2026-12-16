@@ -9,12 +9,12 @@ import { getHomeCopy } from './home-copy'
 const { lang } = useData()
 
 const products = [
-  { id: 'dockit', name: 'DocKit', logo: '/dockit.png', preview: '/hero-slice-image/dockit-image.png', url: '/products/dockit/' },
-  { id: 'sqlkit', name: 'SqlKit', logo: '/sqlkit.png', preview: '/hero-slice-image/sqlkit-image.png', url: '/products/sqlkit/' },
+  { id: 'dockit', name: 'DocKit', logo: '/dockit-icon.webp', preview: '/hero-slice-image/dockit-image.webp', url: '/products/dockit/' },
+  { id: 'sqlkit', name: 'SqlKit', logo: '/sqlkit-icon.webp', preview: '/hero-slice-image/sqlkit-image.webp', url: '/products/sqlkit/' },
   { id: 'agent', name: 'Data Studio Agent', logo: '/data-studio-agent.svg', preview: '/hero-slice-image/data-studio-agent-terminal.svg', url: '/products/data-studio-agent/' },
-  { id: 'insight', name: 'ServerlessInsight', logo: '/serverlessinsight.png', preview: '/serverlessinsight-preview.png', url: 'https://serverlessinsight.com/' },
+  { id: 'insight', name: 'ServerlessInsight', logo: '/serverlessinsight-icon.webp', preview: '/serverlessinsight-preview.webp', url: 'https://serverlessinsight.com/' },
   { id: 'adapter', name: 'serverless-adapter', logo: '/serverless-adapter.svg', preview: '/serverless-adapter-preview.svg', url: 'https://github.com/geek-fun/serverless-adapter' },
-  { id: 'jest', name: 'jest-search', logo: '/jest-search.png', preview: '/jest-search-preview.png', url: 'https://github.com/geek-fun/jest-search' },
+  { id: 'jest', name: 'jest-search', logo: '/jest-search-icon.webp', preview: '/jest-search-preview.webp', url: 'https://github.com/geek-fun/jest-search' },
 ] as const
 const featureIcons = ['impact', 'transparent', 'lasting'] as const
 const localLink = (path: string): string => withBase(getLocalizedSitePath(path, lang.value))
@@ -92,7 +92,7 @@ const content = computed(() => {
               :rel="p.url.startsWith('http') ? 'noopener noreferrer' : undefined"
               class="product-cell"
             >
-              <img :src="p.logo" :alt="p.name + ' logo'" class="product-icon" loading="lazy" />
+              <img :src="p.logo" :alt="p.name + ' logo'" class="product-icon" width="64" height="64" loading="lazy" />
               <span class="product-name">{{ p.name }}</span>
             </a>
           </li>

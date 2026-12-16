@@ -1,6 +1,6 @@
 ---
-title: Data Studio Agent Quick Start | Install the MCP Server
-description: Step-by-step guide to get Data Studio Agent up and running. Install DocKit/SqlKit, add the MCP server, register it in your AI coding tool, and start asking plain-language queries.
+title: "Database MCP setup and first PostgreSQL query"
+description: Connect Codex or Claude Code to PostgreSQL through SqlKit. Enable the Ultimate MCP Bridge, grant read-only access and verify the result of a first query.
 head:
   - - meta
     - name: keywords
@@ -22,13 +22,13 @@ head:
       href: https://www.geekfun.club/docs/data-studio-agent/quick-start/
 ---
 
-# Quick start
+# Set up Data Studio Agent for database access
 
-The full setup is four steps: install the apps, install the MCP package, register it in your AI tool, and optionally tune permissions.
+The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. To use the desktop MCP Bridge, sign in to **GEEKFUN Data Studio Ultimate** or start the [7-day trial](/pricing#trial). Run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
 
 ## 1. Prerequisites: install the desktop apps
 
-Install and launch [DocKit](/products/dockit/) and/or [SqlKit](/products/sqlkit/), add at least one database connection, and make sure **Settings → MCP Bridge → Auto-start** is enabled (it's on by default).
+Open a development connection and test it in the app. In **Settings → MCP Bridge**, enable the bridge and select **Read Only**. Allow only the connection you plan to use. Keep the app open.
 
 - For a SqlKit-only setup, see [SqlKit MCP setup](/docs/sqlkit/mcp-bridge) for the bridge, client configuration, and a first connection check.
 - **SQL** databases need SqlKit; **NoSQL** databases need DocKit. Install both for the full tool set.
@@ -119,6 +119,12 @@ In each desktop app, open **Settings → MCP Bridge → Default AI permissions**
 **Read & modify data** includes data deletion. Choose **Custom** to allow a narrower set of writes. For connection overrides and client-side approvals, see [SqlKit AI permissions](/docs/sqlkit/ai-permissions) or [DocKit AI permissions](/docs/dockit/ai-permissions).
 
 ## 5. Start asking
+
+For a first PostgreSQL check, grant [read-only access](/docs/data-studio-agent/safety) to one development connection named `demo_pg`. Use a database role with read-only privileges. Ask the agent:
+
+> List the connections I can use. If demo_pg is available, run only `SELECT 1 AS connected` on that connection. Otherwise stop.
+
+Expect one row with `connected = 1`. If the connection is missing, check that SqlKit is running, the bridge is enabled and the connection is allowed. The agent can receive query results, so use sample data.
 
 Use plain language. The agent queries your databases for you:
 

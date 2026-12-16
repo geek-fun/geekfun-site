@@ -178,4 +178,4 @@ Copilot 自动补全。SqlKit 读你的 schema、从描述生成查询、优化�
 
 ---
 
-→ **[SqlKit 完整功能概览](/zh/products/sqlkit/)** · [PostgreSQL GUI](/zh/products/sqlkit/agentic-sql-client) · [AI SQL 查询指南](/zh/products/sqlkit/agentic-sql-client)
+→ **[SqlKit 完整功能概览](/zh/products/sqlkit/)** · [PostgreSQL GUI](/zh/docs/sqlkit/postgresql-gui-client) · [AI SQL 查询指南](/zh/docs/sqlkit/agentic-datastudio)

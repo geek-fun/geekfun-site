@@ -15,8 +15,8 @@ hero:
   name: SqlKit
   headline: "Cliente SQL gráfico de código abierto"
   tagline: "Explora tablas, ejecuta SQL y exporta resultados de MySQL, PostgreSQL, SQL Server, Oracle, SQLite y otros motores en macOS, Windows y Linux."
-  logo: /sqlkit.png
-  screenshot: /sqlkit-client-ui.png
+  logo: /sqlkit-icon.webp
+  screenshot: /sqlkit-client-ui.webp
   actions:
     - text: "Descargar"
       link: "/es/download#sqlkit"
@@ -42,7 +42,7 @@ Después de [instalar SqlKit](/es/docs/sqlkit/installation) y [añadir una conex
 ## Preguntas frecuentes
 
 **¿Qué bases de datos admite SqlKit?**
-SqlKit funciona con 68 motores SQL y analíticos, incluidos PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake y BigQuery, mediante controladores nativos en Rust, puente JDBC bajo demanda y HTTP.
+SqlKit funciona con 68 perfiles de conexión, incluidos PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse, Snowflake y BigQuery, mediante controladores nativos en Rust, puente JDBC bajo demanda y HTTP.
 
 **¿SqlKit es gratuito?**
 Sí. La edición Community (Apache 2.0) es gratis para siempre, sin límite de conexiones. La suscripción GEEKFUN Data Studio Ultimate (USD 9,90/mes o USD 99,00/año, con prueba gratis de 7 días) añade el agente de IA con tu propio LLM, puente MCP, diagramas ER y transferencia masiva.

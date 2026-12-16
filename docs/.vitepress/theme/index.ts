@@ -5,18 +5,15 @@ import './editorial.scss';
 import './components/blog/blog.scss';
 import './components/docs/docs.scss';
 import './components/news/news.scss';
-import {Fragment, watchEffect, h, defineComponent} from "vue";
+import { recordPreviousPath } from "./analytics";
+import {Fragment, watch, watchEffect, defineAsyncComponent, h, defineComponent} from "vue";
 import TeamMembers from './components/team-members.vue';
 import Footer from "./components/Footer.vue";
-import DownloadPage from "./components/DownloadPage.vue";
 import HomePage from "./components/HomePage.vue";
-import AboutPage from "./components/AboutPage.vue";
-import PricingPage from "./components/PricingPage.vue";
 import ProductsMegaMenu from "./components/ProductsMegaMenu.vue";
 import ProductsMobileNav from "./components/ProductsMobileNav.vue";
 import NavAuthActions from "./components/NavAuthActions.vue";
 import LanguageLinks from "./components/LanguageLinks.vue";
-import ProductLayout from "./components/product/ProductLayout.vue";
 import NotFoundContent from "./components/NotFoundContent.vue";
 import BlogArticleHeader from "./components/blog/BlogArticleHeader.vue";
 import NewsArticleHeader from "./components/news/NewsArticleHeader.vue";
@@ -28,13 +25,16 @@ import DocsCard from "./components/docs/DocsCard.vue";
 import DocsBadge from "./components/docs/DocsBadge.vue";
 import DocsSteps from "./components/docs/DocsSteps.vue";
 import DocsPlatform from "./components/docs/DocsPlatform.vue";
-import DocsFlowDiagram from "./components/docs/DocsFlowDiagram.vue";
 import DocsCheck from "./components/docs/DocsCheck.vue";
 import DocsDb from "./components/docs/DocsDb.vue";
 import { isBlogArticle } from "../blog";
 import { getNewsProductId, isNewsArticle } from "../news";
 import { getDocsProductId } from "../docs-navigation";
 import { getUnprefixedDocsPath } from "../docs-locales";
+
+const DocsFlowDiagram = defineAsyncComponent(() => import('./components/docs/DocsFlowDiagram.vue'))
+const ProductLayout = defineAsyncComponent(() => import('./components/product/ProductLayout.vue'))
+const AboutPage = defineAsyncComponent(() => import('./components/AboutPage.vue'))
 
 const oneYearFromNow = () => new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
 
@@ -89,7 +89,10 @@ export default {
         return h(Fragment, null, [layout, docsProductId ? h(Footer) : null])
     },
     setup() {
-        const {lang} = useData()
+        const {lang, page} = useData()
+        if (inBrowser) {
+            watch(() => page.value.relativePath, (_, previous) => recordPreviousPath(previous))
+        }
         watchEffect(() => {
             if (inBrowser) {
                 document.cookie = `nf_lang=${lang.value}; expires=${oneYearFromNow()}; path=/`
@@ -104,10 +107,8 @@ export default {
         // register your custom global components
         app.component('product', ProductLayout);
         app.component('TeamMembers', TeamMembers);
-        app.component('DownloadPage', DownloadPage);
         app.component('HomePage', HomePage);
         app.component('AboutPage', AboutPage);
-        app.component('PricingPage', PricingPage);
         app.component('NotFoundContent', NotFoundContent);
         app.component('BlogArticleHeader', BlogArticleHeader);
         app.component('NewsArticleHeader', NewsArticleHeader);

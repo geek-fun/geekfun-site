@@ -1,6 +1,6 @@
 ---
-title: DocKit Settings - Customize Editor Theme Language and History
-description: Configure DocKit settings including theme (dark/light/auto), language (English/Chinese), editor options (font size, minimap, line numbers), and query history capacity. Personalize your NoSQL GUI client experience.
+title: "Editor settings and preferences | DocKit"
+description: "Adjust your DocKit workspace and query editor. Find the appearance and editing options that control how queries and results are displayed."
 head:
   - - meta
     - name: keywords

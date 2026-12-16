@@ -119,7 +119,7 @@ onUnmounted(() => {
       </div>
       <div v-if="hero.screenshot" class="hero-visual">
         <div class="glow-bg"></div>
-        <img :src="hero.screenshot" :alt="hero.name" class="hero-image" width="1280" height="720" />
+        <img :src="hero.screenshot" :alt="hero.name" class="hero-image" fetchpriority="high" width="1280" height="720" />
       </div>
     </div>
   </section>
@@ -174,16 +174,12 @@ onUnmounted(() => {
 }
 
 /* Hero entrance: elements rise in sequence on page load */
-.hero-reveal {
+.hero-highlights.hero-reveal, .hero-actions.hero-reveal {
   opacity: 0;
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.hero-eyebrow.hero-reveal { animation-delay: 0.05s; }
-.hero-headline.hero-reveal { animation-delay: 0.15s; }
-.hero-tagline.hero-reveal { animation-delay: 0.3s; }
-.hero-highlights.hero-reveal { animation-delay: 0.45s; }
-.hero-actions.hero-reveal { animation-delay: 0.6s; }
+.hero-actions.hero-reveal { animation-delay: 0.1s; }
 
 @keyframes hero-rise {
   from {
@@ -197,7 +193,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-reveal {
+  .hero-highlights.hero-reveal, .hero-actions.hero-reveal {
     opacity: 1;
     animation: none;
   }

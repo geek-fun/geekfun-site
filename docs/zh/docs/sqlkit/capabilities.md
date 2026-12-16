@@ -11,7 +11,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 <div class="docs-section-links">
 
 - [安装 SqlKit](/zh/docs/sqlkit/installation)
-- [支持的数据库（68+）](/zh/docs/sqlkit/supported-databases)
+- [支持的数据库（68 种连接配置）](/zh/docs/sqlkit/supported-databases)
 - [查看定价方案](/zh/pricing)
 
 </div>
@@ -103,7 +103,7 @@ SqlKit 内置两套 AI 界面，都使用你自带的模型密钥或本地推理
 
 | 能力项 | 社区版 <DocsBadge variant="community">免费</DocsBadge> | 旗舰版 <DocsBadge variant="ultimate">付费 / 试用</DocsBadge> |
 | --- | :---: | :---: |
-| 全部 68 种数据库连接（原生、兼容协议、HTTP、JDBC） | <DocsCheck value="yes" /> | <DocsCheck value="yes" /> |
+| 全部 68 种连接配置（原生、兼容协议、HTTP、JDBC） | <DocsCheck value="yes" /> | <DocsCheck value="yes" /> |
 | 5 档 SSL/TLS 与自定义 CA/客户端证书 | <DocsCheck value="yes" /> | <DocsCheck value="yes" /> |
 | JRE 25 与 27 种 JDBC 驱动自动安装管理 | <DocsCheck value="yes" /> | <DocsCheck value="yes" /> |
 | Monaco SQL 编辑器、6 方言补全与 17 方言格式化 | <DocsCheck value="yes" /> | <DocsCheck value="yes" /> |

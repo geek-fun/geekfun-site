@@ -1,6 +1,6 @@
 ---
-title: Use DocKit GUI connect to Database Server
-description: DocKit as a NoSQL GUI client, it supports multiple databases, including Elasticsearch, OpenSearch, DynamoDB, MongoDB, and more to come. This document outlines how to connect to a database server using DocKit.
+title: "Connect DocKit to a NoSQL database"
+description: "Set up and test a DocKit connection to Elasticsearch, OpenSearch, EasySearch, MongoDB or DynamoDB. Choose the right endpoint and authentication settings."
 head:
   - - meta
     - name: keywords
@@ -72,7 +72,7 @@ Choose **EasySearch** as the connection type. Enter the server URL and its port,
 
 Pick **DynamoDB** and choose a connection mode. AWS Profile, SSO, and Assume Role require Ultimate.
 
-![DocKit connect to DynamoDB demo](/dockit-dynamodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="DocKit connect to DynamoDB demo"><a href="/dockit-dynamodb-connection-demo.mp4">DocKit connect to DynamoDB demo</a></video>
 
 For **Access Key**, enter your AWS region, access key ID, and secret access key. For temporary credentials that require a session token, use the applicable AWS Profile, SSO, or Assume Role workflow.
 
@@ -91,7 +91,7 @@ Use the filter in the connection form to choose which tables appear in the works
 
 Pick MongoDB as the database type. DocKit supports three ways to connect:
 
-![Connect to MongoDB](/dockit-mongodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="Connect to MongoDB"><a href="/dockit-mongodb-connection-demo.mp4">Connect to MongoDB</a></video>
 
 **No Auth** — for local dev instances. Just enter the host and port. Optionally pick a default database.
 

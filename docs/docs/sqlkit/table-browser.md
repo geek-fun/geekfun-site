@@ -1,6 +1,6 @@
 ---
-title: Data Grid & Table Browser | Filter, Sort, Inspect & Edit Rows | SqlKit
-description: Browse large SQL tables with SqlKit's virtual-scrolled data grid. Use full-table search, SQL WHERE filters, column filter chips, row editing, JSON viewer, and CSV/JSON/SQL export.
+title: "Browse, filter and edit rows in SqlKit"
+description: "Use the SqlKit data grid to inspect a table, narrow the result set, sort rows and review changes before saving edits to the database."
 outline: [2, 3]
 ---
 

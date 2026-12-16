@@ -53,6 +53,20 @@ SELECT
 - **新建数据库**支持配置 PostgreSQL 的 **Encoding（编码）** 与 **Locale（区域设置）**。
 - 旗舰版 <DocsBadge variant="ultimate">旗舰版</DocsBadge> 支持跨模式绘制外键 ER 图，或在 Agentic Data Studio 与 MCP 中通过 AST 只读校验（拦截 `WITH ... DELETE` 等数据修改型 CTE）安全查询生产结构。
 
+## 在 Mac 上查看 PostgreSQL 查询计划
+
+[安装 macOS 版 SqlKit](/zh/download#sqlkit) 并连接开发数据库。在查询编辑器中选中下面的语句，按 <kbd>F6</kbd>，选择 **EXPLAIN** 查看估算计划。
+
+```sql
+SELECT schemaname, tablename
+FROM pg_catalog.pg_tables
+WHERE schemaname = 'public'
+ORDER BY tablename
+LIMIT 10;
+```
+
+核对树状视图和 JSON 中的估算行数。即使 `public` 模式为空，也可以生成计划。**EXPLAIN ANALYZE** 会真正执行语句，使用前请先检查 SQL。
+
 ## 切换模式与 `search_path`
 
 `current_schema()` 返回会话 `search_path` 上首个存在的模式（通常为 `public`）。当多个模式存在同名表或查询非默认模式时，请加上模式前缀：

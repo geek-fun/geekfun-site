@@ -1,10 +1,12 @@
 ---
-title: Microsoft SQL Server GUI Client for macOS, Windows & Linux | SqlKit
-description: Connect to Microsoft SQL Server and Azure SQL with SqlKit's native Rust TDS 7.3 driver (tiberius). Configure encryption, Trust Server Certificate, schemas like dbo, and T-SQL SHOWPLAN.
+title: SQL Server on Mac Without SSMS | SqlKit
+description: Connect a Mac to SQL Server or Azure SQL with SqlKit. Verify TLS, run a read-only T-SQL query and export results. Learn when to keep SSMS on Windows.
 outline: [2, 3]
 ---
 
-# Microsoft SQL Server
+# Connect to SQL Server on Mac without SSMS
+
+**Is SQL Server Management Studio available for Mac?** [Microsoft supports SSMS on Windows](https://learn.microsoft.com/en-us/ssms/install/install). On macOS, [download SqlKit](/download#sqlkit) to connect to an existing SQL Server or Azure SQL instance, browse tables and run T-SQL. Keep access to Windows for SSMS-specific workflows such as its SQL Server Agent job dialogs. The connection steps below also work on Windows and Linux.
 
 <DocsBadge variant="native">Native Rust Driver (TDS 7.3)</DocsBadge> <DocsBadge variant="community">Community</DocsBadge>
 
@@ -42,6 +44,10 @@ SELECT
   SUSER_SNAME() AS login_name,
   @@VERSION AS server_version;
 ```
+
+### Check the result and export a sample
+
+The read-only query returns one row. Verify the database name before working with any tables. To test [CSV export](/docs/sqlkit/query-editor#browse-and-export-data) without sharing server or login details, run `SELECT 1 AS connected;` and export that result from the toolbar. Check for the header `connected` and the value `1`.
 
 </DocsSteps>
 

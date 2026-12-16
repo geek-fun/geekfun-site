@@ -1,6 +1,6 @@
 ---
-title: 支持的数据库与 JDBC 驱动（68+ 引擎） | SqlKit
-description: SqlKit 支持的 68 种数据库引擎及能力矩阵，涵盖原生 Rust 驱动、PostgreSQL/MySQL 兼容协议、HTTP SQL 与按需下载的 JDBC 桥接。
+title: 支持的数据库与 JDBC 驱动（68 种配置） | SqlKit
+description: SqlKit 支持的 68 种连接配置及能力矩阵，涵盖原生 Rust 驱动、PostgreSQL/MySQL 兼容协议、HTTP SQL 与按需下载的 JDBC 桥接。
 outline: [2, 3]
 ---
 
@@ -8,10 +8,10 @@ outline: [2, 3]
 
 SqlKit 在**连接管理 → 添加新连接**中提供 68 种数据库配置。选择对应配置后，表单会自动匹配默认端口、连接字段、SQL 方言与驱动运行时，并按该引擎实际支持的能力显示对应界面操作。
 
-<DocsFigure src="/sqlkit-database-list.png" alt="SqlKit 支持的 68 种数据库引擎总览，涵盖原生 Rust、兼容协议、HTTP SQL 与 JDBC 桥接" caption="SqlKit 支持的 68 种数据库配置总览：内置原生驱动、兼容协议、HTTP SQL 与按需 JDBC 桥接。" :width="1280" :height="720" />
+<DocsFigure src="/sqlkit-database-list.png" alt="SqlKit 支持的 68 种连接配置总览，涵盖原生 Rust、兼容协议、HTTP SQL 与 JDBC 桥接" caption="SqlKit 支持的 68 种数据库配置总览：内置原生驱动、兼容协议、HTTP SQL 与按需 JDBC 桥接。" :width="1280" :height="720" />
 
 ::: info 连接支持与功能差异
-“能建立连接”不等于所有 68 种引擎拥有一致的元数据视图或 SQL 语法。SqlKit 按引擎能力标记只启用可靠的对象树节点、执行计划和编辑入口。
+“能建立连接”不等于所有 68 种连接配置拥有一致的元数据视图或 SQL 语法。SqlKit 按引擎能力标记只启用可靠的对象树节点、执行计划和编辑入口。
 :::
 
 ## 1. 核心原生 Rust 驱动（6 种）

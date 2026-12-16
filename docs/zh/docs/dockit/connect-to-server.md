@@ -88,7 +88,7 @@ SSL 验证在 `https://` 连接下默认开启。点击主机字段旁的锁图�
 
 选择 MongoDB 作为数据库类型。DocKit 支持三种连接方式：
 
-![连接到 MongoDB](/dockit-mongodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="连接到 MongoDB"><a href="/dockit-mongodb-connection-demo.mp4">连接到 MongoDB</a></video>
 
 **无认证** — 适用于本地开发环境。只需输入主机和端口，可选填默认数据库。
 

@@ -29,4 +29,8 @@ sidebar: false
 layout: page
 ---
 
+<script setup>
+import DownloadPage from '../.vitepress/theme/components/DownloadPage.vue'
+</script>
+
 <DownloadPage />

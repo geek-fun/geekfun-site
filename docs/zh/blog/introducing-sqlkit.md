@@ -1,5 +1,5 @@
 ---
-title: "介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端"
+title: "SqlKit 开源桌面 SQL 客户端与 AI 查询助手"
 description: "SqlKit 是一款轻量、开源的原生 SQL 桌面客户端，一个工具连接各类关系型数据库、云数仓与国产信创引擎，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 与本地 MCP 桥接。"
 date: 2026-12-02
 summary: "一款轻量、开源的原生 SQL 桌面客户端，一个工具连接你的所有 SQL 数据库，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 和本地 MCP 桥接。"
@@ -19,7 +19,7 @@ head:
       href: https://www.geekfun.club/zh/blog/introducing-sqlkit
 ---
 
-# 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
+# SqlKit 开源桌面 SQL 客户端与 AI 查询助手
 
 [SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的桌面 SQL 客户端，支持 macOS、Windows 和 Linux，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起覆盖日常数据工作：
 
@@ -111,11 +111,11 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 数据网格用了虚拟滚动，几万行翻起来也不卡。你可以跨列搜索、直接在过滤栏写 SQL `WHERE` 条件、用列筛选符（`=`、`!=`、`LIKE`、`>=`、`<=`、`BETWEEN`）、在专门的查看器里展开嵌套 JSON，还能带着主键校验做行内编辑、复制或批量删除。单表 `SELECT` 跑出来的结果集也会自动判断是否可编辑，改完直接保存，或者导出成 CSV、JSON、SQL。
 
-![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.png)
+![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.webp)
 
 针对表关系梳理和批量数据流转，SqlKit 还内置了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，支持 Schema 筛选、搜表、长字段列表折叠展开、拖拽排表卡片、画布平移和双指缩放、一键适配屏幕与重置布局、高亮关联表，以及双击卡片直接打开对应的表。Bulk Transfer 提供分步式导出（2 步）和导入（3 步）向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带格式与编码自动识别、10 行数据预览、字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
-![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.png)
+![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.webp)
 
 ## 安全连接、SSL 与 SSH 隧道
 

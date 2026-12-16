@@ -64,6 +64,18 @@ Place the English post in `docs/blog/` and its Chinese counterpart in `docs/zh/b
 
 GitHub Actions builds the VitePress site and publishes the generated `dist/` output to Cloudflare Pages.
 
+See [legacy URL checks](CLOUDFLARE_CONFIG.md) for the public redirect test.
+
+## Measuring installer clicks
+
+The download page emits `installer_click` on activation of an installer link. Changing the package selection does not count. The event measures download intent. A successful transfer or installation requires separate evidence.
+
+The event parameters are `product`, `os`, `package_format`, `release_version`, `site_language` and `source_path`. The source is the previous site path without its query string or fragment. Direct and external entries use fixed labels.
+
+Run `npm run docs:build` and `npm run test:downloads` before publishing. The browser checks intercept analytics traffic and verify each installer against the published release. After publishing, verify a single event in GA4 DebugView, then mark `installer_click` as a key event and register the parameters needed as event-scoped dimensions. Exclude the automatic outbound and file download events when counting installer clicks.
+
+To assess an article, divide organic sessions that landed on it and activated a matching installer by all organic sessions that landed on it. Compare equal windows with tracking enabled throughout both. A simultaneous change to the article and tracking establishes a new baseline.
+
 ## Contributing
 
 When updating the site, prefer small focused changes and always run `npm run docs:build` before opening a PR.

@@ -1,7 +1,7 @@
 ---
 layout: product
 showBody: true
-title: DocKit - Agentic NoSQL 数据库 GUI 客户端 — MongoDB、Elasticsearch、OpenSearch、DynamoDB
+title: DocKit | MongoDB、Elasticsearch 与 DynamoDB 客户端
 description: 开源 NoSQL 桌面 GUI 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。社区版免费开源，旗舰版包含 AI 智能体与 MCP。
 ogImage: https://www.geekfun.club/og/dockit-zh-agentic.png
 ogImageAlt: DocKit 的查询编辑器、结果表格和 AI 助手，附五种受支持数据库的标志
@@ -78,8 +78,8 @@ hero:
   headline: "NoSQL 数据库 GUI 客户端"
   animatedText: "Agentic"
   tagline: "使用免费开源的社区版连接 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。旗舰版提供 Agentic Data Studio 和 MCP，支持用自然语言处理数据。"
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: 开始免费试用
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -104,19 +104,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "用自然语言与数据库对话。DocKit 的 Data AI Agent 编写查询、查看表结构、创建索引、更新文档并返回结果——支持按源权限控制，破坏性操作需安全确认。支持 OpenAI、Anthropic、DeepSeek，以及 Ollama 和 LM Studio 完全离线运行。"
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "多数据库数据管理"
     body: "在同一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。在 DynamoDB 中运行 PartiQL 查询，或使用 12 个筛选运算符构建可视化查询，还可管理全局二级索引和配置时间点恢复（PITR）。"
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "导入与导出"
     body: "通过直观的交互界面完成数据导入和导出。选择数据来源和目标、可视化映射字段、筛选要导出的字段，剩下的交给 DocKit——全部以后台任务方式运行，实时显示进度。支持 JSON、CSV、JSONL 格式。"
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "本地优先，隐私安全"
     body: "厌倦了浏览器工具刷新一下就把工作成果弄丢？DocKit 是桌面端应用——凭证、查询和 LLM 配置都存本地，无云端依赖。查询历史跨会话持久保存。支持 Ollama 和 LM Studio 完全离线运行。"
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

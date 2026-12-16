@@ -57,7 +57,7 @@ const toggleMenu = () => {
               role="menuitem"
               class="mobile-menu-item-link"
             >
-              <img :src="withBase(item.logo)" alt="" class="mobile-menu-item-logo" />
+              <img :src="withBase(item.logo)" alt="" class="mobile-menu-item-logo" width="24" height="24" />
               <div class="mobile-menu-item-content">
                 <span class="mobile-menu-item-name">
                   {{ item.name }}

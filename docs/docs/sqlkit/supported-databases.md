@@ -1,6 +1,6 @@
 ---
-title: Supported Databases & JDBC Drivers (68+ Engines) | SqlKit
-description: Full catalog of all 68 databases supported by SqlKit across native Rust drivers, PostgreSQL/MySQL wire protocols, HTTP SQL, and the on-demand JDBC Bridge.
+title: "SqlKit drivers and 68 connection profiles"
+description: "Find the default port, driver and supported features for each SqlKit connection profile, including PostgreSQL, MySQL, HTTP and JDBC connections."
 outline: [2, 3]
 ---
 
@@ -8,7 +8,7 @@ outline: [2, 3]
 
 SqlKit includes 68 database profiles under **Connections → Add New Connection**. Each profile sets the default port, connection form fields, SQL dialect rules, and driver runtime, and turns UI actions on or off based on what that engine supports.
 
-<DocsFigure src="/sqlkit-database-list.png" alt="Logo wall of all 68 SQL databases supported by SqlKit across native Rust, wire-compatible, HTTP SQL, and JDBC Bridge adapters" caption="All 68 database profiles available in SqlKit across native Rust, wire-compatible, HTTP SQL, and on-demand JDBC adapters." :width="1280" :height="720" />
+<DocsFigure src="/sqlkit-database-list.png" alt="Logo wall of all 68 connection profiles supported by SqlKit across native Rust, wire-compatible, HTTP SQL, and JDBC Bridge adapters" caption="All 68 database profiles available in SqlKit across native Rust, wire-compatible, HTTP SQL, and on-demand JDBC adapters." :width="1280" :height="720" />
 
 ::: info Connection support and feature coverage
 Connecting to an engine does not mean every metadata table or SQL dialect behaves the same way. SqlKit checks per-engine capability flags so object tree nodes, `EXPLAIN` modes, and editing controls only appear where the engine supports them.

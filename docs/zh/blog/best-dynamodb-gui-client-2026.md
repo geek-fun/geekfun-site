@@ -1,6 +1,6 @@
 ---
 title: 2026 年最佳 DynamoDB GUI 客户端：5 款工具对比
-description: 比较最佳 DynamoDB GUI 客户端，包括 DocKit、Dynobase、NoSQL Workbench 和 AWS 控制台。功能、定价和推荐。
+description: 对比 DocKit、Dynomate、AWS NoSQL Workbench、DynamoDB Admin 和 Dynobase，了解各自适用的本地开发、数据建模与查询场景。
 date: 2026-05-09
 tags: ["DynamoDB", "工具对比"]
 cover:
@@ -33,7 +33,7 @@ head:
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "2026 年最佳 DynamoDB GUI 客户端：5 款工具对比",
-        "description": "比较最佳 DynamoDB GUI 客户端，包括 DocKit、Dynobase、NoSQL Workbench 和 AWS 控制台。功能、定价和推荐。",
+        "description": "对比 DocKit、Dynomate、AWS NoSQL Workbench、DynamoDB Admin 和 Dynobase，了解各自适用的本地开发、数据建模与查询场景。",
         "image": "https://www.geekfun.club/blog/covers/best-dynamodb-gui-client-2026.webp",
         "author": {
           "@type": "Organization",
@@ -62,9 +62,7 @@ head:
 
 # 2026 年最佳 DynamoDB GUI 客户端：5 款工具对比
 
-Amazon DynamoDB 于 2012 年推出，如今遍布游戏、金融科技、物联网、无服务器各个领域。围绕它成长出了一整个工具生态。但到了 2026 年，很多曾经不可或缺的工具已经跟不上了——直接死了，没有 AI 能力，最新版本还停在 2022 年。
-
-与此同时，一批新工具带着不同的思路和功能冒了出来。DocKit 就是其中之一。这篇文章对比 5 款最佳 GUI 客户端——DocKit、Dynomate、DynamoDB Admin、NoSQL Workbench 和 Dynobase——外加模拟器、ORM 和 IaC 工具的快速介绍。
+做可视化数据建模，可以先看 AWS NoSQL Workbench。只想在浏览器查看本地表，可以试试 DynamoDB Admin。需要在同一桌面客户端中写 PartiQL、查询 MongoDB 和 Elasticsearch，可以试用 DocKit。本文还对比了 Dynomate 和 Dynobase，由 DocKit 开发团队 GEEKFUN 编写。
 
 ![DynamoDB GUI 工具](/dynamodb-gui-tools.png)
 
@@ -75,12 +73,12 @@ Amazon DynamoDB 于 2012 年推出，如今遍布游戏、金融科技、物联�
 |------|-------|----------|----------|-------------|
 | DocKit | 社区版免费 · 旗舰版 USD 9.90/月 | Mac、Win、Linux | 团队、多数据库工作流 | ✅ Apache 2.0 |
 | Dynomate | $199 一次性 | Mac、Win、Linux | SSO 团队、Git 原生工作流 | ❌ |
+| AWS NoSQL Workbench | 免费 | Mac、Win、Linux | Schema 建模、AWS 中心化 | ❌ |
 | DynamoDB Admin | 免费 | 浏览器（本地） | 本地开发、CI/CD 测试 | ✅ MIT |
-| NoSQL Workbench | 免费 | Mac、Win、Linux | Schema 建模、AWS 中心化 | ❌ |
 | Dynobase | $12-30/月 | Mac、Win、Linux | DynamoDB 专用团队 | ❌ |
 
 
-## 1. [DocKit](https://www.geekfun.club/products/dockit/)
+## 1. [DocKit](/zh/products/dockit/)
 
 免费、开源。支持 DynamoDB 以及 Elasticsearch 和 OpenSearch——如果你的技术栈不只是 DDB 会很方便。基于 Tauri/Rust 构建，快速且轻量。
 
@@ -104,22 +102,8 @@ Amazon DynamoDB 于 2012 年推出，如今遍布游戏、金融科技、物联�
 
 **最适合：** 需要多数据库支持的团队、预算有限的开发者、想要用 AI 辅助查询（自带 LLM）的人。
 
-[下载 DocKit](/zh/download) | [阅读 DynamoDB GUI 指南](/zh/products/dockit/dynamodb-gui-client)
+[下载 DocKit](/zh/download#dockit) | [阅读 DynamoDB GUI 指南](/zh/products/dockit/dynamodb-gui-client)
 
-
-## 5. [Dynobase](https://dynobase.dev/)
-
-专业的 DynamoDB 客户端，UI 精美。$12-30/月。在偏好桌面应用而非浏览器工具的开发者中很受欢迎。
-
-![Dynobase](/dynobase-screenshot.png)
-
-**功能：** 精美 UI、可视化查询构建器、云同步、团队协作、导出/导入、DynamoDB Streams 监控、DynamoDB Local 支持。
-
-**优点：** UI 精美、云同步、团队协作功能、DynamoDB Local 支持。
-
-**缺点：** 仅付费、仅 DynamoDB、不支持多引擎、无 AI 助手。
-
-**最适合：** 愿意为精美 UI 付费的个人、仅用 DynamoDB 的团队。
 
 ## 2. [Dynomate](https://www.dynomate.io/)
 
@@ -140,22 +124,11 @@ Amazon DynamoDB 于 2012 年推出，如今遍布游戏、金融科技、物联�
 **最适合：** 使用 SSO 的团队、想要 Git 原生查询共享的开发者、愿意为精美桌面客户端付费的人。
 
 
-## 3. [AWS NoSQL Workbench](https://aws.amazon.com/dynamodb/nosql-workbench/)
+## 3. [AWS NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html)
 
-AWS 官方工具。免费。擅长一件事：schema 建模。实际查询体验一般。
+用数据建模器设计分区键和排序键，在可视化界面查看示例数据，再用操作构建器访问表。AWS 提供了 [NoSQL Workbench 和 DynamoDB Local 安装指南](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.settingup.html)。
 
 ![AWS NoSQL Workbench](/NoSQL-workbench-screenshort.png)
-
-**功能：** 可视化 schema 设计器、数据建模器、样例数据生成器、查询可视化。
-
-**活跃度：** 随 AWS API 更新保持同步。
-
-**优点：** 最好的 schema 设计工具、始终匹配最新 AWS API。
-
-**缺点：** 慢（Electron）、查询编辑器笨重、仅 DynamoDB、不支持多表、无 AI。
-
-**最适合：** 数据架构师和 schema 设计者。搭配 DocKit 做日常查询。
-
 
 ## 4. [DynamoDB Admin](https://github.com/aaronshaf/dynamodb-admin)
 
@@ -174,39 +147,46 @@ AWS 官方工具。免费。擅长一件事：schema 建模。实际查询体验
 **最适合：** 用 DynamoDB Local 进行本地开发、CI/CD 测试环境、只需要 CRUD 的极简主义者。
 
 
-## 功能对比矩阵
+## 5. [Dynobase](https://dynobase.dev/)
 
-| 功能 | DocKit | Dynomate | DynamoDB Admin | NoSQL Workbench | Dynobase |
-|---------|--------|----------|----------------|-----------------|----------|
-| PartiQL 编辑器 | ✅ 高级 | ✅ 高级 | ❌ | ⚠️ 基础 | ✅ 高级 |
-| AI 助手 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| 多数据库 | ✅ ES/OS | ❌ | ❌ | ❌ | ❌ |
-| DynamoDB Local | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Git 原生共享 | ❌ | ✅ | ❌ | ❌ | ❌ |
-| 开源 | ✅ | ❌ | ✅ | ❌ | ❌ |
-| 2026 年活跃 | ✅ | ✅ | ✅ | ✅ | ❌ |
+专业的 DynamoDB 客户端，UI 精美。$12-30/月。在偏好桌面应用而非浏览器工具的开发者中很受欢迎。
+
+![Dynobase](/dynobase-screenshot.png)
+
+**功能：** 精美 UI、可视化查询构建器、云同步、团队协作、导出/导入、DynamoDB Streams 监控、DynamoDB Local 支持。
+
+**优点：** UI 精美、云同步、团队协作功能、DynamoDB Local 支持。
+
+**缺点：** 仅付费、仅 DynamoDB、不支持多引擎、无 AI 助手。
+
+**最适合：** 愿意为精美 UI 付费的个人、仅用 DynamoDB 的团队。
+
+## 用同一张本地表对比查询流程
+
+1. 按[本地搭建指南](/zh/blog/setup-dynamodb-local)创建 `Users` 表，字符串分区键为 `userId`。让所有客户端连接同一个共享实例并选择同一区域。
+2. 插入一条测试数据，将 `userId` 设为 `demo-1`。确认每个客户端都连到 `http://127.0.0.1:8000`，并且能看到这张表。
+3. 如果有 PartiQL 编辑器，执行下面的查询。如果只有可视化界面，就按相同的分区键查询，并记录能否直接运行 PartiQL。
+
+```sql
+SELECT * FROM "Users" WHERE "userId" = 'demo-1'
+```
+
+预期返回一条数据。看不到表时先检查本地端点和数据库设置。具体操作见 [DocKit 查询编辑器指南](/zh/docs/dockit/dynamodb-query-editor)。
+
+在全新的 DynamoDB Local 实例上按本地搭建指南建表、设置占位凭证后，可以用 AWS CLI 生成这条测试数据。仅在临时测试表上执行，`put-item` 会覆盖同键数据。
+
+```bash
+aws dynamodb put-item --table-name Users \
+  --item '{"userId":{"S":"demo-1"}}' \
+  --endpoint-url http://127.0.0.1:8000
+```
 
 ## 该选哪个？
 
-- **同时用 DynamoDB 和 Elasticsearch/OpenSearch？** DocKit 是唯一能处理这三个的。
-- **预算为零？** DocKit 或 DynamoDB Admin，都免费开源。
-- **想要最好看的 UI 且不介意付费？** Dynomate 是开发最活跃的付费选项。
-- **只用 DynamoDB Local？** DynamoDB Admin 是最轻的选择。Dynomate 在 2026 年 4 月也加了本地支持。
-- **需要 SSO 或 Git 原生查询共享？** Dynomate 是最佳选择。
-
-## 常见问题
-
-**可以同时用多个工具吗？**
-
-可以。DocKit 做日常查询、NoSQL Workbench 设计 schema、DynamoDB Admin 做本地测试。
-
-**哪个最快？**
-
-DocKit 和 DynamoDB Admin。Electron 应用（Dynobase、NoSQL Workbench）明显更慢。
-
-**哪个最安全？**
-
-本地优先的工具（DocKit、DynamoDB Admin）。像 Dynobase 那样的云同步工具意味着你要信任第三方保管你的数据。
+- **设计访问模式**时，用 AWS NoSQL Workbench 建模并检查示例数据。
+- **在浏览器查看本地数据**时，可以用 DynamoDB Admin。
+- **需要跨数据库工作**时，可以[下载 DocKit](/zh/download#dockit)。社区版包含查询编辑器，AI 辅助需要[旗舰版](/zh/pricing)。
+- **需要 DynamoDB 专用桌面工具**时，可以试用 Dynomate 和 Dynobase。选型前核实当前许可和团队使用的认证方式。
 
 ## 其他值得了解的 DynamoDB 工具
 

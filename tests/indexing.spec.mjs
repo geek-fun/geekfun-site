@@ -37,6 +37,9 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
     const { pathname, origin } = new URL(url)
     const pageFile = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '.html')
     const html = await readFile(new URL(pageFile, dist), 'utf8')
+    const levels = [...html.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level))
+    expect(levels.filter(level => level === 1), url).toHaveLength(1)
+    expect(levels.every((level, index) => !index || level <= levels[index - 1] + 1), url).toBe(true)
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(([, href]) => href)
     expect(canonical, url).toEqual([url])
 

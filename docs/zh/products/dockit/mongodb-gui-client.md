@@ -1,6 +1,6 @@
 ---
-title: MongoDB GUI 客户端 — DocKit 桌面版 Mac / Windows / Linux
-description: DocKit 是一款开源 MongoDB GUI 客户端，提供 Data AI Agent、Monaco 编辑器、集合管理、导入导出和本地化持久化存储。免费 MongoDB 桌面客户端，支持 Mac、Windows 和 Linux。
+title: DocKit | MongoDB 图形客户端
+description: DocKit 是适用于 Mac、Windows 和 Linux 的开源 MongoDB 桌面客户端，支持 Atlas、TLS、文档浏览、查询编辑和结果导出。
 sidebar: false
 head:
   - - meta
@@ -90,19 +90,17 @@ DocKit 是基于 Rust 和 Tauri 的开源（Apache 2.0）MongoDB 桌面客户端
 **DocKit** 是一款开源的 NoSQL 桌面客户端，支持 **MongoDB**、**Elasticsearch**、**OpenSearch**、**DynamoDB** 和 **EasySearch**，覆盖 Mac、Windows 和 Linux。每个数据库的操作习惯和查询特点都做了针对性优化——MongoDB 的文档浏览、Elasticsearch 的 DSL 编辑、DynamoDB 的 PartiQL，各有各的编辑器适配和交互设计。同时内置**数据库智能体**（Data AI Agent），能理解你的自然语言意图，自动分析库表结构、生成查询语句、安全执行并返回结果——不只是生成语句，还能自动运行、检测风险，确保数据操作安全可靠。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
+  <a href="/zh/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
 </div>
 
-![DocKit MongoDB connection demo](/dockit-mongodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="使用 DocKit 连接 MongoDB"><a href="/dockit-mongodb-connection-demo.mp4">使用 DocKit 连接 MongoDB</a></video>
 
 ## 为什么需要专门的 MongoDB GUI？
 
-MongoDB Shell（`mongosh`）适合脚本操作，但缺乏可视化反馈和查询历史记录。MongoDB Compass 覆盖了基本功能，但 AI 助手功能羸弱，也无法连接到其他数据库。
+[MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) 支持可视化构建聚合管道，也可以用自然语言生成查询。DocKit 适用于习惯编写查询代码、需要在 MongoDB 与其他数据库之间切换的用户。
 
-DocKit 提供 Monaco 编辑器，以及 mongosh 和 `MongoDB Compass` 都没有的东西：**Agentic Data Studio**。它了解你的集合 Schema、索引映射和连接——你说"查找上个月注册的用户"，它不会瞎编字段名。它生成查询、执行、返回结果，做破坏性操作前会先问你一声。支持 `OpenAI`、`Anthropic`、`DeepSeek` 等，用自己的 API Key，数据留在本地。
-
-同一个应用还能连接 `Elasticsearch`、`OpenSearch`、`DynamoDB`，在需要切换上下文时不用换工具。
+使用旗舰版 AI 功能时，所选模型服务商可能收到表结构和查询结果。处理敏感数据前，请先确认权限和模型配置。
 
 ## 看 DocKit 的实际效果
 
@@ -147,7 +145,7 @@ DocKit 提供 Monaco 编辑器，以及 mongosh 和 `MongoDB Compass` 都没有�
 
 说"在 `created_at` 字段上创建索引"——它准备好命令，等你点头再执行。读操作自己跑，写操作一定等你确认。凭据不会离开你的机器。
 
-![DocKit Agentic data studio demo](/dockit-data-studio-list-indices.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-data-studio-list-indices.webp" src="/dockit-data-studio-list-indices.mp4" aria-label="DocKit 智能体工作台演示"><a href="/dockit-data-studio-list-indices.mp4">DocKit 智能体工作台演示</a></video>
 
 ### 导入和导出
 

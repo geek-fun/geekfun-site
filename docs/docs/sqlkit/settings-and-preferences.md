@@ -1,6 +1,6 @@
 ---
-title: Settings, Themes, Languages & Auto-Updates | SqlKit
-description: Configure all 6 tabs in SqlKit Settings including themes, 7 UI languages, Monaco editor preferences, query row limits and timeouts, AI providers, MCP Bridge, and JRE 25 / JDBC drivers.
+title: "Settings and preferences | SqlKit"
+description: "Change the editor theme and language in SqlKit, adjust application preferences and manage how the desktop client checks for updates."
 outline: [2, 3]
 ---
 

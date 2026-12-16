@@ -1,7 +1,7 @@
 ---
 layout: product
 showBody: true
-title: DocKit — Agentic NoSQL Desktop GUI for MongoDB, Elasticsearch, OpenSearch & DynamoDB
+title: DocKit | Open-Source NoSQL GUI for Desktop
 description: Open-source desktop NoSQL GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch. Free Community edition; Ultimate adds AI agent and MCP.
 ogImage: https://www.geekfun.club/og/dockit-en-agentic.png
 ogImageAlt: DocKit query editor, results table, and AI Assistant alongside five supported database logos
@@ -87,8 +87,8 @@ hero:
   headline: "NoSQL Database GUI Client"
   animatedText: "Agentic"
   tagline: "Connect MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch with the free, open-source Community edition. Ultimate adds Agentic Data Studio and MCP for working with your data in natural language."
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: Start Free Trial
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -113,19 +113,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "Talk to your databases in natural language. DocKit's data AI agent writes queries, inspects schemas, creates indexes, updates documents, and returns results — with per-source permissions and a safety gate for destructive actions. Ask 'find orders over $500 from last week' and get optimized queries instantly. Supports OpenAI, Anthropic, DeepSeek, plus Ollama and LM Studio for fully offline use."
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "Multi-Database Data Management"
     body: "Manage MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch from one interface. In DynamoDB, run PartiQL or build visual queries with 12 filter operators, manage global secondary indexes, and configure point-in-time recovery (PITR)."
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "Import & Export"
     body: "Import and export your data through an interactive interface. Pick your source and target, map fields visually, choose which fields to include, and let DocKit handle the rest — all running as background tasks with real-time progress. Supports JSON, CSV, and JSONL."
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "Local-First Privacy"
     body: "Tired of browser-based tools that lose your work when a tab refreshes? DocKit runs as a desktop app — credentials, queries, and LLM configs stay on your machine with no cloud dependency. Query history persists across sessions. Fully offline with Ollama and LM Studio."
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

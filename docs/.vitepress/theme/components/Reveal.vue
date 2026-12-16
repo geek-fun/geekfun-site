@@ -22,7 +22,7 @@ onMounted(() => {
   // Hide only after the browser has painted the default (visible) state, so
   // content is never lost if JS fails mid-run.
   raf = requestAnimationFrame(() => {
-    hidden.value = true
+    if (node.getBoundingClientRect().top >= window.innerHeight) hidden.value = true
   })
 
   observer = new IntersectionObserver(
@@ -62,7 +62,6 @@ onUnmounted(() => {
   transition:
     opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .is-hidden {

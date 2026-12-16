@@ -63,9 +63,7 @@ head:
 
 # Best Elasticsearch GUI Clients in 2026: 5 Tools Compared
 
-Elasticsearch has been around since 2010. The GUI tools that grew around it have had mixed fates — some are still shipping releases, some peaked years ago and nobody told the GitHub stars. Cerebro: last release 2021. Elasticsearch Head: 2018. ElasticHQ: 2019. They still rank in search. They're not really options for a new setup.
-
-This guide covers the 5 GUI clients worth considering in 2026 — DocKit, Kibana, Elasticvue, Elastron, and Elasticsearch Head — and is honest about which ones are still alive.
+Choose Kibana for shared dashboards, Elasticvue for a quick look at an index, or DocKit for a desktop query editor that also connects to OpenSearch. The table covers five options, including two more specialized clients. GEEKFUN develops DocKit.
 
 ![Elasticsearch GUI Tools](/elasticsearch-gui-tools.png)
 
@@ -79,7 +77,9 @@ This guide covers the 5 GUI clients worth considering in 2026 — DocKit, Kibana
 | Elastron | Free | Mac, Win, Linux | Native desktop, cluster monitoring | ✅ MIT |
 | Elasticsearch Head | Free | Browser (legacy plugin) | Classic cluster topology view | ✅ Apache 2.0 |
 
-## 1. [DocKit](https://www.geekfun.club/products/dockit/)
+**Try a read-only request.** [Download DocKit](/download#dockit), connect to a test cluster and run `GET /_cluster/health` in the [search editor](/docs/dockit/search-editor). Look for `status` and `number_of_nodes` in the response. The account needs permission to monitor the cluster.
+
+## 1. [DocKit](/products/dockit/)
 
 Free, open source. Handles Elasticsearch, OpenSearch, and DynamoDB in one app — useful if your stack isn't just ES. Built on Tauri/Rust: ~33 MB installer, 100-200 MB memory at runtime.
 
@@ -104,7 +104,7 @@ Free, open source. Handles Elasticsearch, OpenSearch, and DynamoDB in one app �
 
 **Try the free Community edition:** Connect to an Elasticsearch dev cluster, browse an index, and run a read-only search in the DSL editor. Prefer to describe your query in plain language? Ultimate includes an AI query assistant.
 
-[Download DocKit](/download) | [Read the Elasticsearch GUI guide](/products/dockit/elasticsearch-gui-client)
+[Download DocKit](/download#dockit) | [Read the Elasticsearch GUI guide](/products/dockit/elasticsearch-gui-client)
 
 ## 2. [Kibana](https://www.elastic.co/kibana)
 

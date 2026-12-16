@@ -1,6 +1,6 @@
 ---
-title: Install SqlKit on macOS, Windows, or Linux | Quick Start
-description: Download and install SqlKit on macOS (universal Apple Silicon & Intel), Windows x64, or Linux (.deb, .rpm, AppImage). Learn about system tray mode and signed auto-updates.
+title: "Install SqlKit on Mac, Windows or Linux"
+description: "Select a macOS universal installer, Windows x64 package or Linux build, then set up SqlKit and learn how to manage tray mode and updates."
 outline: [2, 3]
 ---
 

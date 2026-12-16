@@ -1,6 +1,6 @@
 ---
-title: OpenSearch GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source OpenSearch GUI client and OpenSearch Dashboards alternative. Monaco editor, AI query assistant, cluster management, and local-first persistence. Free, Apache 2.0.
+title: "OpenSearch GUI Client for Desktop | DocKit"
+description: "Use DocKit to connect to OpenSearch, browse indexes and run Query DSL requests from a desktop editor on macOS, Windows or Linux."
 sidebar: false
 head:
   - - meta
@@ -182,4 +182,4 @@ They are stored on your machine. They are never sent anywhere else.
 
 ---
 
-[DocKit feature overview](/products/dockit/) · [Migrating from OpenSearch Dashboards](/products/dockit/opensearch-gui-client) · [Elasticsearch AI assistant](/products/dockit/elasticsearch-gui-client)
+[DocKit feature overview](/products/dockit/) · [DocKit vs OpenSearch Dashboards](/products/dockit/dockit-vs-opensearch-dashboards) · [Elasticsearch AI assistant](/products/dockit/elasticsearch-gui-client)

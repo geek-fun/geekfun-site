@@ -1,6 +1,6 @@
 ---
-title: Agentic SQL GUI Client — SqlKit Desktop App for Mac, Windows, Linux
-description: Use SqlKit's Agentic Data Studio to generate SQL from natural language, explore schemas, and explain queries in a desktop client for PostgreSQL, MySQL, SQL Server, and Oracle.
+title: "AI SQL Client for Desktop | SqlKit"
+description: "Draft SQL with your own model, review the generated query and inspect results in SqlKit. Configure connection permissions before enabling AI tools."
 sidebar: false
 head:
   - - meta
@@ -180,4 +180,4 @@ Point SqlKit at any Ollama endpoint. Llama, CodeLlama, Mistral, DeepSeek Coder �
 
 ---
 
-→ **[SqlKit full feature overview](/products/sqlkit/)** · [PostgreSQL GUI](/products/sqlkit/agentic-sql-client) · [AI SQL query guide](/products/sqlkit/agentic-sql-client)
+→ **[SqlKit full feature overview](/products/sqlkit/)** · [PostgreSQL GUI](/docs/sqlkit/postgresql-gui-client) · [AI SQL query guide](/docs/sqlkit/agentic-datastudio)

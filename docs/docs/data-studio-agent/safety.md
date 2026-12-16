@@ -1,5 +1,5 @@
 ---
-title: Data Studio Agent Safety | Local-First Architecture & Permissions
+title: "Data Studio Agent | MCP permissions and credentials"
 description: Security and safety details for Data Studio Agent, including local-only bridge, read-safe defaults, credential handling, and permission modes.
 head:
   - - meta

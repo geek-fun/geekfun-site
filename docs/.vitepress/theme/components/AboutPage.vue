@@ -204,7 +204,7 @@ const content = computed(() => {
         <div class="hero-panel">
           <div class="glow-bg"></div>
           <div class="hero-card">
-            <img src="/geekfun.png" alt="GEEKFUN logo" class="hero-logo" width="72" height="72" />
+            <img src="/geekfun-icon.webp" alt="GEEKFUN logo" class="hero-logo" width="72" height="72" />
             <div class="hero-community-row">
                 <a
                   v-for="card in content.communityCards.filter(c => c.link)"

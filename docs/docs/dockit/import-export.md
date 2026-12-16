@@ -1,6 +1,6 @@
 ---
-title: "DocKit Import Export - Migrate Elasticsearch DynamoDB Data JSON CSV"
-description: "Step-by-step guide to import export data from MongoDB, Elasticsearch, OpenSearch, DynamoDB using DocKit's multi-step import and export wizard. Support JSON, JSONL, CSV, bulk formats with schema mapping and background tasks. Migrate NoSQL databases, backup data, seed test environments with desktop GUI client."
+title: "Import and export NoSQL data | DocKit"
+description: "Choose an index or table, configure the file format and transfer data with DocKit. Follow the steps for Elasticsearch, OpenSearch and DynamoDB."
 head:
   - - meta
     - name: keywords

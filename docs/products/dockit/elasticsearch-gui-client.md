@@ -1,6 +1,6 @@
 ---
-title: Elasticsearch GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source Elasticsearch GUI client with a Monaco-powered Dev Tools editor, AI query assistant, cluster management, and local-first query persistence. Free alternative to Kibana.
+title: "Elasticsearch GUI Client for Desktop | DocKit"
+description: "Connect DocKit to Elasticsearch, write Query DSL in a desktop editor, review results and inspect indexes on macOS, Windows or Linux."
 sidebar: false
 head:
   - - meta
@@ -179,4 +179,4 @@ Yes. DocKit supports OpenSearch and DynamoDB. See the [OpenSearch page](/product
 
 ---
 
-→ **[DocKit full feature overview](/products/dockit/)** · [Elasticsearch AI assistant guide](/products/dockit/elasticsearch-gui-client) · [Elasticsearch query workflows guide](/products/dockit/elasticsearch-gui-client)
+→ **[DocKit full feature overview](/products/dockit/)** · [Elasticsearch AI assistant guide](/docs/dockit/agentic-datastudio) · [Elasticsearch query workflows guide](/docs/dockit/search-editor)

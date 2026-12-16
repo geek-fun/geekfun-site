@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 type HeroData = {
   name: string
@@ -130,14 +130,11 @@ function step() {
   }
 }
 
-/** Clicking a closed panel flips that column open immediately (its own image
- *  and description); clicking an open panel follows the product link. The
- *  pointer is over the hero, so the cycle is already paused on hover — the
- *  revealed panel stays up until the user leaves. */
-function onPanelClick(index: number, event: MouseEvent) {
-  if (open.value[index]) return // open panel → normal navigation
-  event.preventDefault()
+async function revealPanel(index: number, event: MouseEvent) {
+  const link = (event.currentTarget as HTMLElement).nextElementSibling as HTMLAnchorElement
   open.value[index] = true
+  await nextTick()
+  link.focus({ preventScroll: true })
 }
 
 function onBackgroundClick(event: MouseEvent) {
@@ -220,32 +217,42 @@ onBeforeUnmount(() => {
          transparent (studio content shows through). Back face: the project
          image + title + description. -->
     <div ref="blindStage" class="blind-stage">
-      <a
+      <div
         v-for="(p, i) in products"
         :key="p.name"
         class="blind-panel"
+        role="group"
+        :aria-label="p.name"
         :class="{ 'is-open': open[i] }"
-        :href="open[i] ? p.url : undefined"
-        :target="p.url.startsWith('http') ? '_blank' : undefined"
-        :rel="p.url.startsWith('http') ? 'noopener noreferrer' : undefined"
-        :tabindex="open[i] ? 0 : -1"
-        :aria-hidden="open[i] ? undefined : 'true'"
-        :aria-label="open[i] ? p.name : `Show ${p.name} details`"
-        @click="onPanelClick(i, $event)"
       >
         <div class="blind-inner">
-          <div class="blind-face blind-front" aria-hidden="true"></div>
-          <div class="blind-face blind-back">
+          <button
+            type="button"
+            class="blind-face blind-front"
+            :aria-label="p.name"
+            :aria-expanded="open[i]"
+            :disabled="open[i]"
+            @click="revealPanel(i, $event)"
+          ></button>
+          <a
+            class="blind-face blind-back"
+            :href="p.url"
+            :target="p.url.startsWith('http') ? '_blank' : undefined"
+            :rel="p.url.startsWith('http') ? 'noopener noreferrer' : undefined"
+            :tabindex="open[i] ? 0 : -1"
+            :aria-hidden="open[i] ? undefined : 'true'"
+            :aria-label="p.name"
+          >
             <img :src="p.preview" :alt="''" class="blind-back-img" loading="lazy" />
             <div class="blind-back-scrim" aria-hidden="true"></div>
             <div class="blind-back-info">
-              <img :src="p.logo" :alt="p.name + ' logo'" class="blind-back-logo" />
-              <h3 class="blind-back-name">{{ p.name }}</h3>
+              <img :src="p.logo" :alt="p.name + ' logo'" class="blind-back-logo" width="26" height="26" />
+              <h2 class="blind-back-name">{{ p.name }}</h2>
               <p class="blind-back-desc">{{ p.description }}</p>
             </div>
-          </div>
+          </a>
         </div>
-      </a>
+      </div>
     </div>
 
     <!-- Mobile fallback: compact product list (the blind needs desktop width) -->
@@ -258,7 +265,7 @@ onBeforeUnmount(() => {
         :rel="p.url.startsWith('http') ? 'noopener noreferrer' : undefined"
         class="hero-blind-mobile-item"
       >
-        <img :src="p.logo" :alt="p.name + ' logo'" class="hero-blind-mobile-logo" />
+        <img :src="p.logo" :alt="p.name + ' logo'" class="hero-blind-mobile-logo" width="28" height="28" />
         <span class="hero-blind-mobile-name">{{ p.name }}</span>
       </a>
     </div>
@@ -438,6 +445,8 @@ onBeforeUnmount(() => {
 }
 
 .blind-front {
+  width: 100%;
+  height: 100%;
   background: rgba(255, 255, 255, 0.02);
   border-right: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
 }
@@ -450,6 +459,10 @@ onBeforeUnmount(() => {
   transform: rotateY(180deg);
   overflow: hidden;
   background: var(--vp-c-bg-alt);
+  pointer-events: none;
+}
+
+.blind-panel.is-open .blind-back {
   pointer-events: auto;
 }
 
@@ -484,7 +497,7 @@ onBeforeUnmount(() => {
 }
 
 /* Visible keyboard focus on every panel; invisible to pointer users. */
-.blind-panel:focus-visible {
+.blind-panel:has(:focus-visible) {
   outline: 2px solid var(--gf-c-brand);
   outline-offset: -2px;
   z-index: 2;

@@ -1,6 +1,6 @@
 ---
-title: Data Studio Agent Documentation — MCP server for databases
-description: Data Studio Agent is an open-source MCP server that lets AI coding agents talk to your databases in plain language. It routes queries to SqlKit for SQL and DocKit for NoSQL bridges, runs locally on 127.0.0.1, and never exposes credentials.
+title: "Data Studio Agent | Database MCP documentation"
+description: "Set up the open-source database MCP server with the Ultimate bridge in SqlKit or DocKit. Explore connection discovery, tools and permissions."
 head:
   - - meta
     - name: keywords

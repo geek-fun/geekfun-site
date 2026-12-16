@@ -1,8 +1,8 @@
 ---
 outline: false
 lastUpdated: false
-title: GEEKFUN Documentation | SqlKit, DocKit & Data Studio Agent
-description: Documentation for SqlKit (68+ SQL databases, Monaco SQL editor, ER diagrams, Transfer, Agentic Data Studio, MCP), DocKit (NoSQL GUI), and Data Studio Agent.
+title: "GEEKFUN Documentation | SqlKit, DocKit & Data Studio Agent"
+description: "Install SqlKit or DocKit, connect a database and run a query. Learn how to grant a coding agent read-only access through the Data Studio MCP Bridge."
 head:
   - - link
     - rel: canonical

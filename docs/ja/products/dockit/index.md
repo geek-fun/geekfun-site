@@ -91,8 +91,8 @@ hero:
   headline: "NoSQL データベース GUI クライアント"
   animatedText: "Agentic"
   tagline: "無料でオープンソースの Community 版で MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch に接続できます。Ultimate 版は、自然言語でデータを扱うための Agentic Data Studio と MCP を提供します。"
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: 無料トライアルを開始
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -114,19 +114,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "自然言語でデータベースを操作できます。DocKit のデータ AI エージェントは、データソースごとの権限設定と破壊的な操作向けの確認ゲートを適用したうえで、クエリの作成、スキーマの調査、インデックスの作成、ドキュメントの更新を行い結果を返します。たとえば「先週の $500 超の注文を探して」と入力すると、対応するクエリを生成します。OpenAI、Anthropic、DeepSeek に加え、Ollama と LM Studio を使えばオフラインでも利用できます。"
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "複数データベースのデータ管理"
     body: "MongoDB、DynamoDB、Elasticsearch、OpenSearch、EasySearch を 1 つのインターフェースで管理できます。DynamoDB では、PartiQL の実行、12 種類のフィルター演算子を使ったクエリの作成、グローバルセカンダリインデックスの管理、ポイントインタイムリカバリ（PITR）の設定ができます。"
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "インポートとエクスポート"
     body: "対話的な画面でデータをインポート・エクスポートできます。ソースとターゲットを選び、フィールドをマッピングして対象フィールドを指定すると、処理はリアルタイムの進行状況付きでバックグラウンド実行されます。JSON、CSV、JSONL に対応しています。"
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "ローカルファーストのプライバシー"
     body: "DocKit はデスクトップアプリとして動作するため、ブラウザーのタブ更新で作業が消えることがありません。認証情報、クエリ、LLM 設定はクラウドを使わず自分のマシン上に保存され、クエリ履歴もセッションをまたいで残ります。Ollama と LM Studio を使えばオフラインでも動作します。"
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

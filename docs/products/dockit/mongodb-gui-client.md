@@ -1,6 +1,6 @@
 ---
-title: MongoDB GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source MongoDB GUI client with a data AI agent, Monaco-based query editor, collection management, import/export, and local-first persistence. Free MongoDB desktop client for Mac, Windows, and Linux.
+title: DocKit | MongoDB GUI for Mac, Windows and Linux
+description: Browse MongoDB collections, run queries and export documents with DocKit, an open-source desktop client for Mac, Windows and Linux.
 sidebar: false
 head:
   - - meta
@@ -90,19 +90,17 @@ DocKit is an open-source (Apache 2.0) desktop MongoDB client built with Rust and
 **DocKit** is an open source NoSQL desktop client for Mac, Windows, and Linux. It supports **MongoDB**, **Elasticsearch**, **OpenSearch**, **DynamoDB**, and **EasySearch** — each with its own editor tuned to how that database works: document browser for MongoDB, DSL editor for Elasticsearch, PartiQL for DynamoDB. There is also a data AI agent that turns natural language into queries for whatever engine you are connected to.
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
+  <a href="/download#dockit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
   <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 
-![DocKit MongoDB connection demo](/dockit-mongodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="DocKit MongoDB connection demo"><a href="/dockit-mongodb-connection-demo.mp4">DocKit MongoDB connection demo</a></video>
 
 ## Why a dedicated MongoDB GUI?
 
-`mongosh` gets the job done for scripting, but you are staring at a terminal with no visual feedback and no query history. `MongoDB Compass` has AI features that feel like a prototype — barely functional, and MongoDB does not seem interested in making them genuinely useful. The app itself is bloated and only works with MongoDB.
+Use [MongoDB Compass](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) for visual pipelines or natural language queries. DocKit suits developers who write queries in an editor and switch between MongoDB and other engines.
 
-<span style="color:var(--vp-c-brand-1);font-weight:700">DocKit</span> gives you VS Code-level editing via Monaco, plus the <span style="color:var(--vp-c-brand-1);font-weight:700">Agentic Data Studio</span>. It knows your collection schema, your index mappings, and your connection — so when you ask "find users who signed up last month" it does not make up field names. It generates the query, runs it, shows you results, and checks with you before doing anything destructive. Works with `OpenAI`, `Anthropic`, `DeepSeek` and more — whatever provider you bring. Your data stays on your machine.
-
-The same app connects to `Elasticsearch`, `OpenSearch`, and `DynamoDB` when you need to switch contexts.
+With AI features enabled in Ultimate, your chosen model provider can receive schema information and query results. Check permissions and model settings before working with sensitive data.
 
 ## See DocKit in action
 
@@ -146,7 +144,7 @@ The sidebar AI assistant and Agentic Data Studio know your connection, your sche
 
 Ask "create an index on the `created_at` field" — it prepares the command and asks for your OK before executing. Read operations run on their own. Destructive actions always wait for your say-so. Your credentials never leave your machine.
 
-![DocKit Agentic data studio demo](/dockit-data-studio-list-indices.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-data-studio-list-indices.webp" src="/dockit-data-studio-list-indices.mp4" aria-label="DocKit Agentic data studio demo"><a href="/dockit-data-studio-list-indices.mp4">DocKit Agentic data studio demo</a></video>
 ### Import and export
 
 Move data between MongoDB instances or other databases.

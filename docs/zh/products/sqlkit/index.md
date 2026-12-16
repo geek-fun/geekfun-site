@@ -1,11 +1,11 @@
 ---
 layout: product
 showBody: true
-title: SqlKit 开源 SQL 数据库客户端 | MySQL、PostgreSQL、SQL Server 和 Oracle
+title: SqlKit | GEEKFUN 开源桌面 SQL 客户端
 titleTemplate: false
-description: SqlKit 是一款支持 macOS、Windows 和 Linux 的开源 SQL 数据库 GUI 客户端，可连接 MySQL、PostgreSQL、SQL Server、Oracle 等数据库，浏览数据表、执行 SQL 并导出查询结果。
+description: SqlKit 是 GEEKFUN 开发的开源桌面 SQL 客户端，提供 68 种连接配置，可在 macOS、Windows 和 Linux 上浏览表、执行查询并导出数据。
 ogImage: https://www.geekfun.club/og/sqlkit-zh-agentic.png?v=2
-ogImageAlt: SqlKit 的查询编辑器、数据库浏览器和 AI 助手。SqlKit 支持 70+ 种数据库。
+ogImageAlt: SqlKit 桌面 SQL 查询编辑器、数据库浏览器和 AI 助手
 head:
   - - meta
     - name: keywords
@@ -33,7 +33,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "SqlKit",
         "alternateName": ["智能 SQL 客户端", "数据库 GUI", "SQL 数据库管理器", "AI SQL 智能体", "数据库桌面客户端", "开源 SQL 客户端"],
-        "description": "开源 SQL 桌面客户端，支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake 和 BigQuery 等数据库。内置 AI 自然语言转 SQL、可视化 Schema 浏览器、SSH 隧道和 JDBC 桥接。基于 Rust + Tauri 构建，原生性能。",
+        "description": "SqlKit 是 GEEKFUN 开发的开源桌面 SQL 客户端，提供 68 种连接配置，可在 macOS、Windows 和 Linux 上浏览表、执行查询并导出数据。",
         "url": "https://www.geekfun.club/zh/products/sqlkit/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
@@ -99,9 +99,9 @@ head:
 hero:
   name: SqlKit
   headline: "开源 SQL 数据库 GUI 客户端"
-  tagline: "在 macOS、Windows 或 Linux 上连接 MySQL、PostgreSQL、SQL Server、Oracle 等数据库，浏览表、执行 SQL 并导出查询结果。"
-  logo: /sqlkit.png
-  screenshot: /sqlkit-client-ui.png
+  tagline: GEEKFUN 开发的桌面客户端。在 macOS、Windows 和 Linux 上浏览表、查询 PostgreSQL、MySQL 或 SQL Server 并导出结果。
+  logo: /sqlkit-icon.webp
+  screenshot: /sqlkit-client-ui.webp
   actions:
     - text: 开始免费试用
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -176,19 +176,19 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "说需求，AI 读 schema、写查询、解释执行计划、修 SQL 错误。支持 OpenAI、Anthropic、DeepSeek、Ollama。自备 key，凭据不上云。"
-    image: /sqlkit-data-studio-ui.png
+    image: /sqlkit-data-studio-ui.webp
     align: left
   - title: "在一个客户端里连接多个数据库"
     body: "SqlKit 内置 PostgreSQL、MySQL、SQL Server 和 SQLite 驱动，也能连接 TiDB、OceanBase、PolarDB、达梦 DM8、人大金仓 KingbaseES、GaussDB、GBase、TDSQL、openGauss、YashanDB 和 Vastbase 等数据库。"
-    image: /sqlkit-sql-editor-ui.png
+    image: /sqlkit-sql-editor-ui.webp
     align: right
   - title: "数据浏览与可视化"
     body: "树形浏览数据库、Schema、表、列。虚拟滚动数据网格，支持排序、筛选、行内编辑。ER 图查看表关系。DDL 查看器、对象搜索——探索数据所需的一切。"
-    image: /sqlkit-data-view-table-ui.png
+    image: /sqlkit-data-view-table-ui.webp
     align: left
   - title: "企业级安全连接"
     body: "SSH 隧道（密钥/密码认证）、SSL/TLS 加密、OS 密钥链凭据存储、自动重连。"
-    image: /sqlkit-er-diagram-ui.png
+    image: /sqlkit-er-diagram-ui.webp
     align: right
 
 features:
@@ -240,17 +240,17 @@ SqlKit 的 **Agentic Data Studio** 重新定义了数据库工作方式。无需
 | **JDBC 桥接** | Oracle、DuckDB、Firebird、Snowflake、DB2、H2、BigQuery、Databricks、Hive、Hana、Teradata、Vertica、Exasol、Informix、Cassandra、TDengine 等 |
 | **HTTP 桥接** | ClickHouse、Trino、Presto、rqlite、Turso |
 
-## 为开发者而生
+## SqlKit 适合作为 DBeaver 的替代方案吗？
 
-| 对比 | SqlKit | DBeaver | DataGrip | Navicat |
-|---|---|---|---|---|
-| **AI 智能体** | ✅ 内置（自带 LLM / Ollama，旗舰版） | 付费版提供（PRO / EE） | 付费插件（JetBrains AI） | 付费提供（Navicat AI） |
-| **架构** | ✅ 原生（Rust + Tauri） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
-| **SSH 隧道** | ✅ | ✅ | ✅ | ✅ |
-| **JDBC 驱动** | ✅ 按需桥接 | ✅ 内置 | ✅ 内置 | 部分 |
-| **开源** | ✅ Apache 2.0 | ✅ Apache 2.0（社区版） | ❌ | ❌ |
-| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费（CE）/ 付费（PRO） | ¥1,399+/年（AI 另计） | ¥1,299+ |
-| **macOS / Windows / Linux** | ✅ | ✅ | ✅ | 部分 |
+先让两个客户端用同一个只读账号连接开发库，执行 `SELECT 1 AS connected;`，将结果导出为 CSV，确认只有一行数据且值为 `1`。再换成工作中常用的查询，核对导出格式和行数限制。
+
+| 选择依据 | SqlKit | DBeaver 社区版 |
+|---|---|---|
+| 连接要求 | 内置 PostgreSQL、MySQL 和 SQL Server 驱动。部分[连接配置](/zh/docs/sqlkit/supported-databases)需要 Java 运行时和 JDBC 驱动。 | 先核对目标数据库的[驱动支持情况](https://dbeaver.io/about/)。 |
+| 查询与导出 | 社区版提供 SQL 编辑器和[结果导出](/zh/docs/sqlkit/query-editor#browse-and-export-data)，批量传输需要旗舰版。 | [数据传输向导](https://dbeaver.com/docs/dbeaver/Data-transfer/)支持配置导出任务。 |
+| 已有工作流 | 如果需要在桌面 SQL 编辑器中通过旗舰版[开启 MCP](/zh/docs/sqlkit/mcp-bridge)，可以试用 SqlKit。 | 如果现有工作依赖特定驱动或已保存的传输配置，请先保留 DBeaver，验证迁移效果。 |
+
+Mac 用户可以按指南[连接 SQL Server](/zh/docs/sqlkit/sql-server-gui-client) 或[查看 PostgreSQL 查询计划](/zh/docs/sqlkit/postgresql-gui-client)。在离线环境使用前，先准备好需要的驱动并确认目标数据库可访问。
 
 ## 为你的工作流而生
 
@@ -282,10 +282,10 @@ SqlKit 可以连接 PostgreSQL、MySQL、SQL Server、Oracle、SQLite 等 SQL �
 是的。社区版永久免费且开源（Apache 2.0），涵盖完整的本地数据库工作流，不限连接数。进阶功能（AI 智能体与自带 LLM、MCP、集群管理、ER 图、批量导入导出和跨设备同步）包含在付费的 GEEKFUN Data Studio 旗舰版订阅中（USD 9.90/月 或 USD 99.00/年，含 7 天免费试用）。订阅期间发布的版本永久可用，取消订阅后依然归你。
 
 **SqlKit 可以离线使用吗？**
-可以。桌面端的所有数据库操作均可完全离线运行。AI 功能需要网络连接（或通过 Ollama/LM Studio 使用本地模型）。
+可以。安装好驱动后，可以离线使用本地数据库。连接远程数据库时，需要能访问目标服务器。AI 功能需要网络连接（或通过 Ollama/LM Studio 使用本地模型）。
 
 **SqlKit 会收集数据吗？**
-不会。SqlKit 不收集任何遥测数据。自动更新功能仅检查 GitHub Releases 新版本 — 可在设置中关闭。您的凭据和查询记录始终保存在本地。
+不会。SqlKit 不收集任何遥测数据。自动更新功能仅检查 GitHub Releases 新版本 — 可在设置中关闭。SqlKit 使用本机保存的凭据连接数据库。开启 AI 功能后，所选模型服务商可能收到提示词、表结构和查询结果。
 
 **SqlKit 与 DBeaver、DataGrip 有何不同？**
 SqlKit 是基于 Rust 和 Tauri 的桌面应用，内置 Agentic Data Studio。连接凭据保存在系统密钥链中。连接 JDBC 数据库时，SqlKit 可按需配置 Java 运行环境。

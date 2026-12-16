@@ -1,6 +1,6 @@
 ---
-title: DocKit vs OpenSearch Dashboards — Desktop Client vs Dashboards Dev Tools
-description: Comparing DocKit and OpenSearch Dashboards for query development. DocKit is a lightweight open-source desktop alternative to OpenSearch Dashboards — faster startup, offline mode, AI assistant, and no server required.
+title: "DocKit vs OpenSearch Dashboards"
+description: "Compare DocKit and OpenSearch Dashboards for querying indexes, browsing results and visualizing data. Choose a desktop editor or a shared dashboard."
 sidebar: false
 head:
   - - meta

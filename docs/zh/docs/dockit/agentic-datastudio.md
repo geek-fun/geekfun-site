@@ -28,7 +28,7 @@ DocKit 的 Agentic Data Studio 是一个与您的数据库通过自然语言交�
 
 侧边栏助手提供同样的 AI 能力，以轻量级聊天面板的形式，方便您在编辑器中快速提问和生成查询，无需切换视图。
 
-![DocKit Data Studio 列出索引](/dockit-data-studio-list-indices.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-data-studio-list-indices.webp" src="/dockit-data-studio-list-indices.mp4" aria-label="DocKit Data Studio 列出索引"><a href="/dockit-data-studio-list-indices.mp4">DocKit Data Studio 列出索引</a></video>
 
 ## 代理能做什么
 
@@ -46,7 +46,7 @@ DocKit 的 Agentic Data Studio 是一个与您的数据库通过自然语言交�
 
 在**设置 → AI** 里添加一个提供商，比如 OpenAI、Anthropic 或 DeepSeek。然后从导航栏打开 **Data Studio**，点**添加源**，选好数据库连接后，用自己的话描述要做什么。
 
-![DocKit Settings LLMs 演示](/dockit-settings-llm.gif)
+<video controls playsinline preload="none" width="1106" height="692" style="width: 100%; height: auto" poster="/dockit-settings-llm.webp" src="/dockit-settings-llm.mp4" aria-label="DocKit Settings LLMs 演示"><a href="/dockit-settings-llm.mp4">DocKit Settings LLMs 演示</a></video>
 
 写查询时想提个问题，点工作区标题栏里的聊天图标（💬），就能在编辑器旁打开**侧边栏助手**。
 

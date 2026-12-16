@@ -1,6 +1,6 @@
 ---
-title: "Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases"
-description: "SqlKit is an open-source, fast native desktop SQL client for all your SQL databases, with schema-aware query editing, visual EXPLAIN plans, Agentic Data Studio, and a local MCP Bridge for coding agents."
+title: "Introducing SqlKit, an open-source desktop SQL client"
+description: "Explore SqlKit’s SQL editor, visual query plans and local MCP Bridge. Connect a coding agent to a database with read-only permissions."
 date: 2026-12-02
 summary: "An open-source native desktop client for all your SQL databases, with schema-aware query editing, visual EXPLAIN plans, Agentic Data Studio, and local MCP support."
 featured: true
@@ -19,7 +19,7 @@ head:
       href: https://www.geekfun.club/blog/introducing-sqlkit
 ---
 
-# Introducing SqlKit - open-source Agentic SQL desktop app for all your SQL databases
+# Introducing SqlKit, an open-source desktop SQL client
 
 [SqlKit](/products/sqlkit/) is an open-source desktop SQL client for macOS, Windows, and Linux, built alongside [DocKit](/products/dockit/), our NoSQL client:
 
@@ -111,11 +111,11 @@ Double-click any table in the object tree to look at rows, columns, indexes, for
 
 The grid uses virtual scrolling so large result sets stay snappy. You can search across columns, drop a raw SQL `WHERE` clause into the filter bar, apply column operators (`=`, `!=`, `LIKE`, `>=`, `<=`, `BETWEEN`), open nested JSON cells in a dedicated viewer, and edit, duplicate, or batch-delete rows with primary-key checks. For single-table `SELECT` queries, SqlKit checks editability automatically so you can fix a row right inside a query tab, or export the results as CSV, JSON, or SQL.
 
-![SqlKit table browser with virtual-scrolled data grid, SQL WHERE filtering, column types, and inline row actions](/sqlkit-data-view-table-ui.png)
+![SqlKit table browser with virtual-scrolled data grid, SQL WHERE filtering, column types, and inline row actions](/sqlkit-data-view-table-ui.webp)
 
 For schema visualization and bulk data movement, SqlKit includes two dedicated tools. Interactive ER diagrams lay out live foreign-key links with Dagre, complete with a schema picker, table search, expandable column lists, drag-to-arrange table cards, canvas pan and trackpad pinch zoom, Fit to Screen and Reset Layout controls, connected-table highlighting, and double-click to open any table. Bulk Transfer includes guided Export (2-step) and Import (3-step) wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with automatic format detection, 10-row import preview, column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
 
-![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.png)
+![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.webp)
 
 ## Security, SSL, and SSH tunnels
 
@@ -127,7 +127,7 @@ For private networks, you can save reusable SSH tunnel profiles, drag to reorder
 
 ## How SqlKit compares
 
-| | SqlKit | DBeaver | DataGrip | Navicat |
+| Feature | SqlKit | DBeaver | DataGrip | Navicat |
 | --- | --- | --- | --- | --- |
 | Architecture | Native desktop (Rust + Tauri v2) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
 | Driver runtime | Native Rust core + on-demand JRE 25 for JDBC | Always JVM (built-in JDBC) | Always JVM (JDBC) | Native / engine drivers |

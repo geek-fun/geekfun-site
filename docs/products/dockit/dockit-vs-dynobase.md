@@ -1,6 +1,6 @@
 ---
-title: DocKit vs Dynobase — Free Open-Source DynamoDB Client Alternative
-description: DocKit vs Dynobase feature comparison. DocKit is a free, open-source DynamoDB GUI client with PartiQL editor, Agentic Data Studio, and multi-DB support (MongoDB, Elasticsearch, OpenSearch, EasySearch). The Community edition is free and open source; advanced AI features are part of the paid Ultimate subscription.
+title: "DocKit vs Dynobase for DynamoDB"
+description: "Compare DocKit and Dynobase for DynamoDB Local, PartiQL queries and table management. Check the features and pricing that matter to your workflow."
 sidebar: false
 reviewed: '2026-11-21'
 head:
