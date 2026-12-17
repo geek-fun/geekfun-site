@@ -14,9 +14,9 @@ cover:
 
 # Should you switch from DBeaver to SqlKit?
 
-**For short SQL investigations on a Mac, we'd pick SqlKit.** It had the smaller download, opened its first window sooner and used less memory while idle on our test Mac. If your team relies on a particular JDBC driver, check that SqlKit can connect to your database before you switch.
+If you open DBeaver several times a day to check an order or test a join, **[try SqlKit Community for free](/download#sqlkit)**. On our M5 Mac, SqlKit's first window appeared in 0.35 seconds, compared with 2.76 seconds for DBeaver Community. Before connecting to a database, SqlKit used about a third as much memory at idle.
 
-We make SqlKit at GEEKFUN. We ran the SQL and exported the results in SqlKit 1.1.0 and DBeaver Community 26.3.0. Both free editions were enough to find the error. We used the released interfaces to stage the Data Studio conversations and MCP settings. The numbers come from the queries. We didn't run a live AI or MCP session.
+We make SqlKit at GEEKFUN. We used SqlKit 1.1.0 and DBeaver Community 26.3.0 to track down a $9,718.72 error in a sample sales report. Both free editions can run every SQL query here and export the corrected report. If you also query NoSQL databases, [see what each free edition covers](#plans).
 
 ## Desktop experience {#what-changes-when-you-switch}
 
@@ -95,7 +95,7 @@ The SqlKit assistant sidebar can see the current query and schema. For a longer 
   <a href="/blog/sqlite/sales-en.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/sales-en.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="Scripted SqlKit Data Studio conversation about two payment errors and a table of differences across 259 orders." />
   </a>
-  <figcaption>Example conversation in SqlKit. The follow-up asks for an order that the dashboard undercounts.</figcaption>
+  <figcaption>We scripted this conversation in SqlKit using the query results. The follow-up asks for an order the dashboard undercounts. We didn't call a live model.</figcaption>
 </figure>
 
 Run <a href="/examples/reconcile-orders.sql" download>the reconciliation query</a>. Three groups have a nonzero difference. A positive amount means the dashboard overstated sales.
@@ -112,7 +112,7 @@ Run <a href="/examples/reconcile-orders.sql" download>the reconciliation query</
 
 Together those **259 orders explain the full $9,718.72**. Changing the cutoff would have hidden the cause.
 
-Data Studio requires Ultimate and a model you configure. You can use Ollama or LM Studio locally. A cloud provider can receive prompts, schema details and returned rows. DBeaver also offers [AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/). Try the same follow-up there and check whether the answer accounts for all three groups.
+Data Studio requires Ultimate and your own model. Ollama and LM Studio work locally. A cloud provider can receive prompts, schema details and returned rows. If you're comparing results with [DBeaver AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/), check whether each answer accounts for all three groups.
 
 ### Fix the report and check the totals
 
@@ -135,7 +135,7 @@ Of 6,128 November orders, 5,717 were paid. Subtract $58,139.08 in settled refund
 
 Once we know which query to fix, we can bring the evidence into the editor that holds the reporting code. The [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge) lets a coding client like Codex query the SQLite sample through a connection you authorize.
 
-1. The bridge requires SqlKit Ultimate. Set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check per-connection overrides.
+1. The same Ultimate plan includes the MCP Bridge. Set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check per-connection overrides.
 2. Open **Settings → MCP Bridge** and verify that the bridge is running. Use the command below to register the package in Codex. SqlKit 1.1.0 requires version 0.1.15 or later.
 3. Run `codex mcp list`. In a new session, ask Codex which connections it can see. Stop if the list contains anything outside the test.
 
@@ -147,7 +147,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
   <a href="/blog/sqlite/bridge-en.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/bridge-en.webp" width="2516" height="2264" loading="lazy" decoding="async" alt="SqlKit MCP Bridge settings with the Codex command, Read-only selected and no active client sessions." />
   </a>
-  <figcaption>Example configuration. The bridge can be running with no client attached. Check the session list after connecting.</figcaption>
+  <figcaption>We staged these settings in SqlKit without starting a live MCP session. The bridge can be running with no client attached. Check the session list after connecting.</figcaption>
 </figure>
 
 Here's the task we'd give the coding agent. Database credentials stay in SqlKit. Query results can still reach the model.
@@ -158,7 +158,7 @@ Here's the task we'd give the coding agent. Database credentials stay in SqlKit.
 
 The <a href="/examples/check-close.py" download>Python check</a> in the sample verifies those two orders and compares every field in all 360 daily store totals. It flags a mismatch at a single store even when the monthly total comes to exactly 68,911,301 cents.
 
-If you're already using DBeaver Lite, Enterprise or Ultimate 26.3, try its [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/) before migrating. Set the connection to read-only before exposing it. We tested the Community edition for the SQL comparison.
+DBeaver 26.3 also offers a [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/) in its paid desktop editions. Set the connection to read-only before sharing it with an agent.
 
 ## Verify the CSV {#check-the-comma-before-you-migrate}
 
@@ -192,8 +192,27 @@ Run `python3 check-close.py` in the extracted folder to verify both complete exp
 
 If the next question is which items shoppers kept, the <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> can only tell you what they ordered. Retail customers ordered 1,250 batteries. Refunds reference orders, so you can't tell how many of those batteries came back.
 
-## Would we switch?
+## What does it cost to switch? {#plans}
 
-**Try [SqlKit Community](/download#sqlkit) alongside DBeaver for one closed month.** Keep your existing client if a required [JDBC driver](https://dbeaver.com/docs/dbeaver/Driver-Manager/) or export workflow doesn't carry over. Check the [Ultimate requirements](/docs/sqlkit/capabilities#requirements) for SSH, interactive diagrams, bulk transfers and AI.
+Suppose the warehouse logs returns in MongoDB. Copy an order number from SqlKit into [DocKit](/download#dockit), our dedicated NoSQL client, and look up the items the warehouse received. **Both Community editions are free.** DocKit includes a MongoDB document browser and a PartiQL editor for DynamoDB.
 
-DBeaver Lite, Enterprise and Ultimate include drivers for [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) and [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/). If you switch to SqlKit for SQL, our separate NoSQL client [DocKit](/download#dockit) supports both.
+DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) or [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers. Its lowest-priced desktop subscription with both drivers is Lite at $113 a year.
+
+**One GEEKFUN Data Studio Ultimate subscription covers SqlKit and DocKit.** If you already use Ultimate in SqlKit, sign in to DocKit with the same account to use the AI assistant and MCP Bridge there at no extra charge. You supply your own model.
+
+<div class="report-table">
+
+| Individual subscriptions (USD) | Monthly | Yearly |
+| --- | ---: | ---: |
+| **GEEKFUN Data Studio Ultimate** | **$9.90** | **$99** |
+| DBeaver Lite | $12 | $113 |
+| DBeaver Enterprise | $26 | $255 |
+| DBeaver Ultimate | Annual only | $510 |
+
+</div>
+
+At the December 17, 2026 list prices, Ultimate for both GEEKFUN apps costs **$14 less per year** than [DBeaver Lite](https://dbeaver.com/edition/).
+
+**[Download SqlKit Community](/download#sqlkit)** and rerun last month's report. Before moving your saved queries, compare the full export and check any [JDBC drivers](https://dbeaver.com/docs/dbeaver/Driver-Manager/) your team relies on. In SqlKit, [SSH, interactive diagrams and bulk transfers](/docs/sqlkit/capabilities#requirements) require Ultimate.
+
+Want to turn orders 10001 and 11412 into a regression test with Codex? [Try Ultimate free for 7 days](/pricing#trial) without a credit card, or [choose a monthly or annual subscription](/pricing#pricing).

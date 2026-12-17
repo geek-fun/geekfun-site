@@ -14,9 +14,9 @@ cover:
 
 # 用惯了 DBeaver，值得换成 SqlKit 吗？
 
-**如果你经常在 Mac 上临时打开数据库查几笔账，我们会选 SqlKit。** 它的 macOS 下载包更小。在我们测试的 Mac 上，SqlKit 的窗口出现得更快，空闲时占用的内存也更少。如果团队依赖特定的 JDBC 驱动，换之前先确认 SqlKit 能否连接你们的数据库。
+如果你每天都要打开几次 DBeaver，查一笔订单、改一条 SQL，可以先[免费下载 SqlKit 社区版](/zh/download#sqlkit)。在我们的 M5 Mac 上，SqlKit 打开第一个窗口用了 **0.35 秒**，DBeaver 社区版用了 2.76 秒。两边都还没连接数据库时，SqlKit 的空闲内存占用约为 DBeaver 的三分之一。
 
-我们是开发 SqlKit 的极客范团队。实测用的是 SqlKit 1.1.0 和 DBeaver Community 26.3.0。两款客户端的免费功能都足够查清这笔错账。文中的 Data Studio 对话由我们根据查询结果编写，在已发布版本的界面中演示。MCP 设置图也用于说明配置，这次没有实际调用模型或通过 MCP 查库。
+我们是开发 SqlKit 的极客范团队。这次我们用 SqlKit 1.1.0 和 DBeaver Community 26.3.0 排查月报里 9,718.72 美元的差额。从找出错账到导出正确的报表，两款工具的免费版都能做。如果还要查 NoSQL，可以先看[哪些功能免费，哪些需要订阅](#plans)。
 
 ## 切换查询和启动实测 {#what-changes-when-you-switch}
 
@@ -95,7 +95,7 @@ cover:
   <a href="/blog/sqlite/sales-zh.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/sales-zh.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="SqlKit Data Studio 模拟对话展示两笔方向相反的错账，并按付款和退款次数列出 259 笔订单的差额。" />
   </a>
-  <figcaption>SqlKit 模拟对话。第二轮特意让助手找出一笔算少了的订单，检验第一轮的解释。</figcaption>
+  <figcaption>我们根据查询结果在 SqlKit 中模拟了这段对话，没有实际调用模型。第二轮特意让助手找出一笔算少了的订单，检验第一轮的解释。</figcaption>
 </figure>
 
 运行<a href="/examples/reconcile-orders.sql" download>按扣款和退款次数分组的对账 SQL</a>。有三组差额不为零。正数表示看板多算，负数表示少算。
@@ -112,7 +112,7 @@ cover:
 
 **这 259 笔订单刚好解释了全部 9,718.72 美元的差额。** 到这一步，月末的截止日期还没动过。
 
-Data Studio 需要 Ultimate 和你自己配置的模型。可以用 Ollama 或 LM Studio 在本地运行模型。使用云端模型时，提供商可能收到提问、表结构和查询返回的数据。DBeaver 也有 [AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/)，可以把同样的追问交给它，核对回答能否解释这三组差额。
+Data Studio 需要 Ultimate，模型由你自己配置。用 Ollama 或 LM Studio 可以在本地运行模型。使用云端模型时，提供商可能收到提问、表结构和查询结果。如果你也在用 [DBeaver AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/)，可以对照看看两边的回答能否解释这三组差额。
 
 ### 改好 SQL，重新核对月报
 
@@ -135,7 +135,7 @@ Data Studio 需要 Ultimate 和你自己配置的模型。可以用 Ollama 或 L
 
 查清差额后，接下来要改的是项目里的报表代码。打开 [SqlKit MCP Bridge](/zh/docs/sqlkit/mcp-bridge)，就能让 Codex 在写测试时查询你授权的 SQLite 样本库。
 
-1. MCP 桥接需要 SqlKit Ultimate。将样本连接的 AI 权限设为「只读」，其他连接设为「无权限」。检查每个连接的单独设置。
+1. 同一份 Ultimate 订阅也包含 MCP 桥接。将样本连接的 AI 权限设为「只读」，其他连接设为「无权限」。检查每个连接的单独设置。
 2. 打开「设置 → MCP 桥接」，确认服务已运行。用下方命令在 Codex 里注册 MCP 包。SqlKit 1.1.0 需要 0.1.15 或更高版本。
 3. 用 `codex mcp list` 查看注册结果。新开会话，先让 Codex 列出可见连接。如果看到了测试范围以外的库，先停下来检查授权。
 
@@ -147,7 +147,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
   <a href="/blog/sqlite/bridge-zh.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/bridge-zh.webp" width="2516" height="2264" loading="lazy" decoding="async" alt="SqlKit 的 MCP 桥接设置页选中了 Codex 和只读权限，当前没有活动会话。" />
   </a>
-  <figcaption>配置示例。桥接服务运行时，可能还没有客户端接入。连接之后要再看一次会话列表。</figcaption>
+  <figcaption>这是 SqlKit 的配置示例，这次没有实际发起 MCP 会话。桥接服务运行时，可能还没有客户端接入。连接之后要再看一次会话列表。</figcaption>
 </figure>
 
 数据库凭据留在桌面应用中，查询结果仍可能发给模型。下面是给编程助手的任务示例，可以分两轮交代。
@@ -158,7 +158,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 案例包里的 <a href="/examples/check-close.py" download>Python 脚本</a>会核对这两笔订单，再检查 360 行门店日汇总的每个字段。即使净额合计正好是 68,911,301 美分，只要有一家店某天的数字不符，脚本也会指出差异。
 
-如果已经在用 DBeaver 26.3 的 Lite、Enterprise 或 Ultimate 版，可以先试它的[本地 MCP 服务](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/)。开放连接前记得先设为只读。本文实测 SQL 用的是社区版。
+DBeaver 26.3 的付费桌面版也提供[本地 MCP 服务](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/)。把连接开放给编程助手之前，记得先设为只读。
 
 ## 发给财务前核对 CSV {#check-the-comma-before-you-migrate}
 
@@ -192,8 +192,27 @@ order_day,store,paid_orders,gross_cents,refund_cents,net_cents
 
 如果销售接着问，顾客最后留下了多少块电池，这份数据能回答的就有限了。<a href="/examples/sqlite-product-mix.sql" download>商品销量查询</a>能算出零售顾客下单买了 1,250 块电池。退款只关联到订单，无法判断退回来的具体是哪件商品。
 
-## 哪些情况值得换？
+## 换用 SqlKit 要花多少钱？ {#plans}
 
-**先挑一个已经结账的月份，用 [SqlKit 社区版](/zh/download#sqlkit) 和 DBeaver 各跑一遍。** 如果常用的 [JDBC 驱动](https://dbeaver.com/docs/dbeaver/Driver-Manager/)或导出流程迁不过去，先保留 DBeaver。需要 SSH、交互式关系图、批量迁移或 AI，再看 [Ultimate 的功能范围](/zh/docs/sqlkit/capabilities#requirements)。
+假设仓库把退货明细存在 MongoDB 里，你可以从 SqlKit 复制订单号，到 [DocKit](/zh/download#dockit) 里查仓库到底收回了几块电池。DocKit 是我们专为 NoSQL 设计的桌面客户端。**两款客户端的社区版都永久免费**，浏览 MongoDB 文档、用 PartiQL 查询 DynamoDB 都不用升级。
 
-DBeaver 的 Lite、Enterprise 和 Ultimate 版都支持 [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) 和 [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/)。如果你用 SqlKit 写 SQL，可以搭配独立的 NoSQL 客户端 [DocKit](/zh/download#dockit) 管理这两类数据库。
+DBeaver 社区版不包含 [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) 和 [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) 的官方驱动。支持这两个驱动的个人订阅从 Lite 版起，每年 113 美元。
+
+**SqlKit 和 DocKit 共用一份 GEEKFUN Data Studio Ultimate 订阅。** 如果你已经订阅了 SqlKit 旗舰版，用同一个账号登录 DocKit 就能使用 AI 助手和 MCP 桥接，无需再付费。AI 模型由你自己提供。
+
+<div class="report-table">
+
+| 个人订阅（美元） | 月付 | 年付 |
+| --- | ---: | ---: |
+| **GEEKFUN Data Studio Ultimate** | **$9.90** | **$99** |
+| DBeaver Lite | $12 | $113 |
+| DBeaver Enterprise | $26 | $255 |
+| DBeaver Ultimate | 仅年付 | $510 |
+
+</div>
+
+按 2026 年 12 月 17 日的公开价格算，两款客户端一起用旗舰版，比订阅 [DBeaver Lite](https://dbeaver.com/edition/) **每年少花 14 美元**。
+
+先[下载 SqlKit 社区版](/zh/download#sqlkit)，把上个月的报表跑一遍。确认常用的 [JDBC 驱动](https://dbeaver.com/docs/dbeaver/Driver-Manager/)能用，导出的明细也对得上，再迁移常用查询。在 SqlKit 里，[SSH、交互式关系图和批量迁移](/zh/docs/sqlkit/capabilities#requirements)需要旗舰版。
+
+想让 Codex 把订单 10001 和 11412 写成回归测试？可以[免费试用 Ultimate 7 天](/zh/pricing#trial)，无需信用卡，也可以直接[选择月付或年付订阅](/zh/pricing#pricing)。
