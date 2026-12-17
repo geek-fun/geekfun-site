@@ -16,7 +16,9 @@ cover:
 
 If you open DBeaver several times a day to check an order or test a join, give [SqlKit Community](/download#sqlkit) a try. On our M5 Mac, SqlKit took 0.35 seconds to show its first window, compared with 2.76 seconds for DBeaver Community. With both apps idle and disconnected, SqlKit used about a third as much memory.
 
-We build SqlKit at GEEKFUN. We used SqlKit 1.1.0 and DBeaver Community 26.3.0 to track down a **$9,718.72 discrepancy** in a camera shop's sample sales report. You can run every SQL query here and export the corrected report in either free edition. If you also use NoSQL, [the difference in cost](#plans) may matter more to you than startup time.
+DBeaver requires a paid subscription for its official MongoDB and DynamoDB drivers. Lite costs $113 a year. We built [DocKit](/download#dockit) specifically for NoSQL. **DocKit Community is free forever and lets you query both databases.** If you want the AI assistant and MCP, [one Ultimate subscription covers SqlKit and DocKit](#plans) for $99 a year.
+
+At GEEKFUN, we put our own SqlKit 1.1.0 and DBeaver Community 26.3.0 to work on the same problem. A camera shop's sample sales report was off by **$9,718.72**. You can run every SQL query here and export the corrected report in either free edition.
 
 ## Desktop experience {#what-changes-when-you-switch}
 
@@ -198,7 +200,7 @@ The <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> te
 
 ## What does it cost to switch? {#plans}
 
-If the warehouse keeps itemized returns in MongoDB, we'd take the order number from SqlKit and look it up in [DocKit](/download#dockit), the desktop app we built for NoSQL. Both Community editions are free. DocKit lets you browse MongoDB documents and write PartiQL queries for DynamoDB without a subscription.
+If the warehouse keeps itemized returns in MongoDB, we'd take the order number from SqlKit and look it up in [DocKit](/download#dockit). Both Community editions are free. DocKit lets you browse MongoDB documents and write PartiQL queries for DynamoDB without a subscription.
 
 DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) or [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers. Its least expensive desktop subscription with both drivers is Lite at $113 a year.
 

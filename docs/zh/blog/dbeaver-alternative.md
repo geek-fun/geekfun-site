@@ -16,7 +16,9 @@ cover:
 
 临时查一笔订单，或者试试刚改的 SQL，我们更喜欢用免费的 [SqlKit 社区版](/zh/download#sqlkit)。在同一台 M5 Mac 上，从启动应用到第一个窗口出现，SqlKit 用了 0.35 秒，DBeaver 社区版用了 2.76 秒。两边都没连接数据库时，SqlKit 的空闲内存占用约为 DBeaver 的三分之一。
 
-SqlKit 是我们极客范团队开发的。这次我们拿一家相机店的模拟月报，在 SqlKit 1.1.0 和 DBeaver Community 26.3.0 里各查了一遍。找出看板多算的 **9,718.72 美元**，再导出改好的报表，两款工具的免费版都够用。如果平时还查 NoSQL，选工具时可能更在意[哪些功能需要付费](#plans)。
+用 DBeaver 的官方驱动连接 MongoDB 或 DynamoDB，需要付费订阅，Lite 版年费 113 美元。我们为 NoSQL 专门开发了桌面客户端 [DocKit](/zh/download#dockit)。**DocKit 社区版永久免费，两种数据库都能查。** 如果还需要 AI 助手和 MCP，[SqlKit 和 DocKit 共用一份 Ultimate 订阅](#plans)，两款合计每年 99 美元。
+
+我们是开发 SqlKit 的极客范团队。这次拿一家相机店的模拟月报，在 SqlKit 1.1.0 和 DBeaver Community 26.3.0 里各查了一遍。找出看板多算的 **9,718.72 美元**，再导出改好的报表，两款 SQL 客户端的免费版都够用。
 
 ## 切换查询和启动实测 {#what-changes-when-you-switch}
 
@@ -200,7 +202,7 @@ order_day,store,paid_orders,gross_cents,refund_cents,net_cents
 
 ## 换用 SqlKit 要花多少钱？ {#plans}
 
-如果仓库把退货明细存在 MongoDB 里，我们会从 SqlKit 复制订单号，到 [DocKit](/zh/download#dockit) 里查这单退了什么。DocKit 是我们专为 NoSQL 做的桌面客户端。两款客户端的社区版都永久免费，浏览 MongoDB 文档、用 PartiQL 查 DynamoDB 都不用订阅。
+如果仓库把退货明细存在 MongoDB 里，我们会从 SqlKit 复制订单号，到 [DocKit](/zh/download#dockit) 里查这单退了什么。两款客户端的社区版都永久免费。用 DocKit 浏览 MongoDB 文档、用 PartiQL 查询 DynamoDB，都不用升级。
 
 DBeaver 社区版不含 [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) 和 [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) 的官方驱动。包含这两个驱动的个人订阅里，最便宜的是 Lite，一年 113 美元。
 
