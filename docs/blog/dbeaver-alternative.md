@@ -14,21 +14,21 @@ cover:
 
 # Should you switch from DBeaver to SqlKit?
 
-If you open DBeaver several times a day to check an order or test a join, **[try SqlKit Community for free](/download#sqlkit)**. On our M5 Mac, SqlKit's first window appeared in 0.35 seconds, compared with 2.76 seconds for DBeaver Community. Before connecting to a database, SqlKit used about a third as much memory at idle.
+If you open DBeaver several times a day to check an order or test a join, give [SqlKit Community](/download#sqlkit) a try. On our M5 Mac, SqlKit took 0.35 seconds to show its first window, compared with 2.76 seconds for DBeaver Community. With both apps idle and disconnected, SqlKit used about a third as much memory.
 
-We make SqlKit at GEEKFUN. We used SqlKit 1.1.0 and DBeaver Community 26.3.0 to track down a $9,718.72 error in a sample sales report. Both free editions can run every SQL query here and export the corrected report. If you also query NoSQL databases, [see what each free edition covers](#plans).
+We build SqlKit at GEEKFUN. We used SqlKit 1.1.0 and DBeaver Community 26.3.0 to track down a **$9,718.72 discrepancy** in a camera shop's sample sales report. You can run every SQL query here and export the corrected report in either free edition. If you also use NoSQL, [the difference in cost](#plans) may matter more to you than startup time.
 
 ## Desktop experience {#what-changes-when-you-switch}
 
-A sales manager asks why the dashboard says **$698,831.73** when finance closed November at **$689,113.01**. Both teams count 5,717 paid orders. The first thing we'd do is leave the dashboard query intact and open a second tab to inspect one order.
+The sales manager wants to know why the November dashboard shows $698,831.73 when finance closed the month at $689,113.01. Both teams counted exactly 5,717 paid orders.
 
-In SqlKit, the left rail holds the table list. Click a query tab and the SQL and its results fade in together. The table list stays put as you go from the monthly total to a single payment. DBeaver's [SQL editor](https://dbeaver.com/docs/dbeaver/SQL-Editor/) also lets you keep multiple scripts open. We prefer SqlKit’s compact toolbar for this kind of back-and-forth.
+We'd keep the dashboard SQL open in one tab and pull up a single order in another. DBeaver's [SQL editor](https://dbeaver.com/docs/dbeaver/SQL-Editor/) lets you keep several scripts open too. What we like about SqlKit is how little moves when you switch tabs. The compact toolbar and the table list stay put while the query and its results fade in together.
 
 <figure class="report-figure">
   <video controls playsinline preload="none" width="1820" height="1176" style="width: 100%; height: auto" poster="/blog/sqlite/query-tabs.webp" src="/blog/sqlite/query-tabs.mp4" aria-label="Watch five saved queries in SqlKit (9 seconds)">
     <a href="/blog/sqlite/query-tabs.mp4">Watch five saved queries in SqlKit (9 seconds)</a>
   </video>
-  <figcaption>A nine-second replay in the SqlKit 1.1.0 interface. All five tabs have preloaded results. Query execution time isn’t measured here.</figcaption>
+  <figcaption>We switched between five tabs in SqlKit 1.1.0 over nine seconds. The results were already loaded, so the clip doesn't measure query speed.</figcaption>
 </figure>
 
 ### Download size, launch time and memory
@@ -43,62 +43,64 @@ In SqlKit, the left rail holds the table list. Click a query tab and the SQL and
 
 </div>
 
-For our M5 Mac, the [SqlKit 1.1.0 universal DMG](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) was about **59% smaller** than the [DBeaver Community 26.3.0 DMG for Apple silicon](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0). The same SqlKit download also runs on Intel Macs. The first row shows GitHub’s download sizes. We calculated the difference using the file sizes in bytes.
+The [SqlKit 1.1.0 universal DMG](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) works on both Intel and Apple silicon Macs. It's about **59% smaller** than the [DBeaver Community 26.3.0 DMG for Apple silicon](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0). The download sizes above come from GitHub. We calculated the difference using the exact byte counts.
 
 <details>
 <summary>How we measured launch time and idle memory</summary>
 
-On December 17, 2026, we used an Apple M5 Mac with 32 GiB of memory running macOS 27.2.1. Each app had a prepared workspace with one saved SQLite connection, no open connection and no running query. We skipped setup, discarded one warm-up per app and alternated the starting app across five pairs. The time and memory figures are the medians for each app across the <a href="/examples/macos-launch.csv" download>ten recorded launches</a>.
+We ran the test on December 17, 2026, on an Apple M5 Mac with 32 GiB of memory and macOS 27.2.1. We set up each app in advance and saved one SQLite connection. Both apps opened disconnected, with no queries running.
 
-We timed the macOS launch request to the first visible normal window at least 800 × 450 points, polling roughly every 20 ms. Twelve seconds later we summed the physical memory footprints of the app and its helper processes in the same macOS resource coalition, including WebKit processes.
+We discarded one warm-up launch per app, then ran five rounds, alternating which app went first. The launch times and memory figures are each app's medians across those five runs. You can download the measurements for <a href="/examples/macos-launch.csv" download>all ten launches</a>.
 
-A visible window may still be loading. We didn't time the first keystroke or a large result grid, or measure memory under load.
+We timed each launch from the request to macOS until the first normal window at least 800 × 450 points in size appeared. We checked roughly every 20 ms. Twelve seconds after the window appeared, we added up the physical memory footprints of all processes in the app's macOS resource coalition, including its WebKit helpers.
+
+A window can appear while the app is still loading. We didn't measure when it first accepted keystrokes, how long it took to display a large result set or how much memory it used under load.
 
 </details>
 
 ## The $9,718.72 SQL error {#run-the-same-query-in-both-clients}
 
-The camera shop sells 12 products at 12 locations including its web store. Seven tables hold 1,800 customers, 8,093 orders, 20,156 line items, 9,855 payment attempts and 1,834 refund records. Orders run from October 25 to December 3, 2026. Failed payments and refunds that settle late are in the file too.
+Our sample shop sells 12 products across 12 locations, counting the web store. We included orders from October 25 to December 3, 2026, so you can see what happens when a refund settles after month-end. The seven tables contain 1,800 customers, 8,093 orders, 20,156 line items, 9,855 payment attempts (including failures) and 1,834 refunds.
 
-> To follow along, download <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the faulty dashboard query</a>. All data is synthetic. To check the results locally, unzip the <a href="/examples/november-close.zip" download>full case (ZIP)</a> and run `python3 check-close.py`.
+> You only need <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the dashboard query</a> to reproduce the error. All records are synthetic. For a local check, unpack the <a href="/examples/november-close.zip" download>full case (ZIP)</a> and run `python3 check-close.py` in that folder.
 
-1. In **SqlKit**, choose **Connections → Add New Connection → SQLite → File → Open**. Select the file, test and save the connection, then open **New Query**. The [SQLite adapter](/docs/sqlkit/sqlite-gui-client#sqlite) is built in.
-2. In **DBeaver**, create a [SQLite connection](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/) to the same file and open an SQL editor. Our fresh workspace prompted us to download the Xerial JDBC driver. Do that before going offline.
-3. Run the dashboard query in each. It counts distinct orders. Look at what it sums.
+1. In **SqlKit**, choose **Connections → Add New Connection → SQLite → File → Open** and select the sample database. Test and save the connection, then open **New Query**. SqlKit includes the [SQLite adapter](/docs/sqlkit/sqlite-gui-client#sqlite).
+2. In **DBeaver**, create a [SQLite connection](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/) to the same file and open an SQL editor. In a fresh workspace, DBeaver asked us to download the Xerial JDBC driver. Connect once while you're still online.
+3. Run the dashboard query in both editors. The order count uses distinct IDs while the sum includes every row the join produces.
 
 <<< @/public/examples/broken-join.sql
 
 ### One order doubles, another goes negative
 
-Run <a href="/examples/order-10001.sql" download>the detail query for order 10001</a>. The customer bought a camera strap and a sling bag. They paid **$60 twice** and got two credits, $15 and $5. That leaves $100.
+Open the <a href="/examples/order-10001.sql" download>details for order 10001</a>. The customer bought a camera strap and a sling bag and paid in two installments of $60 each. The shop refunded $15 and then $5, leaving $100 in sales.
 
 <figure class="report-figure">
   <a href="/blog/sqlite/sqlkit-order.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/sqlkit-order.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit lists the two items, two captures of 6,000 cents each and refunds of 1,500 and 500 cents on order 10001." />
   </a>
-  <figcaption>The two $60 payments are separate transactions. Deduplicating equal amounts would throw one away.</figcaption>
+  <figcaption>Both $60 payments belong in the total. If you deduplicate by amount, you lose one of them.</figcaption>
 </figure>
 
-The join pairs each payment with each refund. Four rows turn $120 paid and $20 refunded into $240 paid and $40 refunded. The dashboard reports **$200**. The distinct order count still says one.
+Each payment matches both refunds, giving us four rows for a single order. The query adds up $240 in payments and $40 in refunds, double the actual $120 and $20. It counts the order ID just once, so the dashboard shows **one order worth $200**.
 
-Run the <a href="/examples/return-cases.sql" download>refund detail query</a> and look at order **11412**. Two $4.25 payments share one $8.50 refund. The join subtracts that refund twice. A fully refunded order comes out at **−$8.50**. Halving the total would still leave this order below zero.
+Dividing by two looks tempting until you check <a href="/examples/return-cases.sql" download>the refunds for order 11412</a>. The customer paid $4.25 twice and got a single $8.50 refund. The join pairs that refund with each payment, so the dashboard subtracts it twice. An order that should net zero shows up as **−$8.50**.
 
 ### Ask Data Studio for a counterexample
 
-The SqlKit assistant sidebar can see the current query and schema. For a longer investigation, open [Agentic Data Studio](/docs/sqlkit/agentic-datastudio), attach the sample SQLite connection with [read access](/docs/sqlkit/ai-permissions) and supply the dashboard SQL. We would keep the following questions in one conversation.
+SqlKit's assistant sidebar can read the query in your editor and the current schema. To follow the error from one order to every store, we'd use [Agentic Data Studio](/docs/sqlkit/agentic-datastudio). Attach the sample SQLite connection with [read access](/docs/sqlkit/ai-permissions) and paste the dashboard SQL. We'd ask both questions in the same conversation.
 
-> **Developer** — Leave the November cutoff alone. Why can the order count match while the money is wrong? Show the payment and refund pairs for 10001.
+> The order count matches, but the money doesn't. Show me every payment and refund pair the join produces for 10001. Keep the November cutoff where it is.
 >
-> **Follow-up** — Would `SUM(DISTINCT cents)` fix it? Find an order where the error goes the other way. Group the difference by the number of payments and refunds, then reconcile all 12 locations.
+> What would `SUM(DISTINCT cents)` do to those two payments? Find an order where the dashboard shows too little. Then group the errors by payment and refund counts and see if they explain the difference across all 12 locations.
 
 <figure class="report-figure">
   <a href="/blog/sqlite/sales-en.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/sales-en.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="Scripted SqlKit Data Studio conversation about two payment errors and a table of differences across 259 orders." />
   </a>
-  <figcaption>We scripted this conversation in SqlKit using the query results. The follow-up asks for an order the dashboard undercounts. We didn't call a live model.</figcaption>
+  <figcaption>We scripted this exchange in SqlKit from the query results. We didn't call a live model. The second question checks whether the explanation holds for an undercount too.</figcaption>
 </figure>
 
-Run <a href="/examples/reconcile-orders.sql" download>the reconciliation query</a>. Three groups have a nonzero difference. A positive amount means the dashboard overstated sales.
+You can check the answer with <a href="/examples/reconcile-orders.sql" download>the reconciliation query</a>. Only three groups show a difference. Positive numbers mean the dashboard reported too much revenue.
 
 <div class="report-table">
 
@@ -110,15 +112,15 @@ Run <a href="/examples/reconcile-orders.sql" download>the reconciliation query</
 
 </div>
 
-Together those **259 orders explain the full $9,718.72**. Changing the cutoff would have hidden the cause.
+The dashboard undercounts the 103 orders in the middle row, offsetting some of the extra sales in the other two rows. Together the 259 orders account for the full **$9,718.72**. We never had to change the November cutoff.
 
-Data Studio requires Ultimate and your own model. Ollama and LM Studio work locally. A cloud provider can receive prompts, schema details and returned rows. If you're comparing results with [DBeaver AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/), check whether each answer accounts for all three groups.
+Data Studio requires Ultimate. You bring your own model, which you can run locally with Ollama or LM Studio. If you use a cloud provider, it may receive your prompts, schema details and query results. When comparing answers with [DBeaver AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/), check that each one explains all three groups.
 
 ### Fix the report and check the totals
 
-Finance counts orders placed in November with at least one captured payment, even if later refunded in full. It applies refunds settled before December 1 to the original order day. A November refund for an October sale belongs outside this report.
+Finance counts every order placed in November with at least one successful payment, even if the customer later gets a full refund. Refunds settled before December 1 go against the original order date. So a November refund for an October order stays off this report.
 
-The <a href="/examples/sqlite-sales.sql" download>corrected report</a> sums each side by order before joining. The `LEFT JOIN` keeps orders that never had a refund.
+In the <a href="/examples/sqlite-sales.sql" download>corrected query</a>, we total the payments for each order and do the same for refunds. By the time we join the results, each side has at most one row per order. The `LEFT JOIN` keeps orders with no refund.
 
 <<< @/public/examples/sqlite-sales.sql
 
@@ -126,18 +128,18 @@ The <a href="/examples/sqlite-sales.sql" download>corrected report</a> sums each
   <a href="/blog/sqlite/dbeaver-report.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/dbeaver-report.webp" width="4064" height="2384" loading="lazy" decoding="async" alt="DBeaver Community running the corrected November report with the first store totals and a fetch size of 200." />
   </a>
-  <figcaption>DBeaver shows the same November 1 totals as SqlKit at the top of the page. The report has one row per day and location.</figcaption>
+  <figcaption>Each row covers one store on one day. DBeaver's November 1 totals match the ones in the SqlKit screenshot above.</figcaption>
 </figure>
 
-Of 6,128 November orders, 5,717 were paid. Subtract $58,139.08 in settled refunds from $747,252.09 in captures and you get **$689,113.01** across 360 rows.
+Customers paid for 5,717 of the 6,128 orders they placed in November. Across the 360 rows, the shop took in $747,252.09 and issued $58,139.08 in settled refunds. That leaves **$689,113.01**, exactly what finance reported.
 
 ## Regression tests via MCP
 
-Once we know which query to fix, we can bring the evidence into the editor that holds the reporting code. The [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge) lets a coding client like Codex query the SQLite sample through a connection you authorize.
+We'd keep orders 10001 and 11412 as regression cases. The first catches a double count on both sides of the join. The second catches a refund subtracted twice. Ultimate includes the [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge), so you can let Codex query the sample database while it writes tests in your project.
 
-1. The same Ultimate plan includes the MCP Bridge. Set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check per-connection overrides.
-2. Open **Settings → MCP Bridge** and verify that the bridge is running. Use the command below to register the package in Codex. SqlKit 1.1.0 requires version 0.1.15 or later.
-3. Run `codex mcp list`. In a new session, ask Codex which connections it can see. Stop if the list contains anything outside the test.
+1. In SqlKit, set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check each connection for overrides.
+2. Open **Settings → MCP Bridge** and check that the bridge is running. Register it in Codex with the command below. SqlKit 1.1.0 needs version 0.1.15 or later of the MCP package.
+3. Run `codex mcp list`, then start a new session and ask Codex to list the connections it can see. If anything outside the test shows up, stop and check the permissions.
 
 ```bash
 codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
@@ -147,38 +149,40 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
   <a href="/blog/sqlite/bridge-en.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/bridge-en.webp" width="2516" height="2264" loading="lazy" decoding="async" alt="SqlKit MCP Bridge settings with the Codex command, Read-only selected and no active client sessions." />
   </a>
-  <figcaption>We staged these settings in SqlKit without starting a live MCP session. The bridge can be running with no client attached. Check the session list after connecting.</figcaption>
+  <figcaption>We set up this example in SqlKit without starting a live MCP session. Once you connect, check the session list. The bridge can be running with no client attached.</figcaption>
 </figure>
 
-Here's the task we'd give the coding agent. Database credentials stay in SqlKit. Query results can still reach the model.
+Database credentials stay in SqlKit. The model can still receive query results. Once you've checked that Codex can see only the sample database, try these two prompts in sequence.
 
-> **Developer** — Reproduce the discrepancy with read-only queries. Write a failing test first, then propose a patch to the report. Use integer cents. Keep orders with no refund.
+> Reproduce the discrepancy with read-only queries. Write a test that fails against the current report, then propose a fix. Use integer cents and keep orders that have no refund.
 >
-> **Review** — Order 10001 should net 10,000 cents and 11412 should net zero. What if two errors cancel each other out? Compare the corrected results with the finance report for each store and day.
+> Check that order 10001 nets 10,000 cents and 11412 nets zero. Two errors could cancel each other out in the monthly total. Compare the corrected report with the finance figures for each store on each day.
 
-The <a href="/examples/check-close.py" download>Python check</a> in the sample verifies those two orders and compares every field in all 360 daily store totals. It flags a mismatch at a single store even when the monthly total comes to exactly 68,911,301 cents.
+The <a href="/examples/check-close.py" download>Python check</a> in the sample verifies both orders and compares every field in all 360 rows. It catches a single store's bad total for one day even if the month still adds up to 68,911,301 cents.
 
-DBeaver 26.3 also offers a [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/) in its paid desktop editions. Set the connection to read-only before sharing it with an agent.
+The paid desktop editions of DBeaver 26.3 also have a [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/). Set the connection to read-only before giving an agent access.
 
 ## Verify the CSV {#check-the-comma-before-you-migrate}
 
-We compared the <a href="/examples/sqlkit-november.csv" download>SqlKit export</a> with the <a href="/examples/dbeaver-november.csv" download>DBeaver export</a>. All six fields matched on **360 rows**. With **Use fetched rows** selected in DBeaver, we got a valid <a href="/examples/dbeaver-fetched.csv" download>200-row sample</a> ending at Central on November 17. Every one of those rows matched. A spot check at the top would have missed 160 rows.
+All six fields in the <a href="/examples/sqlkit-november.csv" download>SqlKit export</a> matched the <a href="/examples/dbeaver-november.csv" download>DBeaver export</a> across 360 rows.
+
+Then we selected **Use fetched rows** in DBeaver. The <a href="/examples/dbeaver-fetched.csv" download>shorter file</a> ended at the Central store on November 17. All 200 rows were correct, so a spot check at the top would have missed the problem. The last 160 rows were missing.
 
 <details>
 <summary>Reproduce the export and check the files</summary>
 
-Use **Export CSV** in the [SqlKit results toolbar](/docs/sqlkit/query-editor#browse-and-export-data). Our grid showed 100 rows per page and exported all four pages. A SQL limit or client cap can still affect the result.
+In SqlKit, click **Export CSV** in the [results toolbar](/docs/sqlkit/query-editor#browse-and-export-data). Our grid displayed 100 rows at a time and the export included all four pages. Check for a row limit in your SQL or client settings before relying on the count.
 
-In [DBeaver's export wizard](https://dbeaver.com/docs/dbeaver/Data-export/), choose **Export data → CSV → Query the database** to run the full query again. The sample file stays unchanged. On a live system a rerun can see newer transactions.
+In [DBeaver's export wizard](https://dbeaver.com/docs/dbeaver/Data-export/), choose **Export data → CSV → Query the database**. This runs the query again. Our sample stays the same between runs, but a live database may have picked up new transactions.
 
 <figure class="report-figure">
   <a href="/blog/sqlite/dbeaver-extraction.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/dbeaver-extraction.webp" width="3932" height="2252" loading="lazy" decoding="async" alt="DBeaver extraction settings with Use fetched rows selected and both selection checkboxes cleared." />
   </a>
-  <figcaption>To reproduce the shorter file, leave the grid at its first 200 rows and select Use fetched rows.</figcaption>
+  <figcaption>For the shorter file, select Use fetched rows while the grid still holds just the first 200 rows.</figcaption>
 </figure>
 
-Keep the header, a comma delimiter and UTF-8. A CSV reader should keep the first store name in one field and preserve the accent in `Café Market`.
+Keep the header row and use commas and UTF-8. When you read the file back, the comma in the first store's name should stay inside a single field. Check the accent in `Café Market` too.
 
 ```csv
 order_day,store,paid_orders,gross_cents,refund_cents,net_cents
@@ -186,19 +190,19 @@ order_day,store,paid_orders,gross_cents,refund_cents,net_cents
 2026-11-01,Web,30,331489,27592,303897
 ```
 
-Run `python3 check-close.py` in the extracted folder to verify both complete exports and the 200-row sample offline. No AI subscription is required.
+Run `python3 check-close.py` in the extracted folder to check both full exports and the 200-row sample. It works offline without an AI subscription.
 
 </details>
 
-If the next question is which items shoppers kept, the <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> can only tell you what they ordered. Retail customers ordered 1,250 batteries. Refunds reference orders, so you can't tell how many of those batteries came back.
+The <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> tells us retail customers ordered 1,250 batteries. How many did they keep? A refund in this database points to an order. It doesn't tell us which item came back.
 
 ## What does it cost to switch? {#plans}
 
-Suppose the warehouse logs returns in MongoDB. Copy an order number from SqlKit into [DocKit](/download#dockit), our dedicated NoSQL client, and look up the items the warehouse received. **Both Community editions are free.** DocKit includes a MongoDB document browser and a PartiQL editor for DynamoDB.
+If the warehouse keeps itemized returns in MongoDB, we'd take the order number from SqlKit and look it up in [DocKit](/download#dockit), the desktop app we built for NoSQL. Both Community editions are free. DocKit lets you browse MongoDB documents and write PartiQL queries for DynamoDB without a subscription.
 
-DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) or [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers. Its lowest-priced desktop subscription with both drivers is Lite at $113 a year.
+DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) or [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers. Its least expensive desktop subscription with both drivers is Lite at $113 a year.
 
-**One GEEKFUN Data Studio Ultimate subscription covers SqlKit and DocKit.** If you already use Ultimate in SqlKit, sign in to DocKit with the same account to use the AI assistant and MCP Bridge there at no extra charge. You supply your own model.
+**One GEEKFUN Data Studio Ultimate subscription covers SqlKit and DocKit.** If you're already using Ultimate in SqlKit, sign in to DocKit with the same account. You get the AI assistant and MCP Bridge in both apps at no extra charge. You bring your own model.
 
 <div class="report-table">
 
@@ -211,8 +215,8 @@ DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/doc
 
 </div>
 
-At the December 17, 2026 list prices, Ultimate for both GEEKFUN apps costs **$14 less per year** than [DBeaver Lite](https://dbeaver.com/edition/).
+At the list prices on December 17, 2026, a year of Ultimate for both apps costs **$14 less** than a year of [DBeaver Lite](https://dbeaver.com/edition/).
 
-**[Download SqlKit Community](/download#sqlkit)** and rerun last month's report. Before moving your saved queries, compare the full export and check any [JDBC drivers](https://dbeaver.com/docs/dbeaver/Driver-Manager/) your team relies on. In SqlKit, [SSH, interactive diagrams and bulk transfers](/docs/sqlkit/capabilities#requirements) require Ultimate.
+Before you move your saved queries, [download SqlKit Community](/download#sqlkit) and rerun last month's report. Compare the full export with the one you sent to finance and try the [JDBC drivers](https://dbeaver.com/docs/dbeaver/Driver-Manager/) your team uses. In SqlKit, [SSH, interactive diagrams and bulk transfers](/docs/sqlkit/capabilities#requirements) require Ultimate.
 
-Want to turn orders 10001 and 11412 into a regression test with Codex? [Try Ultimate free for 7 days](/pricing#trial) without a credit card, or [choose a monthly or annual subscription](/pricing#pricing).
+The [free 7-day Ultimate trial](/pricing#trial) gives you time to try MCP without a credit card. Ask Codex to write a regression test for orders 10001 and 11412 and see whether it catches both errors. If you decide to keep using it, you can [choose a monthly or annual subscription](/pricing#pricing).
