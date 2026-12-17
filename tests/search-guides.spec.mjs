@@ -64,7 +64,7 @@ for (const prefix of ['', '/zh']) {
     await expect(article.locator('.language-csv code')).toBeVisible()
     await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
     const localized = ['sales', 'bridge'].map(name => name + '-' + locale)
-    for (const name of ['dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]) {
+    for (const name of ['sqlkit-report', 'dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]) {
       const src = '/blog/sqlite/' + name + '.webp'
       const example = article.locator(`figure a[href="${src}"] img[src="${src}"]`)
       await expect(example).toHaveAttribute('alt', /.+/)
@@ -75,8 +75,13 @@ for (const prefix of ['', '/zh']) {
           && img.naturalHeight === Number(img.getAttribute('height'))
       })).toBe(true)
     }
-    await expect(article.locator('.blog-screenshot')).toHaveAttribute('href', '/blog/sqlite/sqlkit-report.webp')
+    const cover = '/blog/covers/dbeaver-alternative.webp'
     const image = page.locator('.blog-cover--article img')
+    await expect(image).toHaveAttribute('src', cover)
+    await expect(image).toHaveAttribute('alt', /DBeaver.*SqlKit/)
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(selector)).toHaveAttribute('content', 'https://www.geekfun.club' + cover)
+    }
     await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
     for (const [key, size] of Object.entries(await image.evaluate(img => ({
       width: img.naturalWidth, height: img.naturalHeight,

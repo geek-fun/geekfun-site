@@ -5,11 +5,11 @@ date: 2026-12-17
 summary: "Two reports counted the same 5,717 paid orders. One showed $9,718.72 more in sales. We opened the same SQLite file in SqlKit and DBeaver and started with a single order paid in two installments."
 tags: ["SqlKit", "DBeaver", "SQLite", "MCP"]
 cover:
-  screenshot: true
-  src: /blog/sqlite/sqlkit-report.webp
-  width: 2784
-  height: 1824
-  alt: "SqlKit with seven tables in the sidebar, the November sales query and the first 100 of 360 results."
+  src: /blog/covers/dbeaver-alternative.webp
+  thumbnail: /blog/covers/dbeaver-alternative-thumb.webp
+  width: 1200
+  height: 675
+  alt: "An arrow key points from an ivory DBeaver Community keycap to a blue SqlKit keycap."
 ---
 
 # Should you switch from DBeaver to SqlKit?
@@ -127,10 +127,17 @@ In the <a href="/examples/sqlite-sales.sql" download>corrected query</a>, we tot
 <<< @/public/examples/sqlite-sales.sql
 
 <figure class="report-figure">
+  <a href="/blog/sqlite/sqlkit-report.webp" target="_blank" rel="noopener">
+    <img src="/blog/sqlite/sqlkit-report.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit with seven tables in the sidebar, the November sales query and the first 100 of 360 results." />
+  </a>
+  <figcaption>Each row in SqlKit covers one store on one day. The first row shows 16 paid orders and $2,232.44 in net sales for “Store, East” on November 1.</figcaption>
+</figure>
+
+<figure class="report-figure">
   <a href="/blog/sqlite/dbeaver-report.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/dbeaver-report.webp" width="4064" height="2384" loading="lazy" decoding="async" alt="DBeaver Community running the corrected November report with the first store totals and a fetch size of 200." />
   </a>
-  <figcaption>Each row covers one store on one day. DBeaver's November 1 totals match the ones in the SqlKit screenshot above.</figcaption>
+  <figcaption>DBeaver shows the same 16 orders and 223,244 cents in the first row. It loads 200 rows at a time with these settings.</figcaption>
 </figure>
 
 Customers paid for 5,717 of the 6,128 orders they placed in November. Across the 360 rows, the shop took in $747,252.09 and issued $58,139.08 in settled refunds. That leaves **$689,113.01**, exactly what finance reported.

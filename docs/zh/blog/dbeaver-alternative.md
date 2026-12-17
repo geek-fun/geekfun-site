@@ -5,11 +5,11 @@ date: 2026-12-17
 summary: "财务和销售都算出了 5,717 笔已付款订单，销售看板却多了 9,718.72 美元。我们用 SqlKit 和 DBeaver 查了同一份 SQLite 月报，从一笔分两次付款的订单找到了原因。"
 tags: ["SqlKit", "DBeaver", "SQLite", "MCP"]
 cover:
-  screenshot: true
-  src: /blog/sqlite/sqlkit-report.webp
-  width: 2784
-  height: 1824
-  alt: "SqlKit 左侧列出七张 SQLite 表，右侧是 11 月销售对账查询，下方显示 360 行结果中的前 100 行。"
+  src: /blog/covers/dbeaver-alternative.webp
+  thumbnail: /blog/covers/dbeaver-alternative-thumb.webp
+  width: 1200
+  height: 675
+  alt: "键盘上的方向键从米白色的 DBeaver 社区版键帽指向蓝色的 SqlKit 键帽。"
 ---
 
 # 用惯了 DBeaver，值得换成 SqlKit 吗？
@@ -129,10 +129,17 @@ Data Studio 需要 Ultimate，模型由你自己配置。想让模型在本地�
 <<< @/public/examples/sqlite-sales.sql
 
 <figure class="report-figure">
+  <a href="/blog/sqlite/sqlkit-report.webp" target="_blank" rel="noopener">
+    <img src="/blog/sqlite/sqlkit-report.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit 左侧列出七张 SQLite 表，右侧是 11 月销售对账查询，下方显示 360 行结果中的前 100 行。" />
+  </a>
+  <figcaption>SqlKit 里每行是一家店一天的销售汇总。看第一行，11 月 1 日「Store, East」有 16 笔已付款订单，净销售额为 2,232.44 美元。</figcaption>
+</figure>
+
+<figure class="report-figure">
   <a href="/blog/sqlite/dbeaver-report.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/dbeaver-report.webp" width="4064" height="2384" loading="lazy" decoding="async" alt="DBeaver 社区版运行修正后的 11 月月报，结果区显示 11 月 1 日各店数据，初次加载 200 行。" />
   </a>
-  <figcaption>DBeaver 里每行是一家店一天的销售汇总。对照开头的 SqlKit 截图，11 月 1 日各店的金额都能对上。</figcaption>
+  <figcaption>DBeaver 的第一行也是 16 笔，净销售额为 223,244 美分。按这次的设置，DBeaver 每次加载 200 行。</figcaption>
 </figure>
 
 11 月的 6,128 笔订单里，有 5,717 笔付了款。一共收了 747,252.09 美元，退了 58,139.08 美元。把 360 行的净额加起来，得到 **689,113.01 美元**，和财务的数对上了。
