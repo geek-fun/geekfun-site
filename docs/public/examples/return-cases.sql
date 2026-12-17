@@ -1,4 +1,4 @@
--- Hand off the refund IDs to the warehouse team. Keep money in integer cents.
+-- Each row is a settled refund. Count the captured gross only once per order.
 WITH captured AS (
   SELECT order_id, COUNT(*) AS payments, SUM(cents) AS gross
   FROM payments WHERE status = 'captured' GROUP BY order_id

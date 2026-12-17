@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1] / "docs" / "public" / "examples"
 files = (
     "sales.sqlite", "broken-join.sql", "order-10001.sql", "reconcile-orders.sql",
     "sqlite-sales.sql", "sqlite-product-mix.sql", "return-cases.sql",
-    "warehouse-events.jsonl", "warehouse-receipts.js", "macos-launch.csv",
+    "macos-launch.csv",
     "sqlkit-november.csv", "dbeaver-november.csv", "dbeaver-fetched.csv", "check-close.py",
 )
 with ZipFile(root / "november-close.zip", "w") as bundle:

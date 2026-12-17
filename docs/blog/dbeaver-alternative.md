@@ -1,9 +1,9 @@
 ---
 title: "Should you switch from DBeaver to SqlKit?"
-description: "Compare SqlKit and DBeaver Community on macOS. Trace a $9,718.72 SQL error, check MongoDB returns in DocKit and try a read-only MCP workflow with sample data."
+description: "Compare SqlKit and DBeaver Community on macOS. Trace a $9,718.72 error in a sample SQLite report and see how Data Studio and MCP fit into the investigation."
 date: 2026-12-17
-summary: "Two reports counted the same 5,717 orders. One showed $9,718.72 more in sales. We followed the money through SQLite and the returns through MongoDB to see where a different database client helps."
-tags: ["SqlKit", "DBeaver", "SQLite", "DocKit", "MCP"]
+summary: "Two reports counted the same 5,717 paid orders. One showed $9,718.72 more in sales. We opened the same SQLite file in SqlKit and DBeaver and started with a single order paid in two installments."
+tags: ["SqlKit", "DBeaver", "SQLite", "MCP"]
 cover:
   screenshot: true
   src: /blog/sqlite/sqlkit-report.webp
@@ -14,9 +14,9 @@ cover:
 
 # Should you switch from DBeaver to SqlKit?
 
-**For short SQL investigations on a Mac, we'd pick SqlKit.** It had the smaller download, opened its first window sooner and used less memory while idle on our test Mac. We'd keep DBeaver for a team that depends on a particular JDBC driver or already has a paid edition covering both SQL and MongoDB. In our setup, MongoDB needs a second app, DocKit.
+**For short SQL investigations on a Mac, we'd pick SqlKit.** It had the smaller download, opened its first window sooner and used less memory while idle on our test Mac. If your team relies on a particular JDBC driver, check that SqlKit can connect to your database before you switch.
 
-We make SqlKit and DocKit at GEEKFUN. We ran the SQL and exported the results in SqlKit 1.1.0 and DBeaver Community 26.3.0. Both free editions were enough to find the error. We used the released interfaces to stage the Data Studio conversations and MCP settings. The numbers come from the queries. We didn't run a live AI or MCP session.
+We make SqlKit at GEEKFUN. We ran the SQL and exported the results in SqlKit 1.1.0 and DBeaver Community 26.3.0. Both free editions were enough to find the error. We used the released interfaces to stage the Data Studio conversations and MCP settings. The numbers come from the queries. We didn't run a live AI or MCP session.
 
 <a href="/examples/november-close.zip" download>Download the complete case (ZIP)</a> or start with just <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the faulty dashboard query</a>. All records are synthetic. Unzip the case and run `python3 check-close.py` to verify the results locally.
 
@@ -81,7 +81,7 @@ Run <a href="/examples/order-10001.sql" download>the detail query for order 1000
 
 The join pairs each payment with each refund. Four rows turn $120 paid and $20 refunded into $240 paid and $40 refunded. The dashboard reports **$200**. The distinct order count still says one.
 
-Now try order **11412**. Two $4.25 payments share one $8.50 refund. The join subtracts that refund twice. A fully refunded order comes out at **−$8.50**. Halving the total would still leave this order below zero.
+Run the <a href="/examples/return-cases.sql" download>refund detail query</a> and look at order **11412**. Two $4.25 payments share one $8.50 refund. The join subtracts that refund twice. A fully refunded order comes out at **−$8.50**. Halving the total would still leave this order below zero.
 
 ### Ask Data Studio for a counterexample
 
@@ -131,62 +131,12 @@ The <a href="/examples/sqlite-sales.sql" download>corrected report</a> sums each
 
 Of 6,128 November orders, 5,717 were paid. Subtract $58,139.08 in settled refunds from $747,252.09 in captures and you get **$689,113.01** across 360 rows.
 
-## Returns in MongoDB
-
-Support asks why five refunds produced just two warehouse receipts. Run <a href="/examples/return-cases.sql" download>the SQL handoff query</a> for orders 10001, 11412, 15351 and 15430. Copy the five `refund_id` values. Each row represents one refund, so adding the repeated order totals would bring the same bug right back.
-
-The warehouse keeps its tracking events in MongoDB. DBeaver Community doesn’t include the [MongoDB driver](https://dbeaver.com/docs/dbeaver/MongoDB/). We ran the queries in MongoDB 8.0 and loaded the results into the [DocKit MongoDB editor](/docs/dockit/mongodb-workspace) for the screenshots. To follow along, import <a href="/examples/warehouse-events.jsonl" download>2,394 event deliveries</a> into an **empty local test collection** once, then use a read-only connection to the `ops` database.
-
-```bash
-mongoimport --db ops --collection warehouse_events --file warehouse-events.jsonl
-```
-
-```js
-db.warehouse_events.find({
-  refund_id: { $in: [1, 2, 340, 1232, 1251] }
-}).sort({ recorded_at: 1 })
-```
-
-<figure class="report-figure">
-  <a href="/blog/sqlite/history-en.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/history-en.webp" width="3164" height="1864" loading="lazy" decoding="async" alt="DocKit displays 11 warehouse documents, including two deliveries of R340-received and a November scan recorded in December." />
-  </a>
-  <figcaption>Eleven records for five refunds. Each delivery gets its own _id. Retries keep the same event_id.</figcaption>
-</figure>
-
-Run <a href="/examples/warehouse-receipts.js" download>the receipt aggregation</a> to group November scans by `event_id`. The sample stores both timestamps as fixed-width UTC strings. Use `occurred_at` to answer when a package arrived and `recorded_at` to reconstruct what the dashboard knew at midnight.
-
-<figure class="report-figure">
-  <a href="/blog/sqlite/mongo-en.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/mongo-en.webp" width="2608" height="1784" loading="lazy" decoding="async" alt="DocKit groups the receipt events for refunds 340 and 1232, showing delivery counts, scan times and first recorded times." />
-  </a>
-  <figcaption>The warehouse saw two packages in November. Only the first scan was in the system when the month closed.</figcaption>
-</figure>
-
-In [DocKit Data Studio](/docs/dockit/agentic-datastudio), ask a second question before telling support that anything is missing.
-
-> **Support** — Which refunds required a parcel? Separate November scans from records available by midnight UTC. Who should we contact, and what evidence is still missing? Leave stock levels alone.
-
-<figure class="report-figure">
-  <a href="/blog/sqlite/receipts-en.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/receipts-en.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="Scripted DocKit conversation distinguishing price adjustments, a retried scan, a late upload and a parcel still in transit." />
-  </a>
-  <figcaption>Example reply for the support team. It distinguishes the time of the warehouse scan from the time the dashboard received it.</figcaption>
-</figure>
-
-- **1 and 2** were price adjustments on order 10001. No parcel was due.
-- **340** produced two deliveries of one scan, two minutes apart. Count it once.
-- **1232** was scanned at 23:54 UTC on November 30. The record arrived at 00:08 on December 1, 14 minutes later.
-- **1251** was last marked in transit on November 28. Ask the carrier about **order 15430**. A missing scan alone can't establish a loss.
-
-That leaves one carrier inquiry. None of these tracking updates changes the settled amount in the sales report.
-
 ## Regression tests via MCP
 
-Data Studio is where we'd investigate the numbers. Once we know which query to change, we'd bring the evidence into the editor that holds the reporting code. The [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge) gives a coding client like Codex access to permitted connections. If the test also covers receipts, enable the [DocKit bridge](/docs/dockit/mcp-bridge) separately.
+Once we know which query to fix, we can bring the evidence into the editor that holds the reporting code. The [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge) lets a coding client like Codex query the SQLite sample through a connection you authorize.
 
-1. Both bridges require Ultimate in the relevant app. Use read-only test credentials. Set unrelated connections to **No access** and allow **Read-only** on the samples. Check per-connection overrides.
-2. Open **Settings → MCP Bridge** and verify that the bridge is running. Register the shared package once in Codex. SqlKit 1.1.0 and DocKit 2.1.0 require version 0.1.15 or later.
+1. The bridge requires SqlKit Ultimate. Set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check per-connection overrides.
+2. Open **Settings → MCP Bridge** and verify that the bridge is running. Use the command below to register the package in Codex. SqlKit 1.1.0 requires version 0.1.15 or later.
 3. Run `codex mcp list`. In a new session, ask Codex which connections it can see. Stop if the list contains anything outside the test.
 
 ```bash
@@ -200,13 +150,13 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
   <figcaption>Example configuration. The bridge can be running with no client attached. Check the session list after connecting.</figcaption>
 </figure>
 
-Here's the task we'd give the coding agent. Database credentials stay in the desktop apps. Query results can still reach the model.
+Here's the task we'd give the coding agent. Database credentials stay in SqlKit. Query results can still reach the model.
 
-> **Developer** — Reproduce the discrepancy with read-only queries. Propose a patch to the report and a failing test first. Use integer cents. Keep orders with no refund. Don't write to either database.
+> **Developer** — Reproduce the discrepancy with read-only queries. Write a failing test first, then propose a patch to the report. Use integer cents. Keep orders with no refund.
 >
-> **Review** — Check order 10001 at 10,000 cents and 11412 at zero. Verify all 360 day/store rows and 68,911,301 net cents. In a separate warehouse test, replay the duplicate scan and the late arrival. What should a November 30 snapshot show after a December backfill?
+> **Review** — Order 10001 should net 10,000 cents and 11412 should net zero. What if two errors cancel each other out? Compare the corrected results with the finance report for each store and day.
 
-The snapshot as originally seen should still show one receipt. A restated November report should show two. The included <a href="/examples/check-close.py" download>Python check</a> verifies both counts offline. You can run it without connecting Codex.
+The <a href="/examples/check-close.py" download>Python check</a> in the sample verifies those two orders and compares every field in all 360 daily store totals. It flags a mismatch at a single store even when the monthly total comes to exactly 68,911,301 cents.
 
 If you're already using DBeaver Lite, Enterprise or Ultimate 26.3, try its [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/) before migrating. Set the connection to read-only before exposing it. We tested the Community edition for the SQL comparison.
 
@@ -236,7 +186,7 @@ order_day,store,paid_orders,gross_cents,refund_cents,net_cents
 2026-11-01,Web,30,331489,27592,303897
 ```
 
-The offline script checks both exports against the corrected SQL, verifies the partial file and reads the warehouse events directly. No database server or AI subscription is required.
+Run `python3 check-close.py` in the extracted folder to verify both complete exports and the 200-row sample offline. No AI subscription is required.
 
 </details>
 
@@ -244,4 +194,6 @@ If the next question is which items shoppers kept, the <a href="/examples/sqlite
 
 ## Would we switch?
 
-**Try [SqlKit Community](/download#sqlkit) alongside DBeaver for one closed month.** Keep your existing client if a required [JDBC driver](https://dbeaver.com/docs/dbeaver/Driver-Manager/) or export workflow doesn't carry over. Check the [Ultimate requirements](/docs/sqlkit/capabilities#requirements) for SSH, interactive diagrams, bulk transfers and AI. Add [DocKit](/download#dockit) if you'd like a separate workspace for MongoDB, DynamoDB, Elasticsearch or OpenSearch.
+**Try [SqlKit Community](/download#sqlkit) alongside DBeaver for one closed month.** Keep your existing client if a required [JDBC driver](https://dbeaver.com/docs/dbeaver/Driver-Manager/) or export workflow doesn't carry over. Check the [Ultimate requirements](/docs/sqlkit/capabilities#requirements) for SSH, interactive diagrams, bulk transfers and AI.
+
+DBeaver Lite, Enterprise and Ultimate include drivers for [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) and [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/). If you switch to SqlKit for SQL, our separate NoSQL client [DocKit](/download#dockit) supports both.

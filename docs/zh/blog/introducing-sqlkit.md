@@ -125,7 +125,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-同样是 5,717 笔订单，销售看板为什么比财务多算了 9,718.72 美元？我们用这笔差额[对比了 SqlKit 和 DBeaver](/zh/blog/dbeaver-alternative)，也用 DocKit 追查了跨月签收的包裹。样本库、查询和核对脚本都可以下载。
+同样是 5,717 笔订单，销售看板为什么比财务多算了 9,718.72 美元？我们用同一份 SQLite 月报[对比了 SqlKit 和 DBeaver](/zh/blog/dbeaver-alternative)。样本库、查询和核对脚本都可以下载。
 
 ## 快速开始
 

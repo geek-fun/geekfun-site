@@ -25,13 +25,18 @@ for (const prefix of ['', '/zh']) {
     await expect(article.locator('.language-sql code')).toHaveText(statements)
     for (const file of ['november-close.zip', 'sales.sqlite', 'broken-join.sql', 'reconcile-orders.sql',
       'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql', 'return-cases.sql',
-      'warehouse-events.jsonl', 'warehouse-receipts.js', 'check-close.py', 'macos-launch.csv',
+      'check-close.py', 'macos-launch.csv',
       'sqlkit-november.csv', 'dbeaver-november.csv', 'dbeaver-fetched.csv']) {
       await expect(article.locator(`a[download][href="/examples/${file}"]`)).toHaveCount(1)
     }
     await expect(article).toContainText('9,718.72')
     await expect(article).toContainText('68,911,301')
-    await expect(article.locator(`a[href="${prefix}/download#dockit"]`)).toHaveCount(1)
+    const noSqlNote = article.locator('p').filter({ hasText: 'DocKit' })
+    await expect(noSqlNote).toHaveCount(1)
+    await expect(noSqlNote.locator(`a[href="${prefix}/download#dockit"]`)).toHaveText('DocKit')
+    await expect(noSqlNote).toContainText('DBeaver')
+    await expect(article.locator('h1, h2, h3').filter({ hasText: /DocKit|MongoDB/ })).toHaveCount(0)
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /DocKit|MongoDB/)
     const video = article.locator('video')
     await expect(video).toHaveAttribute('src', '/blog/sqlite/query-tabs.mp4')
     await expect(video).toHaveAttribute('preload', 'none')
@@ -40,7 +45,7 @@ for (const prefix of ['', '/zh']) {
     await article.locator('details > summary').last().click()
     await expect(article.locator('.language-csv code')).toBeVisible()
     await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
-    const localized = ['sales', 'bridge', 'history', 'mongo', 'receipts'].map(name => name + '-' + locale)
+    const localized = ['sales', 'bridge'].map(name => name + '-' + locale)
     for (const name of ['dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]) {
       const src = '/blog/sqlite/' + name + '.webp'
       const example = article.locator(`figure a[href="${src}"] img[src="${src}"]`)

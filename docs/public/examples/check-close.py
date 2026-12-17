@@ -1,8 +1,6 @@
-"""Check the November sample offline with Python 3, without a MongoDB server."""
+"""Check the November SQLite report and CSV exports offline with Python 3."""
 import csv
-import json
 import sqlite3
-from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
@@ -35,8 +33,14 @@ with closing(sqlite3.connect((root / "sales.sqlite").as_uri() + "?mode=ro", uri=
     for field, expected in (("paid_orders", 5717), ("gross_cents", 74725209),
                             ("refund_cents", 5813908), ("net_cents", 68911301)):
         check(sum(r[field] for r in rows), expected, field)
-    cases = {r["refund_id"]: r["order_id"] for r in sql("return-cases.sql")}
-    check(cases, {1: 10001, 2: 10001, 340: 11412, 1232: 15351, 1251: 15430}, "refunds")
+    # A split refund repeats the order total. Count the gross just once per order.
+    refunds = sql("return-cases.sql")
+    for order_id, net in ((10001, 10000), (11412, 0)):
+        credits = [row for row in refunds if row["order_id"] == order_id]
+        if not credits:
+            raise SystemExit(f"No refund details for order {order_id}")
+        check(credits[0]["gross"] - sum(row["refund_cents"] for row in credits),
+              net, f"order {order_id} net cents")
 print("5,717 paid orders. Corrected 259 orders from a total of $698,831.73 to $689,113.01.")
 
 report = [rows[0].keys()] + [list(map(str, row)) for row in rows]
@@ -47,17 +51,3 @@ for name, count in (("sqlkit-november.csv", 360), ("dbeaver-november.csv", 360),
     for i, row in enumerate(actual):
         check(row, report[i], f"{name} record {i}")
 print("Both complete exports match. The 200-row sample ends on November 17.")
-
-with (root / "warehouse-events.jsonl").open(encoding="utf-8") as source:
-    history = [e for e in map(json.loads, source) if e["refund_id"] in cases]
-check(len(history), 11, "event deliveries")
-for e in history:
-    check(e["order_id"], cases[e["refund_id"]], e["event_id"])
-cutoff = "2026-12-01T00:00:00Z"
-scans = [e for e in history if e["type"] == "received" and e["occurred_at"] < cutoff]
-check(Counter(e["event_id"] for e in scans), {"R340-received": 2, "R1232-received": 1}, "scans")
-check({e["refund_id"] for e in scans if e["recorded_at"] < cutoff}, {340}, "visible at close")
-check({e["refund_id"] for e in history if e["type"] == "price_adjustment"}, {1, 2}, "adjustments")
-last = max((e for e in history if e["refund_id"] == 1251), key=lambda e: e["recorded_at"])
-check(last["type"], "in_transit", "refund 1251")
-print("Two November receipts, one visible at close. Check order 15430 with the carrier.")

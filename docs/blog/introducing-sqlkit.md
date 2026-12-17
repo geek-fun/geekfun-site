@@ -125,7 +125,7 @@ For private networks, you can save reusable SSH tunnel profiles, drag to reorder
 
 ## How SqlKit compares
 
-Two reports counted the same 5,717 paid orders but disagreed by $9,718.72. [Compare SqlKit and DBeaver](/blog/dbeaver-alternative) as we trace the error, then follow a late warehouse scan into MongoDB with DocKit. You can download the data, queries and checks.
+Two reports counted the same 5,717 paid orders but disagreed by $9,718.72. [Compare SqlKit and DBeaver](/blog/dbeaver-alternative) as we trace the error in SQLite. You can download the data, queries and checks.
 
 ## Getting started
 
