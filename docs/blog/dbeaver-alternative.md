@@ -7,8 +7,6 @@ tags: ["SqlKit", "DBeaver", "SQL", "MCP"]
 cover:
   src: /blog/covers/dbeaver-alternative.webp
   thumbnail: /blog/covers/dbeaver-alternative-thumb.webp
-  width: 1200
-  height: 675
   alt: "An arrow key points from an ivory DBeaver Community keycap to a blue SqlKit keycap."
 ---
 

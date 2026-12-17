@@ -46,6 +46,20 @@ test('product download links reach the right card on mobile', async ({ page }) =
   }
 })
 
+const installerFormats = [
+  ['macos', ['.dmg']],
+  ['windows', ['.exe', '.msi']],
+  ['linux', ['.deb', '.rpm', 'AppImage']],
+]
+
+const selectInstaller = async (page, row, types, type) => {
+  if (types.length > 1) {
+    await row.getByRole('button').click()
+    await row.getByRole('option').filter({ has: page.getByText(type, { exact: true }) }).click()
+  }
+  return row.locator('.download-binary')
+}
+
 test('every installer matches a published release asset', async ({ page, request }) => {
   const headers = { Accept: 'application/vnd.github+json' }
   if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`
@@ -59,18 +73,11 @@ test('every installer matches a published release asset', async ({ page, request
     const published = assets.map(({ browser_download_url }) => browser_download_url)
 
     const installers = new Set()
-    for (const [platform, types] of [
-      ['macos', ['.dmg']],
-      ['windows', ['.exe', '.msi']],
-      ['linux', ['.deb', '.rpm', 'AppImage']],
-    ]) {
+    for (const [platform, types] of installerFormats) {
       const row = page.locator(`#${app} [data-platform="${platform}"]`)
       for (const type of types) {
-        if (types.length > 1) {
-          await row.getByRole('button').click()
-          await row.getByRole('option').filter({ has: page.getByText(type, { exact: true }) }).click()
-        }
-        const href = await row.locator('.download-binary').getAttribute('href')
+        const link = await selectInstaller(page, row, types, type)
+        const href = await link.getAttribute('href')
         expect(href?.endsWith(type), `${app} ${platform} ${type} file extension`).toBe(true)
         expect(published, `${app} ${platform} ${type}`).toContain(href)
         installers.add(href)
@@ -79,3 +86,38 @@ test('every installer matches a published release asset', async ({ page, request
     expect(installers.size).toBe(6)
   }
 })
+
+for (const [prefix, language] of [['', 'en'], ['/zh', 'zh']]) {
+  test(`${language} comparison to installer records one event per activation`, async ({ page }) => {
+    const article = prefix + '/blog/best-elasticsearch-gui-client-2026'
+    await page.goto(article + '?test=do-not-send')
+    const links = page.locator(`.vp-doc a[href="${prefix}/download#dockit"]`)
+    await links.first().click()
+    await expect(page.locator('#dockit')).toBeInViewport()
+    await page.evaluate(() => {
+      document.addEventListener('click', event => {
+        if (event.target.closest('.download-binary')) event.preventDefault()
+      }, { capture: true })
+    })
+    const events = () => page.evaluate(() => window.dataLayer
+      .filter(entry => entry[0] === 'event' && entry[1] === 'installer_click')
+      .map(entry => entry[2]))
+    const expected = []
+    for (const [product, release_version] of [['dockit', DOCKIT_VERSION], ['sqlkit', SQLKIT_VERSION]]) {
+      for (const [os, formats] of installerFormats) {
+        const row = page.locator(`#${product} [data-platform="${os}"]`)
+        for (const label of formats) {
+          const link = await selectInstaller(page, row, formats, label)
+          expect(await events()).toEqual(expected)
+          if (language === 'en') await link.click()
+          else await link.press('Enter')
+          expected.push({
+            product, os, release_version, site_language: language,
+            package_format: label.replace('.', '').toLowerCase(), source_path: article,
+          })
+          expect(await events()).toEqual(expected)
+        }
+      }
+    }
+  })
+}

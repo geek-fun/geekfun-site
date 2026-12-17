@@ -7,8 +7,6 @@ tags: ["SqlKit", "DBeaver", "SQL", "MCP"]
 cover:
   src: /blog/covers/dbeaver-alternative.webp
   thumbnail: /blog/covers/dbeaver-alternative-thumb.webp
-  width: 1200
-  height: 675
   alt: "键盘上的方向键从米白色的 DBeaver 社区版键帽指向蓝色的 SqlKit 键帽。"
 ---
 

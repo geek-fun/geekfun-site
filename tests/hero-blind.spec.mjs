@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test'
 
 test.use({ reducedMotion: 'no-preference' })
 
-test('flipped product cards cover the homepage actions', async ({ page, baseURL }) => {
+test.beforeEach(async ({ page, baseURL }) => {
   await page.route((url) => url.origin !== baseURL, (route) => route.abort())
+})
+
+test('flipped product cards cover the homepage actions', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
 
@@ -31,4 +34,15 @@ test('flipped product cards cover the homepage actions', async ({ page, baseURL 
   await expect.poll(actionTargets).toEqual(['Data Studio Agent', 'GitHub'])
   await flip(3)
   await expect.poll(actionTargets).toEqual(['Data Studio Agent', 'ServerlessInsight'])
+})
+
+test('home cards expose links before interaction and support keyboard activation', async ({ page }) => {
+  await page.goto('/')
+  const cards = page.locator('.blind-panel')
+  await expect(cards.locator('a[href]')).toHaveCount(6)
+  const card = cards.first()
+  await card.locator('button').press('Enter')
+  await expect(card.locator('a')).toBeFocused()
+  await card.locator('a').press('Enter')
+  await expect(page).toHaveURL('/products/dockit/')
 })

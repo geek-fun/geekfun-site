@@ -2,7 +2,6 @@ export interface BlogCover {
   src: string
   alt: string
   thumbnail?: string
-  width?: number
   height?: number
 }
 

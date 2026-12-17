@@ -13,8 +13,4 @@ The old hosts need proxied DNS and valid HTTPS certificates. Use [Cloudflare red
 
 For a moved page on the current site, check `docs/public/_redirects`. Add a specific destination only after verifying the content matches. Keep the canonical destination in navigation, language alternates and the sitemap.
 
-## Verify
-
-Run `bash scripts/check-legacy-redirects.sh` from the repository root. It checks HTTPS, the initial status and Location header, and the final response. It won't follow a second redirect. Run it separately from the local build because it contacts public endpoints.
-
-After a migration, inspect the destination in Search Console and compare referral traffic over equivalent periods. Use the original URL when reporting a broken link.
+Each old URL should return a single HTTP 301 to the destination above. The destination should return HTTP 200.

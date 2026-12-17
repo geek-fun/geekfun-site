@@ -64,7 +64,7 @@ Place the English post in `docs/blog/` and its Chinese counterpart in `docs/zh/b
 
 GitHub Actions builds the VitePress site and publishes the generated `dist/` output to Cloudflare Pages.
 
-See [legacy URL checks](CLOUDFLARE_CONFIG.md) for the public redirect test.
+See [legacy URL redirects](CLOUDFLARE_CONFIG.md) for the previous product addresses and their destinations.
 
 ## Measuring installer clicks
 
@@ -72,9 +72,7 @@ The download page sends `installer_click` when someone clicks an installer link 
 
 Each event includes `product`, `os`, `package_format`, `release_version`, `site_language` and `source_path`. For visitors who came from another page on this site, the source is the previous path without its query string or fragment. Direct visits and external referrals use fixed labels.
 
-Run `npm run docs:build` and `npm run test:downloads` before publishing. The browser checks intercept analytics traffic and verify each installer against the published release. After publishing, verify a single event in GA4 DebugView, then mark `installer_click` as a key event and register the parameters needed as event-scoped dimensions. Exclude the automatic outbound and file download events when counting installer clicks.
-
-For each article, count organic search sessions that started there and included a click on the relevant installer. Divide that count by all organic search sessions that started on the article. Compare periods of equal length with tracking active throughout. If you change the article and its tracking together, use the first period as a new baseline.
+In GA4, filter by the production hostname and count only `installer_click`. Adding the automatic `click` or `file_download` events can double-count a single action.
 
 ## Contributing
 

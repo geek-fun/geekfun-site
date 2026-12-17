@@ -432,7 +432,7 @@ export default defineConfig({
             ['meta', {property: 'og:title', content: title}],
             ['meta', {property: 'og:description', content: description}],
             ['meta', {property: 'og:image', content: ogImageUrl}],
-            ['meta', {property: 'og:image:width', content: String(cover?.width ?? 1200)}],
+            ['meta', {property: 'og:image:width', content: '1200'}],
             ['meta', {property: 'og:image:height', content: cover?.src ? String(cover.height ?? 675) : '630'}],
             ['meta', {property: 'og:image:alt', content: ogImageAlt}],
             ['meta', {property: 'og:url', content: pageUrl}],

@@ -56,7 +56,7 @@ const products: DocProduct[] = [
     ],
     ecosystemExtraCount: 60,
     summary: {
-      en: 'Open-source desktop SQL client with 68 connection profiles with Monaco SQL editor, visual EXPLAIN plans, ER diagrams, bulk transfer, Agentic Data Studio, and MCP.',
+      en: 'Open-source desktop SQL client with 68 connection profiles, a Monaco SQL editor, visual EXPLAIN plans, ER diagrams, bulk transfer, Agentic Data Studio, and MCP.',
       zh: '开源桌面 SQL 客户端，支持 68 种连接配置，集成 Monaco SQL 编辑器、可视化执行计划、ER 图、批量导入导出、Agentic Data Studio 与 MCP。',
     },
     highlights: [

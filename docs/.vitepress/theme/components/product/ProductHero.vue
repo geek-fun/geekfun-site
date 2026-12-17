@@ -27,10 +27,7 @@ const cursorVisible = ref(true)
 let interval: ReturnType<typeof setInterval> | null = null
 let blinkInterval: ReturnType<typeof setInterval> | null = null
 
-function startTypewriter() {
-  const word = props.hero.animatedText || ''
-  if (!word) return
-
+function startTypewriter(word: string) {
   let i = 0
   let deleting = false
 
@@ -67,7 +64,7 @@ function startTypewriter() {
 
 onMounted(() => {
   if (!props.hero.animatedText) return
-  startTypewriter()
+  startTypewriter(props.hero.animatedText)
   blinkInterval = setInterval(() => {
     cursorVisible.value = !cursorVisible.value
   }, 500)
@@ -83,8 +80,8 @@ onUnmounted(() => {
   <section class="hero-section">
     <div class="container hero-container">
       <div class="hero-content">
-        <div v-if="hero.eyebrow" class="hero-eyebrow hero-reveal">{{ hero.eyebrow }}</div>
-        <h1 class="hero-headline hero-reveal">
+        <div v-if="hero.eyebrow" class="hero-eyebrow">{{ hero.eyebrow }}</div>
+        <h1 class="hero-headline">
           <span class="hero-brand-text">{{ hero.name }}</span>
           <span v-if="hero.name && hero.headline">&nbsp;</span>
           <span v-if="hero.animatedText" class="hero-type-wrapper">
@@ -96,7 +93,7 @@ onUnmounted(() => {
           </span>
           <span class="subtitle">{{ hero.headline }}</span>
         </h1>
-        <p class="hero-tagline hero-reveal">{{ hero.tagline }}</p>
+        <p class="hero-tagline">{{ hero.tagline }}</p>
         <div v-if="hero.highlights && hero.highlights.length" class="hero-highlights hero-reveal">
           <span v-for="h in hero.highlights" :key="h" class="hero-highlight">
             <svg class="hero-highlight-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -177,7 +174,7 @@ onUnmounted(() => {
 }
 
 /* Hero entrance: elements rise in sequence on page load */
-.hero-highlights.hero-reveal, .hero-actions.hero-reveal {
+.hero-reveal {
   opacity: 0;
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -196,7 +193,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-highlights.hero-reveal, .hero-actions.hero-reveal {
+  .hero-reveal {
     opacity: 1;
     animation: none;
   }
