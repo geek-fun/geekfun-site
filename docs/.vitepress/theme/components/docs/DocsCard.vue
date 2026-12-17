@@ -30,23 +30,25 @@ const resolvedHref = computed(() => {
       <span v-if="icon" class="docs-card__icon" aria-hidden="true">
         <DocsIcon :name="icon" :size="17" />
       </span>
-      <a
-        v-if="resolvedHref"
-        class="docs-card__title docs-card__link"
-        :href="resolvedHref"
-        :target="external ? '_blank' : undefined"
-        :rel="external ? 'noopener noreferrer' : undefined"
-      >
-        {{ title }}
-      </a>
-      <span v-else class="docs-card__title">{{ title }}</span>
-      <DocsBadge
-        v-if="badge"
-        :variant="badgeVariant ?? 'default'"
-        class="docs-card__badge"
-      >
-        {{ badge }}
-      </DocsBadge>
+      <div class="gf-tagged">
+        <a
+          v-if="resolvedHref"
+          class="docs-card__title docs-card__link"
+          :href="resolvedHref"
+          :target="external ? '_blank' : undefined"
+          :rel="external ? 'noopener noreferrer' : undefined"
+        >
+          {{ title }}
+        </a>
+        <span v-else class="docs-card__title">{{ title }}</span>
+        <DocsBadge
+          v-if="badge"
+          :variant="badgeVariant ?? 'default'"
+          class="docs-card__badge"
+        >
+          {{ badge }}
+        </DocsBadge>
+      </div>
       <span v-if="href" class="docs-card__arrow" aria-hidden="true">
         <DocsIcon name="arrow-right" :size="15" />
       </span>

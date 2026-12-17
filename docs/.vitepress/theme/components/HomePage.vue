@@ -53,8 +53,9 @@ const content = computed(() => {
     <!-- Announcement Banner -->
     <div class="announcement-bar">
       <div class="container">
-        <span class="badge">{{ content.announcement.badge }}</span>
-        <span class="text">{{ content.announcement.text }}</span>
+        <span class="text">
+          {{ content.announcement.text }}&nbsp;<span class="gf-tag">{{ content.announcement.badge }}</span>
+        </span>
         <a :href="content.announcement.link" class="link">{{ content.announcement.linkText }}</a>
       </div>
     </div>
@@ -180,19 +181,10 @@ const content = computed(() => {
     gap: 0.75rem;
   }
 
-  .badge {
-    background-color: var(--gf-c-btn-fill);
-    color: var(--gf-c-text-on-brand);
-    padding: 0.125rem 0.5rem;
-    border-radius: 0.75rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
   .text {
     font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .link {
@@ -281,7 +273,7 @@ const content = computed(() => {
   }
 
   @media (max-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -336,7 +328,7 @@ const content = computed(() => {
 @media (max-width: 640px) {
   .product-cell {
     gap: 12px;
-    padding: 24px 10px;
+    padding: 24px 4px;
   }
 
   .product-icon {
@@ -345,7 +337,7 @@ const content = computed(() => {
   }
 
   .product-name {
-    font-size: 0.9375rem;
+    font-size: clamp(0.875rem, 4vw, 0.9375rem);
   }
 }
 

@@ -7,7 +7,7 @@ const clients = {
   MongoDB: { src: '/dockit-mongodb-editor.webp', width: 2080, height: 1352 },
   DynamoDB: { src: '/dockit-dynamodb-partiql-editor.webp', width: 2080, height: 1352 },
   Elasticsearch: { src: '/dockit-client-ui.webp', width: 3424, height: 2224 },
-  OpenSearch: { src: '/manage-indices.webp', width: 2080, height: 1352 },
+  OpenSearch: { src: '/manage-indices.webp', width: 3424, height: 2224 },
 }
 
 const { frontmatter, lang } = useData()

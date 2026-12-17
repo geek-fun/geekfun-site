@@ -43,8 +43,10 @@
           >
             <span class="switch-knob" />
           </button>
-          <span class="toggle-label" :class="{ active: isYearly }">{{ t.billing.yearly }}</span>
-          <span class="save-badge">{{ t.billing.save }}</span>
+          <span class="gf-tagged">
+            <span class="toggle-label" :class="{ active: isYearly }">{{ t.billing.yearly }}</span>
+            <span class="gf-tag">{{ t.billing.save }}</span>
+          </span>
         </div>
 
         <div class="plans-grid">
@@ -77,8 +79,10 @@
 
           <!-- Ultimate -->
           <article class="plan-card featured" @mousemove="handleCardPointerMove">
-            <span class="popular-badge">{{ t.ultimate.badge }}</span>
-            <h3 class="plan-title">{{ t.ultimate.title }}</h3>
+            <div class="gf-tagged">
+              <h3 class="plan-title">{{ t.ultimate.title }}</h3>
+              <span class="gf-tag">{{ t.ultimate.badge }}</span>
+            </div>
             <p class="plan-desc">{{ t.ultimate.description }}</p>
             <div class="plan-price-block">
               <div class="plan-price-row">
@@ -1297,16 +1301,6 @@ const faqItems = computed(() =>
       transform: translateX(1.25rem);
     }
   }
-
-  .save-badge {
-    border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
-    background: color-mix(in srgb, var(--vp-c-brand-1) 9%, transparent);
-    color: var(--vp-c-brand-1);
-    font-size: 0.72rem;
-    font-weight: 650;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-  }
 }
 
 .plans-grid {
@@ -1372,21 +1366,6 @@ const faqItems = computed(() =>
       border-color: color-mix(in srgb, var(--vp-c-brand-1) 56%, transparent);
       box-shadow: var(--gf-featured-shadow-hover);
     }
-  }
-
-  .popular-badge {
-    position: absolute;
-    top: -0.6875rem;
-    right: 1.25rem;
-    z-index: 20;
-    background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-2));
-    color: var(--vp-c-white);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 0.18rem 0.68rem;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--vp-c-brand-1) 48%, transparent);
   }
 
   .plan-title {
