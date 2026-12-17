@@ -7,7 +7,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 for (const prefix of ['', '/zh']) {
   const locale = prefix ? 'zh' : 'en'
-  test(`${locale} DBeaver comparison shows the reconciliation, localized screenshots and download path`, async ({ page }) => {
+  test(`${locale} DBeaver comparison covers database support, product choices and reproducible examples`, async ({ page }) => {
     const path = prefix + '/blog/dbeaver-alternative'
     const statements = await Promise.all(['broken-join.sql', 'sqlite-sales.sql'].map(async file =>
       (await readFile(new URL('../dist/examples/' + file, import.meta.url), 'utf8')).trim()))
@@ -18,11 +18,26 @@ for (const prefix of ['', '/zh']) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.geekfun.club' + path)
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', await page.title())
     await expect(article.locator('h1')).toContainText('DBeaver')
-    const downloadRow = article.locator('.report-table tr').filter({ hasText: 'DMG' })
+    const comparison = article.locator('.report-table').first()
+    await expect(comparison.locator('th')).toHaveText([/.+/, 'SqlKit', 'DBeaver'])
+    for (const engine of ['PostgreSQL', 'MySQL', 'SQL Server']) {
+      const row = comparison.locator('tr').filter({ hasText: engine })
+      await expect(row.locator('td')).toHaveText([engine, /Native|原生驱动/, 'JDBC'])
+    }
+    await expect(article.locator(`a[href="${prefix}/docs/sqlkit/supported-databases"]`)).toContainText('68')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /PostgreSQL.*MySQL.*SQL Server/)
+    const downloadRow = comparison.locator('tr').filter({ hasText: 'DMG' })
     await expect(downloadRow.locator('td')).toHaveText([/DMG/, '48.8 MB', '120 MB'])
     await expect(article.locator('a[href="https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0"]')).toHaveCount(1)
     await expect(article.locator('a[href="https://github.com/dbeaver/dbeaver/releases/tag/26.3.0"]')).toHaveCount(1)
-    await expect(article.locator('.language-sql code')).toHaveText(statements)
+    const sqlExample = article.locator('details').filter({ has: page.locator('.language-sql') })
+    await expect(sqlExample.locator('.language-sql').first()).toBeHidden()
+    await sqlExample.locator('summary').click()
+    await expect(sqlExample.locator('.language-sql code')).toHaveText(statements)
+    await sqlExample.locator('summary').click()
+    const mcpExample = article.locator('details').filter({ has: page.locator('.language-bash') })
+    await mcpExample.locator('summary').click()
+    await expect(mcpExample.locator('pre code')).toContainText('@geek-fun/data-studio-mcp@latest')
     for (const file of ['november-close.zip', 'sales.sqlite', 'broken-join.sql', 'reconcile-orders.sql',
       'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql', 'return-cases.sql',
       'check-close.py', 'macos-launch.csv',
@@ -60,12 +75,17 @@ for (const prefix of ['', '/zh']) {
     await expect(video).toHaveAttribute('preload', 'none')
     await expect(video).toHaveAttribute('controls')
     expect(await video.evaluate(el => el.paused && !el.autoplay)).toBe(true)
-    await article.locator('details > summary').last().click()
+    await article.locator('details').filter({ has: page.locator('.language-csv') }).locator('summary').click()
     await expect(article.locator('.language-csv code')).toBeVisible()
     await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
     const localized = ['sales', 'bridge'].map(name => name + '-' + locale)
-    for (const name of ['sqlkit-report', 'dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]) {
-      const src = '/blog/sqlite/' + name + '.webp'
+    const screenshots = ['sqlkit-report', 'dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]
+    const figures = [
+      '/sqlkit-explain-tree.png',
+      `/blog/introducing-sqlkit/sqlkit-adapter-architecture${prefix ? '-zh' : ''}.png`,
+      ...screenshots.map(name => '/blog/sqlite/' + name + '.webp'),
+    ]
+    for (const src of figures) {
       const example = article.locator(`figure a[href="${src}"] img[src="${src}"]`)
       await expect(example).toHaveAttribute('alt', /.+/)
       expect(await example.evaluate(async img => {

@@ -1,9 +1,9 @@
 ---
 title: "Should you switch from DBeaver to SqlKit?"
-description: "Compare SqlKit and DBeaver Community on macOS. Trace a $9,718.72 error in a sample SQLite report and see how Data Studio and MCP fit into the investigation."
+description: "Compare SqlKit and DBeaver for PostgreSQL, MySQL and SQL Server. See Mac startup and memory tests, driver support, AI tools, MCP and subscription prices."
 date: 2026-12-17
-summary: "Two reports counted the same 5,717 paid orders. One showed $9,718.72 more in sales. We opened the same SQLite file in SqlKit and DBeaver and started with a single order paid in two installments."
-tags: ["SqlKit", "DBeaver", "SQLite", "MCP"]
+summary: "For everyday PostgreSQL and MySQL work, we'd switch. On our Mac, SqlKit opened its first window in 0.35 seconds and used a third as much memory as DBeaver at idle. We'd keep DBeaver for custom JDBC drivers or free SSH tunnels."
+tags: ["SqlKit", "DBeaver", "SQL", "MCP"]
 cover:
   src: /blog/covers/dbeaver-alternative.webp
   thumbnail: /blog/covers/dbeaver-alternative-thumb.webp
@@ -14,38 +14,54 @@ cover:
 
 # Should you switch from DBeaver to SqlKit?
 
-If you open DBeaver several times a day to check an order or test a join, give [SqlKit Community](/download#sqlkit) a try. On our M5 Mac, SqlKit took 0.35 seconds to show its first window, compared with 2.76 seconds for DBeaver Community. With both apps idle and disconnected, SqlKit used about a third as much memory.
+Say you have an order open in PostgreSQL and need to check a payment in MySQL. In SqlKit you can switch to the billing connection, check the charge, then go back to the exact row you left open.
 
-DBeaver requires a paid subscription for its official MongoDB and DynamoDB drivers. Lite costs $113 a year. We built [DocKit](/download#dockit) specifically for NoSQL. **DocKit Community is free forever and lets you query both databases.** If you want the AI assistant and MCP, [one Ultimate subscription covers SqlKit and DocKit](#plans) for $99 a year.
+We build SqlKit at GEEKFUN. [SqlKit Community](/download#sqlkit) is a free, open-source alternative to DBeaver for macOS, Windows and Linux. Both drivers come with the app, along with drivers for SQL Server and ClickHouse.
 
-At GEEKFUN, we put our own SqlKit 1.1.0 and DBeaver Community 26.3.0 to work on the same problem. A camera shop's sample sales report was off by **$9,718.72**. You can run every SQL query here and export the corrected report in either free edition.
+DBeaver requires a paid subscription for its official MongoDB and DynamoDB drivers. We built [DocKit](/download#dockit) specifically for NoSQL. **DocKit Community is free forever and lets you query both databases.** For AI and MCP, [one Ultimate subscription covers SqlKit and DocKit](#plans) for $99 a year.
 
-## Desktop experience {#what-changes-when-you-switch}
+## SqlKit vs DBeaver at a glance
 
-The sales manager wants to know why the November dashboard shows $698,831.73 when finance closed the month at $689,113.01. Both teams counted exactly 5,717 paid orders.
-
-We'd keep the dashboard SQL open in one tab and pull up a single order in another. DBeaver's [SQL editor](https://dbeaver.com/docs/dbeaver/SQL-Editor/) lets you keep several scripts open too. What we like about SqlKit is how little moves when you switch tabs. The compact toolbar and the table list stay put while the query and its results fade in together.
-
-<figure class="report-figure">
-  <video controls playsinline preload="none" width="1820" height="1176" style="width: 100%; height: auto" poster="/blog/sqlite/query-tabs.webp" src="/blog/sqlite/query-tabs.mp4" aria-label="Watch five saved queries in SqlKit (9 seconds)">
-    <a href="/blog/sqlite/query-tabs.mp4">Watch five saved queries in SqlKit (9 seconds)</a>
-  </video>
-  <figcaption>We switched between five tabs in SqlKit 1.1.0 over nine seconds. The results were already loaded, so the clip doesn't measure query speed.</figcaption>
-</figure>
-
-### Download size, launch time and memory
+We tested SqlKit 1.1.0 and DBeaver Community 26.3.0 on the same M5 Mac. Where a feature costs extra, we list the least expensive desktop edition that includes it.
 
 <div class="report-table">
 
-| macOS | SqlKit | DBeaver CE |
-| --- | ---: | ---: |
+| Feature | SqlKit | DBeaver |
+| --- | --- | --- |
 | DMG download | **48.8 MB** | 120 MB |
 | First window | 0.35 s | 2.76 s |
 | Idle memory | 164.1 MiB | 490.3 MiB |
+| PostgreSQL | Native | JDBC |
+| MySQL | Native | JDBC |
+| SQL Server | Native | JDBC |
+| CSV export | Free | Free |
+| SSH tunnel | Ultimate | Free |
+| Basic AI chat | Ultimate | Free |
+| Local MCP | Ultimate | Lite |
+| MongoDB, DynamoDB | Free via DocKit | Lite |
 
 </div>
 
-The [SqlKit 1.1.0 universal DMG](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) works on both Intel and Apple silicon Macs. It's about **59% smaller** than the [DBeaver Community 26.3.0 DMG for Apple silicon](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0). The download sizes above come from GitHub. We calculated the difference using the exact byte counts.
+## Database support and JDBC drivers {#database-support}
+
+All [68 connection profiles](/docs/sqlkit/supported-databases) are available in SqlKit Community. The built-in Rust drivers for [PostgreSQL](/docs/sqlkit/postgresql-gui-client), [MySQL](/docs/sqlkit/mysql-gui-client), [SQL Server](/docs/sqlkit/sql-server-gui-client), ClickHouse, SQLite and SQLCipher work without Java.
+
+<figure class="report-figure">
+  <a href="/blog/introducing-sqlkit/sqlkit-adapter-architecture.png" target="_blank" rel="noopener">
+    <img src="/blog/introducing-sqlkit/sqlkit-adapter-architecture.png" width="2400" height="1360" loading="lazy" decoding="async" alt="SqlKit uses built-in Rust drivers, compatible database protocols, HTTP SQL and a JDBC bridge." />
+  </a>
+  <figcaption>Oracle and Snowflake use the JDBC bridge. SqlKit can download the Java runtime and driver when you first need them.</figcaption>
+</figure>
+
+DBeaver has an advantage if a vendor sent you a JAR with its own JDBC driver. You can load that file in [Driver Manager](https://dbeaver.com/docs/dbeaver/Driver-Manager/). In [SqlKit's JDBC settings](/docs/sqlkit/supported-databases#jdbc-manager) you can install and update drivers from the catalog, but you can't add a local JAR.
+
+Does your team connect through a bastion host? DBeaver Community includes [SSH tunnels](https://dbeaver.com/docs/dbeaver/SSH-Configuration/). In SqlKit, [SSH, interactive ER diagrams and bulk transfers](/docs/sqlkit/capabilities#requirements) require Ultimate.
+
+## How much lighter is SqlKit on a Mac?
+
+The [SqlKit 1.1.0 universal DMG](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) covers Intel and Apple silicon Macs in one download. It's about **59% smaller** than the [DBeaver Community 26.3.0 DMG for Apple silicon](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0). The table uses GitHub's download sizes. We used the exact byte counts for the percentage.
+
+For a quick lookup, we care about how long we wait for a window to appear. The median was **0.35 seconds for SqlKit and 2.76 seconds for DBeaver**. When we leave the client open all day, memory matters more. With no database connected, SqlKit used 164.1 MiB and DBeaver used 490.3 MiB. We didn't time server queries.
 
 <details>
 <summary>How we measured launch time and idle memory</summary>
@@ -60,122 +76,65 @@ A window can appear while the app is still loading. We didn't measure when it fi
 
 </details>
 
-## The $9,718.72 SQL error {#run-the-same-query-in-both-clients}
+## Switching between queries {#what-changes-when-you-switch}
 
-Our sample shop sells 12 products across 12 locations, counting the web store. We included orders from October 25 to December 3, 2026, so you can see what happens when a refund settles after month-end. The seven tables contain 1,800 customers, 8,093 orders, 20,156 line items, 9,855 payment attempts (including failures) and 1,834 refunds.
+DBeaver keeps saved scripts in the project's Scripts folder. When someone asks for last quarter's report, you can find it in Project Explorer and open it next to this quarter's in the [SQL editor](https://dbeaver.com/docs/dbeaver/SQL-Editor/).
 
-> You only need <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the dashboard query</a> to reproduce the error. All records are synthetic. For a local check, unpack the <a href="/examples/november-close.zip" download>full case (ZIP)</a> and run `python3 check-close.py` in that folder.
-
-1. In **SqlKit**, choose **Connections → Add New Connection → SQLite → File → Open** and select the sample database. Test and save the connection, then open **New Query**. SqlKit includes the [SQLite adapter](/docs/sqlkit/sqlite-gui-client#sqlite).
-2. In **DBeaver**, create a [SQLite connection](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/) to the same file and open an SQL editor. In a fresh workspace, DBeaver asked us to download the Xerial JDBC driver. Connect once while you're still online.
-3. Run the dashboard query in both editors. The order count uses distinct IDs while the sum includes every row the join produces.
-
-<<< @/public/examples/broken-join.sql
-
-### One order doubles, another goes negative
-
-Open the <a href="/examples/order-10001.sql" download>details for order 10001</a>. The customer bought a camera strap and a sling bag and paid in two installments of $60 each. The shop refunded $15 and then $5, leaving $100 in sales.
+In SqlKit, each connection has its own workspace tab. The toolbar shows the database you're about to query. Switch back to a connection and your filters and scroll position are still there. What we like about switching queries within a connection is how little moves. The toolbar and table list stay put while the SQL and its results fade in together.
 
 <figure class="report-figure">
-  <a href="/blog/sqlite/sqlkit-order.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/sqlkit-order.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit lists the two items, two captures of 6,000 cents each and refunds of 1,500 and 500 cents on order 10001." />
-  </a>
-  <figcaption>Both $60 payments belong in the total. If you deduplicate by amount, you lose one of them.</figcaption>
+  <video controls playsinline preload="none" width="1820" height="1176" style="width: 100%; height: auto" poster="/blog/sqlite/query-tabs.webp" src="/blog/sqlite/query-tabs.mp4" aria-label="Watch five saved queries in SqlKit (9 seconds)">
+    <a href="/blog/sqlite/query-tabs.mp4">Watch five saved queries in SqlKit (9 seconds)</a>
+  </video>
+  <figcaption>Five tabs in nine seconds in SqlKit 1.1.0. We loaded the results before recording so you can see the transitions.</figcaption>
 </figure>
 
-Each payment matches both refunds, giving us four rows for a single order. The query adds up $240 in payments and $40 in refunds, double the actual $120 and $20. It counts the order ID just once, so the dashboard shows **one order worth $200**.
+## Writing SQL and checking results {#sql-editor}
 
-Dividing by two looks tempting until you check <a href="/examples/return-cases.sql" download>the refunds for order 11412</a>. The customer paid $4.25 twice and got a single $8.50 refund. The join pairs that refund with each payment, so the dashboard subtracts it twice. An order that should net zero shows up as **−$8.50**.
+### Reading a PostgreSQL plan
 
-### Ask Data Studio for a counterexample
+Both free editions can show PostgreSQL and MySQL query plans. Say you want the 20 largest completed orders. Can PostgreSQL stop after reading 20 rows?
 
-SqlKit's assistant sidebar can read the query in your editor and the current schema. To follow the error from one order to every store, we'd use [Agentic Data Studio](/docs/sqlkit/agentic-datastudio). Attach the sample SQLite connection with [read access](/docs/sqlkit/ai-permissions) and paste the dashboard SQL. We'd ask both questions in the same conversation.
-
-> The order count matches, but the money doesn't. Show me every payment and refund pair the join produces for 10001. Keep the November cutoff where it is.
->
-> What would `SUM(DISTINCT cents)` do to those two payments? Find an order where the dashboard shows too little. Then group the errors by payment and refund counts and see if they explain the difference across all 12 locations.
+In SqlKit, press **F6** to open the [plan tree](/docs/sqlkit/query-editor#explain-plans) below the query. Follow the branches down from Limit. Before PostgreSQL can pick those 20 orders, it has to total the line items for each order and sort the totals.
 
 <figure class="report-figure">
-  <a href="/blog/sqlite/sales-en.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/sales-en.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="Scripted SqlKit Data Studio conversation about two payment errors and a table of differences across 259 orders." />
+  <a href="/sqlkit-explain-tree.png" target="_blank" rel="noopener">
+    <img src="/sqlkit-explain-tree.png" width="3842" height="2306" loading="lazy" decoding="async" alt="SqlKit shows a PostgreSQL execution plan with a Limit above a Sort, an aggregate and scans of monthly order partitions." />
   </a>
-  <figcaption>We scripted this exchange in SqlKit from the query results. We didn't call a live model. The second question checks whether the explanation holds for an undercount too.</figcaption>
+  <figcaption>The scans at the bottom show which monthly order partitions PostgreSQL plans to read.</figcaption>
 </figure>
 
-You can check the answer with <a href="/examples/reconcile-orders.sql" download>the reconciliation query</a>. Only three groups show a difference. Positive numbers mean the dashboard reported too much revenue.
+If you meant to query March alone, seeing January and February here is a reason to check your date filter. The costs are estimates. To measure elapsed time, `EXPLAIN ANALYZE` actually runs the statement.
 
-<div class="report-table">
+For MySQL, SqlKit requests `EXPLAIN FORMAT=JSON`. SQL Server is where the free editions differ. SqlKit Community can show an estimated plan with `SET SHOWPLAN_TEXT ON`. [DBeaver requires a paid edition for SQL Server plans](https://dbeaver.com/docs/dbeaver/Query-Execution-Plan/).
 
-| Charges | Refunds | Orders | Error (USD) |
-| ---: | ---: | ---: | ---: |
-| 1 | 2 | 121 | +15,473.72 |
-| 2 | 1 | 103 | −8,155.60 |
-| 2 | 2 | 35 | +2,400.60 |
+### The same report in both editors {#run-the-same-query-in-both-clients}
 
-</div>
+You can try both editors without setting up a server. We put a camera shop's sample orders in one SQLite file and ran the same November report in both clients. Each row covers one store on one day.
 
-The dashboard undercounts the 103 orders in the middle row, offsetting some of the extra sales in the other two rows. Together the 259 orders account for the full **$9,718.72**. We never had to change the November cutoff.
+> All records are synthetic. To follow along, download <a href="/examples/sales.sqlite" download>sales.sqlite</a> and the <a href="/examples/sqlite-sales.sql" download>report query</a>. For the original error, sample exports and checks, unpack the <a href="/examples/november-close.zip" download>full case (ZIP)</a> and run `python3 check-close.py` in that folder.
 
-Data Studio requires Ultimate. You bring your own model, which you can run locally with Ollama or LM Studio. If you use a cloud provider, it may receive your prompts, schema details and query results. When comparing answers with [DBeaver AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/), check that each one explains all three groups.
-
-### Fix the report and check the totals
-
-Finance counts every order placed in November with at least one successful payment, even if the customer later gets a full refund. Refunds settled before December 1 go against the original order date. So a November refund for an October order stays off this report.
-
-In the <a href="/examples/sqlite-sales.sql" download>corrected query</a>, we total the payments for each order and do the same for refunds. By the time we join the results, each side has at most one row per order. The `LEFT JOIN` keeps orders with no refund.
-
-<<< @/public/examples/sqlite-sales.sql
+SqlKit includes the [SQLite adapter](/docs/sqlkit/sqlite-gui-client#sqlite). Choose **Connections → Add New Connection → SQLite → File → Open**, select the file, test and save the connection, then open **New Query**. When we created a [SQLite connection in DBeaver](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/) in a fresh workspace, it asked to download the Xerial JDBC driver. Connect once while you're online.
 
 <figure class="report-figure">
   <a href="/blog/sqlite/sqlkit-report.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/sqlkit-report.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit with seven tables in the sidebar, the November sales query and the first 100 of 360 results." />
   </a>
-  <figcaption>Each row in SqlKit covers one store on one day. The first row shows 16 paid orders and $2,232.44 in net sales for “Store, East” on November 1.</figcaption>
+  <figcaption>SqlKit shows the first 100 of 360 rows. On November 1, “Store, East” had 16 paid orders and $2,232.44 in net sales.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="/blog/sqlite/dbeaver-report.webp" target="_blank" rel="noopener">
     <img src="/blog/sqlite/dbeaver-report.webp" width="4064" height="2384" loading="lazy" decoding="async" alt="DBeaver Community running the corrected November report with the first store totals and a fetch size of 200." />
   </a>
-  <figcaption>DBeaver shows the same 16 orders and 223,244 cents in the first row. It loads 200 rows at a time with these settings.</figcaption>
+  <figcaption>DBeaver shows the same 16 orders and 223,244 cents in the first row. Our fetch size was 200.</figcaption>
 </figure>
 
-Customers paid for 5,717 of the 6,128 orders they placed in November. Across the 360 rows, the shop took in $747,252.09 and issued $58,139.08 in settled refunds. That leaves **$689,113.01**, exactly what finance reported.
+### Exporting results to CSV {#check-the-comma-before-you-migrate}
 
-## Regression tests via MCP
+The <a href="/examples/sqlkit-november.csv" download>SqlKit export</a> and the <a href="/examples/dbeaver-november.csv" download>DBeaver export</a> matched across all six fields in every one of the 360 rows. In SqlKit a single click exported all four pages. In DBeaver you can either rerun the query or export just the rows you've fetched.
 
-We'd keep orders 10001 and 11412 as regression cases. The first catches a double count on both sides of the join. The second catches a refund subtracted twice. Ultimate includes the [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge), so you can let Codex query the sample database while it writes tests in your project.
-
-1. In SqlKit, set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check each connection for overrides.
-2. Open **Settings → MCP Bridge** and check that the bridge is running. Register it in Codex with the command below. SqlKit 1.1.0 needs version 0.1.15 or later of the MCP package.
-3. Run `codex mcp list`, then start a new session and ask Codex to list the connections it can see. If anything outside the test shows up, stop and check the permissions.
-
-```bash
-codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
-```
-
-<figure class="report-figure">
-  <a href="/blog/sqlite/bridge-en.webp" target="_blank" rel="noopener">
-    <img src="/blog/sqlite/bridge-en.webp" width="2516" height="2264" loading="lazy" decoding="async" alt="SqlKit MCP Bridge settings with the Codex command, Read-only selected and no active client sessions." />
-  </a>
-  <figcaption>We set up this example in SqlKit without starting a live MCP session. Once you connect, check the session list. The bridge can be running with no client attached.</figcaption>
-</figure>
-
-Database credentials stay in SqlKit. The model can still receive query results. Once you've checked that Codex can see only the sample database, try these two prompts in sequence.
-
-> Reproduce the discrepancy with read-only queries. Write a test that fails against the current report, then propose a fix. Use integer cents and keep orders that have no refund.
->
-> Check that order 10001 nets 10,000 cents and 11412 nets zero. Two errors could cancel each other out in the monthly total. Compare the corrected report with the finance figures for each store on each day.
-
-The <a href="/examples/check-close.py" download>Python check</a> in the sample verifies both orders and compares every field in all 360 rows. It catches a single store's bad total for one day even if the month still adds up to 68,911,301 cents.
-
-The paid desktop editions of DBeaver 26.3 also have a [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/). Set the connection to read-only before giving an agent access.
-
-## Verify the CSV {#check-the-comma-before-you-migrate}
-
-All six fields in the <a href="/examples/sqlkit-november.csv" download>SqlKit export</a> matched the <a href="/examples/dbeaver-november.csv" download>DBeaver export</a> across 360 rows.
-
-Then we selected **Use fetched rows** in DBeaver. The <a href="/examples/dbeaver-fetched.csv" download>shorter file</a> ended at the Central store on November 17. All 200 rows were correct, so a spot check at the top would have missed the problem. The last 160 rows were missing.
+We tried **Use fetched rows** in DBeaver while the grid held 200 rows. The <a href="/examples/dbeaver-fetched.csv" download>file stopped on November 17</a> at the Central store. Every row we got was correct. A spot check of the first few lines would have missed the other 160.
 
 <details>
 <summary>Reproduce the export and check the files</summary>
@@ -203,15 +162,114 @@ Run `python3 check-close.py` in the extracted folder to check both full exports 
 
 </details>
 
-The <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> tells us retail customers ordered 1,250 batteries. How many did they keep? A refund in this database points to an order. It doesn't tell us which item came back.
+## DBeaver AI Chat and SqlKit Data Studio {#ai-assistance}
 
-## What does it cost to switch? {#plans}
+[DBeaver Community includes AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/) for questions about your database and supports Ollama. Some actions, including fixing SQL errors in the editor, require a paid edition. In SqlKit Ultimate, the assistant sidebar picks up the current connection, schema and SQL from the editor.
 
-If the warehouse keeps itemized returns in MongoDB, we'd take the order number from SqlKit and look it up in [DocKit](/download#dockit). Both Community editions are free. DocKit lets you browse MongoDB documents and write PartiQL queries for DynamoDB without a subscription.
+For the order and payment lookup, we'd use [Agentic Data Studio](/docs/sqlkit/agentic-datastudio). You can attach the PostgreSQL and MySQL connections to one conversation and set [permissions](/docs/sqlkit/ai-permissions) for each. Ask the assistant to find an order in PostgreSQL, then use its payment reference to check the charges in MySQL. You can inspect the SQL it runs against each database.
 
-DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) or [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers. Its least expensive desktop subscription with both drivers is Lite at $113 a year.
+SqlKit uses your own model, including local models served by Ollama or LM Studio. In either client, a cloud provider may charge for requests and receive your prompts, schema details and query results.
 
-**One GEEKFUN Data Studio Ultimate subscription covers SqlKit and DocKit.** If you're already using Ultimate in SqlKit, sign in to DocKit with the same account. You get the AI assistant and MCP Bridge in both apps at no extra charge. You bring your own model.
+### Can the assistant find a counterexample?
+
+In the sample database, the <a href="/examples/broken-join.sql" download>original dashboard query</a> and the report agree on 5,717 paid orders. They disagree by **$9,718.72**. Give the assistant read-only access to the sample, paste the dashboard SQL and start with <a href="/examples/order-10001.sql" download>order 10001</a>.
+
+<figure class="report-figure">
+  <a href="/blog/sqlite/sqlkit-order.webp" target="_blank" rel="noopener">
+    <img src="/blog/sqlite/sqlkit-order.webp" width="2784" height="1824" loading="lazy" decoding="async" alt="SqlKit lists the two items, two captures of 6,000 cents each and refunds of 1,500 and 500 cents on order 10001." />
+  </a>
+  <figcaption>The customer paid $60 twice for a camera strap and a sling bag. After refunds of $15 and $5, the shop kept $100. The dashboard says $200.</figcaption>
+</figure>
+
+> The order count matches, but the money doesn't. Show me every payment and refund pair the join produces for 10001. Keep the November cutoff where it is.
+>
+> What would `SUM(DISTINCT cents)` do to those two payments? Find an order where the dashboard shows too little. Then group the errors by payment and refund counts and see if they explain the difference across all 12 locations.
+
+<figure class="report-figure">
+  <a href="/blog/sqlite/sales-en.webp" target="_blank" rel="noopener">
+    <img src="/blog/sqlite/sales-en.webp" width="2544" height="1748" loading="lazy" decoding="async" alt="Scripted SqlKit Data Studio conversation about two payment errors and a table of differences across 259 orders." />
+  </a>
+  <figcaption>We scripted this Data Studio conversation from the SQL results. We didn't call a live model.</figcaption>
+</figure>
+
+A useful answer has to explain <a href="/examples/return-cases.sql" download>order 11412</a> too. The shop charged $4.25 twice and refunded $8.50 once. The dashboard shows **−$8.50** on an order that should net zero. Halving every total would still leave this one wrong.
+
+<details>
+<summary>Check the assistant's answer against both queries and all 259 affected orders</summary>
+
+Our seven tables cover 12 products and 12 locations including the web store. They contain 1,800 customers, 8,093 orders, 20,156 line items, 9,855 payment attempts including failures, and 1,834 refunds. Orders span October 25 to December 3, 2026, so you can check how the report treats refunds across month-end.
+
+Run the original SQL in either client. The dashboard counts each order ID once but adds every payment and refund pair. Each of the two payments on order 10001 matches both refunds. The query counts $240 in payments and $40 in refunds. Deduplicating by amount would throw away one legitimate $60 payment. On order 11412, the one refund gets subtracted twice.
+
+<<< @/public/examples/broken-join.sql
+
+The <a href="/examples/reconcile-orders.sql" download>reconciliation query</a> groups the differences by charge and refund counts. A positive number means the dashboard overstated revenue.
+
+<div class="report-table">
+
+| Charges | Refunds | Orders | Error (USD) |
+| ---: | ---: | ---: | ---: |
+| 1 | 2 | 121 | +15,473.72 |
+| 2 | 1 | 103 | −8,155.60 |
+| 2 | 2 | 35 | +2,400.60 |
+
+</div>
+
+The 103 undercounts offset part of the overstatement in the other two groups. Together the 259 orders explain why the dashboard shows $698,831.73 and finance reports $689,113.01.
+
+Finance counts November orders with at least one successful charge, even if later refunded in full. Refunds settled before December 1 go against the original order date, so a November refund on an October sale stays off the report.
+
+The corrected query totals payments and refunds separately before joining them. Each side now contributes at most one row per order. The `LEFT JOIN` keeps orders without a refund.
+
+<<< @/public/examples/sqlite-sales.sql
+
+Of 6,128 November orders, customers paid for 5,717. Subtracting $58,139.08 in settled refunds from $747,252.09 in payments gives $689,113.01, matching finance without changing the cutoff.
+
+</details>
+
+## Connecting Codex over MCP {#mcp}
+
+Once the report lives in your codebase, you can ask Codex to write a regression test against a saved connection. [SqlKit MCP Bridge](/docs/sqlkit/mcp-bridge) comes with Ultimate. DBeaver 26.3 has a [local MCP server](https://dbeaver.com/docs/dbeaver/Model-Context-Protocol-Server/) in Lite, Enterprise and Ultimate. In DBeaver set the connection to read-only before exposing it to the agent.
+
+In SqlKit we can give the agent read access to the sample and hide the other connections. Database credentials stay in SqlKit, though the model can still receive query results.
+
+<figure class="report-figure">
+  <a href="/blog/sqlite/bridge-en.webp" target="_blank" rel="noopener">
+    <img src="/blog/sqlite/bridge-en.webp" width="2516" height="2264" loading="lazy" decoding="async" alt="SqlKit MCP Bridge settings with the Codex command, Read-only selected and no active client sessions." />
+  </a>
+  <figcaption>The bridge is running, with no client attached. We set up the example without starting a live MCP session.</figcaption>
+</figure>
+
+<details>
+<summary>Connect Codex to the sample and test both orders</summary>
+
+1. In SqlKit, set AI access to **Read-only** for the sample and **No access** for unrelated connections. Check each connection for overrides.
+2. Open **Settings → MCP Bridge** and check that the bridge is running. Register it in Codex with the command below. SqlKit 1.1.0 needs version 0.1.15 or later of the MCP package.
+3. Run `codex mcp list`, then start a new session and ask Codex to list the connections it can see. If anything outside the test shows up, stop and check the permissions.
+
+```bash
+codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
+```
+
+Once you've checked the session list and the connections Codex can see, try these prompts in sequence.
+
+> Reproduce the discrepancy with read-only queries. Write a test that fails against the current report, then propose a fix. Use integer cents and keep orders that have no refund.
+>
+> Check that order 10001 nets 10,000 cents and 11412 nets zero. Two errors could cancel each other out in the monthly total. Compare the corrected report with the finance figures for each store on each day.
+
+The <a href="/examples/check-close.py" download>Python check</a> verifies both orders and compares every field across all 360 rows. It catches a single store's bad total for one day even if the month still adds up to 68,911,301 cents.
+
+</details>
+
+## Free editions and subscription prices {#plans}
+
+Both our Community editions are free. Use SqlKit for SQL and [DocKit Community](/download#dockit) to browse MongoDB documents or query DynamoDB with PartiQL.
+
+The <a href="/examples/sqlite-product-mix.sql" download>product mix query</a> tells us retail customers ordered 1,250 batteries. How many did they keep? The sample records refunds against whole orders. If your warehouse stores itemized returns in MongoDB, take the order number to DocKit to check what came back.
+
+DBeaver lets you keep SQL and NoSQL connections in one app. Its official [MongoDB](https://dbeaver.com/docs/dbeaver/MongoDB/) and [DynamoDB](https://dbeaver.com/docs/dbeaver/AWS-DynamoDB/) drivers start with Lite at $113 a year.
+
+**One GEEKFUN Data Studio Ultimate subscription covers SqlKit and DocKit.** Sign in to both with the same account to use the AI assistant and MCP Bridge at no extra charge. You supply the model.
 
 <div class="report-table">
 
@@ -224,8 +282,10 @@ DBeaver Community doesn't include the official [MongoDB](https://dbeaver.com/doc
 
 </div>
 
-At the list prices on December 17, 2026, a year of Ultimate for both apps costs **$14 less** than a year of [DBeaver Lite](https://dbeaver.com/edition/).
+At the December 17, 2026 list prices, Ultimate for both apps costs **$14 less per year** than [DBeaver Lite](https://dbeaver.com/edition/).
 
-Before you move your saved queries, [download SqlKit Community](/download#sqlkit) and rerun last month's report. Compare the full export with the one you sent to finance and try the [JDBC drivers](https://dbeaver.com/docs/dbeaver/Driver-Manager/) your team uses. In SqlKit, [SSH, interactive diagrams and bulk transfers](/docs/sqlkit/capabilities#requirements) require Ultimate.
+## What to try before switching {#switching}
 
-The [free 7-day Ultimate trial](/pricing#trial) gives you time to try MCP without a credit card. Ask Codex to write a regression test for orders 10001 and 11412 and see whether it catches both errors. If you decide to keep using it, you can [choose a monthly or annual subscription](/pricing#pricing).
+For everyday PostgreSQL or MySQL work, [download SqlKit Community](/download#sqlkit) and open a query you run every week. Pick a closed reporting period, run it in both clients and compare the full exports. Try switching between the report and a second connection while the results are open.
+
+We'd keep DBeaver for a custom JDBC driver or a free SSH tunnel. To try Data Studio and MCP, start the [free 7-day Ultimate trial](/pricing#trial) without a credit card. See whether your model catches both order errors before you [choose a monthly or annual subscription](/pricing#pricing).

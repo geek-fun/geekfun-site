@@ -57,7 +57,7 @@ SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区�
 
 > 先检查销售库的表结构。统计 2026 年 11 月下单且成功付款的订单数，每单只计一次。把成功扣款的金额相加，减去 12 月 1 日前已结算的退款，单位为美分。执行前先给我看 SQL。
 
-用[销售样本库](/zh/blog/dbeaver-alternative)验证，应该得到 5,717 笔已付款订单和 68,911,301 美分的净额。金额对不上时，先查订单 10001。它有两笔等额扣款和两笔退款。
+用[销售样本库](/zh/blog/dbeaver-alternative#run-the-same-query-in-both-clients)验证，应该得到 5,717 笔已付款订单和 68,911,301 美分的净额。金额对不上时，先查订单 10001。它有两笔等额扣款和两笔退款。
 
 ## 核心功能
 
@@ -119,7 +119,7 @@ SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区�
 | 使用 AI 助手、Agentic Data Studio 或 MCP 桥接 | 旗舰版，需另配模型或外部编程工具 |
 | SSH 隧道、ER 图、批量传输 | 旗舰版 |
 
-如果你平时只查本地文件，可以先用[同一个 SQLite 示例对比 SqlKit 与 DBeaver 社区版](/zh/blog/dbeaver-alternative)。
+准备从 DBeaver 换到 SqlKit，可以先[对比两款客户端](/zh/blog/dbeaver-alternative)支持的数据库、AI 对话、MCP 权限和订阅价格。
 
 ## 版本兼容性
 

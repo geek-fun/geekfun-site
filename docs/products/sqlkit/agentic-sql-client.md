@@ -57,7 +57,7 @@ SqlKit is a desktop SQL client for macOS, Windows and Linux. You can write SQL, 
 
 > Check the sales schema. For orders placed in November 2026, count each paid order once and sum captured payments in cents. Deduct refunds settled before December 1. Show me the SQL before you run it.
 
-With the [sample sales database](/blog/dbeaver-alternative), expect 5,717 paid orders and 68,911,301 net cents. Check order 10001 if the totals differ. It has two equal payments and two refunds.
+With the [sample sales database](/blog/dbeaver-alternative#run-the-same-query-in-both-clients), expect 5,717 paid orders and 68,911,301 net cents. Check order 10001 if the totals differ. It has two equal payments and two refunds.
 
 ## Key features
 
@@ -119,7 +119,7 @@ In Ultimate, open an ER diagram to trace foreign keys between tables. Pan or zoo
 | Use the AI sidebar, Agentic Data Studio or the MCP Bridge | Ultimate, with your own model or external coding client |
 | Use SSH tunnels, ER diagrams or bulk transfer | Ultimate |
 
-For local files, try the [same SQLite example in SqlKit and DBeaver Community](/blog/dbeaver-alternative) before switching.
+[Compare SqlKit and DBeaver](/blog/dbeaver-alternative) for your database, including AI chat, MCP access and pricing.
 
 ## Version compatibility
 

@@ -242,7 +242,7 @@ SqlKit 的 **Agentic Data Studio** 重新定义了数据库工作方式。无需
 
 ## SqlKit 适合作为 DBeaver 的替代方案吗？
 
-迁移已保存的报表前，可以[用同一个 SQLite 文件对比 SqlKit 和 DBeaver 社区版](/zh/blog/dbeaver-alternative)。
+准备换工具的话，可以看看 [SqlKit 和 DBeaver 的详细对比](/zh/blog/dbeaver-alternative)，包括 Mac 上的启动速度和内存实测、驱动支持和订阅价格。
 
 用同一个只读账号在两个客户端里连接开发库，分别执行 `SELECT 1 AS connected;`，把结果导出为 CSV。两份文件都应该只有一行数据，值为 `1`。再换成平时常跑的查询，核对导出格式和行数限制。
 

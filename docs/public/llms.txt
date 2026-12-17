@@ -33,7 +33,7 @@
 
 ## SqlKit guides
 
-- [SqlKit vs DBeaver for a month-end sales investigation, with macOS measurements, a SQLite sample, Data Studio and MCP examples](https://www.geekfun.club/blog/dbeaver-alternative)
+- [SqlKit vs DBeaver for PostgreSQL, MySQL and SQL Server, with Mac performance tests, driver support, AI, MCP and pricing](https://www.geekfun.club/blog/dbeaver-alternative)
 - [SqlKit documentation](https://www.geekfun.club/docs/sqlkit/)
 - [SqlKit capabilities and editions](https://www.geekfun.club/docs/sqlkit/capabilities)
 - [Install SqlKit](https://www.geekfun.club/docs/sqlkit/installation)
