@@ -2,7 +2,7 @@
 title: "用惯了 DBeaver，值得换成 SqlKit 吗？"
 description: "用 PostgreSQL、MySQL 或 SQL Server，值得从 DBeaver 换到 SqlKit 吗？对比驱动支持、Mac 启动速度和内存实测、SQL 编辑器、AI 助手、MCP 和订阅价格。"
 date: 2026-12-17
-summary: "日常查 PostgreSQL 和 MySQL，我们会选 SqlKit。在同一台 Mac 上，SqlKit 打开窗口只用 0.35 秒，空闲时的内存占用约为 DBeaver 的三分之一。要用自定义 JDBC 驱动或免费的 SSH 隧道，我们会留着 DBeaver。"
+summary: "如果你平时用 PostgreSQL 或 MySQL 查数据、跑报表，SqlKit 会是个更轻量的选择。在同一台 Mac 上，SqlKit 打开首个窗口只用了 0.35 秒，空闲时的内存占用约为 DBeaver 的三分之一。"
 tags: ["SqlKit", "DBeaver", "SQL", "MCP"]
 cover:
   src: /blog/covers/dbeaver-alternative.webp
@@ -170,7 +170,7 @@ order_day,store,paid_orders,gross_cents,refund_cents,net_cents
 
 DBeaver 社区版的 [AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/) 能回答数据库相关的问题，也能接 Ollama。要在编辑器里用 AI 修复 SQL 错误，得用付费版。SqlKit 的 AI 助手在 Ultimate 版里。打开侧栏，助手就能读到当前连接、表结构和编辑器里的 SQL。
 
-查开头那笔订单，我们会用 [Agentic Data Studio](/zh/docs/sqlkit/agentic-datastudio)。在同一段对话里添加 PostgreSQL 和 MySQL 两个连接，分别设好[访问权限](/zh/docs/sqlkit/ai-permissions)。让助手先从 PostgreSQL 查出订单对应的支付流水号，再拿它去 MySQL 核对扣款。两个库各执行了什么 SQL，都能在对话里看到。
+核对开头那笔订单时，可以在 [Agentic Data Studio](/zh/docs/sqlkit/agentic-datastudio) 的同一段对话里添加 PostgreSQL 和 MySQL 两个连接，分别设好[访问权限](/zh/docs/sqlkit/ai-permissions)。让助手先从 PostgreSQL 查出订单对应的支付流水号，再拿它去 MySQL 核对扣款。两个库各执行了什么 SQL，都能在对话里看到。
 
 模型由你自己选。想在本地跑，可以接 Ollama 或 LM Studio。两款客户端接云端模型时，服务商都可能单独收费，也可能收到你的提问、表结构和查询结果。
 
@@ -292,4 +292,6 @@ DBeaver 的方便之处在于 SQL 和 NoSQL 连接能放在同一个应用里。
 
 平时主要用 PostgreSQL 或 MySQL，可以先[下载 SqlKit 社区版](/zh/download#sqlkit)，和 DBeaver 一起用几天。挑一条每周都要跑的查询，选一段已经结账的日期，在两边各跑一次。核对完整的导出文件，再试试从报表切到另一个库查明细，看看自己用着顺不顺手。
 
-离不开自定义 JAR 或免费的 SSH 隧道，我们会留着 DBeaver。要用 Data Studio 或 MCP，可以[免费试用 Ultimate 7 天](/zh/pricing#trial)，不用绑信用卡。看看你常用的模型能不能把两笔错账都找出来，再决定要不要[按月或按年订阅](/zh/pricing#pricing)。
+如果你需要加载自定义 JDBC 驱动，或想免费使用 SSH 隧道，DBeaver 社区版更合适。
+
+想试试 SqlKit 的 Data Studio 或 MCP，可以[免费试用 Ultimate 7 天](/zh/pricing#trial)，不用绑信用卡。看看你常用的模型能不能把两笔错账都找出来，再决定要不要[按月或按年订阅](/zh/pricing#pricing)。

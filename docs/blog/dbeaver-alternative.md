@@ -2,7 +2,7 @@
 title: "Should you switch from DBeaver to SqlKit?"
 description: "Compare SqlKit and DBeaver for PostgreSQL, MySQL and SQL Server. See Mac startup and memory tests, driver support, AI tools, MCP and subscription prices."
 date: 2026-12-17
-summary: "For everyday PostgreSQL and MySQL work, we'd switch. On our Mac, SqlKit opened its first window in 0.35 seconds and used a third as much memory as DBeaver at idle. We'd keep DBeaver for custom JDBC drivers or free SSH tunnels."
+summary: "For everyday queries and reports in PostgreSQL or MySQL, SqlKit is a lighter alternative to DBeaver. On our Mac, SqlKit opened its first window in 0.35 seconds and used about a third as much memory as DBeaver at idle."
 tags: ["SqlKit", "DBeaver", "SQL", "MCP"]
 cover:
   src: /blog/covers/dbeaver-alternative.webp
@@ -166,7 +166,7 @@ Run `python3 check-close.py` in the extracted folder to check both full exports 
 
 [DBeaver Community includes AI Chat](https://dbeaver.com/docs/dbeaver/AI-Smart-Assistance/) for questions about your database and supports Ollama. Some actions, including fixing SQL errors in the editor, require a paid edition. In SqlKit Ultimate, the assistant sidebar picks up the current connection, schema and SQL from the editor.
 
-For the order and payment lookup, we'd use [Agentic Data Studio](/docs/sqlkit/agentic-datastudio). You can attach the PostgreSQL and MySQL connections to one conversation and set [permissions](/docs/sqlkit/ai-permissions) for each. Ask the assistant to find an order in PostgreSQL, then use its payment reference to check the charges in MySQL. You can inspect the SQL it runs against each database.
+To check the payment for that order, attach both the PostgreSQL and MySQL connections to one [Agentic Data Studio](/docs/sqlkit/agentic-datastudio) conversation and set [permissions](/docs/sqlkit/ai-permissions) for each. Ask the assistant to find the order in PostgreSQL, then use its payment reference to check the charges in MySQL. You can inspect the SQL it runs against each database.
 
 SqlKit uses your own model, including local models served by Ollama or LM Studio. In either client, a cloud provider may charge for requests and receive your prompts, schema details and query results.
 
@@ -288,4 +288,6 @@ At the December 17, 2026 list prices, Ultimate for both apps costs **$14 less pe
 
 For everyday PostgreSQL or MySQL work, [download SqlKit Community](/download#sqlkit) and open a query you run every week. Pick a closed reporting period, run it in both clients and compare the full exports. Try switching between the report and a second connection while the results are open.
 
-We'd keep DBeaver for a custom JDBC driver or a free SSH tunnel. To try Data Studio and MCP, start the [free 7-day Ultimate trial](/pricing#trial) without a credit card. See whether your model catches both order errors before you [choose a monthly or annual subscription](/pricing#pricing).
+DBeaver Community is a better fit if you need a custom JDBC driver or want SSH tunneling for free.
+
+You can try Data Studio and MCP with the [free 7-day Ultimate trial](/pricing#trial) without a credit card. See whether your model catches both order errors before you [choose a monthly or annual subscription](/pricing#pricing).
