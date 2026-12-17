@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import ProductTypewriter from './ProductTypewriter.vue'
 
 type Action = {
   text: string
@@ -20,60 +20,7 @@ type HeroData = {
   highlights?: string[]
 }
 
-const props = defineProps<{ hero: HeroData }>()
-
-const displayed = ref('')
-const cursorVisible = ref(true)
-let interval: ReturnType<typeof setInterval> | null = null
-let blinkInterval: ReturnType<typeof setInterval> | null = null
-
-function startTypewriter(word: string) {
-  let i = 0
-  let deleting = false
-
-  function tick() {
-    if (!deleting) {
-      if (i < word.length) {
-        i++
-        displayed.value = word.slice(0, i)
-      } else {
-        clearInterval(interval!)
-        setTimeout(() => {
-          deleting = true
-          interval = setInterval(tick, 180)
-        }, 1000)
-        return
-      }
-    } else {
-      if (i > 0) {
-        i--
-        displayed.value = word.slice(0, i)
-      } else {
-        clearInterval(interval!)
-        setTimeout(() => {
-          deleting = false
-          interval = setInterval(tick, 180)
-        }, 800)
-        return
-      }
-    }
-  }
-
-  interval = setInterval(tick, 180)
-}
-
-onMounted(() => {
-  if (!props.hero.animatedText) return
-  startTypewriter(props.hero.animatedText)
-  blinkInterval = setInterval(() => {
-    cursorVisible.value = !cursorVisible.value
-  }, 500)
-})
-
-onUnmounted(() => {
-  if (interval) clearInterval(interval)
-  if (blinkInterval) clearInterval(blinkInterval)
-})
+defineProps<{ hero: HeroData }>()
 </script>
 
 <template>
@@ -84,13 +31,7 @@ onUnmounted(() => {
         <h1 class="hero-headline">
           <span class="hero-brand-text">{{ hero.name }}</span>
           <span v-if="hero.name && hero.headline">&nbsp;</span>
-          <span v-if="hero.animatedText" class="hero-type-wrapper">
-            <span class="hero-type-mirror" aria-hidden="true">{{ hero.animatedText }}|</span>
-            <span class="hero-type-content">
-              <span class="hero-type-text">{{ displayed }}</span>
-              <span class="hero-type-cursor" :class="{ 'cursor-hidden': !cursorVisible }">|</span>
-            </span>
-          </span>
+          <ProductTypewriter v-if="hero.animatedText" :word="hero.animatedText" />
           <span class="subtitle">{{ hero.headline }}</span>
         </h1>
         <p class="hero-tagline">{{ hero.tagline }}</p>
@@ -238,41 +179,6 @@ onUnmounted(() => {
 .hero-brand-text {
   color: var(--vp-c-text-1);
   font-weight: 800;
-}
-
-.hero-type-wrapper {
-  display: inline-block;
-  position: relative;
-  white-space: nowrap;
-}
-
-.hero-type-mirror {
-  visibility: hidden;
-  font-weight: 800;
-  color: var(--gf-c-brand-display);
-}
-
-.hero-type-content {
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap;
-}
-
-.hero-type-text {
-  color: var(--gf-c-brand-display);
-  font-weight: 800;
-}
-
-.hero-type-cursor {
-  color: var(--gf-c-brand-display);
-  font-weight: 300;
-  margin-left: 1px;
-  transition: opacity 0.1s;
-}
-
-.cursor-hidden {
-  opacity: 0;
 }
 
 .subtitle {

@@ -74,9 +74,9 @@ const getIcon = (name?: string) => {
             :delay="i * 80"
           >
             <div :class="['permission-card', { 'is-featured': mode.tag === 'Default' || mode.name === 'Data Read/Write' }]">
-              <div class="permission-card-header">
+              <div class="gf-tagged">
                 <span class="permission-name">{{ mode.name }}</span>
-                <span v-if="mode.tag" class="permission-tag">{{ mode.tag }}</span>
+                <span v-if="mode.tag" class="gf-tag">{{ mode.tag }}</span>
               </div>
               <p class="permission-desc">{{ mode.desc }}</p>
               <div class="permission-section">
@@ -267,28 +267,10 @@ const getIcon = (name?: string) => {
   }
 }
 
-.permission-card-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .permission-name {
   font-size: 1.0625rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
-}
-
-.permission-tag {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  padding: 2px 8px;
-  border-radius: 999px;
 }
 
 .permission-desc {

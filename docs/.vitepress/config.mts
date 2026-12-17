@@ -4,7 +4,7 @@ import {isNewsArticle} from './news'
 import {getDocsSidebar} from './docs-navigation'
 import {getLocalizedDocs, localizedDocs} from './docs-locales'
 import {getPricingSchemas} from './pricing-schema'
-import {extractMarkdownFaqSchema, getHomepageSchemas, upgradeSoftwareApplicationSchema} from './seo-schema'
+import {extractMarkdownFaqSchema, getDocKitSchema, getFaqSchema, getHomepageSchemas, upgradeSoftwareApplicationSchema} from './seo-schema'
 import {getSiteNavigation} from './site-navigation'
 import {DATA_STUDIO_AGENT_VERSION, DOCKIT_VERSION, SQLKIT_VERSION} from './theme/version'
 
@@ -318,6 +318,10 @@ export default defineConfig({
                 'data-studio-agent': {name: 'Data Studio Agent', version: DATA_STUDIO_AGENT_VERSION},
             } as const;
             const app = product ? apps[product as keyof typeof apps] : undefined;
+            if (product === 'dockit' && frontmatter.layout === 'dockit-landing') {
+                const schema = getDocKitSchema(lang, pageUrl, frontmatter.description, frontmatter.landing);
+                head.push(['script', {type: 'application/ld+json'}, JSON.stringify(schema)]);
+            }
             head = head.map((entry): HeadConfig => {
                 const [tag, attributes, content] = entry;
                 if (tag !== 'script' || attributes.type !== 'application/ld+json' || typeof content !== 'string') return entry;
@@ -340,7 +344,9 @@ export default defineConfig({
                 }
             });
             if (!hasFaqSchema) {
-                const faqSchema = extractMarkdownFaqSchema(relativePath, lang);
+                const faqSchema = frontmatter.landing?.faq
+                    ? getFaqSchema(frontmatter.landing.faq, lang)
+                    : extractMarkdownFaqSchema(relativePath, lang);
                 if (faqSchema) {
                     head.push(['script', {type: 'application/ld+json'}, JSON.stringify(faqSchema)]);
                 }

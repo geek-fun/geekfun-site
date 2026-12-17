@@ -97,6 +97,27 @@ export const upgradeSoftwareApplicationSchema = (
   offers: getProductOffers(lang),
 })
 
+export const getDocKitSchema = (
+  lang: string,
+  pageUrl: string,
+  description: string,
+  landing: { community: string; ultimate: string },
+): Record<string, unknown> => ({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DocKit',
+  url: pageUrl,
+  description,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Windows, Linux',
+  featureList: [landing.community, landing.ultimate],
+  screenshot: `${siteUrl}/dockit-client-ui.webp`,
+  downloadUrl: new URL(getLocalizedSitePath('/download', lang) + '#dockit', siteUrl).href,
+  author: { '@type': 'Organization', name: 'GEEKFUN', url: siteUrl },
+  license: 'https://github.com/geek-fun/dockit/blob/master/LICENSE',
+  sameAs: 'https://github.com/geek-fun/dockit',
+})
+
 export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string, unknown>[] => {
   const copy = getHomeCopy(lang)
   const isZh = lang === 'zh'
@@ -198,6 +219,10 @@ export const extractMarkdownFaqSchema = (
   }
   flush()
 
+  return getFaqSchema(items, lang)
+}
+
+export const getFaqSchema = (items: { question: string; answer: string }[], lang: string) => {
   if (items.length === 0) return null
 
   return {

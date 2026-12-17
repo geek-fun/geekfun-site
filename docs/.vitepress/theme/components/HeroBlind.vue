@@ -592,6 +592,15 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
+@media (max-width: 440px) {
+  .hero-blind-mobile-item {
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: 4px;
+    text-align: center;
+  }
+}
+
 @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
   .hero-blind {
     cursor: pointer;

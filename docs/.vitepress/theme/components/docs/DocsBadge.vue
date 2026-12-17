@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<{
 })
 
 const { lang } = useData()
+const isEdition = computed(() => props.variant === 'ultimate' || props.variant === 'community')
 
 const resolvedHref = computed(() => {
   if (props.href) return withBase(props.href)
@@ -28,10 +29,6 @@ const resolvedIcon = computed<DocsIconName | undefined>(() => {
   if (props.noIcon) return undefined
   if (props.icon) return props.icon
   switch (props.variant) {
-    case 'ultimate':
-      return 'sparkles'
-    case 'community':
-      return 'check'
     case 'native':
       return 'zap'
     case 'jdbc':
@@ -48,7 +45,7 @@ const resolvedIcon = computed<DocsIconName | undefined>(() => {
   <component
     :is="resolvedHref ? 'a' : 'span'"
     class="docs-badge"
-    :class="[`docs-badge--${variant}`, { 'docs-badge--link': Boolean(resolvedHref) }]"
+    :class="[`docs-badge--${variant}`, { 'docs-badge--link': Boolean(resolvedHref), 'gf-tag': isEdition }]"
     :href="resolvedHref"
   >
     <DocsIcon v-if="resolvedIcon" :name="resolvedIcon" :size="11" />

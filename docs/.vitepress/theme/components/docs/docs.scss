@@ -1211,7 +1211,7 @@
   }
 
   /* ── DocsBadge ── */
-  .docs-badge {
+  .docs-badge:where(:not(.gf-tag)) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -1228,13 +1228,7 @@
     color: var(--editorial-muted);
   }
 
-  .docs-badge--ultimate {
-    border-color: rgba(249, 115, 22, 0.35);
-    background: rgba(249, 115, 22, 0.12);
-    color: #c2410c;
-  }
-
-  a.docs-badge--link {
+  a.docs-badge--link:not(.gf-tag) {
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
@@ -1245,21 +1239,21 @@
     }
   }
 
-  a.docs-badge--ultimate {
-    color: #c2410c;
+  a.docs-badge.gf-tag {
+    position: relative;
+    color: var(--vp-c-text-2);
+    text-decoration: underline dotted;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -6px -2px;
+    }
 
     &:is(:hover, :focus-visible) {
-      border-color: rgba(234, 88, 12, 0.55);
-      background: rgba(249, 115, 22, 0.20);
-      color: #9a3412;
-      box-shadow: 0 2px 8px -2px rgba(249, 115, 22, 0.32);
+      color: var(--docs-accent-strong);
+      text-decoration-style: solid;
     }
-  }
-
-  .docs-badge--community {
-    border-color: rgba(16, 185, 129, 0.35);
-    background: rgba(16, 185, 129, 0.11);
-    color: #047857;
   }
 
   .docs-badge--native {
@@ -2237,21 +2231,6 @@
 }
 
 .dark .docs-guide-page .vp-doc {
-  .docs-badge--ultimate,
-  a.docs-badge--ultimate {
-    color: #fb923c;
-
-    &:is(:hover, :focus-visible) {
-      border-color: rgba(251, 146, 60, 0.65);
-      background: rgba(249, 115, 22, 0.24);
-      color: #fdba74;
-    }
-  }
-
-  .docs-badge--community {
-    color: #34d399;
-  }
-
   .docs-badge--native {
     color: #60a5fa;
   }

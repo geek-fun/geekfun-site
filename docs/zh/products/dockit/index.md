@@ -1,228 +1,122 @@
 ---
-layout: product
-showBody: true
-title: DocKit | MongoDB、Elasticsearch 与 DynamoDB 客户端
-description: 开源 NoSQL 桌面 GUI 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。社区版免费开源，旗舰版包含 AI 智能体与 MCP。
+layout: dockit-landing
+title: DocKit | Agentic NoSQL 桌面客户端
+description: "DocKit 是开源 NoSQL 桌面客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。社区版免费，旗舰版提供 AI 智能体和 MCP。"
 ogImage: https://www.geekfun.club/og/dockit-zh-agentic.png
 ogImageAlt: DocKit 的查询编辑器、结果表格和 AI 助手，附五种受支持数据库的标志
-head:
-  - - meta
-    - name: keywords
-      content: AI 数据库客户端, AI 原生 NoSQL GUI, NoSQL GUI 客户端, NoSQL 桌面客户端, nosql gui client, nosql desktop gui, MongoDB GUI, DynamoDB AI 助手, Elasticsearch AI, OpenSearch AI, 自然语言查询, DocKit, MongoDB GUI 客户端, DynamoDB GUI, Elasticsearch GUI, OpenSearch GUI, 数据库客户端, 开源数据库工具, PartiQL 编辑器, 桌面数据库客户端, Mac 数据库客户端, Windows 数据库客户端, Linux 数据库客户端, Agentic Data Studio, EasySearch, 数据工作室
-  - - link
-    - rel: canonical
-      href: https://www.geekfun.club/zh/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: en
-      href: https://www.geekfun.club/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: zh
-      href: https://www.geekfun.club/zh/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: x-default
-      href: https://www.geekfun.club/products/dockit/
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "DocKit",
-        "alternateName": ["NoSQL GUI 客户端", "NoSQL 桌面客户端", "NoSQL GUI client", "NoSQL desktop GUI", "MongoDB GUI 客户端", "Elasticsearch GUI 客户端", "OpenSearch GUI 客户端", "DynamoDB GUI 客户端", "EasySearch GUI 客户端", "Agentic Data Studio"],
-        "description": "AI 原生桌面 GUI 客户端，支持 MongoDB、DynamoDB、OpenSearch 和 Elasticsearch。内置 AI 助手从自然语言生成数据库查询。Agentic Data Studio 支持用自然语言与数据库交互。快速、安全、本地优先。",
-        "applicationCategory": "DatabaseApplication",
-        "operatingSystem": "Windows, macOS, Linux",
-        "url": "https://www.geekfun.club/zh/products/dockit/",
-        "inLanguage": "zh",
-        "offers": {
-          "@type": "Offer",
-          "name": "社区版",
-          "price": "0",
-          "priceCurrency": "USD",
-          "url": "https://www.geekfun.club/zh/pricing"
-        },
-        "featureList": [
-          "AI 驱动查询生成",
-          "Agentic Data Studio",
-          "自然语言转 SQL/PartiQL/MQL",
-          "OpenAI、Anthropic 和 DeepSeek 集成",
-          "MongoDB GUI 客户端",
-          "Elasticsearch GUI 客户端",
-          "OpenSearch GUI 客户端",
-          "DynamoDB GUI 客户端",
-          "EasySearch GUI 客户端",
-          "PartiQL 编辑器",
-          "MongoDB 查询编辑器",
-          "可视化查询构建器",
-          "查询历史持久化",
-          "多数据库支持",
-          "数据导入导出",
-          "集群管理",
-          "Monaco 编辑器"
-        ],
-        "screenshot": "https://www.geekfun.club/dockit-client-ui.png",
-        "downloadUrl": "https://www.geekfun.club/zh/download#dockit",
-        "author": {
-          "@type": "Organization",
-          "name": "GEEKFUN",
-          "url": "https://www.geekfun.club"
-        },
-        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE"
-      }
 
-hero:
-  name: DocKit
-  headline: "NoSQL 数据库 GUI 客户端"
-  animatedText: "Agentic"
-  tagline: "使用免费开源的社区版连接 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。旗舰版提供 Agentic Data Studio 和 MCP，支持用自然语言处理数据。"
-  logo: /dockit-icon.webp
-  screenshot: /dockit-client-ui.webp
-  actions:
-    - text: 开始免费试用
-      link: https://console.geekfun.club/subscribe?intent=trial
-      theme: brand
-      external: true
-    - text: 下载
-      link: /zh/download#dockit
-      theme: alt
-    - text: 使用文档
-      link: /zh/docs/dockit/
-      theme: alt
-
-databases:
-  title: "原生支持现代 NoSQL"
-  items:
-   - { name: MongoDB, logo: /db-mongodb.svg, link: /products/dockit/mongodb-gui-client }
-   - { name: DynamoDB, logo: /db-dynamodb.svg, link: /products/dockit/dynamodb-gui-client }
-   - { name: Elasticsearch, logo: /db-elasticsearch.svg, link: /products/dockit/elasticsearch-gui-client }
-   - { name: OpenSearch, logo: /db-opensearch.png, link: /products/dockit/opensearch-gui-client }
-   - { name: EasySearch, logo: /db-easysearch.svg }
-
-showcase:
-  - title: "Agentic Data Studio"
-    body: "用自然语言与数据库对话。DocKit 的 Data AI Agent 编写查询、查看表结构、创建索引、更新文档并返回结果——支持按源权限控制，破坏性操作需安全确认。支持 OpenAI、Anthropic、DeepSeek，以及 Ollama 和 LM Studio 完全离线运行。"
-    image: /dockit-gui-client-demo.webp
-    video: /dockit-gui-client-demo.mp4
-    align: left
-  - title: "多数据库数据管理"
-    body: "在同一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。在 DynamoDB 中运行 PartiQL 查询，或使用 12 个筛选运算符构建可视化查询，还可管理全局二级索引和配置时间点恢复（PITR）。"
-    image: /dockit-multi-database-manage-demo.webp
-    video: /dockit-multi-database-manage-demo.mp4
-    align: right
-  - title: "导入与导出"
-    body: "通过直观的交互界面完成数据导入和导出。选择数据来源和目标、可视化映射字段、筛选要导出的字段，剩下的交给 DocKit——全部以后台任务方式运行，实时显示进度。支持 JSON、CSV、JSONL 格式。"
-    image: /dockit-import-export-demo.webp
-    video: /dockit-import-export-demo.mp4
-    align: left
-  - title: "本地优先，隐私安全"
-    body: "请求文件和查询历史保存在本机。执行远程查询时需要连接数据库。使用 Ollama 或 LM Studio 可以在本机运行模型。"
-    image: /dockit-query-history.webp
-    align: right
-
-features:
-  - { title: "Agentic Data Studio", body: "用自然语言与数据库对话。Data AI Agent 编写查询、查看表结构、创建索引、更新文档——支持按源权限控制，破坏性操作需安全确认。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "sparkles" }
-  - { title: "桌面级编辑器", body: "Monaco Editor 将 VS Code 的编辑能力带入查询——语法高亮、自动补全、格式化和熟悉的快捷键。", icon: "edit" }
-  - { title: "本地优先，隐私安全", body: "凭证、查询和 LLM 配置保存在本地。查询历史自动追踪。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "history" }
-  - { title: "多数据库支持", body: "统一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。数据库之间即时无缝切换。", icon: "database" }
-  - { title: "导入与导出", body: "支持 JSON、CSV、JSONL 格式导入导出大数据集。批量操作稳定可靠地处理百万级记录。", icon: "import" }
-  - { title: "集群管理", body: "监控节点健康状态、管理分片、追踪索引信息、控制集群别名——统统内置在可视化集群工具中。", icon: "cluster" }
-  - { title: "后台任务", body: "导入、导出等长时间运行的操作以后台任务方式执行，支持实时进度和状态追踪。任务执行期间可继续正常使用 DocKit。", icon: "layers" }
-  - { title: "文件浏览器", body: "直接在应用内浏览、创建和管理本地查询文件（.search、.partiql、.mongo）。支持按名称、日期或大小排序，以编辑器标签页形式打开。", icon: "search" }
-  - { title: "查询历史", body: "每次查询自动记录。每个连接 500 条记录，支持星标收藏。可复制、载入或重新执行。", icon: "history" }
-
-platforms:
-  title: "支持所有平台"
-  items:
-    - { name: macOS, logo: /platform/platform-macos.svg }
-    - { name: Windows, logo: /platform/platform-windows.svg }
-    - { name: Linux, logo: /platform/platform-linux.svg }
-
-cta:
-  title: "数据库管理，步入 AI 时代"
-  body: "别再纠结于复杂的查询语法了。让 DocKit 的 AI 助手和 Agentic Data Studio 包揽那些重复性的劳动，您只需关注数据本身。"
-  actions:
-    - { text: "开始免费试用", link: "https://console.geekfun.club/subscribe?intent=trial", theme: "brand", external: true }
-    - { text: "下载", link: "/zh/download#dockit", theme: "alt" }
+landing:
+  category: "NoSQL 桌面客户端"
+  intro: "在同一个开源桌面客户端里查询 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。找不到某条记录时，可以让 DocKit 旗舰版的 AI 智能体跨库排查。"
+  download: "下载 {os} 版"
+  trial: "免费试用"
+  trial7: "免费试用旗舰版 7 天"
+  free: "社区版免费开源"
+  alt:
+    elasticsearch: "DocKit 左侧为 Elasticsearch 查询，中间是 JSON 响应，右侧是 AI 助手按城市汇总的结果。"
+    mongodb: "DocKit 的 MongoDB 编辑器和展开的文档，显示其中的嵌套字段"
+    dynamodb: "DocKit 中的 PartiQL 查询和匹配的 DynamoDB 记录"
+    opensearch: "DocKit 的 OpenSearch 管理面板，显示 catalog-live 别名、索引健康状态和文档数"
+    easysearch: "DocKit 中保存的数据库连接，包括 EasySearch 集群"
+    builder: "DynamoDB 可视化查询界面中的分区键、筛选条件和查询结果"
+    cluster: "DocKit 中 Elasticsearch 各节点的内存、磁盘用量和索引健康状态"
+    collections: "DocKit 按集合列出 MongoDB 文档数和存储用量"
+    history: "DocKit 查询历史中选中的 Elasticsearch 请求及其 JSON 请求体"
+    files: "DocKit 文件面板中，.mongo、.partiql 和 .search 文件各有不同的图标，当前选中 orders.partiql"
+  play: "播放演示"
+  zoom: "放大截图"
+  close: "关闭"
+  studio: "智能体能用哪些连接、哪些操作需要确认，都由你决定。提问后，展开任意一步，就能看到它执行的查询和返回的结果。"
+  explore:
+    - "分析数据"
+    - "11 月有 14,500 笔已付款订单。帮我按地区统计退款笔数，看看哪里退款率最高，哪些地区超过了 3%。"
+  diagnose:
+    - "排查问题"
+    - "MongoDB 里 TR-284 还有 42 件库存，顾客为什么搜不到这款商品？帮我查一下它在 Elasticsearch 里的状态。"
+  manage:
+    - "管理数据"
+    - "按仓库查待处理订单，最新的排在前面。智能体建议建一个复合索引，你可以先核对字段和排序方向，再决定是否创建。"
+  bridge:
+    - "MCP"
+    - "让 Codex 通过 MCP 连接 DocKit。权限设为只读后，Codex 可以查看数据库结构、执行查询，但不能修改数据。"
+  sample: "演示使用模拟数据和对话。"
+  models: "用自己的 API 密钥连接 OpenAI、Anthropic 或 DeepSeek。想在本机运行模型，可以选 Ollama 或 LM Studio。"
+  databases: "连接五种数据库"
+  elasticsearch:
+    - "这条查询命中了哪些文档？"
+    - "在左侧调整筛选条件，在右侧查看 JSON 响应。编辑器会根据索引映射补全字段名。常用请求可以保存为 .search 文件。"
+    - "查看 Elasticsearch 查询示例"
+    - "与 Kibana 对比"
+  mongodb:
+    - "直接修改嵌套字段"
+    - "在查询结果里展开文档，逐层查看嵌套字段。发现某个值有误，直接在原处修改。"
+    - "查看 MongoDB 查询示例"
+    - "与 MongoDB Compass 对比"
+  dynamodb:
+    - "按分区键查找记录"
+    - "用 PartiQL 写查询，或在界面上选择分区键和筛选条件。结果可以翻页，记录可以直接在表格里修改。"
+    - "查看 DynamoDB 查询示例"
+    - "与 Dynobase 对比"
+  opensearch:
+    - "线上用的是哪个索引？"
+    - "在编辑器里运行 GET /_alias，就能查到别名指向的索引。图中的 catalog-live 指向 catalog-v42。旗舰版管理面板还会列出各索引的文档数和健康状态。"
+    - "查看 OpenSearch 索引管理"
+    - "与 OpenSearch Dashboards 对比"
+  easysearch:
+    - "单独配置 EasySearch 连接"
+    - "新建连接时选择 EasySearch，填入地址和端口。用基本认证或 API Key 测试连接，连通后就能打开编辑器写查询。"
+    - "查看 EasySearch 连接步骤"
+  work: "日常开发与运维"
+  editor:
+    - "查询编辑器与自动补全"
+    - "有 342 笔订单的配送时间超过了 5 天。要按地区统计这些订单，在 ES|QL 编辑器里输入 shipping_，从补全列表里选中 shipping_region。"
+  builder:
+    - "可视化查询"
+    - "可以按键值筛选 DynamoDB 表或索引。分区键留空时，DocKit 会在执行 Scan 前提醒你。"
+  cluster:
+    - "集群健康"
+    - "Elasticsearch 集群显示为绿色，coord-2 的内存使用率却达到了 94%。旗舰版可以对比各节点的 JVM 堆、内存和磁盘用量。"
+  collections:
+    - "集合统计"
+    - "99 条商品记录占了 111 kB，几乎是 100 条订单记录的两倍。在旗舰版里，可以对照 MongoDB 各集合的文档数和存储用量。"
+  export:
+    - "批量导入导出"
+    - "社区版可以把查询结果导出为 CSV 或 JSON。旗舰版还能在文件和数据库之间批量传输数据。确认字段映射后，任务在后台运行。"
+  history:
+    - "查询历史"
+    - "给历史记录里的常用查询加个星标。下次打开同一个连接，就能找到它再跑一遍。"
+  files:
+    - "本地文件"
+    - "把 .search、.mongo 和 .partiql 文件与项目代码放在一起。需要对照请求时，用不同的标签页打开它们。"
+  privacy: "哪些数据留在本机？"
+  local: "DocKit 把请求和查询历史保存在本机。断网时也能编辑文件，要执行查询时再连上数据库。"
+  cloud: "用 Ollama 或 LM Studio 可以在本机运行模型。使用云端模型时，服务商可能收到你的问题、数据库结构和查询结果。"
+  permissions: "了解 AI 权限设置"
+  settings: "在 DocKit 设置中选择模型服务商"
+  plans: "社区版与旗舰版"
+  community: "社区版支持全部五种数据库，无需登录。写查询时有自动补全，也可以在界面上筛选记录，再把结果导出为 CSV 或 JSON。"
+  cost: "每月 9.90 美元，或每年 99 美元"
+  ultimate: "DocKit 和 SqlKit 共用一份旗舰版订阅。DocKit 旗舰版包含 Agentic Data Studio、MCP 桥接、集群管理和批量导入导出。"
+  pricing: "对比各版本的功能和价格"
+  questions: "常见问题"
+  final: "下载 DocKit"
+  install: "安装指南"
+  faq:
+    - question: "DocKit 是什么？"
+      answer: "DocKit 是一款开源 NoSQL 桌面客户端，支持 macOS、Windows 和 Linux。你可以在里面写查询、查看文档，还能对照不同连接返回的结果。"
+    - question: "DocKit 免费开源吗？"
+      answer: "DocKit 社区版永久免费，采用 Apache 2.0 开源许可证。连接数据库、执行查询都不用注册账号。"
+    - question: "DocKit 支持哪些数据库？"
+      answer: "DocKit 支持 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。要查 PostgreSQL、MySQL 等关系型数据库，可以搭配 SqlKit。"
+      link: { text: "SqlKit", path: "/products/sqlkit/" }
+    - question: "可以不用 AI 吗？"
+      answer: "可以。社区版不需要订阅，也不用配置模型，连上数据库就能写查询、看结果。"
+    - question: "DocKit 可以使用本地 AI 模型吗？"
+      answer: "可以。在 DocKit 旗舰版里选 Ollama 或 LM Studio，填入本地模型服务的地址即可。模型在自己的电脑上运行，无需云端 API 密钥。"
+    - question: "在 DocKit 中使用 MCP 需要旗舰版吗？"
+      answer: "需要。登录旗舰版账号或开通 7 天免费试用后，就能通过 DocKit 的 MCP 桥接访问已保存的连接。Data Studio Agent 的 MCP 包本身是开源的。"
+    - question: "智能体会修改我的数据吗？"
+      answer: "只有数据库账号和 DocKit 的 AI 权限都允许写入，智能体才能修改数据。排查问题时，建议设为只读。想先核对改动再决定是否写入，可以在 Agentic Data Studio 里选 Ask 模式。"
+    - question: "SqlKit 需要单独订阅吗？"
+      answer: "不用。在 DocKit 和 SqlKit 里登录同一个旗舰版账号即可。"
 ---
-
-## Elasticsearch GUI 客户端
-
-DocKit 是一款功能完备的 **Elasticsearch GUI 客户端**，专为在查询编辑器中投入大量时间的工程师打造。它以 Monaco 驱动的编辑器替代 Kibana 的 Dev Tools 标签页，支持 JSON5 语法、行内注释、基于实时 mapping 的字段自动补全，以及 AI 辅助查询生成。内置 ES|QL 完成支持，适用于下一代 Elasticsearch 查询语言。
-
-可连接至任意 Elasticsearch 集群——本地、自托管或云端——支持 Basic Auth 和 API Key 认证。浏览索引、管理 mapping 和别名、监控集群与分片健康状态并查看分片级详细指标（文档数、存储、字段数据、查询缓存、索引速率、合并统计、段信息），导入导出 JSON/CSV/JSONL 数据。提供 120+ Elasticsearch 和 OpenSearch API 端点语法目录供参考。查询以本地文件持久化，关闭应用后也不会丢失。
-
-→ [Elasticsearch GUI 客户端详细介绍](/zh/products/dockit/elasticsearch-gui-client)
-
-## OpenSearch GUI 客户端
-
-DocKit 是一款开源 **OpenSearch GUI 客户端**。你可以直接连接集群，在本地编辑和保存查询，无需部署 OpenSearch Dashboards。
-
-访问托管域前请确认网络和认证方式。参阅[Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。
-
-→ [OpenSearch GUI 客户端详细介绍](/zh/products/dockit/opensearch-gui-client)
-
-## DynamoDB GUI 客户端
-
-DocKit 是一款开源 **DynamoDB GUI 客户端**，替代 AWS 控制台承担日常表操作工作。包含支持 Schema 感知自动补全的 PartiQL 编辑器、含 12 个筛选运算符的可视化查询构建器、行内 CRUD、可配置页大小的分页，以及完整的表生命周期管理——全局二级索引管理、本地二级索引查看、TTL、流、加密、CloudWatch 指标和表清空。可在表设置中单独配置 DynamoDB 时间点恢复（PITR）。以您的真实属性名为上下文的 AI 查询生成，支持 JSON 和 CSV 的导入导出。
-
-同时支持 DynamoDB Local 本地开发、AWS 配置文件、SSO、访问密钥和 IAM 角色认证，兼容所有 AWS 区域。
-
-→ [DynamoDB GUI 客户端详细介绍](/zh/products/dockit/dynamodb-gui-client)
-
-## MongoDB GUI 客户端
-
-DocKit 是一款开源 **MongoDB GUI 客户端**，具备功能完备的查询编辑器，支持自动补全和结果格式化。文档浏览器支持分页和内联 CRUD 操作。管理视图提供集合级基础设施浏览——索引、存储统计和元数据一目了然。
-
-支持认证、TLS 和副本集配置连接。批量写入支持高效的批量操作。查询历史支持星标/收藏，按连接持久保存。支持以 JSON、CSV 和 JSONL 格式导入导出集合。
-
-→ [MongoDB 查询与文档](/zh/docs/dockit/mongodb-workspace)
-
-## EasySearch 支持
-
-DocKit 原生支持 **EasySearch** 作为独立的连接类型，与 Elasticsearch 和 OpenSearch 并列。EasySearch 拥有独立的配置和图标，方便从一个界面管理所有搜索引擎。
-
-## Agentic Data Studio
-
-旗舰版的 AI 助手和 Agentic Data Studio 可以根据索引映射生成查询。请先设置好[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、索引映射和工具返回的数据，使用云端模型前请确认哪些数据可以发送。
-
-→ [Agentic Data Studio 指南](/zh/docs/dockit/agentic-datastudio)
-
-## 为什么选择 DocKit 管理多数据库
-
-大多数团队不止使用一种 NoSQL 数据库。同时运行 Elasticsearch 做搜索和 DynamoDB 做键值存储的团队，通常需要两套工具——一套用于 Kibana/Elasticvue，另一套用于 Dynobase/NoSQL Workbench。DocKit 用一个桌面应用覆盖这三种数据库。
-
-| | DocKit | Kibana | Elasticvue | Dynobase | NoSQL Workbench |
-|---|---|---|---|---|---|
-| **MongoDB** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Elasticsearch** | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **OpenSearch** | ✅ | ❌ | ✅ | ❌ | ❌ |
-| **EasySearch** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **DynamoDB** | ✅ | ❌ | ❌ | ✅ | ✅ |
-| **AI 助手** | 旗舰版提供 | ❌ | ❌ | [Dynobase AI](https://dynobase.dev/) | ❌ |
-| **MCP** | 旗舰版提供 | — | — | [Dynobase MCP 服务](https://dynobase.dev/dynamodb-mcp-server/) | — |
-| **桌面原生** | ✅ | ❌ | 部分 | ✅ | ✅ |
-| **开源协议** | ✅ Apache 2.0 | Mixed | ✅ MIT | ❌ | ❌ |
-| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费 | 免费 | [查看定价](https://dynobase.dev/#pricing) | 免费 |
-
-## 常见问题
-
-**DocKit 支持离线使用吗？**
-本地保存的请求可以离线编辑。执行查询或获取索引映射时，需要连上集群。使用 AI 功能还得能访问所选模型的端点。
-
-**DocKit 支持 MongoDB 吗？**
-支持。DocKit 完全支持 MongoDB，包括连接管理、带自动补全的查询编辑器、文档浏览器（支持内联 CRUD）、索引和集合元数据管理视图、批量写入、查询历史星标收藏以及导入导出功能。同时也支持 EasySearch 作为独立连接类型。
-
-**有 Web 版本吗？**
-没有。DocKit 是适用于 macOS、Windows 和 Linux 的桌面应用，这是有意为之——本地优先存储、无云依赖、无需登录。
-
-**Elasticsearch 和 OpenSearch 兼容性如何？**
-DocKit 会自动检测您连接的引擎并相应调整 API 调用，同一连接表单可同时用于两者。
-
-**DocKit 是开源的吗？**
-是的——Apache 2.0 许可证。完整源码在 [github.com/geek-fun/dockit](https://github.com/geek-fun/dockit)。
-
-**有付费版本吗？**
-有。社区版保持免费开源；付费旗舰版订阅（USD 9.90/月 或 USD 99.00/年，7 天免费试用）解锁 AI 智能体、MCP、集群管理等进阶能力。

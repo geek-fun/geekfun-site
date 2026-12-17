@@ -40,7 +40,7 @@ test('product download links reach the right card on mobile', async ({ page }) =
     await page.goto(`${prefix}/products/${app}/`)
     await page.locator(`main a[href="${href}"]`).first().click()
     await expect(page).toHaveURL(href)
-    await expect(page.getByRole('tabpanel')).toHaveAttribute('id', 'database-clients')
+    await expect(page.locator('.download-page').getByRole('tabpanel')).toHaveAttribute('id', 'database-clients')
     const heading = page.locator(`#${app}`).getByRole('heading')
     await expect(heading).toBeInViewport()
   }
@@ -119,5 +119,33 @@ for (const [prefix, language] of [['', 'en'], ['/zh', 'zh']]) {
         }
       }
     }
+  })
+}
+
+for (const [platform, ua, format] of [
+  ['windows', 'Windows NT 10.0; Win64; x64', 'exe'],
+  ['linux', 'X11; Linux x86_64', 'appimage'],
+  ['macos', 'Macintosh; Intel Mac OS X 10_15_7', 'dmg'],
+]) {
+  test('DocKit chooses a desktop installer and tracks one click on ' + platform, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ userAgent: 'Mozilla/5.0 (' + ua + ')' })
+    await page.route(url => url.origin !== baseURL, route => route.abort())
+    await page.goto(baseURL + '/products/dockit/')
+    const hero = page.locator('.intro .download')
+    const link = hero.locator('.get-app')
+    await expect(link).toHaveAttribute('href', new RegExp('\\.' + format + '$', 'i'))
+    const menu = hero.getByRole('button')
+    await menu.click()
+    await expect(hero.locator('.formats a')).toHaveCount(6)
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await expect(menu).toBeFocused()
+    await page.evaluate(() => document.addEventListener('click', e => e.preventDefault(), { once: true, capture: true }))
+    await link.click()
+    const clicks = await page.evaluate(() => window.dataLayer.filter(entry => entry[1] === 'installer_click').map(entry => entry[2]))
+    expect(clicks).toEqual([expect.objectContaining({ os: platform, package_format: format, product: 'dockit' })])
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(link).toHaveAttribute('href', '/download#dockit')
+    await page.close()
   })
 }

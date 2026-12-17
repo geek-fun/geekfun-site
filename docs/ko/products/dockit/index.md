@@ -1,243 +1,121 @@
 ---
-layout: product
-showBody: true
-title: DocKit | MongoDB, Elasticsearch, OpenSearch, DynamoDB용 Agentic NoSQL 데스크톱 GUI
-description: 'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch용 오픈 소스 NoSQL 데스크톱 GUI입니다. Community는 무료이며 Ultimate에 AI 에이전트와 MCP가 포함됩니다.'
+layout: dockit-landing
+title: DocKit | AI 에이전트를 갖춘 NoSQL 데스크톱 클라이언트
+description: "DocKit은 MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch를 지원하는 오픈 소스 NoSQL 클라이언트입니다. Community는 무료이며 Ultimate에서는 AI 에이전트와 MCP를 쓸 수 있습니다."
 ogImage: https://www.geekfun.club/og/dockit-en.png
-head:
-  - - meta
-    - name: keywords
-      content: mongodb gui 클라이언트, mongodb 데스크톱 클라이언트, elasticsearch gui 클라이언트, opensearch gui 클라이언트, dynamodb gui 클라이언트, nosql gui 클라이언트, nosql 데스크톱 gui, AI 데이터베이스 클라이언트, AI 네이티브 NoSQL GUI, DynamoDB AI 어시스턴트, Elasticsearch AI, OpenSearch AI, 자연어 쿼리, DocKit, NoSQL GUI 클라이언트, DynamoDB GUI, Elasticsearch GUI, OpenSearch GUI, MongoDB GUI, 데이터베이스 클라이언트, Dynobase 대안, Kibana 대안, 오픈 소스 데이터베이스 도구, PartiQL 편집기, 데스크톱 데이터베이스 클라이언트, Mac 데이터베이스 클라이언트, Windows 데이터베이스 클라이언트, Linux 데이터베이스 클라이언트, Agentic Data Studio, EasySearch
-  - - link
-    - rel: canonical
-      href: https://www.geekfun.club/ko/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: en
-      href: https://www.geekfun.club/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: zh
-      href: https://www.geekfun.club/zh/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: ko
-      href: https://www.geekfun.club/ko/products/dockit/
-  - - link
-    - rel: alternate
-      hreflang: x-default
-      href: https://www.geekfun.club/products/dockit/
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "DocKit",
-        "alternateName": ["MongoDB GUI 클라이언트", "Elasticsearch GUI 클라이언트", "OpenSearch GUI 클라이언트", "DynamoDB GUI 클라이언트", "EasySearch GUI 클라이언트", "NoSQL GUI 클라이언트", "NoSQL 데스크톱 GUI", "Agentic Data Studio"],
-        "description": "MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch용 Apache 2.0 오픈 소스 데스크톱 GUI 클라이언트입니다. 내장 AI 어시스턴트와 Agentic Data Studio로 자연어 쿼리를 생성하고 실행하며, 데이터를 로컬에 저장합니다.",
-        "applicationCategory": "DatabaseApplication",
-        "operatingSystem": "Windows, macOS, Linux",
-        "url": "https://www.geekfun.club/ko/products/dockit/",
-        "inLanguage": "ko",
-        "offers": {
-          "@type": "Offer",
-          "name": "Community",
-          "price": "0",
-          "priceCurrency": "USD",
-          "url": "https://www.geekfun.club/ko/pricing"
-        },
-        "featureList": [
-          "AI 기반 쿼리 생성",
-          "Agentic Data Studio",
-          "자연어를 SQL/PartiQL/MQL로 변환",
-          "OpenAI, Anthropic 및 DeepSeek 통합",
-          "MongoDB GUI 클라이언트",
-          "Elasticsearch GUI 클라이언트",
-          "OpenSearch GUI 클라이언트",
-          "DynamoDB GUI 클라이언트",
-          "EasySearch GUI 클라이언트",
-          "PartiQL 편집기",
-          "MongoDB 쿼리 편집기",
-          "시각적 쿼리 빌더",
-          "쿼리 기록 영구 저장",
-          "다중 데이터베이스 지원",
-          "데이터 가져오기/내보내기",
-          "가져오기/내보내기 마법사",
-          "백그라운드 작업 관리자",
-          "로컬 파일 브라우저",
-          "AWS SSO 인증",
-          "ES|QL 자동 완성",
-          "클러스터 관리",
-          "Monaco 편집기",
-          "테이블 수명 주기 관리"
-        ],
-        "screenshot": "https://www.geekfun.club/dockit-client-ui.png",
-        "downloadUrl": "https://www.geekfun.club/ko/download#dockit",
-        "author": {
-          "@type": "Organization",
-          "name": "GEEKFUN",
-          "url": "https://www.geekfun.club"
-        },
-        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
-        "sameAs": [
-          "https://github.com/geek-fun/dockit",
-          "https://www.geekfun.club/products/dockit/"
-        ]
-      }
 
-hero:
-  name: DocKit
-  headline: "NoSQL 데이터베이스 GUI 클라이언트"
-  animatedText: "Agentic"
-  tagline: "무료 오픈 소스 Community 에디션으로 MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch에 연결하세요. Ultimate 에디션은 자연어로 데이터를 다룰 수 있는 Agentic Data Studio와 MCP를 제공합니다."
-  logo: /dockit-icon.webp
-  screenshot: /dockit-client-ui.webp
-  actions:
-    - text: 무료 체험 시작
-      link: https://console.geekfun.club/subscribe?intent=trial
-      theme: brand
-      external: true
-    - text: 다운로드
-      link: /ko/download#dockit
-      theme: alt
-
-databases:
-  title: "주요 NoSQL 네이티브 지원"
-  items:
-    - { name: MongoDB, logo: /db-mongodb.svg, link: /products/dockit/mongodb-gui-client }
-    - { name: DynamoDB, logo: /db-dynamodb.svg, link: /products/dockit/dynamodb-gui-client }
-    - { name: Elasticsearch, logo: /db-elasticsearch.svg, link: /products/dockit/elasticsearch-gui-client }
-    - { name: OpenSearch, logo: /db-opensearch.png, link: /products/dockit/opensearch-gui-client }
-    - { name: EasySearch, logo: /db-easysearch.svg }
-
-showcase:
-  - title: "Agentic Data Studio"
-    body: "자연어로 데이터베이스를 다룰 수 있습니다. DocKit의 데이터 AI 에이전트는 소스별 권한 설정과 파괴적 작업용 안전 게이트를 적용한 상태에서 쿼리를 작성하고 스키마를 검사하며 인덱스 생성, 문서 업데이트, 결과 조회를 수행합니다. 예를 들어 '지난주 $500을 초과하는 주문 찾아줘'라고 입력하면 해당 쿼리를 생성합니다. OpenAI, Anthropic, DeepSeek는 물론 Ollama와 LM Studio로 오프라인에서도 사용할 수 있습니다."
-    image: /dockit-gui-client-demo.webp
-    video: /dockit-gui-client-demo.mp4
-    align: left
-  - title: "다중 데이터베이스 데이터 관리"
-    body: "하나의 인터페이스에서 MongoDB, DynamoDB, Elasticsearch, OpenSearch, EasySearch를 관리하세요. DynamoDB에서 PartiQL을 실행하거나 12개의 필터 연산자로 시각적 쿼리를 만들고, 글로벌 보조 인덱스를 관리하며 지정 시간 복구(PITR)를 설정할 수 있습니다."
-    image: /dockit-multi-database-manage-demo.webp
-    video: /dockit-multi-database-manage-demo.mp4
-    align: right
-  - title: "가져오기 및 내보내기"
-    body: "대화형 인터페이스에서 데이터를 가져오고 내보낼 수 있습니다. 소스와 대상을 고르고 필드를 매핑한 뒤 포함할 필드를 선택하면, 실시간 진행률이 표시되는 백그라운드 작업으로 실행됩니다. JSON, CSV, JSONL을 지원합니다."
-    image: /dockit-import-export-demo.webp
-    video: /dockit-import-export-demo.mp4
-    align: left
-  - title: "로컬 우선 프라이버시"
-    body: "DocKit은 데스크톱 앱으로 실행되므로 브라우저 탭을 새로 고쳐도 작업 내용이 사라지지 않습니다. 자격 증명, 쿼리, LLM 설정은 클라우드에 의존하지 않고 로컬 머신에 저장되며, 쿼리 기록도 세션 간에 유지됩니다. Ollama와 LM Studio를 쓰면 오프라인에서도 동작합니다."
-    image: /dockit-query-history.webp
-    align: right
-
-features:
-  - { title: "Agentic Data Studio", body: "자연어로 데이터베이스를 다룰 수 있습니다. 데이터 AI 에이전트가 소스별 권한 설정과 파괴적 작업용 안전 게이트 아래에서 쿼리 작성, 스키마 검사, 인덱스 생성, 문서 업데이트를 수행합니다.", icon: "sparkles" }
-  - { title: "Monaco 기반 편집기", body: "VS Code와 같은 Monaco Editor로 구문 강조, 자동 완성, 포맷팅, 익숙한 키보드 단축키를 사용할 수 있습니다.", icon: "edit" }
-  - { title: "로컬 우선 프라이버시", body: "자격 증명, 쿼리, LLM 설정이 로컬에 저장됩니다. 쿼리 기록이 자동으로 추적됩니다. Ollama와 LM Studio로 완전한 오프라인 사용이 가능합니다.", icon: "history" }
-  - { title: "다중 데이터베이스 지원", body: "하나의 인터페이스에서 MongoDB, DynamoDB, Elasticsearch, OpenSearch, EasySearch를 관리하고 데이터베이스를 빠르게 전환할 수 있습니다.", icon: "database" }
-  - { title: "가져오기 및 내보내기", body: "JSON, CSV, JSONL 형식으로 대용량 데이터셋을 가져오고 내보내며, 배치 작업으로 수백만 건의 레코드를 처리합니다.", icon: "import" }
-  - { title: "클러스터 관리", body: "내장된 시각적 클러스터 도구에서 노드 상태 모니터링, 샤드 관리, 인덱스 추적, 별칭 제어를 수행할 수 있습니다.", icon: "cluster" }
-  - { title: "백그라운드 작업", body: "가져오기, 내보내기 등 오래 실행되는 작업이 실시간 진행률과 상태 추적과 함께 백그라운드 작업으로 실행됩니다. 작업이 실행되는 동안에도 DocKit을 계속 사용할 수 있습니다.", icon: "layers" }
-  - { title: "파일 브라우저", body: "로컬 쿼리 파일(.search, .partiql, .mongo)을 앱 내에서 직접 탐색, 생성, 정리하세요. 이름, 날짜 또는 크기별 정렬을 지원하며 파일을 편집기 탭으로 엽니다.", icon: "search" }
-  - { title: "쿼리 기록", body: "모든 쿼리가 자동으로 기록됩니다. 연결당 500개 항목과 별표/북마크를 지원합니다. 이전 쿼리를 복사, 다시 불러오기 또는 재실행할 수 있습니다.", icon: "history" }
-
-platforms:
-  title: "모든 플랫폼에서 사용 가능"
-  items:
-    - { name: macOS, logo: /platform/platform-macos.svg }
-    - { name: Windows, logo: /platform/platform-windows.svg }
-    - { name: Linux, logo: /platform/platform-linux.svg }
-
-cta:
-  title: "AI 기능이 내장된 데이터베이스 관리"
-  body: "DocKit의 AI 어시스턴트와 Agentic Data Studio로 복잡한 쿼리 작성과 반복 작업을 줄이고 데이터 분석에 집중할 수 있습니다."
-  actions:
-    - { text: "무료 체험 시작", link: "https://console.geekfun.club/subscribe?intent=trial", theme: "brand", external: true }
-    - { text: "다운로드", link: "/ko/download#dockit", theme: "alt" }
-    - { text: "SqlKit 사용해 보기", link: "/ko/products/sqlkit/", theme: "alt" }
-    - { text: "문서", link: "/ko/docs/dockit/", theme: "alt" }
+landing:
+  category: "NoSQL GUI 클라이언트"
+  intro: "오픈 소스 데스크톱 앱 하나로 MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch를 조회하세요. 레코드가 보이지 않으면 DocKit Ultimate의 AI 에이전트가 여러 데이터베이스에서 찾아줍니다."
+  download: "{os}용 다운로드"
+  trial: "무료 체험"
+  trial7: "Ultimate 7일 무료 체험"
+  free: "무료 오픈 소스"
+  alt:
+    elasticsearch: "Elasticsearch 쿼리와 JSON 응답, AI 도우미가 정리한 도시별 집계 결과."
+    mongodb: "DocKit의 MongoDB 편집기에서 펼친 문서와 중첩 필드"
+    dynamodb: "DocKit의 PartiQL 쿼리와 결과 표에 표시된 DynamoDB 항목"
+    opensearch: "catalog-live 별칭, 인덱스 상태와 문서 수가 표시된 DocKit의 OpenSearch 관리 화면"
+    easysearch: "EasySearch 클러스터를 포함한 DocKit의 저장된 연결 목록"
+    builder: "파티션 키, 필터와 결과가 표시된 DynamoDB 시각적 쿼리 빌더"
+    cluster: "DocKit에 표시된 Elasticsearch 노드별 메모리 및 디스크 사용량과 인덱스 상태"
+    collections: "DocKit의 MongoDB 컬렉션별 저장 공간과 문서 수"
+    history: "DocKit 쿼리 기록에서 선택한 Elasticsearch 요청과 JSON 본문"
+    files: "DocKit 파일 패널에서 .mongo, .partiql, .search 파일이 서로 다른 아이콘으로 표시되고 orders.partiql이 선택된 모습"
+  play: "데모 재생"
+  zoom: "이미지 확대"
+  close: "닫기"
+  studio: "에이전트가 사용할 연결과 승인이 필요한 작업을 직접 정합니다. 질문한 뒤 각 단계를 펼치면 에이전트가 실행한 쿼리와 결과를 볼 수 있습니다."
+  explore:
+    - "데이터 분석"
+    - "11월에 네 지역에서 결제한 주문은 14,500건입니다. 환불 건수가 가장 많은 지역은 어디인가요? 환불률이 3%를 넘는 지역도 알려 주세요."
+  diagnose:
+    - "원인 조사"
+    - "TR-284 재고가 MongoDB에는 42개, Elasticsearch에는 0개로 나옵니다. 왜 쇼핑몰에서 이 상품이 검색되지 않나요?"
+  manage:
+    - "데이터 관리"
+    - "창고별로 미처리 주문을 최신순으로 조회할 수 있도록 에이전트가 복합 인덱스를 제안합니다. 필드와 정렬 방향을 확인한 뒤 인덱스를 만들지 결정하세요."
+  bridge:
+    - "MCP"
+    - "MCP로 Codex를 DocKit에 연결하세요. 읽기 전용으로 설정하면 Codex가 스키마를 확인하고 데이터를 조회할 수 있지만, 데이터를 수정할 수는 없습니다."
+  sample: "데모에는 예시 데이터와 가상의 대화를 사용했습니다."
+  models: "별도로 발급받은 API 키로 OpenAI, Anthropic, DeepSeek에 연결하거나 Ollama 또는 LM Studio로 로컬 모델을 실행하세요."
+  databases: "앱 하나로 다섯 가지 데이터베이스에 연결"
+  elasticsearch:
+    - "어떤 문서가 조건에 맞을까요?"
+    - "왼쪽에서 필터를 바꾸고 오른쪽에서 JSON 응답을 확인하세요. 편집기는 인덱스 매핑에 따라 필드 이름을 자동 완성합니다. 요청은 .search 파일로 저장할 수 있습니다."
+    - "Elasticsearch 쿼리 편집기"
+    - "Kibana와 비교"
+  mongodb:
+    - "중첩된 필드 편집"
+    - "쿼리 결과에서 문서를 펼치면 중첩된 필드가 보입니다. 별도의 셸을 열지 않고도 값을 바로 수정할 수 있습니다."
+    - "MongoDB 쿼리 예시"
+    - "MongoDB Compass와 비교"
+  dynamodb:
+    - "파티션 키로 항목 찾기"
+    - "PartiQL을 쓰거나 화면에서 파티션 키와 필터를 선택하세요. 결과를 한 페이지씩 보면서 표에서 항목을 수정할 수 있습니다."
+    - "DynamoDB 쿼리 예시"
+    - "Dynobase와 비교"
+  opensearch:
+    - "쇼핑몰은 어느 인덱스를 쓸까요?"
+    - "편집기에서 GET /_alias를 실행하면 각 별칭이 어느 인덱스를 가리키는지 알 수 있습니다. 여기서는 catalog-live가 catalog-v42를 가리킵니다. Ultimate 관리 패널에서는 별칭과 문서 수, 인덱스 상태를 함께 볼 수 있습니다."
+    - "OpenSearch 인덱스 관리"
+    - "OpenSearch Dashboards와 비교"
+  easysearch:
+    - "클러스터별로 연결 설정"
+    - "새 연결에서 EasySearch를 선택하고 주소와 포트를 입력합니다. 기본 인증이나 API 키로 연결을 테스트한 뒤 쿼리 편집기를 여세요."
+    - "EasySearch 연결 방법"
+  work: "개발과 운영에 자주 쓰는 도구"
+  editor:
+    - "쿼리 편집기와 자동 완성"
+    - "ES|QL 편집기에 shipping_를 입력하면 일치하는 필드가 표시됩니다. 여기서는 shipping_region을 선택해 배송에 5일이 넘게 걸린 주문 342건을 지역별로 집계합니다."
+  builder:
+    - "시각적 쿼리"
+    - "DynamoDB 테이블이나 인덱스에서 키로 결과를 좁힐 수 있습니다. 파티션 키를 비워 두면 DocKit이 Scan을 실행하기 전에 알려 줍니다."
+  cluster:
+    - "클러스터 상태"
+    - "Elasticsearch 클러스터는 녹색이지만 coord-2의 RAM 사용률은 94%입니다. Ultimate에서는 노드별로 JVM 힙, RAM, 디스크 사용량을 비교할 수 있습니다."
+  collections:
+    - "컬렉션 통계"
+    - "이 예시에서는 상품 99건이 차지하는 공간이 주문 100건의 거의 두 배입니다. Ultimate에서는 MongoDB 컬렉션별로 문서 수와 저장 공간 사용량을 비교할 수 있습니다."
+  export:
+    - "대량 가져오기 및 내보내기"
+    - "Community에서는 쿼리 결과를 CSV 또는 JSON으로 내보낼 수 있습니다. Ultimate에서 필드를 매핑하면 파일과 데이터베이스 간에 백그라운드로 데이터를 전송할 수 있습니다."
+  history:
+    - "쿼리 기록"
+    - "자주 쓰는 쿼리는 기록에서 즐겨찾기에 추가하세요. 다음에 같은 연결을 열면 바로 찾아서 다시 실행할 수 있습니다."
+  files:
+    - "로컬 파일"
+    - ".search, .mongo, .partiql 파일을 코드와 함께 저장하세요. 요청을 비교하려면 각각 다른 탭에서 여세요."
+  privacy: "내 기기에 어떤 데이터가 남나요?"
+  local: "요청과 쿼리 기록은 기기에 저장됩니다. 오프라인에서 파일을 편집하고 쿼리를 실행할 때 다시 연결할 수 있습니다."
+  cloud: "Ollama나 LM Studio를 쓰면 모델이 내 기기에서 실행됩니다. 클라우드 모델을 쓰면 질문과 데이터베이스 스키마, 쿼리 결과가 모델 제공업체로 전송될 수 있습니다."
+  permissions: "AI 권한 확인"
+  settings: "DocKit 설정에서 모델 제공업체를 선택하세요."
+  plans: "Community와 Ultimate"
+  community: "DocKit Community에서는 로그인 없이 다섯 가지 데이터베이스에 연결할 수 있습니다. 자동 완성으로 쿼리를 작성하거나 화면에서 필터를 설정하고, 결과를 CSV 또는 JSON으로 내보내세요."
+  cost: "월 9.90달러 또는 연 99달러"
+  ultimate: "Ultimate 구독 하나로 DocKit과 SqlKit을 모두 사용할 수 있습니다. DocKit에서는 Agentic Data Studio, MCP 브리지, 클러스터 관리, 대량 가져오기와 내보내기를 지원합니다."
+  pricing: "요금제 비교"
+  questions: "자주 묻는 질문"
+  final: "DocKit 다운로드"
+  install: "설치 가이드"
+  faq:
+    - question: "DocKit은 어떤 앱인가요?"
+      answer: "DocKit은 macOS, Windows, Linux에서 사용할 수 있는 오픈 소스 NoSQL 클라이언트입니다. 쿼리를 편집하고 문서를 살펴보거나 여러 연결의 결과를 비교할 수 있습니다."
+    - question: "DocKit은 무료 오픈 소스인가요?"
+      answer: "네. DocKit Community는 Apache 2.0 라이선스로 배포되며 무료입니다. 계정을 만들지 않아도 데이터베이스에 연결하고 쿼리를 실행할 수 있습니다."
+    - question: "어떤 데이터베이스를 지원하나요?"
+      answer: "MongoDB, DynamoDB, Elasticsearch, OpenSearch, EasySearch를 지원합니다. PostgreSQL 또는 MySQL에는 SqlKit을 사용하세요."
+      link: { text: "SqlKit", path: "/products/sqlkit/" }
+    - question: "AI 없이도 DocKit을 쓸 수 있나요?"
+      answer: "네. Community에서는 모델 설정이나 구독 없이 쿼리를 작성하고 실행할 수 있습니다."
+    - question: "DocKit에서 로컬 AI 모델을 쓸 수 있나요?"
+      answer: "네. DocKit Ultimate에서 Ollama 또는 LM Studio를 선택하고 로컬 서버 주소를 입력하세요. 클라우드 서비스의 API 키 없이 모델을 실행할 수 있습니다."
+    - question: "DocKit에서 MCP를 쓰려면 Ultimate가 필요한가요?"
+      answer: "네. DocKit의 MCP 브리지로 저장된 연결을 사용하려면 Ultimate 계정으로 로그인하거나 7일 무료 체험을 시작하세요. Data Studio Agent의 MCP 패키지 자체는 오픈 소스입니다."
+    - question: "에이전트가 데이터를 변경할 수 있나요?"
+      answer: "데이터베이스 계정과 DocKit의 AI 권한에서 모두 쓰기를 허용해야 합니다. 문제를 조사할 때는 읽기 전용으로 설정하세요. Agentic Data Studio에서 Ask 모드를 선택하면 쓰기 전에 변경 내용을 검토할 수 있습니다."
+    - question: "SqlKit을 따로 구독해야 하나요?"
+      answer: "아니요. 두 앱에 같은 Ultimate 계정으로 로그인하세요."
 ---
-
-## 다중 데이터베이스 팀이 DocKit을 선택하는 이유
-
-대부분의 팀은 하나의 NoSQL 데이터베이스만 쓰지 않습니다. 검색용 Elasticsearch와 키-값 워크로드용 DynamoDB를 함께 운영하는 팀은 보통 한쪽에는 Kibana나 Elasticvue, 다른 쪽에는 Dynobase나 NoSQL Workbench처럼 두 가지 도구를 따로 씁니다. DocKit은 이를 하나의 데스크톱 앱에서 모두 지원합니다.
-
-| | DocKit | Kibana | Elasticvue | Dynobase | NoSQL Workbench |
-|---|---|---|---|---|---|
-| **MongoDB** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Elasticsearch** | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **OpenSearch** | ✅ | ❌ | ✅ | ❌ | ❌ |
-| **EasySearch** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **DynamoDB** | ✅ | ❌ | ❌ | ✅ | ✅ |
-| **AI 어시스턴트** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Agentic Data Studio** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **데스크톱 네이티브** | ✅ | ❌ | 부분 지원 | ✅ | ✅ |
-| **오픈 소스** | ✅ Apache 2.0 | 혼합 | ✅ MIT | ❌ | ❌ |
-| **가격** | Community: 무료 · Ultimate USD 9.90/월 | 무료 | 무료 | $12-30/월 | 무료 |
-
-## Elasticsearch GUI 클라이언트
-
-DocKit은 쿼리 편집기를 자주 쓰는 엔지니어를 위한 Elasticsearch GUI 클라이언트입니다. Kibana의 Dev Tools 탭을 대체하는 Monaco 기반 편집기에서 JSON5 문법, 인라인 주석, 실시간 mapping 기반 필드 자동 완성, AI 지원 쿼리 생성을 사용할 수 있습니다. ES|QL 자동 완성도 내장되어 있습니다.
-
-로컬, 자체 호스팅, 클라우드 등 어떤 Elasticsearch 클러스터에도 Basic Auth 또는 API Key로 연결할 수 있습니다. 인덱스를 탐색하고, mapping과 별칭을 관리하고, 샤드 수준의 상세 지표(문서 수, 저장소, fielddata, 쿼리 캐시, 색인 속도, 병합 통계, 세그먼트)와 함께 클러스터와 샤드 상태를 모니터링하며, JSON, CSV, JSONL(bulk 형식)로 데이터를 가져오고 내보낼 수 있습니다. 참조용으로 120개 이상의 Elasticsearch 및 OpenSearch API 엔드포인트 문법 카탈로그를 제공합니다. 쿼리는 로컬 파일로 유지되므로 앱을 닫아도 잃어버리는 것이 없습니다.
-
-[Elasticsearch GUI 클라이언트 상세 소개](/products/dockit/elasticsearch-gui-client)
-
-## OpenSearch GUI 클라이언트
-
-DocKit은 일상적인 쿼리 작업을 위한 오픈 소스 OpenSearch GUI 클라이언트이자 OpenSearch Dashboards의 데스크톱 대안입니다. 2초 이내에 실행되고 약 150 MB의 RAM을 사용하며 모든 데이터를 로컬에 저장하므로 별도의 Dashboards 인스턴스가 필요하지 않습니다.
-
-동일한 Monaco 편집기, AI 어시스턴트, 클러스터 관리, 가져오기/내보내기 기능이 AWS OpenSearch Service 클러스터를 포함해 OpenSearch 1.x, 2.x, 3.x에서 동일하게 작동합니다.
-
-[OpenSearch GUI 클라이언트 상세 소개](/products/dockit/opensearch-gui-client)
-
-## DynamoDB GUI 클라이언트
-
-DocKit은 일상적인 테이블 작업에서 AWS 콘솔을 대체하는 오픈 소스 DynamoDB GUI 클라이언트입니다. 스키마 인식 자동 완성을 갖춘 PartiQL 편집기, 12개의 필터 연산자를 지원하는 시각적 쿼리 빌더, 인라인 아이템 CRUD, 페이지 크기를 설정할 수 있는 페이지네이션, 그리고 테이블 수명 주기 관리(GSI 관리, LSI 확인, TTL, 스트림, PITR, 암호화, CloudWatch 지표, 테이블 비우기)를 지원합니다. 실제 속성 이름을 컨텍스트로 활용하는 AI 쿼리 생성과 JSON, CSV 가져오기 및 내보내기도 가능합니다.
-
-DynamoDB Local을 이용한 로컬 개발, AWS 프로파일, SSO, 액세스 키, 그리고 모든 리전에서의 IAM 역할 인증을 지원합니다.
-
-[DynamoDB GUI 클라이언트 상세 소개](/products/dockit/dynamodb-gui-client)
-
-## MongoDB GUI 클라이언트
-
-DocKit은 자동 완성과 결과 포맷팅을 지원하는 쿼리 편집기를 갖춘 오픈 소스 MongoDB GUI 클라이언트입니다. 페이지네이션과 인라인 CRUD로 문서를 탐색하고, Manage 뷰에서 컬렉션의 인덱스, 저장소 통계, 메타데이터를 확인할 수 있습니다.
-
-인증, TLS, 레플리카 셋(replica set) 구성으로 연결할 수 있습니다. 효율적인 배치 작업을 위한 벌크 쓰기(bulk write)를 지원합니다. 연결별로 유지되는 별표/북마크 즐겨찾기 기능의 쿼리 기록을 제공합니다. JSON, CSV, JSONL로 컬렉션을 가져오고 내보낼 수 있습니다.
-
-[MongoDB GUI 클라이언트 문서](/ko/docs/dockit/connect-to-server)
-
-## EasySearch 지원
-
-DocKit은 Elasticsearch, OpenSearch와 별도의 전용 연결 유형으로 EasySearch를 기본 지원합니다. OpenSearch와 분리된 설정과 아이콘이 있어 하나의 인터페이스에서 여러 검색 엔진을 관리할 수 있습니다.
-
-## Agentic Data Studio
-
-DocKit의 Agentic Data Studio를 사용하면 자연어로 데이터베이스를 다룰 수 있습니다. 필요한 작업을 설명하면 에이전트가 쿼리를 작성하고 스키마를 검사하며 문서 업데이트, 레코드 삭제, 인덱스 생성을 수행한 뒤 결과를 반환합니다. 모든 작업은 검증된 도구를 거쳐 실행되며, 소스별 권한 제어, 파괴적 작업 전 명시적 확인 게이트, 연결 시크릿을 LLM에 노출하지 않는 자격 증명 보호를 포함합니다. OpenAI, Anthropic, DeepSeek는 물론 Ollama와 LM Studio로 오프라인에서도 사용할 수 있습니다.
-
-[Agentic Data Studio 가이드 (영어)](/docs/dockit/agentic-datastudio)
-
-## 자주 묻는 질문
-
-**DocKit은 오프라인에서 작동하나요?**
-네. 모든 연결, 쿼리, 기록은 로컬에 저장됩니다. AI 어시스턴트와 Agentic Data Studio는 프롬프트를 보낼 때만 인터넷 연결이 필요합니다.
-
-**DocKit은 MongoDB를 지원하나요?**
-네. DocKit은 연결 관리, 자동 완성 기능을 갖춘 쿼리 편집기, 인라인 CRUD가 가능한 문서 브라우저, 인덱스와 컬렉션 메타데이터용 Manage 뷰, 벌크 쓰기, 별표/북마크를 지원하는 쿼리 기록, 가져오기/내보내기를 갖춰 MongoDB를 완전히 지원합니다. EasySearch도 전용 연결 유형으로 지원합니다.
-
-**웹 버전이 있나요?**
-아니요. DocKit은 macOS, Windows, Linux용 데스크톱 애플리케이션으로, 클라우드나 로그인 없이 모든 데이터를 로컬에 저장하도록 설계했습니다.
-
-**Elasticsearch와 OpenSearch 호환성은 어떤가요?**
-DocKit은 연결된 엔진을 자동으로 감지하고 그에 맞게 API 호출을 조정합니다. 동일한 연결 폼을 두 엔진 모두에 사용할 수 있습니다.
-
-**DocKit은 오픈 소스인가요?**
-네, Apache 2.0 라이선스입니다. 전체 소스는 [github.com/geek-fun/dockit](https://github.com/geek-fun/dockit)에 있습니다.
-
-**유료 플랜이 있나요?**
-네. Community 에디션은 계속 무료·오픈 소스로 제공되며, 유료 Ultimate 구독(USD 9.90/월 또는 USD 99.00/년, 7일 무료 체험)으로 AI 에이전트, MCP, 클러스터 관리 등의 고급 기능을 사용할 수 있습니다.
-
-**SQL 데이터베이스도 지원하나요?**
-DocKit은 NoSQL 데이터베이스 전용으로 만들어졌습니다. PostgreSQL, MySQL, SQL Server, SQLite 지원이 필요하다면 같은 팀이 만든 오픈 소스 SQL 데스크톱 클라이언트인 [SqlKit](/ko/products/sqlkit/)을 확인해 보세요.
