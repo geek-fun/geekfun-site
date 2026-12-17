@@ -14,7 +14,7 @@ cover:
 
 # Should you switch from DBeaver to SqlKit?
 
-**For short SQL investigations on a Mac, we'd pick SqlKit.** On our test Mac its window appeared sooner and it used less memory while idle. We'd keep DBeaver for a team that depends on a particular JDBC driver or already has a paid edition covering both SQL and MongoDB. In our setup, MongoDB needs a second app, DocKit.
+**For short SQL investigations on a Mac, we'd pick SqlKit.** It had the smaller download, opened its first window sooner and used less memory while idle on our test Mac. We'd keep DBeaver for a team that depends on a particular JDBC driver or already has a paid edition covering both SQL and MongoDB. In our setup, MongoDB needs a second app, DocKit.
 
 We make SqlKit and DocKit at GEEKFUN. We ran the SQL and exported the results in SqlKit 1.1.0 and DBeaver Community 26.3.0. Both free editions were enough to find the error. We used the released interfaces to stage the Data Studio conversations and MCP settings. The numbers come from the queries. We didn't run a live AI or MCP session.
 
@@ -33,26 +33,26 @@ In SqlKit, the left rail holds the table list. Click a query tab and the SQL and
   <figcaption>A nine-second replay in the SqlKit 1.1.0 interface. All five tabs have preloaded results. Query execution time isn’t measured here.</figcaption>
 </figure>
 
-### Launch time, memory and disk space
+### Download size, launch time and memory
 
 <div class="report-table">
 
-| On one Mac | SqlKit | DBeaver CE |
+| macOS | SqlKit | DBeaver CE |
 | --- | ---: | ---: |
+| DMG download | **48.8 MB** | 120 MB |
 | First window | 0.35 s | 2.76 s |
 | Idle memory | 164.1 MiB | 490.3 MiB |
-| App on disk | 125.6 MiB | 201.2 MiB |
 
 </div>
 
-Adding DocKit 2.1.0 takes the two apps to **273.8 MiB** on disk. If you plan to install both, the disk space advantage disappears. The DBeaver figure here is for Community, which doesn't include its [MongoDB driver](https://dbeaver.com/docs/dbeaver/MongoDB/).
+For our M5 Mac, the [SqlKit 1.1.0 universal DMG](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) was about **59% smaller** than the [DBeaver Community 26.3.0 DMG for Apple silicon](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0). The same SqlKit download also runs on Intel Macs. The first row shows GitHub’s download sizes. We calculated the difference using the file sizes in bytes.
 
 <details>
-<summary>How we measured the two installed apps</summary>
+<summary>How we measured launch time and idle memory</summary>
 
-On December 17, 2026, we used an Apple M5 Mac with 32 GiB of memory running macOS 27.2.1. Each app had a prepared workspace with one saved SQLite connection, no open connection and no running query. We skipped setup, discarded one warm-up per app and alternated the starting app across five pairs. The table shows the medians of the <a href="/examples/macos-launch.csv" download>ten recorded launches</a>.
+On December 17, 2026, we used an Apple M5 Mac with 32 GiB of memory running macOS 27.2.1. Each app had a prepared workspace with one saved SQLite connection, no open connection and no running query. We skipped setup, discarded one warm-up per app and alternated the starting app across five pairs. The time and memory figures are the medians for each app across the <a href="/examples/macos-launch.csv" download>ten recorded launches</a>.
 
-We timed the macOS launch request to the first visible normal window at least 800 × 450 points, polling roughly every 20 ms. Twelve seconds later we summed the physical memory footprints of the app and its helper processes in the same macOS resource coalition, including WebKit processes. Disk size sums regular files in each app bundle, including DBeaver's bundled Java runtime. It excludes symlinks, separately downloaded drivers, caches and system frameworks.
+We timed the macOS launch request to the first visible normal window at least 800 × 450 points, polling roughly every 20 ms. Twelve seconds later we summed the physical memory footprints of the app and its helper processes in the same macOS resource coalition, including WebKit processes.
 
 A visible window may still be loading. We didn't time the first keystroke or a large result grid, or measure memory under load.
 
@@ -135,7 +135,7 @@ Of 6,128 November orders, 5,717 were paid. Subtract $58,139.08 in settled refund
 
 Support asks why five refunds produced just two warehouse receipts. Run <a href="/examples/return-cases.sql" download>the SQL handoff query</a> for orders 10001, 11412, 15351 and 15430. Copy the five `refund_id` values. Each row represents one refund, so adding the repeated order totals would bring the same bug right back.
 
-We keep the warehouse events in MongoDB. We ran the queries in MongoDB 8.0 and loaded the results into the [DocKit MongoDB editor](/docs/dockit/mongodb-workspace) for the screenshots. To follow along, import <a href="/examples/warehouse-events.jsonl" download>2,394 event deliveries</a> into an **empty local test collection** once, then use a read-only connection to the `ops` database.
+The warehouse keeps its tracking events in MongoDB. DBeaver Community doesn’t include the [MongoDB driver](https://dbeaver.com/docs/dbeaver/MongoDB/). We ran the queries in MongoDB 8.0 and loaded the results into the [DocKit MongoDB editor](/docs/dockit/mongodb-workspace) for the screenshots. To follow along, import <a href="/examples/warehouse-events.jsonl" download>2,394 event deliveries</a> into an **empty local test collection** once, then use a read-only connection to the `ops` database.
 
 ```bash
 mongoimport --db ops --collection warehouse_events --file warehouse-events.jsonl

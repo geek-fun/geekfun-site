@@ -1,6 +1,6 @@
 ---
 title: "用惯了 DBeaver，值得换成 SqlKit 吗？"
-description: "在同一台 Mac 上实测 SqlKit 和 DBeaver 社区版的启动时间、内存和安装体积。下载月末对账样本，用 SQLite 找出 9,718.72 美元差额，再用 DocKit 查 MongoDB 退货记录。"
+description: "对比 SqlKit 和 DBeaver 社区版的 macOS 下载包大小，并在同一台 Mac 上实测启动时间和空闲内存。下载月末对账样本，用 SQLite 找出 9,718.72 美元差额，再用 DocKit 查 MongoDB 退货记录。"
 date: 2026-12-17
 summary: "财务和销售都算出了 5,717 笔已付款订单，销售看板却多了 9,718.72 美元。我们从 SQLite 的两笔错账查到 MongoDB 的退货记录，看看换个数据库客户端能帮上什么忙。"
 tags: ["SqlKit", "DBeaver", "SQLite", "DocKit", "MCP"]
@@ -14,7 +14,7 @@ cover:
 
 # 用惯了 DBeaver，值得换成 SqlKit 吗？
 
-**如果你经常在 Mac 上临时打开数据库查几笔账，我们会选 SqlKit。** 这次实测，它的窗口出现得更快，空闲时占用的内存也更少。要是团队离不开特定的 JDBC 驱动，或者已经在 DBeaver 付费版里同时管理 SQL 和 MongoDB，我们会继续用 DBeaver。换到我们这套工具，查 MongoDB 还得装一个 DocKit。
+**如果你经常在 Mac 上临时打开数据库查几笔账，我们会选 SqlKit。** 它的 macOS 下载包更小。在我们测试的 Mac 上，SqlKit 的窗口出现得更快，空闲时占用的内存也更少。要是团队离不开特定的 JDBC 驱动，或者已经在 DBeaver 付费版里同时管理 SQL 和 MongoDB，我们会继续用 DBeaver。换到我们这套工具，查 MongoDB 还得装一个 DocKit。
 
 我们是开发 SqlKit 和 DocKit 的极客范团队。实测用的是 SqlKit 1.1.0 和 DBeaver Community 26.3.0。两款客户端的免费功能都足够查清这笔错账。文中的 Data Studio 对话由我们根据查询结果编写，在已发布版本的界面中演示。MCP 设置图也用于说明配置，这次没有实际调用模型或通过 MCP 查库。
 
@@ -33,26 +33,26 @@ cover:
   <figcaption>这 9 秒录下了 SqlKit 1.1.0 的标签切换。五个标签页都已载入查询结果，录像只展示交互动效，不能用来判断 SQL 执行速度。</figcaption>
 </figure>
 
-### 启动要等多久，占多少内存？
+### 下载包大小、启动时间和内存占用
 
 <div class="report-table">
 
-| 同一台 Mac | SqlKit | DBeaver CE |
+| macOS | SqlKit | DBeaver CE |
 | --- | ---: | ---: |
+| DMG 下载包 | **48.8 MB** | 120 MB |
 | 窗口出现 | 0.35 秒 | 2.76 秒 |
 | 空闲内存 | 164.1 MiB | 490.3 MiB |
-| 安装体积 | 125.6 MiB | 201.2 MiB |
 
 </div>
 
-如果再装上 DocKit 2.1.0，两款应用合计 **273.8 MiB**，体积优势就没了。表里测的是 DBeaver 社区版，它不包含 [MongoDB 驱动](https://dbeaver.com/docs/dbeaver/MongoDB/)。
+在这台 M5 Mac 上，[SqlKit 1.1.0](https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0) 的通用版 DMG 比 [DBeaver 社区版 26.3.0](https://github.com/dbeaver/dbeaver/releases/tag/26.3.0) 的 Apple Silicon 版小约 **59%**。SqlKit 同一个下载包也支持 Intel Mac。表中第一行沿用 GitHub 标注的下载大小，百分比按两个文件的字节数计算。
 
 <details>
 <summary>查看测试环境和十次启动记录</summary>
 
 2026 年 12 月 17 日，我们用一台配备 Apple M5 和 32 GiB 内存的 Mac 测试，系统为 macOS 27.2.1。两个应用都已完成首次设置，工作区各保存一个 SQLite 连接，启动时不连接数据库，也不运行查询。各预热一次，再测五轮，每轮交换先后顺序。上表的时间和内存分别取两款应用各自五次测量的中位数，详见<a href="/examples/macos-launch.csv" download>十次启动记录</a>。
 
-从 macOS 收到启动请求开始，我们约每 20 毫秒检查一次，直到第一个至少 800 × 450 点的普通窗口出现在屏幕上。再等 12 秒，把 macOS 归入该应用同一资源组的主进程和辅助进程的物理内存占用相加，包含 WebKit 进程。安装体积按应用包内普通文件的大小求和，包含 DBeaver 自带的 Java 运行环境，不计符号链接、另行下载的驱动、缓存和系统框架。
+从 macOS 收到启动请求开始，我们约每 20 毫秒检查一次，直到第一个至少 800 × 450 点的普通窗口出现在屏幕上。再等 12 秒，把 macOS 归入该应用同一资源组的主进程和辅助进程的物理内存占用相加，包含 WebKit 进程。
 
 窗口出现后应用可能还在加载。这组数据不能说明什么时候能开始输入，也无法预测跑大查询时的速度和内存占用。
 
@@ -135,7 +135,7 @@ Data Studio 需要 Ultimate 和你自己配置的模型。可以用 Ollama 或 L
 
 财务的账对上了，售后又来问，五笔退款，仓库为什么只签收了两件？对订单 10001、11412、15351 和 15430 运行<a href="/examples/return-cases.sql" download>退款明细查询</a>，取出五个 `refund_id`。这里每行是一笔退款，同一笔订单的付款总额可能出现多次，别再把这一列直接求和。
 
-仓库把物流事件存在 MongoDB。我们在 MongoDB 8.0 上执行查询，将返回的数据载入 [DocKit 的 MongoDB 编辑器](/zh/docs/dockit/mongodb-workspace)截图。要自己复现，先把<a href="/examples/warehouse-events.jsonl" download>仓库收到的 2,394 条消息</a>导入**空的本地测试集合**，只导入一次。随后用只读连接打开 `ops` 库。
+仓库把物流事件存在 MongoDB。DBeaver 社区版不包含 [MongoDB 驱动](https://dbeaver.com/docs/dbeaver/MongoDB/)。我们在 MongoDB 8.0 上执行查询，将返回的数据载入 [DocKit 的 MongoDB 编辑器](/zh/docs/dockit/mongodb-workspace)截图。要自己复现，先把<a href="/examples/warehouse-events.jsonl" download>仓库收到的 2,394 条消息</a>导入**空的本地测试集合**，只导入一次。随后用只读连接打开 `ops` 库。
 
 ```bash
 mongoimport --db ops --collection warehouse_events --file warehouse-events.jsonl

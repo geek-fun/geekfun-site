@@ -18,6 +18,10 @@ for (const prefix of ['', '/zh']) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.geekfun.club' + path)
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', await page.title())
     await expect(article.locator('h1')).toContainText('DBeaver')
+    const downloadRow = article.locator('.report-table tr').filter({ hasText: 'DMG' })
+    await expect(downloadRow.locator('td')).toHaveText([/DMG/, '48.8 MB', '120 MB'])
+    await expect(article.locator('a[href="https://github.com/geek-fun/sqlkit/releases/tag/v1.1.0"]')).toHaveCount(1)
+    await expect(article.locator('a[href="https://github.com/dbeaver/dbeaver/releases/tag/26.3.0"]')).toHaveCount(1)
     await expect(article.locator('.language-sql code')).toHaveText(statements)
     for (const file of ['november-close.zip', 'sales.sqlite', 'broken-join.sql', 'reconcile-orders.sql',
       'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql', 'return-cases.sql',
