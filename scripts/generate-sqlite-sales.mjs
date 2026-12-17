@@ -98,4 +98,42 @@ for (let day = -6; day <= 33; day++) {
   }
 }
 writeFileSync('docs/public/examples/sales.sqlite', db.serialize())
+
+// The warehouse receives at-least-once deliveries. A scan can arrive out of order.
+const dayAfter = (day, offset) => new Date(Date.parse(day) + offset * 86400000).toISOString().slice(0, 10)
+const events = []
+const credits = db.prepare(`
+  SELECT r.id, r.order_id, r.refunded_on, r.cents, p.gross, o.store_id
+  FROM refunds r JOIN orders o ON o.id = r.order_id
+  JOIN (SELECT order_id, SUM(cents) AS gross FROM payments
+        WHERE status = 'captured' GROUP BY order_id) p ON p.order_id = r.order_id
+  WHERE r.status = 'settled' ORDER BY r.id
+`).all()
+for (const { id, order_id, refunded_on, cents, gross, store_id } of credits) {
+  const send = (type, occurred, received = occurred, attempt = 1) => {
+    const event_id = 'R' + id + '-' + type
+    events.push({
+      _id: event_id + '-' + attempt, event_id, attempt, order_id, refund_id: id,
+      site: ['North', 'South', 'West'][store_id % 3], type,
+      occurred_at: occurred, recorded_at: received,
+    })
+  }
+  const time = (days, hhmm) => dayAfter(refunded_on, days) + 'T' + hhmm + ':00Z'
+  if (cents < gross) {
+    send('price_adjustment', time(0, '12:00'))
+    continue
+  }
+  send('return_authorized', time(0, '09:05'))
+  send('in_transit', time(1, '11:25'))
+  if (id === 1251 || (id !== 340 && id % 17 === 0)) continue
+  const scan = time(2 + id % 3, '15:10')
+  if (id === 1232) {
+    send('received', time(3, '23:54'), time(4, '00:08'))
+  } else {
+    send('received', scan)
+    if (id === 340 || id % 7 === 0) send('received', scan, time(2 + id % 3, '15:12'), 2)
+  }
+}
+events.sort((a, b) => Date.parse(a.recorded_at) - Date.parse(b.recorded_at))
+writeFileSync('docs/public/examples/warehouse-events.jsonl', events.map(row => JSON.stringify(row)).join('\n') + '\n')
 db.close()

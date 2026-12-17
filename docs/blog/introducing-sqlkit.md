@@ -125,7 +125,7 @@ For private networks, you can save reusable SSH tunnel profiles, drag to reorder
 
 ## How SqlKit compares
 
-Our November sales report had 360 rows, but one export ended on November 17. [Compare SqlKit and DBeaver Community on the same SQLite file](/blog/dbeaver-alternative) and download the query and CSV files to check the results.
+Two reports counted the same 5,717 paid orders but disagreed by $9,718.72. [Compare SqlKit and DBeaver](/blog/dbeaver-alternative) as we trace the error, then follow a late warehouse scan into MongoDB with DocKit. You can download the data, queries and checks.
 
 ## Getting started
 

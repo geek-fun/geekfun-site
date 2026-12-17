@@ -7,9 +7,10 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 for (const prefix of ['', '/zh']) {
   const locale = prefix ? 'zh' : 'en'
-  test(`${locale} SQLite comparison shows the downloadable example and links to SqlKit`, async ({ page }) => {
+  test(`${locale} DBeaver comparison shows the reconciliation, localized screenshots and download path`, async ({ page }) => {
     const path = prefix + '/blog/dbeaver-alternative'
-    const sql = await readFile(new URL('../dist/examples/sqlite-sales.sql', import.meta.url), 'utf8')
+    const statements = await Promise.all(['broken-join.sql', 'sqlite-sales.sql'].map(async file =>
+      (await readFile(new URL('../dist/examples/' + file, import.meta.url), 'utf8')).trim()))
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(prefix + '/blog')
     await page.locator(`a[href="${path}"]`).first().click()
@@ -17,22 +18,35 @@ for (const prefix of ['', '/zh']) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.geekfun.club' + path)
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', await page.title())
     await expect(article.locator('h1')).toContainText('DBeaver')
-    const detail = await readFile(new URL('../dist/examples/order-10001.sql', import.meta.url), 'utf8')
-    await expect(article.locator('.language-sql code')).toHaveText([sql.trim(), detail.trim()])
-    for (const file of ['sales.sqlite', 'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql',
+    await expect(article.locator('.language-sql code')).toHaveText(statements)
+    for (const file of ['november-close.zip', 'sales.sqlite', 'broken-join.sql', 'reconcile-orders.sql',
+      'sqlite-sales.sql', 'order-10001.sql', 'sqlite-product-mix.sql', 'return-cases.sql',
+      'warehouse-events.jsonl', 'warehouse-receipts.js', 'check-close.py', 'macos-launch.csv',
       'sqlkit-november.csv', 'dbeaver-november.csv', 'dbeaver-fetched.csv']) {
       await expect(article.locator(`a[download][href="/examples/${file}"]`)).toHaveCount(1)
     }
-    await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
+    await expect(article).toContainText('9,718.72')
     await expect(article).toContainText('68,911,301')
-    for (const name of ['dbeaver-report', 'dbeaver-extraction', 'sqlkit-order']) {
-      const example = article.locator(`figure img[src="/blog/sqlite/${name}.webp"]`)
+    await expect(article.locator(`a[href="${prefix}/download#dockit"]`)).toHaveCount(1)
+    const video = article.locator('video')
+    await expect(video).toHaveAttribute('src', '/blog/sqlite/query-tabs.mp4')
+    await expect(video).toHaveAttribute('preload', 'none')
+    await expect(video).toHaveAttribute('controls')
+    expect(await video.evaluate(el => el.paused && !el.autoplay)).toBe(true)
+    await article.locator('details > summary').last().click()
+    await expect(article.locator('.language-csv code')).toBeVisible()
+    await expect(article.locator('.language-csv code')).toContainText('"Store, East",16,244578,21334,223244')
+    const localized = ['sales', 'bridge', 'history', 'mongo', 'receipts'].map(name => name + '-' + locale)
+    for (const name of ['dbeaver-report', 'dbeaver-extraction', 'sqlkit-order', ...localized]) {
+      const src = '/blog/sqlite/' + name + '.webp'
+      const example = article.locator(`figure a[href="${src}"] img[src="${src}"]`)
       await expect(example).toHaveAttribute('alt', /.+/)
-      await example.evaluate(img => {
+      expect(await example.evaluate(async img => {
         img.loading = 'eager'
-        return img.decode()
-      })
-      expect(await example.evaluate(img => img.naturalWidth === Number(img.getAttribute('width')))).toBe(true)
+        await img.decode()
+        return img.naturalWidth === Number(img.getAttribute('width'))
+          && img.naturalHeight === Number(img.getAttribute('height'))
+      })).toBe(true)
     }
     await expect(article.locator('.blog-screenshot')).toHaveAttribute('href', '/blog/sqlite/sqlkit-report.webp')
     const image = page.locator('.blog-cover--article img')
@@ -42,11 +56,14 @@ for (const prefix of ['', '/zh']) {
     })))) {
       await expect(page.locator(`meta[property="og:image:${key}"]`)).toHaveAttribute('content', String(size))
     }
-    for (const width of [320, 390]) {
+    for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 844 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-      expect(await article.locator('.report-table').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      const tables = article.locator('.report-table')
+      await expect(tables).toHaveCount(2)
+      expect(await tables.evaluateAll(elements => elements.every(el => el.scrollWidth <= el.clientWidth))).toBe(true)
     }
+    await page.setViewportSize({ width: 390, height: 844 })
     await article.locator(`a[href="${prefix}/download#sqlkit"]`).click()
     await expect(page.locator('#sqlkit')).toBeInViewport()
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')

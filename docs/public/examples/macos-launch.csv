@@ -1,0 +1,11 @@
+pair,client,window_width_pt,window_height_pt,first_window_seconds,footprint_mib_at_12s
+1,sqlkit,1886,1060,0.2994,164.14
+1,dbeaver,1896,1068,2.7886,485.05
+2,dbeaver,1886,1060,2.4301,496.07
+2,sqlkit,1884,1060,0.3472,176.60
+3,sqlkit,1884,1060,0.3484,164.60
+3,dbeaver,1890,1064,2.7640,495.96
+4,dbeaver,1894,1066,2.4313,490.28
+4,sqlkit,1892,1064,0.3464,162.72
+5,sqlkit,1886,1062,0.3500,157.93
+5,dbeaver,1892,1064,2.8390,430.57

@@ -125,7 +125,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-在 DBeaver 里只导出已加载的行，会不会漏掉月底几天的记录？我们用同一份 SQLite 月报[对比了 SqlKit 和 DBeaver 的 CSV 导出](/zh/blog/dbeaver-alternative)，附上样本库、SQL 和两份完整的 CSV，方便你逐行核对。
+同样是 5,717 笔订单，销售看板为什么比财务多算了 9,718.72 美元？我们用这笔差额[对比了 SqlKit 和 DBeaver](/zh/blog/dbeaver-alternative)，也用 DocKit 追查了跨月签收的包裹。样本库、查询和核对脚本都可以下载。
 
 ## 快速开始
 
