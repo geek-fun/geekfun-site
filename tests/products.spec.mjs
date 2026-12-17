@@ -254,8 +254,8 @@ test('DocKit social icons load locally and mobile download menus stay in view', 
   await expect(actions.getByRole('link', { name: '免费试用' })).toHaveAttribute('href', /subscribe\?intent=trial$/)
   await expect(page.locator('.intro').getByRole('link', { name: /GitHub/ })).toHaveCount(0)
   const icons = page.locator('.VPSocialLink:visible [class^="vpi-social-"]')
-  await expect(icons).toHaveCount(3)
-  await expect(page.locator('.VPSocialLink:visible .vpi-social-github')).toBeVisible()
+  await expect(icons).toHaveClass(['vpi-social-github', 'vpi-social-x', 'vpi-social-youtube'])
+  await expect(page.getByRole('link', { name: 'X', exact: true })).toHaveAttribute('href', 'https://x.com/geekfun_club')
   await icons.evaluateAll(nodes => Promise.all(nodes.map(async node => {
     const mask = getComputedStyle(node).maskImage
     if (!mask.startsWith('url(')) throw new Error('Missing mask for ' + node.className)

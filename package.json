@@ -13,6 +13,7 @@
   "author": "geekfun <support@geekfun.club>",
   "license": "Apache-2.0",
   "devDependencies": {
+    "@iconify-json/simple-icons": "^1.2.71",
     "@playwright/test": "^1.65.1",
     "sass": "^1.99.0",
     "vitepress": "^1.6.4"

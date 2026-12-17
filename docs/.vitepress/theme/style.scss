@@ -535,13 +535,3 @@ html:not(.dark) .install-command .shiki span {
 .dark img[src$="serverlessinsight.png"] {
   content: url("/serverlessinsight-dark.png");
 }
-
-
-
-// VitePress normally supplies social masks only during its static build.
-// Use the same Simple Icons locally for the navigation and product links.
-@each $name in github, twitter, youtube {
-  .vpi-social-#{$name} {
-    --icon: url('./icons/#{$name}.svg');
-  }
-}

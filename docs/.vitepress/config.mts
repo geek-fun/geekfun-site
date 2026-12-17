@@ -48,9 +48,9 @@ const sharedThemeConfig = {
     },
     logo,
     socialLinks: [
-        {icon: 'github', link: 'https://github.com/geek-fun'},
-        {icon: 'twitter', link: 'https://x.com/geekfun_club'},
-        {icon: 'youtube', link: 'https://www.youtube.com/@geekfun-club'}
+        {icon: 'github', ariaLabel: 'GitHub', link: 'https://github.com/geek-fun'},
+        {icon: 'x', ariaLabel: 'X', link: 'https://x.com/geekfun_club'},
+        {icon: 'youtube', ariaLabel: 'YouTube', link: 'https://www.youtube.com/@geekfun-club'}
     ],
 };
 const titleEn = 'GEEKFUN | Sustainable Software Community';
@@ -488,6 +488,20 @@ export default defineConfig({
         }
     },
     vite: {
+        // VitePress generates vp-icons.css only during the production build.
+        plugins: [{
+            name: 'local-social-icons',
+            apply: 'serve',
+            async transformIndexHtml() {
+                const {icons} = await import('@iconify-json/simple-icons');
+                const css = sharedThemeConfig.socialLinks.map(({icon}) => {
+                    const {body, width = icons.width, height = icons.height} = icons.icons[icon];
+                    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${body}</svg>`;
+                    return `.vpi-social-${icon}{--icon:url("data:image/svg+xml,${encodeURIComponent(svg)}")}`;
+                }).join('');
+                return [{tag: 'style', children: css}];
+            }
+        }],
         build: {
             chunkSizeWarningLimit: 1500
         }
