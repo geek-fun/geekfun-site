@@ -29,7 +29,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "SqlKit",
         "alternateName": "Agentic SQL GUI Client",
-        "description": "桌面 SQL 客户端，可结合数据库模式将自然语言转为 SQL，并在支持的数据库中可视化执行计划。",
+        "description": "SqlKit 社区版支持 SQL 编辑和查询结果导出，旗舰版增加 AI 辅助查询和 MCP 桥接。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,68 +42,52 @@ head:
 
 # 支持 AI 辅助查询的 SqlKit 桌面客户端 {#sqlkit-覆盖所有-sql-数据库的-ai-智能体-sql-桌面客户端}
 
-SqlKit 是一款开源桌面 SQL 客户端，可在 macOS、Windows 和 Linux 上运行。除了 PostgreSQL、MySQL、SQL Server 和 Oracle，也支持 TiDB、OceanBase、PolarDB、达梦 DM8、人大金仓 KingbaseES、GaussDB、GBase、TDSQL、openGauss、YashanDB 和 Vastbase 等数据库。
+SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区版就能免费写 SQL、浏览表结构、导出查询结果。开通[旗舰版](/zh/pricing)或试用后，可以在 Agentic Data Studio 里接入自己的模型，让它根据表结构写 SQL、解释执行计划，或帮你找出报错的原因。
 
 <div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">免费下载</a>
+  <a href="/zh/download#sqlkit" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载 SqlKit</a>
   <a href="https://github.com/geek-fun/sqlkit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">查看 GitHub</a>
 </div>
 
-## AI 原生 vs 传统 SQL 工具
+## 用只读连接检查一条查询 {#ai-原生-vs-传统-sql-工具}
 
-DBeaver 和 DataGrip 要你自己写每条 SQL、盯着慢查询发呆、对着堆栈跟踪猜问题。SqlKit 的 Agentic Data Studio 换了个路子：告诉它你要什么，它读 schema、写查询、解释执行计划、出错了帮你修。
+1. 用只读账号连接测试库，把[连接的 AI 权限](/zh/docs/sqlkit/ai-permissions#connection-permissions)设为 **Read**。这次会话只用这一个连接。
+2. 打开 **Data Studio**，选择已配置的模型。先要求它起草 SQL，核对字段和筛选条件后再决定是否运行。
+3. 试试这条请求，看看它是否会先核实订单的状态字段和金额单位。
 
-启动不到 2 秒，内存 150 MB 上下，数据库操作离线也能用。AI 部分自备 key——OpenAI、Anthropic、DeepSeek、Ollama、LM Studio，你挑。
+> 先检查销售库的表结构。统计 2026 年 11 月下单且成功付款的订单数，每单只计一次。把成功扣款的金额相加，减去 12 月 1 日前已结算的退款，单位为美分。执行前先给我看 SQL。
+
+用[销售样本库](/zh/blog/dbeaver-alternative#run-the-same-query-in-both-clients)验证，应该得到 5,717 笔已付款订单和 68,911,301 美分的净额。金额对不上时，先查订单 10001。它有两笔等额扣款和两笔退款。
 
 ## 核心功能
 
 ### Agentic Data Studio
 
-Agentic Data Studio 是一个 AI agent，连接你的数据库 schema、索引和查询历史。说你要什么，它读取实时上下文，生成 SQL，通过验证工具执行。
+在 Data Studio 里，你可以为每次会话选择助手能用的数据源。如果已经在查询页写好了 SQL，可以直接在侧边栏问某个筛选条件是什么意思。助手会结合当前连接、表结构和编辑器里的 SQL 来解释。
 
-"查一下这个季度营收前 10 的客户"——它找到对应的表和字段，构造查询，跑出结果。"优化这条慢查询"——重写 SQL，展示带成本高亮的执行计划树。
-
-读数据不用问。DELETE、DROP、不带 WHERE 的 UPDATE 会先问你。凭据不发给 LLM。
-
-![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.png)
+![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
 
 ### 自然语言转 SQL
 
-那些通用 AI 工具动不动就编个不存在的表名。SqlKit 读的是你真实的 schema——表定义、字段类型、索引、关系——生成的 SQL 能直接跑。PostgreSQL、MySQL、SQL Server，什么方言都行。
-
-- 追问可以调排序、加条件、改分组
-- 解释模式先给你看 SQL 再执行
-- 方言自动适配
+明确告诉模型日期范围、时区和分组规则。检查 JOIN 有没有把一笔订单重复计入，特别是订单和订单明细之间的一对多关系。
 
 ### SQL 优化与执行计划可视化
 
-查询太慢？SqlKit 帮你重写——换 JOIN、调索引、改 WHERE。执行计划以结构树展示，成本高低一眼看得出来。
+如果数据库支持 [EXPLAIN](/zh/docs/sqlkit/query-editor#explain-plans)，可以用它对照改写前后的执行计划。`EXPLAIN ANALYZE` 会执行查询，使用前请先确认这条 SQL 会影响哪些数据。
 
-![SqlKit 数据视图表格](/sqlkit-data-view-table-ui.png)
+### 排查 SQL 错误 {#自动错误修复}
 
-### 自动错误修复
-
-出错了？agent 读错误信息、看你的 schema、再瞅一眼失败的查询，然后告诉你改哪里。语法错误、缺字段、类型对不上、权限不够——基本上你平时要 Google 的那些它都管。
+遇到“列不存在”的报错，可以让助手对照当前 schema 检查列名和别名。刚切换过连接或 schema 时，先确认助手建议的字段在当前库里也存在。
 
 ### 自备 AI 提供商
 
-不绑定任何 AI 厂商。设置里选一个：
-
-| 提供商 | 类型 |
-|---|---|
-| OpenAI | GPT-4o、GPT-4o-mini、o-series |
-| Anthropic | Claude 3.5 Sonnet、Claude 3 Opus |
-| DeepSeek | DeepSeek V2、DeepSeek Coder |
-| OpenRouter | 统一访问 100+ 模型 |
-| Ollama | 本地模型，完全离线 |
-| LM Studio | 从 Hugging Face 运行本地模型 |
-| 自定义端点 | 任何兼容 OpenAI 的 API |
+在[模型设置](/zh/docs/sqlkit/agentic-datastudio#configure-a-provider)中选择云端服务，或连接本地 Ollama、LM Studio。使用云端模型前，请确认允许向该服务发送哪些数据。
 
 ### Monaco SQL 编辑器
 
 编辑器就是 Monaco——VS Code 用的那个引擎。语法高亮、schema 自动补全、多标签、可配置格式化（`Shift+Alt+F`）。
 
-![SqlKit SQL 编辑器](/sqlkit-sql-editor-ui.png)
+![SqlKit SQL 编辑器](/sqlkit-sql-editor-ui.webp)
 
 按 `⌘ + Enter` 或 `Ctrl + Enter` 运行选中的 SQL 或光标所在语句。支持执行计划的数据库可使用**解释**功能。更多操作见 [SQL 编辑器快捷键](/zh/docs/sqlkit/keyboard-shortcuts)。
 
@@ -123,23 +107,19 @@ Agentic Data Studio 是一个 AI agent，连接你的数据库 schema、索引�
 
 ### ER 图可视化
 
-实体关系图画在画布上——表关系、外键、索引，直观展示。Dagre 负责布局，能缩放、平移、点选节点。
+在旗舰版的 ER 图中，可以沿着外键查看表之间的关系，放大画布后点选节点检查相关表和索引。
 
-![SqlKit ER 图](/sqlkit-er-diagram-ui.png)
+![SqlKit ER 图](/sqlkit-er-diagram-ui.webp)
 
-## 对比
+## 社区版和旗舰版怎么选？ {#对比}
 
-| | SqlKit | DBeaver | DataGrip | Navicat |
-|---|---|---|---|---|
-| **AI agent** | ✅ 原生 | ❌ 插件 | ❌ | ❌ |
-| **自然语言转 SQL** | ✅ Schema 感知 | ❌ | ❌ | ❌ |
-| **SQL 优化** | ✅ 自动 + 解释 | ❌ | ❌ | ❌ |
-| **错误自动修复** | ✅ | ❌ | ❌ | ❌ |
-| **平台** | Desktop (Rust + Tauri) | Java/Electron | JVM | C++ |
-| **启动速度** | < 2 s | 5–15 s | 10–20 s | 3–8 s |
-| **内存** | ~150 MB | ~400 MB | ~500 MB | ~200 MB |
-| **开源** | Apache 2.0 | GPL | ❌ | ❌ |
-| **价格** | 社区版免费 · 旗舰版 USD 9.90/月 | 免费 | $199/年 | $199+ |
+| 任务 | 所需版本 |
+| --- | --- |
+| 手写 SQL、浏览表结构、导出查询结果 | 社区版 |
+| 使用 AI 助手、Agentic Data Studio 或 MCP 桥接 | 旗舰版，需另配模型或外部编程工具 |
+| SSH 隧道、ER 图、批量传输 | 旗舰版 |
+
+准备从 DBeaver 换到 SqlKit，可以先[对比两款客户端](/zh/blog/dbeaver-alternative)支持的数据库、AI 对话、MCP 权限和订阅价格。
 
 ## 版本兼容性
 
@@ -155,27 +135,19 @@ Agentic Data Studio 是一个 AI agent，连接你的数据库 schema、索引�
 
 ## 常见问题
 
-**SqlKit 的 AI agent 收费吗？**
-属于付费旗舰版订阅。用云端模型（OpenAI、Anthropic 等）你还要付 LLM 的调用费；本地模型走 Ollama 或 LM Studio 则没有 LLM 费用。
+**SqlKit 的 AI 功能免费吗？**
+AI 助手、Agentic Data Studio 和 MCP 桥接需要旗舰版或有效试用。云端模型服务商可能另外收费。
 
 **SqlKit 支持离线使用吗？**
-数据库操作全离线。AI 功能要联网，或者本地跑模型。
-
-**支持哪些 AI 提供商？**
-OpenAI、Anthropic、DeepSeek、OpenRouter、Ollama、LM Studio，或者任何兼容 OpenAI 的接口。设置里配 key，存在自己机器上。
+本地 SQLite 文件可以离线打开。需要 JDBC 的话，先装好运行时和驱动。使用远程数据库或模型时，仍需连上对应的服务。
 
 **我的数据会发给 AI 吗？**
-只发 schema 信息（表名、字段名、类型）和你的查询。数据库密码和实际数据不会出去。
+模型可能收到你的提示词、SQL、表结构和工具返回的查询结果。SqlKit 不会把保存的数据库密码、SSH 密钥或 TLS 私钥发给模型。只读账号也能查到敏感数据，建议只开放这次查询需要的表和列。
 
-**这和 GitHub Copilot for SQL 有什么不同？**
-Copilot 自动补全。SqlKit 读你的 schema、从描述生成查询、优化慢 SQL、解释执行计划、修错误——是个 agent，不是补全工具。
+**可以使用自己的 Ollama 模型吗？**
+可以。在设置中指定 Ollama 端点和已安装的模型。需要调用数据库工具时，先确认模型支持工具调用。
 
-**SqlKit 支持 PostgreSQL 吗？**
-支持，原生 Rust 驱动。schema 浏览、EXPLAIN、DDL 查看器、Agentic Data Studio，全套。
-
-**可以用自己的 Ollama 模型吗？**
-指向 Ollama 地址就行。Llama、CodeLlama、Mistral、DeepSeek Coder——Ollama 能跑的都能用。
 
 ---
 
-→ **[SqlKit 完整功能概览](/zh/products/sqlkit/)** · [PostgreSQL GUI](/zh/products/sqlkit/agentic-sql-client) · [AI SQL 查询指南](/zh/products/sqlkit/agentic-sql-client)
+→ **[SqlKit 完整功能概览](/zh/products/sqlkit/)** · [PostgreSQL GUI](/zh/docs/sqlkit/postgresql-gui-client) · [AI SQL 查询指南](/zh/docs/sqlkit/agentic-datastudio)

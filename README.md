@@ -64,6 +64,16 @@ Place the English post in `docs/blog/` and its Chinese counterpart in `docs/zh/b
 
 GitHub Actions builds the VitePress site and publishes the generated `dist/` output to Cloudflare Pages.
 
+See [legacy URL redirects](CLOUDFLARE_CONFIG.md) for the previous product addresses and their destinations.
+
+## Measuring installer clicks
+
+The download page sends `installer_click` when someone clicks an installer link or activates it with the keyboard. Selecting a different package doesn't trigger the event. A click tells you someone intended to download the app. You'll need separate evidence to confirm that the transfer finished or the app was installed.
+
+Each event includes `product`, `os`, `package_format`, `release_version`, `site_language` and `source_path`. For visitors who came from another page on this site, the source is the previous path without its query string or fragment. Direct visits and external referrals use fixed labels.
+
+In GA4, filter by the production hostname and count only `installer_click`. Adding the automatic `click` or `file_download` events can double-count a single action.
+
 ## Contributing
 
 When updating the site, prefer small focused changes and always run `npm run docs:build` before opening a PR.

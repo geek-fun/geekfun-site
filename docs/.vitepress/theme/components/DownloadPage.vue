@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { trackInstallerClick } from '../analytics'
 import { copyText } from '../clipboard'
 import { getLocalizedSitePath } from '../../site-navigation'
 import DownloadPackagePicker from './DownloadPackagePicker.vue'
@@ -248,6 +249,7 @@ onUnmounted(() => {
                 <td class="download-action-cell">
                   <a
                     class="download-binary"
+                    @click="trackInstallerClick(app, platform.id, selectedPackages[app.id][platform.id], language)"
                     :href="installers[selectedPackages[app.id][platform.id]]"
                     :aria-label="`${copy.download} ${app.name} · ${platform.name} · ${packageLabels[selectedPackages[app.id][platform.id]]}`"
                     :title="copy.download"

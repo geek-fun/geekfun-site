@@ -1,5 +1,5 @@
 ---
-title: "介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端"
+title: "SqlKit 开源桌面 SQL 客户端与 AI 查询助手"
 description: "SqlKit 是一款轻量、开源的原生 SQL 桌面客户端，一个工具连接各类关系型数据库、云数仓与国产信创引擎，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 与本地 MCP 桥接。"
 date: 2026-12-02
 summary: "一款轻量、开源的原生 SQL 桌面客户端，一个工具连接你的所有 SQL 数据库，提供智能 SQL 编辑、可视化执行计划、Agentic Data Studio 和本地 MCP 桥接。"
@@ -19,11 +19,11 @@ head:
       href: https://www.geekfun.club/zh/blog/introducing-sqlkit
 ---
 
-# 介绍 SqlKit - 面向所有 SQL 数据库的开源 Agentic SQL 桌面客户端
+# SqlKit 开源桌面 SQL 客户端与 AI 查询助手
 
-[SqlKit](/zh/products/sqlkit/) 是一款轻量、开源的桌面 SQL 客户端，支持 macOS、Windows 和 Linux，和我们的 NoSQL 客户端 [DocKit](/zh/products/dockit/) 一起覆盖日常数据工作：
+[SqlKit](/zh/products/sqlkit/) 是一款适用于 macOS、Windows 和 Linux 的开源桌面 SQL 客户端。社区版可以免费连接数据库、写 SQL、浏览表结构和导出查询结果。SSH 隧道、ER 图、批量传输、AI 和 MCP 桥接需要[旗舰版或试用版](/zh/docs/sqlkit/capabilities)。
 
-- 一个应用连上你的各类 SQL 数据库（PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Oracle、DuckDB、Snowflake、BigQuery、Databricks、Cassandra 以及达梦 DM8、人大金仓 KingbaseES 等），不用手动折腾环境配置。
+- PostgreSQL、MySQL、SQL Server、SQLite 等使用内置驱动。部分[数据库连接](/zh/docs/sqlkit/supported-databases)需要首次下载 Java 运行时和 JDBC 驱动。
 - 每个连接都有独立的标签页、对象树、实时自动补全、格式化、本地 `.sql` 保存文件，以及支持搜索、收藏和一键重跑的查询历史。
 - 按 `F6` 查看可视化 `EXPLAIN` 和 `EXPLAIN ANALYZE` 执行计划树，在结果表格里直接筛选和行内改数据，也能用交互式 ER 图梳理表关系，或通过向导批量导入导出 CSV、JSONL、SQL 和 Excel。
 - 支持 SSL/TLS 加密连接以及可复用的单跳与多跳 SSH 隧道，可直接读取 `~/.ssh/config` 并串联系统 HTTP 代理。
@@ -35,13 +35,11 @@ head:
 
 当初写 [DocKit](/zh/products/dockit/) 的想法很简单：想要一个打开很快的桌面客户端，查 Elasticsearch、看 DynamoDB 表或者跑一条 MongoDB 查询，不用每次等网页工具加载。到了 SQL 这边，日常折腾一点不少，而且引擎更多。上午还在查 PostgreSQL 的分区表，下午要切去 MySQL 跑报表、打开测试留下的 SQLite 文件，或者排查 Oracle、ClickHouse 和达梦里的一条慢查询，光记清哪个标签页连着哪个库就够烦了。
 
-DBeaver、DataGrip、Navicat 都是成熟产品，各有各的忠实用户，现有商业模式也运转得很稳，没什么动力为了 AI 工作流去推翻十几年的老架构。多年堆功能下来，软件越来越重，菜单藏得越来越深，AI 也大多是后来贴在侧边栏里的聊天框：问完一句，还是要自己复制 SQL、贴进编辑器、手动跑一遍，报错了再把堆栈贴回去。
-
-现在的编程 Agent 已经能自己读代码库、查报错、跑测试。查数据库同样是短平快的循环：看 Schema、写查询、看执行计划或结果、改条件再跑一遍。所以我们从头写了 SqlKit，让 Agent 直接通过结构化工具读实时元数据，同时由 AST 写保护和单连接权限兜住边界，日常的 SQL 编辑器和表浏览依然保持轻量、本地运行。
+让助手按渠道汇总订单时，我们会先看它写的 SQL 有没有排除退款单，再核对金额。在 SqlKit 里，查表结构、改语句和看执行计划都可以在同一个工作区里完成。
 
 ## Agentic Data Studio 与查询页 AI 侧边栏
 
-SqlKit 内置了两个 AI 工作区，底层都是 `data-studio-agent`，填你自己的模型 Key 就能用。
+SqlKit 旗舰版的两个 AI 工作区都基于 `data-studio-agent`。在设置里填入自己的模型 API 密钥就能使用。
 
 Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL Server、SQLite、DuckDB、Oracle、达梦 DM8 及协议兼容引擎。一次会话可以同时挂几个已保存的连接，聊天记录存在本地 SQLite 里，按置顶、最近和归档分组（支持自定义归档保留周期），也能分别为 Data Studio 和查询页侧边栏指定默认模型。
 
@@ -69,7 +67,7 @@ Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按�
 
 ### 模型提供商自己选
 
-SqlKit 不绑定任何 AI 厂商。AI 设置里内置了 22 种预设，包括 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等，也可以填任意 OpenAI 兼容或 Anthropic 兼容接口。Key 只保存在本地设备，每个提供商支持单独配置 HTTP 代理和实时拉取模型列表；指向本地 Ollama 或 LM Studio 就能完全离线跑。
+在 SqlKit 的 AI 设置里，可以选用 OpenAI、Anthropic、Google Gemini、DeepSeek、Grok、Mistral、Azure OpenAI、OpenRouter、Ollama、LM Studio 等预设，也可以填写兼容 OpenAI 或 Anthropic 的接口地址。API 密钥只保存在本机。每个服务商都能单独设置 HTTP 代理，实时获取模型列表。要离线运行模型，可以连接本机的 Ollama 或 LM Studio。
 
 ## 用本地 MCP 桥接连上编程工具
 
@@ -111,11 +109,11 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 数据网格用了虚拟滚动，几万行翻起来也不卡。你可以跨列搜索、直接在过滤栏写 SQL `WHERE` 条件、用列筛选符（`=`、`!=`、`LIKE`、`>=`、`<=`、`BETWEEN`）、在专门的查看器里展开嵌套 JSON，还能带着主键校验做行内编辑、复制或批量删除。单表 `SELECT` 跑出来的结果集也会自动判断是否可编辑，改完直接保存，或者导出成 CSV、JSON、SQL。
 
-![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.png)
+![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.webp)
 
 针对表关系梳理和批量数据流转，SqlKit 还内置了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，支持 Schema 筛选、搜表、长字段列表折叠展开、拖拽排表卡片、画布平移和双指缩放、一键适配屏幕与重置布局、高亮关联表，以及双击卡片直接打开对应的表。Bulk Transfer 提供分步式导出（2 步）和导入（3 步）向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带格式与编码自动识别、10 行数据预览、字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
-![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.png)
+![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.webp)
 
 ## 安全连接、SSL 与 SSH 隧道
 
@@ -125,21 +123,15 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 ![SqlKit 编辑连接对话框，展示 SSL/TLS 模式、SSH 隧道配置与单连接 AI 权限控制](/sqlkit-ssh-tunnel-ui.png)
 
-## 与主流 SQL 客户端对比
+## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 
-| 维度 | SqlKit | DBeaver | DataGrip | Navicat |
-| --- | --- | --- | --- | --- |
-| 客户端架构 | 原生桌面（Rust + Tauri v2） | Java（Eclipse SWT） | JVM（IntelliJ） | 原生（C++） |
-| 驱动运行时 | 原生 Rust 核心 + JDBC 按需安装 JRE 25 | 常驻 JVM（内置 JDBC） | 常驻 JVM（JDBC） | 原生 / 驱动混合 |
-| 数据库覆盖 | 五层适配（关系型、云数仓、国产信创与 CQL） | 广泛（SQL、NoSQL 与云数仓） | 主流 SQL 引擎 | 广泛 |
-| AI 与 MCP 能力 | 内置 Data Studio + 查询侧边栏 + 25 工具本地 MCP 与 AST 写保护（自带模型/Ollama） | 内置 AI 助手 + MCP 扩展 | JetBrains AI 插件 + IDE MCP/ACP | Navicat AI 助手（自带模型/Ollama） |
-| 开源协议 | Apache 2.0 | Apache 2.0（开源核心） | 闭源 | 闭源 |
+平时用 DBeaver，可以先看看 [SqlKit 和 DBeaver 的对比](/zh/blog/dbeaver-alternative)，核对一下常用的驱动和连接方式。文章里有 Mac 上的内存实测，还能下载同一份报表在两边跑一遍。
 
 ## 快速开始
 
 1. 去[下载 SqlKit](/zh/download#sqlkit)，选 macOS（Apple Silicon 或 Intel）、Windows 或 Linux 安装包。
 2. 连上一个开发库（PostgreSQL、MySQL、SQL Server、Oracle、SQLite 或任意信创和数仓引擎），跑条 SQL，顺手按一下 `F6` 看看执行计划。
-3. 填上自己的 API Key 或连到本地 Ollama，试试 Agentic Data Studio、查询页侧边栏和本地 MCP 桥接。
+3. 使用旗舰版时，可为应用内的 AI 助手连接模型，或为外部编程工具[配置 MCP 桥接](/zh/docs/sqlkit/mcp-bridge)。
 
 试完欢迎来 GitHub 提 Issue 聊聊，你连的是哪个库、在哪一步卡住了，Issue 和 PR 我们都会看。
 

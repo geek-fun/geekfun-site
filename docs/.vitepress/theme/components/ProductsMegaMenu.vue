@@ -137,7 +137,7 @@ onUnmounted(() => {
                   role="menuitem"
                   class="mega-menu-item-link"
                 >
-                  <img :src="withBase(item.logo)" alt="" class="mega-menu-item-logo" />
+                  <img :src="withBase(item.logo)" alt="" class="mega-menu-item-logo" width="28" height="28" />
                   <div class="mega-menu-item-content">
                     <span class="mega-menu-item-name">
                       {{ item.name }}

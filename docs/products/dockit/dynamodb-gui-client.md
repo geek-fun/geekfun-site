@@ -1,7 +1,9 @@
 ---
-title: DynamoDB GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source DynamoDB GUI client with table lifecycle management, PartiQL editor, AI query assistant, visual query builder, import/export, and local-first persistence. Free Dynobase alternative for Mac, Windows, Linux.
-sidebar: false
+title: "DynamoDB GUI Client | DocKit"
+description: "Query AWS tables or DynamoDB Local with PartiQL and a visual query builder. DocKit Community runs on macOS, Windows and Linux."
+layout: dockit-client
+database: DynamoDB
+preview: "The PartiQL editor shows each item’s attributes below the statement. The AI assistant on the right requires Ultimate."
 head:
   - - meta
     - name: keywords
@@ -29,257 +31,82 @@ head:
         "@type": "SoftwareApplication",
         "name": "DocKit",
         "alternateName": ["DynamoDB GUI Client", "Dynobase alternative"],
-        "description": "Open-source desktop DynamoDB GUI client with PartiQL editor, AI query generation, visual query builder, import/export, and local-first persistence. Free alternative to Dynobase and NoSQL Workbench.",
+        "description": "Query AWS tables or DynamoDB Local with PartiQL and a visual query builder. DocKit Community runs on macOS, Windows and Linux.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/download",
+        "downloadUrl": "https://www.geekfun.club/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
-      }
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is DocKit a Dynobase alternative?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. DocKit covers the same core workflows — browse tables, run PartiQL, import/export data — and adds an AI assistant and Elasticsearch/OpenSearch support. It is open-source (Apache 2.0)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does DocKit work with DynamoDB Local?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Set a custom endpoint to http://localhost:8000 when creating the connection."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it a NoSQL Workbench replacement?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For query development and data operations, yes. NoSQL Workbench has a stronger data modeler. If you do heavy data modeling, use both."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are AWS credentials stored?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Encrypted locally on your machine. They are never transmitted to any third party."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I manage DynamoDB table lifecycle in DocKit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. DocKit provides full table lifecycle management including create (4-step wizard), modify (billing mode, streams, TTL, PITR, encryption, deletion protection, tags), truncate, delete, and monitor tables — all from a single interface."
-            }
-          }
-        ]
       }
 ---
 
-# DynamoDB GUI Client
+## Why use DocKit for DynamoDB? {#features}
 
-::: tip TL;DR
-DocKit is an open-source (Apache 2.0) desktop DynamoDB client for macOS, Windows, and Linux supporting AWS profiles, SSO, IAM roles, and DynamoDB Local. It includes a Monaco PartiQL editor, a 12-operator visual query builder, table, GSI, TTL, and PITR management, and JSON and CSV import and export. Community is free; Ultimate (USD 9.90/mo) adds AI queries with your own model and MCP.
-:::
+Reproduce a query against DynamoDB Local before you try it on AWS. Keep a separate connection for each environment and check the table, region and key names before running the same statement again.
 
-**DocKit** is an open source DynamoDB desktop app for Mac, Windows, and Linux. It replaces the AWS Console for daily work. You get a PartiQL editor, visual query builder, and an AI assistant in one native application.
+### Look up an item by key
 
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
-</div>
+In the [visual query builder](/docs/dockit/dynamodb-query-editor), choose a table or index and enter a partition key. Add a sort key condition to narrow the results. If you leave the partition key blank, the builder warns you about a scan. An attribute filter applies after the read.
 
-## Why a dedicated GUI?
+![Setting a partition key and inspecting matching items in the DynamoDB query builder](/dockit-dynamodb-query-ui.webp)
 
-The AWS Console is fine for quick lookups, but it wasn't built for development. It lacks query history and offline support. Writing filter expressions in a tiny text box is slow and prone to errors. Dedicated clients exist to fix these specific problems.
+### Reuse a PartiQL statement
 
-DocKit includes a data AI agent that understands your table schema. You describe what you need in plain English — the agent reads your schema, generates PartiQL, and runs it against your table through tools it has verified it can use.
+For a table called `Orders` with a string partition key called `OrderId`, run this read-only example. Replace the names and value with ones from your table.
 
-## See DocKit in action
+```sql
+SELECT * FROM "Orders" WHERE "OrderId" = 'ORD#10001';
+```
 
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
-  <iframe
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    src="https://www.youtube.com/embed/UE1hDLXvxuo"
-    title="DocKit DynamoDB GUI client demo"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-</div>
+Press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. The editor suggests table and attribute names. Reopen previous statements and visual queries from [Query History](/docs/dockit/query-history).
 
-## Features
+### Export rows or move a table
 
-### PartiQL editor
+Use the result toolbar for the rows you just read. For a table transfer, the [Import & Export wizard](/docs/dockit/import-export) in Ultimate supports JSON and CSV. Check type mappings for numbers, lists and maps before importing.
 
-The editor is powered by Monaco and built for DynamoDB.
+![DynamoDB source and destination fields in the import wizard](/dockit-dynamodb-import-export.webp)
 
-![DocKit DynamoDB PartiQL editor](/dockit-dynamodb-partiql-editor.png)
+### Inspect capacity and permissions
 
-- Syntax highlighting and validation for PartiQL statements.
-- Autocomplete suggests table names, attribute names, and types from your live environment.
-- Run multiple queries in one session.
-- Use `Cmd/Ctrl + Enter` to execute and see results in a structured table.
+In [Ultimate](/pricing), open **Manage** to check indexes, capacity and CloudWatch metrics. If you ask Agentic Data Studio to draft a query, review its [connection permissions](/docs/dockit/ai-permissions). The model provider may receive the table schema and results returned by tools.
 
-### Visual query builder
+## DocKit vs Dynobase {#comparison}
 
-If you don't want to write PartiQL manually, use the visual builder.
+| Task | DocKit | Dynobase |
+| --- | --- | --- |
+| Find an item | Use the visual builder or write PartiQL. | Explore a table and filter items in the grid. |
+| Plan a data model | Inspect the keys and indexes of an existing table. | Design a single-table model in the [modeling workspace](https://dynobase.dev/). |
+| Export data | Export query results or use Ultimate for bulk transfers. | Export selected items or schedule local exports. |
+| Follow an order across services | Open DynamoDB and a search cluster in the same client. | Work in a dedicated DynamoDB client. |
 
-![DocKit DynamoDB visual query builder](/dockit-dynamodb-query-ui.png)
+For visual modeling before you create a table, consider AWS NoSQL Workbench. The [five-client comparison](/blog/best-dynamodb-gui-client-2026) also covers DynamoDB Admin and Dynomate.
 
-- Pick a table from the sidebar.
-- Set partition keys, sort key conditions, and filter expressions through form fields.
-- Preview the generated query before running it.
-- Switch to the PartiQL view at any time to edit the underlying statement.
+[Compare DocKit and Dynobase in detail](/products/dockit/dockit-vs-dynobase)
 
-Visual queries are saved to your history automatically.
+## Connect to DynamoDB {#getting-started}
 
-### Data AI agent — Agentic Data Studio
+1. [Download DocKit](/download#dockit), open **New Connection** and select **DynamoDB**.
+2. For [DynamoDB Local](/blog/setup-dynamodb-local), use your local endpoint, typically `http://localhost:8000`, with a region and nonempty placeholder credentials. For AWS, use the table’s region and the [authentication method](/docs/dockit/connect-to-server#connect-to-dynamodb) your account requires.
+3. Test and save the connection. Select a table and run a partition key lookup before editing any items.
 
-The sidebar AI assistant and Agentic Data Studio have access to your connection, table schema, indexes, and query history. When you ask for something, they read live context from your DynamoDB connection, build the PartiQL, and can run it against your table through verified tools.
+<video controls playsinline preload="none" width="1382" height="864" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="Connect DocKit to DynamoDB"></video>
 
-Ask "find orders over $500 from last week" — the agent reads your table schema, constructs the query, runs it, and shows you results. Ask "describe the table capacity" — it calls `DescribeTable` and returns structured metrics.
+[Watch the DynamoDB walkthrough on YouTube](https://www.youtube.com/watch?v=UE1hDLXvxuo)
 
-Read operations run automatically. Write operations (update, delete) require explicit confirmation. Your credentials are never sent to the LLM.
+<details>
+<summary>PartiQL examples, pagination and inline editing</summary>
 
-![DocKit AI query assistant](/dockit-ai-assistant.png)
+## PartiQL query patterns
 
-### Import and export
-
-Move data without losing type information.
-
-![DocKit DynamoDB import and export](/dockit-dynamodb-import-export.png)
-
-- JSON format preserves DynamoDB types like S, N, BOOL, and Maps.
-- CSV support for spreadsheets and analytics.
-- Uses the `BatchWriteItem` API with built-in rate limiting and retries.
-- Export large tables with cursor-based pagination to avoid memory limits.
-
-### Query history
-
-DocKit saves every PartiQL statement and visual query. You can search, re-run, or load them back into the editor. This history is stored locally and scoped to your connection.
-
-![DocKit query history](/dockit-query-history.png)
-
-### Multi-database support
-
-DocKit also works with **Elasticsearch** and **OpenSearch**. You can switch between DynamoDB tables and search clusters without changing tools.
-
-<div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin: 24px 0;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-dynamodb.svg" alt="DynamoDB" style="width: 32px; height: 32px;" />
-    <span>DynamoDB</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-elasticsearch.svg" alt="Elasticsearch" style="width: 32px; height: 32px;" />
-    <span>Elasticsearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-opensearch.png" alt="OpenSearch" style="width: 32px; height: 32px;" />
-    <span>OpenSearch</span>
-  </div>
-</div>
-
-## Comparison
-
-| | DocKit | AWS Console | NoSQL Workbench | Dynobase |
-|---|---|---|---|---|
-| **Platform** | Desktop (native) | Web (browser) | Desktop | Desktop |
-| **PartiQL editor** | Monaco | Basic | Yes | Yes |
-| **Visual query builder** | Yes | Limited | Yes | Yes |
-| **AI assistant** | Yes | No | No | No |
-| **Query history** | Auto | No | No | Yes |
-| **Import / Export** | JSON, CSV | Limited | Limited | Yes |
-| **Offline mode** | Yes | No | Yes | Yes |
-| **Elasticsearch support** | Yes | No | No | No |
-| **Open source** | Apache 2.0 | No | No | No |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free | Free | $12–30/mo |
-
-## Getting started
-
-1. **[Download DocKit](/download)** for macOS, Windows, or Linux.
-2. Open the app and click **New Connection**. Select DynamoDB.
-3. Enter your AWS region and credentials, or use an existing IAM profile.
-4. Click **Connect** to see your tables in the sidebar.
-5. Start querying with the **PartiQL editor** or **Visual Query Builder**.
-
-To connect to DynamoDB Local, set the endpoint to `http://localhost:8000`. Use any non-empty credentials. Check the [connection guide](/docs/dockit/connect-to-server) for details.
-
-## Table Management
-
-DocKit provides full DynamoDB table lifecycle management from the **Manage** panel.
-
-### Viewing Tables
-
-Browse all tables with key metadata: item count, size, status, billing mode, partition key, sort key, and index count.
-
-### Creating Tables
-
-A **4-step Create Table Wizard**:
-
-1. **Basic Info** — Table name, partition key (type: string/binary/number), sort key (optional)
-2. **Capacity Settings** — On-demand or Provisioned (RCU/WCU)
-3. **Indexes & Streams** — Configure GSIs (key schema, projection type, throughput), LSIs, and DynamoDB Streams (keys_only/new_image/old_image/new_and_old_images)
-4. **Review** — Summary of all settings before creation
-
-### Modifying Tables
-
-- **Billing mode**: Switch between On-demand and Provisioned
-- **Table class**: Standard or Standard-IA (Infrequent Access)
-- **Auto Scaling**: Configure read/write capacity min/max/target
-- **GSI management**: Create, update throughput, or delete Global Secondary Indexes
-- **TTL**: Enable/disable Time-to-Live with attribute selection
-- **Point-in-Time Recovery**: Enable/disable continuous backups (PITR)
-- **Streams**: Enable/disable/change stream view type
-- **Encryption**: AWS-owned vs KMS vs Customer-managed CMK
-- **Deletion Protection**: Prevent accidental table deletion
-- **Tags**: Manage key-value metadata tags
-
-### Monitoring
-
-View **CloudWatch metrics** directly in the app for the last 24 hours:
-- Read/Write capacity utilization
-- Throttled events
-- Consumed RCU/WCU
-
-### Advanced Operations
-
-- **Truncate table**: Delete all items preserving table schema and settings
-- **Delete table**: Permanently remove table and all data
-
-## GSIs and LSIs
-
-DocKit lets you create, view, and delete indexes. For each index you can see:
-- Index name, type (GSI/LSI), status (active/creating/deleting/updating)
-- Key schema (partition key + optional sort key)
-- Projection type (ALL, KEYS_ONLY, INCLUDE)
-- Throughput settings (provisioned only)
-- Item count and storage size
-
-Create indexes with a dialog that configures key schema, projection, and throughput in one flow.
-
-## PartiQL Query Patterns
-
-DocKit's DynamoDB editor has both a visual query builder and a PartiQL SQL editor. Here's when each one makes sense.
+Use the visual builder for a single lookup. Save a PartiQL statement if you plan to repeat the query with different dates or keys.
 
 ### Basic table queries with PartiQL
 
-Say you have an `Orders` table with `OrderId` (partition key) and `CreatedAt` (sort key):
+These examples use an `Orders` table with `OrderId` as the partition key and `CreatedAt` as the sort key. Both store strings.
 
-**Query by partition key** — the fastest way to get data:
+**Find orders by partition key**
 
 ```sql
 SELECT *
@@ -287,7 +114,7 @@ FROM "Orders"
 WHERE "OrderId" = 'ORD#10001';
 ```
 
-**Query by partition key and sort key condition** — narrower reads within a known range:
+**Limit the results to May 2026 with the sort key**
 
 ```sql
 SELECT "OrderId", "CreatedAt", "Status", "Total"
@@ -296,7 +123,7 @@ WHERE "OrderId" = 'ORD#10001'
   AND "CreatedAt" BETWEEN '2026-05-01T00:00:00Z' AND '2026-05-31T23:59:59Z';
 ```
 
-**Scan with a filter expression** — for when the access pattern wasn't modeled as a key:
+**Scan a small test table for pending orders**
 
 ```sql
 SELECT *
@@ -305,11 +132,11 @@ WHERE "Status" = 'PENDING'
   AND "Total" >= 500;
 ```
 
-If `Status` and `Total` aren't part of any key, DynamoDB has to scan everything first and filter after. Works for small tables or local dev, but don't rely on it in production.
+This query omits the partition key. DynamoDB scans the table and filters the results, so even a short list of matches can require many reads.
 
 ### GSI queries
 
-Global Secondary Index queries need an explicit index hint. If `Orders` has a GSI called `CustomerId-CreatedAt-index`:
+To look up orders by customer, specify the global secondary index (GSI) after the table name. This example assumes the index uses `CustomerId` and `CreatedAt` as its keys and projects `Status` and `Total`.
 
 ```sql
 SELECT "OrderId", "CustomerId", "CreatedAt", "Status", "Total"
@@ -318,11 +145,9 @@ WHERE "CustomerId" = 'CUST#42'
   AND "CreatedAt" >= '2026-05-01T00:00:00Z';
 ```
 
-DynamoDB needs to know which storage path to use. The index hint makes that explicit.
+### Insert, update and delete a test item {#batch-operations}
 
-### Batch operations
-
-PartiQL handles maintenance work well — seeding data, fixing rows, cleaning up after tests:
+Use an empty test table and run each statement separately. The [update](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.html) changes two attributes of the item you just inserted. The last statement deletes that item.
 
 ```sql
 INSERT INTO "Orders" VALUE {
@@ -334,7 +159,8 @@ INSERT INTO "Orders" VALUE {
 };
 
 UPDATE "Orders"
-SET "Status" = 'PAID', "Total" = 159.99
+SET "Status" = 'PAID'
+SET "Total" = 159.99
 WHERE "OrderId" = 'ORD#10002'
   AND "CreatedAt" = '2026-05-15T09:30:00Z';
 
@@ -343,42 +169,68 @@ WHERE "OrderId" = 'ORD#10002'
   AND "CreatedAt" = '2026-05-15T09:30:00Z';
 ```
 
-You can run multiple statements in one session for maintenance tasks.
-
-### Visual Query Builder
-
-Build DynamoDB queries through an intuitive UI form — set partition keys, sort key conditions, and filters without writing code.
-
-![DocKit DynamoDB visual query builder](/dockit-dynamodb-query-ui.png)
-
 ## Pagination
 
-Query results are paginated with configurable page sizes: 10, 25, 50, 100, 200, or 300 items per page. Navigate forward/backward through result sets.
+Use the arrows to move through the results. Choose 10, 25, 50, 100, 200 or 300 items per page.
 
-## Inline Item CRUD
+## Inline item editing {#inline-item-crud}
 
-Edit items directly in the result table:
-- **Create**: Add new items with attribute editor (type selection: S, N, BOOL, L, M, etc.)
-- **Edit**: Modify attribute values inline
-- **Delete**: Remove items with confirmation dialog
+In the results grid, edit an attribute in place or add an item with the attribute editor. Choose the type of each new attribute, such as a string, number, Boolean, list or map. Check both key values before confirming a deletion.
+
+</details>
+
+<details>
+<summary>Table management and secondary indexes</summary>
+
+## Table management
+
+Open [Manage in Ultimate](/docs/dockit/dynamodb-manage-metrics) and check the AWS account and region. Your account needs permission for each operation.
+
+### Viewing tables
+
+Check the item count, storage size, status, billing mode, partition key, sort key and index count for each table.
+
+### Creating tables
+
+1. Enter a table name and a partition key. Add a sort key if you need one. Keys can be strings, numbers or binary values.
+2. Choose on-demand capacity or provision read and write capacity units.
+3. Define secondary indexes and choose which changes DynamoDB Streams should record, if enabled.
+4. Review the keys, capacity and stream settings before creating the table.
+
+### Modifying tables
+
+- Change the billing mode or table class and set scaling limits for provisioned capacity.
+- Manage global secondary indexes, choose the time-to-live attribute and configure streams.
+- Review encryption, point-in-time recovery and deletion protection. Add tags to identify the owner or environment.
+
+### Monitoring
+
+Use the last 24 hours of CloudWatch metrics to compare read and write capacity usage with throttling events.
+
+### Advanced operations
+
+**Truncate table** removes all items and keeps the table and its settings. **Delete table** removes the table too. Check the region, table name and available backups before either operation.
+
+## GSIs and LSIs
+
+Define local secondary indexes (LSIs) when you create the table. You can add or remove GSIs later. Open an index to check its status, keys, projection, item count, storage and provisioned throughput where applicable.
+
+</details>
 
 ## FAQ
 
-**Is DocKit an alternative to Dynobase?**
-Yes. It handles the same core workflows like browsing tables and running PartiQL. It adds an AI assistant and support for Elasticsearch and OpenSearch. It is open source under Apache 2.0.
+### Can I use DynamoDB Local without an AWS account?
 
-**Does it support DynamoDB Local?**
-Yes. Set the custom endpoint to `http://localhost:8000` when creating the connection.
+Yes. Start a local instance and point DocKit to its endpoint. Use placeholder credentials for that instance. Keep the region and endpoint consistent across clients.
 
-**Can I replace NoSQL Workbench with this?**
-For queries and data operations, yes. NoSQL Workbench has a better data modeler, so you might want to use both if you do heavy modeling.
+### What is included in Community?
 
-**Where are AWS credentials stored?**
-They are stored locally on your machine. They are never sent to third parties or DocKit's developers.
+The open-source Community edition includes the visual query builder, PartiQL editor and query history. AWS profiles, SSO, Assume Role, table management, bulk transfers and AI tools require Ultimate.
 
-**Can I manage DynamoDB tables in DocKit?**
-Yes. DocKit provides full table lifecycle management — create with a 4-step wizard, modify billing mode, indexes, streams, TTL, PITR, encryption, and more. You can also truncate, delete, and monitor CloudWatch metrics directly in the app.
+### Where are AWS credentials stored?
 
----
+DocKit stores connection settings locally and uses the configured credentials to authenticate requests. Keep credentials out of shared queries and AI prompts.
 
-→ **[DocKit full feature overview](/products/dockit/)** · [DynamoDB query patterns guide](/products/dockit/dynamodb-gui-client) · [Best DynamoDB GUI clients 2026](/blog/best-dynamodb-gui-client-2026) · [Import & Export guide](/blog/dockit-import-export)
+### Can I manage tables and indexes?
+
+Yes. With Ultimate and the required AWS permissions you can create tables, inspect indexes, adjust capacity and review CloudWatch metrics.

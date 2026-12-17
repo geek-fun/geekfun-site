@@ -117,7 +117,7 @@ PostgreSQL、MySQL、SQL Server、SQLite、SQLCipher、ClickHouse 等内置引�
 
 <DocsCardGrid :cols="2">
   <DocsCard title="连接数据库、TLS 与重连" description="配置主机、端口、SSL/TLS 证书、超时与自动恢复。" href="/zh/docs/sqlkit/connect-to-database" icon="server" />
-  <DocsCard title="支持的数据库与 JDBC 驱动" description="浏览 68 种数据库的默认端口、驱动层与能力边界。" href="/zh/docs/sqlkit/supported-databases" icon="database" />
+  <DocsCard title="支持的数据库与 JDBC 驱动" description="浏览 68 种连接配置的默认端口、驱动层与能力边界。" href="/zh/docs/sqlkit/supported-databases" icon="database" />
   <DocsCard title="SQL 编辑器与执行计划" description="了解 Monaco 补全、格式化、EXPLAIN 树与查询历史。" href="/zh/docs/sqlkit/query-editor" icon="code" />
   <DocsCard title="设置、主题与界面语言" description="调整深色/浅色主题、7 种界面语言与编辑器默认项。" href="/zh/docs/sqlkit/settings-and-preferences" icon="settings" />
 </DocsCardGrid>

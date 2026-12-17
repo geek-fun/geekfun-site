@@ -1,6 +1,6 @@
 ---
-title: DocKit Keyboard Shortcuts - Productivity Guide for DynamoDB Elasticsearch GUI
-description: Complete list of DocKit keyboard shortcuts for efficient DynamoDB, Elasticsearch, OpenSearch management. Boost productivity with auto-complete, query execution, navigation shortcuts in desktop GUI client.
+title: "DocKit keyboard shortcuts for Mac, Windows and Linux"
+description: "Find the keyboard shortcuts to work in DocKit, navigate the editor and run queries on macOS, Windows and Linux."
 head:
   - - meta
     - name: keywords

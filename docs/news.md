@@ -1,6 +1,6 @@
 ---
 title: GEEKFUN News - DocKit & SqlKit Releases and Product Updates
-description: "Stay updated with latest GEEKFUN news, DocKit and SqlKit releases, and product announcements. Follow open-source database tools, Agentic Data Studio updates, and community milestones."
+description: "Read release notes and project updates for SqlKit and DocKit, including database support, workspace changes and new Data Studio features."
 outline: false
 lastUpdated: false
 head:

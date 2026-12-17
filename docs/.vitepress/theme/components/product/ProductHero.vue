@@ -9,7 +9,7 @@ type Action = {
 }
 
 type HeroData = {
-  eyebrow: string
+  eyebrow?: string
   name: string
   headline: string
   tagline: string
@@ -27,10 +27,7 @@ const cursorVisible = ref(true)
 let interval: ReturnType<typeof setInterval> | null = null
 let blinkInterval: ReturnType<typeof setInterval> | null = null
 
-function startTypewriter() {
-  const word = props.hero.animatedText || ''
-  if (!word) return
-
+function startTypewriter(word: string) {
   let i = 0
   let deleting = false
 
@@ -66,7 +63,8 @@ function startTypewriter() {
 }
 
 onMounted(() => {
-  startTypewriter()
+  if (!props.hero.animatedText) return
+  startTypewriter(props.hero.animatedText)
   blinkInterval = setInterval(() => {
     cursorVisible.value = !cursorVisible.value
   }, 500)
@@ -82,8 +80,8 @@ onUnmounted(() => {
   <section class="hero-section">
     <div class="container hero-container">
       <div class="hero-content">
-        <div v-if="hero.eyebrow" class="hero-eyebrow hero-reveal">{{ hero.eyebrow }}</div>
-        <h1 class="hero-headline hero-reveal">
+        <div v-if="hero.eyebrow" class="hero-eyebrow">{{ hero.eyebrow }}</div>
+        <h1 class="hero-headline">
           <span class="hero-brand-text">{{ hero.name }}</span>
           <span v-if="hero.name && hero.headline">&nbsp;</span>
           <span v-if="hero.animatedText" class="hero-type-wrapper">
@@ -95,7 +93,7 @@ onUnmounted(() => {
           </span>
           <span class="subtitle">{{ hero.headline }}</span>
         </h1>
-        <p class="hero-tagline hero-reveal">{{ hero.tagline }}</p>
+        <p class="hero-tagline">{{ hero.tagline }}</p>
         <div v-if="hero.highlights && hero.highlights.length" class="hero-highlights hero-reveal">
           <span v-for="h in hero.highlights" :key="h" class="hero-highlight">
             <svg class="hero-highlight-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -119,7 +117,9 @@ onUnmounted(() => {
       </div>
       <div v-if="hero.screenshot" class="hero-visual">
         <div class="glow-bg"></div>
-        <img :src="hero.screenshot" :alt="hero.name" class="hero-image" width="1280" height="720" />
+        <slot name="preview">
+          <img :src="hero.screenshot" :alt="hero.name" class="hero-image" fetchpriority="high" width="1280" height="720" />
+        </slot>
       </div>
     </div>
   </section>
@@ -179,11 +179,7 @@ onUnmounted(() => {
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.hero-eyebrow.hero-reveal { animation-delay: 0.05s; }
-.hero-headline.hero-reveal { animation-delay: 0.15s; }
-.hero-tagline.hero-reveal { animation-delay: 0.3s; }
-.hero-highlights.hero-reveal { animation-delay: 0.45s; }
-.hero-actions.hero-reveal { animation-delay: 0.6s; }
+.hero-actions.hero-reveal { animation-delay: 0.1s; }
 
 @keyframes hero-rise {
   from {

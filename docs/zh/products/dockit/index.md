@@ -1,7 +1,7 @@
 ---
 layout: product
 showBody: true
-title: DocKit - Agentic NoSQL 数据库 GUI 客户端 — MongoDB、Elasticsearch、OpenSearch、DynamoDB
+title: DocKit | MongoDB、Elasticsearch 与 DynamoDB 客户端
 description: 开源 NoSQL 桌面 GUI 客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。社区版免费开源，旗舰版包含 AI 智能体与 MCP。
 ogImage: https://www.geekfun.club/og/dockit-zh-agentic.png
 ogImageAlt: DocKit 的查询编辑器、结果表格和 AI 助手，附五种受支持数据库的标志
@@ -70,7 +70,7 @@ head:
           "name": "GEEKFUN",
           "url": "https://www.geekfun.club"
         },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE"
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE"
       }
 
 hero:
@@ -78,8 +78,8 @@ hero:
   headline: "NoSQL 数据库 GUI 客户端"
   animatedText: "Agentic"
   tagline: "使用免费开源的社区版连接 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。旗舰版提供 Agentic Data Studio 和 MCP，支持用自然语言处理数据。"
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: 开始免费试用
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -104,25 +104,28 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "用自然语言与数据库对话。DocKit 的 Data AI Agent 编写查询、查看表结构、创建索引、更新文档并返回结果——支持按源权限控制，破坏性操作需安全确认。支持 OpenAI、Anthropic、DeepSeek，以及 Ollama 和 LM Studio 完全离线运行。"
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "多数据库数据管理"
     body: "在同一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。在 DynamoDB 中运行 PartiQL 查询，或使用 12 个筛选运算符构建可视化查询，还可管理全局二级索引和配置时间点恢复（PITR）。"
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "导入与导出"
     body: "通过直观的交互界面完成数据导入和导出。选择数据来源和目标、可视化映射字段、筛选要导出的字段，剩下的交给 DocKit——全部以后台任务方式运行，实时显示进度。支持 JSON、CSV、JSONL 格式。"
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "本地优先，隐私安全"
-    body: "厌倦了浏览器工具刷新一下就把工作成果弄丢？DocKit 是桌面端应用——凭证、查询和 LLM 配置都存本地，无云端依赖。查询历史跨会话持久保存。支持 Ollama 和 LM Studio 完全离线运行。"
-    image: /dockit-query-history.png
+    body: "请求文件和查询历史保存在本机。执行远程查询时需要连接数据库。使用 Ollama 或 LM Studio 可以在本机运行模型。"
+    image: /dockit-query-history.webp
     align: right
 
 features:
-  - { title: "Agentic Data Studio", body: "用自然语言与数据库对话。Data AI Agent 编写查询、查看表结构、创建索引、更新文档——支持按源权限控制，破坏性操作需安全确认。支持 Ollama 和 LM Studio 完全离线运行。", icon: "sparkles" }
+  - { title: "Agentic Data Studio", body: "用自然语言与数据库对话。Data AI Agent 编写查询、查看表结构、创建索引、更新文档——支持按源权限控制，破坏性操作需安全确认。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "sparkles" }
   - { title: "桌面级编辑器", body: "Monaco Editor 将 VS Code 的编辑能力带入查询——语法高亮、自动补全、格式化和熟悉的快捷键。", icon: "edit" }
-  - { title: "本地优先，隐私安全", body: "凭证、查询和 LLM 配置保存在本地。查询历史自动追踪。支持 Ollama 和 LM Studio 完全离线运行。", icon: "history" }
+  - { title: "本地优先，隐私安全", body: "凭证、查询和 LLM 配置保存在本地。查询历史自动追踪。可通过 Ollama 或 LM Studio 在本地运行模型。", icon: "history" }
   - { title: "多数据库支持", body: "统一界面管理 MongoDB、DynamoDB、Elasticsearch、OpenSearch 和 EasySearch。数据库之间即时无缝切换。", icon: "database" }
   - { title: "导入与导出", body: "支持 JSON、CSV、JSONL 格式导入导出大数据集。批量操作稳定可靠地处理百万级记录。", icon: "import" }
   - { title: "集群管理", body: "监控节点健康状态、管理分片、追踪索引信息、控制集群别名——统统内置在可视化集群工具中。", icon: "cluster" }
@@ -155,9 +158,9 @@ DocKit 是一款功能完备的 **Elasticsearch GUI 客户端**，专为在查�
 
 ## OpenSearch GUI 客户端
 
-DocKit 是一款开源 **OpenSearch GUI 客户端**，也是面向日常查询工作的 OpenSearch Dashboards 桌面替代方案。启动仅需 2 秒以内，内存占用约 150 MB，所有内容均存储在本地——无需运行 Dashboards 实例。
+DocKit 是一款开源 **OpenSearch GUI 客户端**。你可以直接连接集群，在本地编辑和保存查询，无需部署 OpenSearch Dashboards。
 
-相同的 Monaco 编辑器、AI 助手、集群管理和导入导出功能，完全兼容 OpenSearch 1.x、2.x 和 3.x，包括 AWS OpenSearch Service 托管集群。
+访问托管域前请确认网络和认证方式。参阅[Amazon OpenSearch 认证要求](/zh/docs/dockit/connect-to-server#amazon-opensearch)。
 
 → [OpenSearch GUI 客户端详细介绍](/zh/products/dockit/opensearch-gui-client)
 
@@ -183,7 +186,7 @@ DocKit 原生支持 **EasySearch** 作为独立的连接类型，与 Elasticsear
 
 ## Agentic Data Studio
 
-DocKit 的 **Agentic Data Studio** 让你通过自然语言与数据库交互。描述你的需求——代理会编写查询、检查表结构、更新文档、删除记录、创建索引并返回结果。每个操作都通过经过验证的工具执行，内置细粒度按源权限、破坏性操作需显式确认的安全门，以及不会向 LLM 暴露连接凭据的安全架构。支持 OpenAI、Anthropic 和 DeepSeek。
+旗舰版的 AI 助手和 Agentic Data Studio 可以根据索引映射生成查询。请先设置好[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、索引映射和工具返回的数据，使用云端模型前请确认哪些数据可以发送。
 
 → [Agentic Data Studio 指南](/zh/docs/dockit/agentic-datastudio)
 
@@ -207,7 +210,7 @@ DocKit 的 **Agentic Data Studio** 让你通过自然语言与数据库交互。
 ## 常见问题
 
 **DocKit 支持离线使用吗？**
-支持。所有连接、查询和历史记录均存储在本地。AI 助手和 Agentic Data Studio 仅在发送提示词时需要联网。
+本地保存的请求可以离线编辑。执行查询或获取索引映射时，需要连上集群。使用 AI 功能还得能访问所选模型的端点。
 
 **DocKit 支持 MongoDB 吗？**
 支持。DocKit 完全支持 MongoDB，包括连接管理、带自动补全的查询编辑器、文档浏览器（支持内联 CRUD）、索引和集合元数据管理视图、批量写入、查询历史星标收藏以及导入导出功能。同时也支持 EasySearch 作为独立连接类型。

@@ -28,6 +28,7 @@ const localizedPages = new Set([
 
 export const getLocalizedSitePath = (path: string, lang: string): string => {
   const translated = lang === 'zh' || (getLocalizedDocs(lang) && localizedPages.has(path))
+    || (lang === 'pt-BR' && path === '/products/dockit/mongodb-gui-client')
   return translated ? `/${lang}${path}` : path
 }
 

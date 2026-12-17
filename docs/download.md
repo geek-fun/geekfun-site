@@ -1,6 +1,6 @@
 ---
-title: Download GEEKFUN - DocKit NoSQL GUI & SqlKit SQL Client for Mac, Windows, Linux
-description: 'Download DocKit (NoSQL GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB) and SqlKit (SQL GUI for PostgreSQL, MySQL, SQL Server, Oracle) for macOS, Windows, and Linux.'
+title: "Download SqlKit and DocKit | GEEKFUN"
+description: "Choose a macOS, Windows or Linux installer for SqlKit or DocKit. Find installation commands for the Data Studio MCP server and other developer tools."
 head:
   - - meta
     - name: keywords
@@ -24,5 +24,9 @@ outline: deep
 sidebar: false
 layout: page
 ---
+
+<script setup>
+import DownloadPage from './.vitepress/theme/components/DownloadPage.vue'
+</script>
 
 <DownloadPage />

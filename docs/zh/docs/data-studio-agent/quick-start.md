@@ -1,6 +1,6 @@
 ---
-title: Data Studio Agent 快速开始 | 安装 MCP 服务器
-description: 快速上手 Data Studio Agent，完整四步配置：安装桌面应用、安装 MCP 包、在 AI 代理中注册、可选调整权限。
+title: 配置数据库 MCP 服务器并验证 PostgreSQL 只读查询
+description: 通过 SqlKit 将 Codex 或 Claude Code 连接到 PostgreSQL，启用旗舰版 MCP Bridge，限定只读权限并验证第一条查询的返回结果。
 head:
   - - meta
     - name: keywords
@@ -22,13 +22,13 @@ head:
       href: https://www.geekfun.club/docs/data-studio-agent/quick-start
 ---
 
-# 快速开始
+# 配置 Data Studio Agent 访问数据库
 
-完整配置分四步：安装桌面应用、安装 MCP 包、在你的 AI 工具中注册，然后按需调整权限。
+[@geek-fun/data-studio-mcp](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 是开源的。使用桌面端的 MCP Bridge 时，登录已开通 **GEEKFUN Data Studio 旗舰版** 的账号，或先[免费试用 7 天](/zh/pricing#trial)。在运行智能体的电脑上启动对应的客户端，查 SQL 数据库用 [SqlKit](/zh/download#sqlkit)，查 NoSQL 数据库用 [DocKit](/zh/download#dockit)。
 
 ## 1. 前置条件：安装桌面应用
 
-安装并启动 [DocKit](/zh/products/dockit/) 和/或 [SqlKit](/zh/products/sqlkit/)，添加至少一个数据库连接，并确保 **设置 → MCP Bridge → 自动启动** 已开启（默认开启）。
+在应用里添加一个开发连接，先测试能否连上。打开**设置 → MCP Bridge**，启用桥接并选中**只读**。只勾选刚才测试的连接，使用期间保持应用运行。
 
 - 若只使用 SqlKit，可按 [SqlKit MCP 配置](/zh/docs/sqlkit/mcp-bridge)检查桥接、配置客户端并验证连接。
 - **SQL** 数据库需要 SqlKit；**NoSQL** 数据库需要 DocKit。两个都装可获得完整工具集。
@@ -131,6 +131,12 @@ claude mcp add --scope user --transport stdio data-studio -- npx -y @geek-fun/da
 **读取与修改数据**包含删除数据。要只允许部分写入操作，请使用**自定义**。连接权限、会话限制与客户端确认见 [SqlKit AI 权限](/zh/docs/sqlkit/ai-permissions)或 [DocKit AI 权限](/zh/docs/dockit/ai-permissions)。
 
 ## 5. 开始提问
+
+第一次测试 PostgreSQL 时，用只读数据库账号建一个名为 `demo_pg` 的开发连接。只给智能体开放这一个连接的[只读权限](/zh/docs/data-studio-agent/safety)，然后发给它下面这条指令。
+
+> 列出可用连接。如果有 demo_pg，只在这个连接上执行 `SELECT 1 AS connected`，否则停止。
+
+查询应该只返回一行，值为 `connected = 1`。如果智能体找不到连接，先看 SqlKit 是否还在运行、桥接是否开启，再核对允许访问的连接列表。智能体能收到查询结果，测试时请用样例数据。
 
 直接用自然语言提问，代理会替你查询数据库：
 

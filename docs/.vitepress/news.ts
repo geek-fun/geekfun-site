@@ -40,14 +40,14 @@ export const NEWS_PRODUCTS: Record<NewsProductId, NewsProductMeta> = {
   dockit: {
     id: 'dockit',
     name: 'DocKit',
-    logo: '/dockit.png',
+    logo: '/dockit-icon.webp',
     downloadHash: 'dockit',
     repoUrl: 'https://github.com/geek-fun/dockit',
   },
   sqlkit: {
     id: 'sqlkit',
     name: 'SqlKit',
-    logo: '/sqlkit.png',
+    logo: '/sqlkit-icon.webp',
     downloadHash: 'sqlkit',
     repoUrl: 'https://github.com/geek-fun/sqlkit',
   },
@@ -61,7 +61,7 @@ export const NEWS_PRODUCTS: Record<NewsProductId, NewsProductMeta> = {
   community: {
     id: 'community',
     name: 'GEEKFUN',
-    logo: '/geekfun.png',
+    logo: '/geekfun-icon.webp',
     repoUrl: 'https://github.com/geek-fun',
   },
 }

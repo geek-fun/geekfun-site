@@ -1,6 +1,6 @@
 ---
-title: MySQL GUI Client for macOS, Windows & Linux | SqlKit
-description: Connect to MySQL, MariaDB, TiDB, Doris, StarRocks, and 13 MySQL-wire databases with SqlKit's native Rust driver. Configure TLS, storage engines, charsets, and EXPLAIN FORMAT=JSON.
+title: "MySQL GUI for Mac, Windows and Linux | SqlKit"
+description: "Set up a MySQL connection, check credentials and TLS settings, then run a test query. Learn how SqlKit handles compatible database engines."
 outline: [2, 3]
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: SSH Tunnels, Multi-Hop Chains & System Proxy | SqlKit
-description: Connect SqlKit to private databases through reusable SSH profiles, drag-and-drop multi-hop jump chains, OS System HTTP CONNECT proxy chaining, ~/.ssh/config resolution, SSH agent/Pageant authentication, and SSH host key verification.
+title: "SSH tunnels and proxy connections | SqlKit"
+description: "Configure a direct or multi-hop SSH tunnel to a database in SqlKit. Review authentication options, proxy settings and common connection issues."
 outline: [2, 3]
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: SqlKit Capabilities & Feature Tour | SQL, Data, Schema, AI & MCP
-description: Walkthrough of SqlKit workspaces including connections, Monaco SQL editor, visual EXPLAIN plans, ER diagrams, data grid, bulk transfer, Agentic Data Studio, MCP Bridge, and edition matrix.
+title: "SqlKit features and edition comparison"
+description: "Explore connection profiles, SQL editing, schema tools and AI workflows. Compare Community and Ultimate features before setting up your workspace."
 outline: [2, 3]
 ---
 
@@ -11,7 +11,7 @@ SqlKit splits daily database work across Connections, Queries, Transfer, and Dat
 <div class="docs-section-links">
 
 - [Install SqlKit](/docs/sqlkit/installation)
-- [Supported databases (68+)](/docs/sqlkit/supported-databases)
+- [Supported databases (68 profiles)](/docs/sqlkit/supported-databases)
 - [Compare plans](/pricing)
 
 </div>

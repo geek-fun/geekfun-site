@@ -1,6 +1,6 @@
 ---
-title: SQLite, SQLCipher & DuckDB GUI Client | Local & In-Memory | SqlKit
-description: Open local SQLite files, SQLCipher encrypted databases, and DuckDB analytical files (Read-Write or Read-Only with conflict detection) in SqlKit on macOS, Windows, and Linux.
+title: "Open SQLite, SQLCipher and DuckDB files | SqlKit"
+description: "Open a local SQLite or DuckDB file in SqlKit. Learn when to supply an encryption key for SQLCipher and when the JDBC runtime is required."
 outline: [2, 3]
 ---
 

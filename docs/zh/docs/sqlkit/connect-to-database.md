@@ -21,7 +21,7 @@ SqlKit 将连接配置与凭据保存在本地，并直接从本机（或经由 
 ### 填写“基础”选项卡
 
 1. 填写**连接名称**，用于区分开发、测试、预发或生产环境。
-2. 在可搜索下拉框中选择**数据库类型**（前 7 个常用引擎固定置顶，支持按名称搜索全部 68 种引擎）。
+2. 在可搜索下拉框中选择**数据库类型**（前 7 个常用引擎固定置顶，支持按名称搜索全部 68 种连接配置）。
 3. 填写**主机**、**端口**（已预填该引擎默认端口）、**数据库 / Keyspace**、**用户名**与**密码**；若为 SQLite、SQLCipher、DuckDB 或 Microsoft Access，选择本地文件路径。
 4. 如跨地域或高延迟网络，可调整**连接超时**（默认 `10s`）和**查询超时**（默认 `30s`）。
 
@@ -54,7 +54,7 @@ SqlKit 将连接配置与凭据保存在本地，并直接从本机（或经由 
 | ClickHouse / Trino / Presto / Turso | <DocsBadge variant="http">HTTP SQL</DocsBadge> | `8123` / `8080` / `443` | HTTP/HTTPS 主机、端口与凭据或令牌 |
 | Cassandra / ScyllaDB | <DocsBadge variant="jdbc">JDBC (CQL)</DocsBadge> | `9042` | 主机、端口、**本地数据中心**（默认 `datacenter1`）、**Keyspace** |
 
-全部 68 种引擎见[支持的数据库与 JDBC 驱动](/zh/docs/sqlkit/supported-databases)。
+全部 68 种连接配置见[支持的数据库与 JDBC 驱动](/zh/docs/sqlkit/supported-databases)。
 
 ## SSL / TLS 加密模式
 

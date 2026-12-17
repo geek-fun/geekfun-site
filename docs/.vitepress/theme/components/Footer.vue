@@ -3,19 +3,19 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-section">
-          <h3>{{ t.products }}</h3>
+          <h2>{{ t.products }}</h2>
           <ul class="footer-links">
-            <li><a :href="localePath('/products/dockit/')"><img src="/dockit.png" alt="" class="footer-icon" loading="lazy" />DocKit</a></li>
-            <li><a :href="localePath('/products/sqlkit/')"><img src="/sqlkit.png" alt="" class="footer-icon" loading="lazy" />SqlKit</a></li>
-            <li><a :href="localePath('/products/data-studio-agent/')"><img src="/data-studio-agent.svg" alt="" class="footer-icon" loading="lazy" />Data Studio Agent</a></li>
-            <li><a href="https://serverlessinsight.com/" target="_blank" rel="noopener"><img src="/serverlessinsight.png" alt="" class="footer-icon" loading="lazy" />ServerlessInsight</a></li>
-            <li><a href="https://github.com/geek-fun/serverless-adapter" target="_blank" rel="noopener"><img src="/serverless-adapter.svg" alt="" class="footer-icon" loading="lazy" />serverless-adapter</a></li>
-            <li><a href="https://github.com/geek-fun/jest-search" target="_blank" rel="noopener"><img src="/jest-search.png" alt="" class="footer-icon" loading="lazy" />jest-search</a></li>
+            <li><a :href="localePath('/products/dockit/')"><img src="/dockit-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />DocKit</a></li>
+            <li><a :href="localePath('/products/sqlkit/')"><img src="/sqlkit-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />SqlKit</a></li>
+            <li><a :href="localePath('/products/data-studio-agent/')"><img src="/data-studio-agent.svg" alt="" class="footer-icon" width="16" height="16" loading="lazy" />Data Studio Agent</a></li>
+            <li><a href="https://serverlessinsight.com/" target="_blank" rel="noopener"><img src="/serverlessinsight-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />ServerlessInsight</a></li>
+            <li><a href="https://github.com/geek-fun/serverless-adapter" target="_blank" rel="noopener"><img src="/serverless-adapter.svg" alt="" class="footer-icon" width="16" height="16" loading="lazy" />serverless-adapter</a></li>
+            <li><a href="https://github.com/geek-fun/jest-search" target="_blank" rel="noopener"><img src="/jest-search-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />jest-search</a></li>
           </ul>
         </div>
         
         <div class="footer-section">
-          <h3>{{ t.dbClients }}</h3>
+          <h2>{{ t.dbClients }}</h2>
           <ul>
             <li><a :href="localePath('/products/dockit/elasticsearch-gui-client')">{{ t.elasticsearchGui }}</a></li>
             <li><a :href="localePath('/products/dockit/opensearch-gui-client')">{{ t.opensearchGui }}</a></li>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="footer-section">
-          <h3>{{ t.resources }}</h3>
+          <h2>{{ t.resources }}</h2>
           <ul>
             <li><a :href="localePath('/docs')">{{ docsCopy?.title ?? t.docs }}</a></li>
             <li><a :href="localePath('/blog')">{{ t.blog }}</a></li>
@@ -42,7 +42,7 @@
         </div>
 
         <div class="footer-section">
-          <h3>{{ t.community }}</h3>
+          <h2>{{ t.community }}</h2>
           <ul class="footer-links">
             <li><a href="https://x.com/geekfun_club" target="_blank"><svg class="footer-icon footer-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Twitter/X</a></li>
             <li><a href="https://www.youtube.com/@geekfun-club" target="_blank"><svg class="footer-icon footer-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg>YouTube</a></li>
@@ -52,7 +52,7 @@
         </div>
 
         <div class="footer-section">
-          <h3>{{ t.legalContact }}</h3>
+          <h2>{{ t.legalContact }}</h2>
           <ul>
             <li><a href="mailto:support@geekfun.club">support@geekfun.club</a></li>
             <li><a href="https://console.geekfun.club/legal/terms" target="_blank" rel="noopener">{{ t.terms }}</a></li>
@@ -283,7 +283,7 @@ const localePath = (path: string): string => withBase(getLocalizedSitePath(path,
   }
 
   .footer-section {
-    h3 {
+    h2 {
       font-size: 0.8125rem;
       font-weight: 500;
       letter-spacing: 0.5px;

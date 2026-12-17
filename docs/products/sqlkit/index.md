@@ -1,11 +1,11 @@
 ---
 layout: product
 showBody: true
-title: SqlKit | SQL Database GUI for MySQL, PostgreSQL, SQL Server & Oracle
+title: SqlKit | Open-Source Desktop SQL Client by GEEKFUN
 titleTemplate: false
-description: SqlKit is an open-source SQL database GUI for Mac, Windows, and Linux. Browse tables, run SQL, and export results from MySQL, PostgreSQL, SQL Server, Oracle, and more.
+description: SqlKit is an open-source desktop SQL client by GEEKFUN for macOS, Windows and Linux. Choose from 68 connection profiles to browse tables, run SQL and export data.
 ogImage: https://www.geekfun.club/og/sqlkit-en-agentic.png
-ogImageAlt: SqlKit query editor, database explorer, and AI Assistant. SqlKit supports 70+ databases.
+ogImageAlt: SqlKit desktop SQL editor, database explorer and AI assistant
 head:
   - - meta
     - name: keywords
@@ -33,7 +33,7 @@ head:
         "@type": "SoftwareApplication",
         "name": "SqlKit",
         "alternateName": ["agentic SQL client", "database GUI", "SQL database manager", "AI SQL agent", "database desktop client", "open source SQL client"],
-        "description": "Open-source desktop SQL database GUI for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, and more, with a SQL editor, schema browser, and result export.",
+        "description": "SqlKit is an open-source desktop SQL client by GEEKFUN for macOS, Windows and Linux. Choose from 68 connection profiles to browse tables, run SQL and export data.",
         "url": "https://www.geekfun.club/products/sqlkit/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
@@ -99,9 +99,9 @@ head:
 hero:
   name: SqlKit
   headline: "Open-source SQL database GUI"
-  tagline: "Browse tables, run queries, and export results from MySQL, PostgreSQL, SQL Server, Oracle, and more. Available for macOS, Windows, and Linux."
-  logo: /sqlkit.png
-  screenshot: /sqlkit-client-ui.png
+  tagline: GEEKFUN’s desktop client for macOS, Windows and Linux. Browse tables, query PostgreSQL, MySQL or SQL Server, and export your results.
+  logo: /sqlkit-icon.webp
+  screenshot: /sqlkit-client-ui.webp
   actions:
     - text: Start Free Trial
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -176,19 +176,19 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "Tell it what you need. It reads your schema, writes queries, explains execution plans, and fixes errors. Works with OpenAI, Anthropic, DeepSeek, and Ollama. Bring your own key — credentials stay on your machine."
-    image: /sqlkit-data-studio-ui.png
+    image: /sqlkit-data-studio-ui.webp
     align: left
   - title: "Connect to the databases you use"
     body: "Connect to PostgreSQL, MySQL, SQL Server, and SQLite with built-in drivers. SqlKit uses JDBC for Oracle and DuckDB, wire-compatible drivers for databases such as MariaDB and CockroachDB, and HTTP for ClickHouse, Trino, and Presto."
-    image: /sqlkit-sql-editor-ui.png
+    image: /sqlkit-sql-editor-ui.webp
     align: right
   - title: "Browse & Visualize Your Data"
     body: "Tree view of databases, schemas, tables, and columns. Virtual-scrolled data grid with sort, filter, and inline editing. ER diagrams for schema relationships. DDL viewer, object search — everything you need to explore your data."
-    image: /sqlkit-data-view-table-ui.png
+    image: /sqlkit-data-view-table-ui.webp
     align: left
   - title: "Enterprise Connectivity"
     body: "SSH tunnels with key or password auth. SSL/TLS. Credentials in your OS keychain. Auto-reconnect keeps things running when connections drop."
-    image: /sqlkit-er-diagram-ui.png
+    image: /sqlkit-er-diagram-ui.webp
     align: right
 
 features:
@@ -240,17 +240,19 @@ Check [supported databases and drivers](/docs/sqlkit/supported-databases) to see
 | **JDBC bridge** | Oracle, DuckDB, Firebird, Snowflake, DB2, H2, BigQuery, Databricks, Hive, Hana, Teradata, Vertica, Exasol, Informix, Cassandra, TDengine, and more |
 | **HTTP bridge** | ClickHouse, Trino, Presto, rqlite, Turso |
 
-## Designed for Developers
+## Is SqlKit a DBeaver alternative?
 
-| vs. | SqlKit | DBeaver | DataGrip | Navicat |
-|---|---|---|---|---|
-| **AI agent** | ✅ Built-in (BYO LLM / Ollama, Ultimate) | Paid (PRO / EE) | Paid add-on (JetBrains AI) | Paid (Navicat AI) |
-| **Architecture** | ✅ Native (Rust + Tauri) | Java (Eclipse SWT) | JVM (IntelliJ) | Native (C++) |
-| **SSH tunnel** | ✅ | ✅ | ✅ | ✅ |
-| **JDBC drivers** | ✅ On-demand bridge | ✅ Built-in | ✅ Built-in | Partial |
-| **Open source** | ✅ Apache 2.0 | ✅ Apache 2.0 (CE) | ❌ | ❌ |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free (CE) / Paid (PRO) | $199+/yr (+ AI add-on) | $199+ |
-| **macOS / Windows / Linux** | ✅ | ✅ | ✅ | Partial |
+Try a read-only query in both clients using the same account on a development database. Run `SELECT 1 AS connected;` and export the result to CSV. Each file should have one data row with the value `1`. Repeat the test with a query you run often and your usual export settings.
+
+| Decision | SqlKit | DBeaver Community |
+|---|---|---|
+| Connecting | Built-in drivers for PostgreSQL, MySQL and SQL Server. Some [connection profiles](/docs/sqlkit/supported-databases) require a Java runtime and JDBC driver. | Check the [supported drivers](https://dbeaver.io/about/) for your database. |
+| Query and export | Community includes the SQL editor and [result export](/docs/sqlkit/query-editor#browse-and-export-data). Bulk transfer requires Ultimate. | The [data transfer wizard](https://dbeaver.com/docs/dbeaver/Data-transfer/) supports configurable exports. |
+| Existing workflows | Choose SqlKit if you want a desktop SQL editor with optional [MCP access](/docs/sqlkit/mcp-bridge) through Ultimate. | Keep DBeaver if you depend on a driver or saved transfer configuration you have yet to reproduce in SqlKit. |
+
+[Compare SqlKit and DBeaver](/blog/dbeaver-alternative) on Mac startup time, memory use, database drivers and subscription costs.
+
+On a Mac, you can [connect to SQL Server](/docs/sqlkit/sql-server-gui-client) or [inspect a PostgreSQL query plan](/docs/sqlkit/postgresql-gui-client). If you'll be working offline, install the drivers in advance and check that you can still reach the database.
 
 ## Everyday features
 
@@ -282,10 +284,10 @@ Use SqlKit with PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and other SQL dat
 Yes. The Community edition is free and open source (Apache 2.0), and it includes the full local database workflow with no connection limits. Advanced capabilities (AI agent with your own LLM, MCP, cluster management, ER diagrams, bulk import/export, and cross-device sync) are part of the paid GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial). Every version released while you're subscribed stays yours even if you cancel later.
 
 **Does SqlKit work offline?**
-Database operations work fine offline. AI features need network access to your model endpoint, or you can run a local model via Ollama or LM Studio.
+Local databases work offline once the required drivers are installed. Remote databases must be reachable. AI features need network access to your model endpoint, or you can run a local model via Ollama or LM Studio.
 
 **Does SqlKit collect telemetry?**
-It does not. The auto-update feature checks GitHub Releases for new versions, but you can turn that off in settings. Your credentials and queries never leave your machine.
+No. SqlKit checks GitHub Releases for updates. You can turn off those checks in Settings. SqlKit uses saved credentials to connect to your database. If you enable AI, your model provider may receive prompts, schema information and query results.
 
 **How is SqlKit different from DBeaver or DataGrip?**
 SqlKit is a desktop app built with Rust and Tauri. It includes Agentic Data Studio and stores connection credentials in your OS keychain. JDBC connections use a Java runtime that SqlKit can set up on demand.

@@ -1,6 +1,6 @@
 ---
-title: PostgreSQL GUI Client for macOS, Windows & Linux | SqlKit
-description: Connect to PostgreSQL and 18 PG-wire databases with SqlKit's native Rust driver. Configure SSL/TLS verify-full, navigate schemas, run EXPLAIN (FORMAT JSON), and troubleshoot roles.
+title: "PostgreSQL GUI for Mac, Windows and Linux | SqlKit"
+description: "Connect SqlKit to PostgreSQL, verify TLS and run a read-only EXPLAIN example on Mac. Learn how to switch schemas and troubleshoot role permissions."
 outline: [2, 3]
 ---
 
@@ -52,6 +52,20 @@ SELECT
 - Pressing <kbd>F6</kbd> runs `EXPLAIN (FORMAT JSON)` or `EXPLAIN (ANALYZE, FORMAT JSON)` and displays an operator cost tree with the most expensive node marked, alongside Summary and Raw JSON views.
 - **Create Database** includes PostgreSQL **Encoding** and **Locale** options.
 - With Ultimate <DocsBadge variant="ultimate">Ultimate</DocsBadge>, plot foreign keys across schemas in ER Diagrams, or attach PostgreSQL to Agentic Data Studio and MCP with AST-guarded read-only queries (blocks data-modifying CTEs such as `WITH ... DELETE`).
+
+## Inspect a PostgreSQL query plan on Mac
+
+[Install SqlKit for macOS](/download#sqlkit) and connect to a development database. In **Queries**, select the statement below and press <kbd>F6</kbd>. Choose **EXPLAIN** to inspect the estimated plan.
+
+```sql
+SELECT schemaname, tablename
+FROM pg_catalog.pg_tables
+WHERE schemaname = 'public'
+ORDER BY tablename
+LIMIT 10;
+```
+
+Compare the row estimates in the plan tree and the JSON view. You can get a plan even if the `public` schema is empty. Review the SQL before choosing **EXPLAIN ANALYZE** because it runs the statement.
 
 ## Working with schemas & `search_path`
 

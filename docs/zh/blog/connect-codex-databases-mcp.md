@@ -90,6 +90,8 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 电脑上需要安装 Codex CLI 和 Node.js，并确保 npm/npx 可用。Codex 要在桌面客户端所在的电脑上本地运行。
 
+[@geek-fun/data-studio-mcp](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) 是开源的。使用桌面端的 MCP Bridge 时，登录已开通 **GEEKFUN Data Studio 旗舰版** 的账号，或先[免费试用 7 天](/zh/pricing#trial)。在运行智能体的电脑上启动对应的客户端，查 SQL 数据库用 [SqlKit](/zh/download#sqlkit)，查 NoSQL 数据库用 [DocKit](/zh/download#dockit)。
+
 ### 1. 准备 SqlKit 或 DocKit
 
 SQL 数据库使用 [SqlKit](/zh/products/sqlkit/)，NoSQL 数据库使用 [DocKit](/zh/products/dockit/)。安装后：
@@ -134,6 +136,12 @@ codex mcp list
 > 用 Data Studio 检查后端状态，列出我可以访问的数据库连接。不要执行任何写操作。
 
 Codex 可以调用 `data_studio__get_status` 检查后端，用 `data_studio__list_connections` 列出连接。开始查询前，先确认返回的连接名称是你要用的那个。
+
+第一次测试 PostgreSQL 时，用只读数据库账号建一个名为 `demo_pg` 的开发连接。只给智能体开放这一个连接的[只读权限](/zh/docs/data-studio-agent/safety)，然后发给它下面这条指令。
+
+> 列出可用连接。如果有 demo_pg，只在这个连接上执行 `SELECT 1 AS connected`，否则停止。
+
+查询应该只返回一行，值为 `connected = 1`。如果智能体找不到连接，先看 SqlKit 是否还在运行、桥接是否开启，再核对允许访问的连接列表。智能体能收到查询结果，测试时请用样例数据。
 
 ## 用它排查一个 API 问题
 
@@ -192,6 +200,6 @@ MCP 进程和桌面桥接服务在你的电脑上运行。SqlKit 或 DocKit 管�
 
 连接开发数据库，给 Codex 一个手头的问题。例如，核对接口的状态过滤条件与库里的实际取值，或者对照字段映射与查询代码。
 
-先准备 [SqlKit](/zh/products/sqlkit/) 或 [DocKit](/zh/products/dockit/)，再按 [Data Studio Agent](/zh/products/data-studio-agent/) 的说明配置。MCP 包在 [npm](https://www.npmjs.com/package/@geek-fun/data-studio-mcp)，源码和问题反馈在 [GitHub](https://github.com/geek-fun/data-studio-agent)。
+先准备 [SqlKit](/zh/products/sqlkit/) 或 [DocKit](/zh/products/dockit/)，再按 [Data Studio Agent](/zh/docs/data-studio-agent/quick-start) 的说明配置。MCP 包在 [npm](https://www.npmjs.com/package/@geek-fun/data-studio-mcp)，源码和问题反馈在 [GitHub](https://github.com/geek-fun/data-studio-agent)。
 
 如果缺少你需要的数据库或操作，可以提交 issue，附上数据库类型、尝试执行的任务和脱敏后的示例。

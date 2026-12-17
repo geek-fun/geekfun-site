@@ -1,6 +1,6 @@
 ---
-title: Bulk Import & Export (CSV, JSONL, SQL, Excel) | SqlKit Transfer
-description: Export tables, databases, or servers and import CSV, JSONL, SQL, and Excel (.xlsx) files in SqlKit Transfer with auto-detection, column mapping, conflict strategies, dry runs, and background tasks.
+title: "Bulk data import, export and transfer | SqlKit"
+description: "Plan a bulk data transfer with SqlKit Ultimate. Choose source tables, export files or map columns for import and verify the resulting data."
 outline: [2, 3]
 ---
 

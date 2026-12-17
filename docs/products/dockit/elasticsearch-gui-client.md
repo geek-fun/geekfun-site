@@ -1,7 +1,9 @@
 ---
-title: Elasticsearch GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source Elasticsearch GUI client with a Monaco-powered Dev Tools editor, AI query assistant, cluster management, and local-first query persistence. Free alternative to Kibana.
-sidebar: false
+title: "Elasticsearch GUI Client | DocKit"
+description: "Write Elasticsearch Query DSL, inspect JSON responses and save requests as local files. DocKit is an open-source desktop client for macOS, Windows and Linux."
+layout: dockit-client
+database: Elasticsearch
+preview: "An Elasticsearch request and its JSON response in DocKit. The AI assistant on the right requires Ultimate."
 head:
   - - meta
     - name: keywords
@@ -29,154 +31,86 @@ head:
         "@type": "SoftwareApplication",
         "name": "DocKit",
         "alternateName": "Elasticsearch GUI Client",
-        "description": "Open-source desktop Elasticsearch GUI client with AI query generation, Monaco editor, cluster management, and local-first persistence. Free alternative to Kibana for Mac, Windows, and Linux.",
+        "description": "Write Elasticsearch Query DSL, inspect JSON responses and save requests as local files. DocKit is an open-source desktop client for macOS, Windows and Linux.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/download",
+        "downloadUrl": "https://www.geekfun.club/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
 
-# Elasticsearch GUI Client
+## Why use DocKit for Elasticsearch? {#features}
 
-::: tip TL;DR
-DocKit is an open-source (Apache 2.0) desktop Elasticsearch client for macOS, Windows, and Linux covering Elasticsearch 1.x to 9.x. It replaces Kibana Dev Tools with a Monaco JSON5 editor, live field autocomplete, ES|QL completion, and local Git-friendly query files. Ultimate (USD 9.90/mo) adds AI queries with your own model and cluster management.
-:::
+When a search returns fewer hits than expected, keep the request and the JSON response side by side. Change one filter, run it again and compare the results. Save the working request as a `.search` file alongside the application that uses it.
 
-DocKit is an open source Elasticsearch desktop client for Mac, Windows, and Linux. It provides a Monaco based query editor, AI query generation, and cluster management tools without requiring a Kibana installation.
+### Write a query against your index mapping
 
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
-</div>
+The [Monaco search editor](/docs/dockit/search-editor) suggests index and field names from the connected cluster. Use JSON5 comments to explain a filter. Format the request or copy it as cURL from the gutter menu. Check for sensitive values before sharing.
 
-## Desktop client vs Kibana
+To check a sample, replace `orders` with an index you can read. Put the cursor inside the request and press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux.
 
-Kibana works well for dashboards and observability but starts slowly. It often takes 10 to 30 seconds to load, requires over 500 MB of RAM, and needs a server side instance. DocKit starts in under 2 seconds and uses about 150 MB of RAM. It works offline and stores queries as local files.
+```http
+GET /orders/_search
+{
+  "size": 5,
+  "query": { "match_all": {} }
+}
+```
 
-This makes it a faster option for developers who only need the Dev Tools functionality.
+Check `hits.hits` for the returned documents. Use the result toolbar to export those rows. For a whole index, use [Import & Export](/docs/dockit/import-export) in Ultimate.
 
-## Product demo
+### Inspect a cluster
 
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
-  <iframe
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    src="https://www.youtube.com/embed/Y1GpcTnVQTk"
-    title="DocKit Elasticsearch installation and features"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-</div>
+If a request fails after a rollout, check the index name, aliases and field mappings. In [Ultimate](/pricing), the [Manage workspace](/docs/dockit/manage-elasticsearch-cluster) shows index health, document counts, storage, nodes and shard allocation.
 
-## Key features
+![DocKit cluster overview with node health and index statistics](/dockit-es-manage.webp)
 
-### Monaco based editor
+### Repeat a request on a second cluster
 
-The query editor uses the same engine as VS Code.
+Save separate connections for development and staging. Check the active connection and index name each time you switch. [Query History](/docs/dockit/query-history) keeps earlier requests on your computer, grouped by connection.
 
-![DocKit Elasticsearch Monaco editor](/dockit-dynamodb-partiql-editor.png)
+![A saved Elasticsearch aggregation in DocKit query history](/dockit-query-history.webp)
 
-- JSON5 support lets you use comments and trailing commas.
-- Syntax highlighting for Elasticsearch Query DSL.
-- Autocomplete for fields and indices using live cluster mappings.
-- Automatic formatting and one click copy as curl commands.
-- Use Cmd/Ctrl + Enter to run queries.
+### Draft Query DSL with AI
 
-### Data AI agent — Agentic Data Studio
+The AI assistant and Agentic Data Studio in Ultimate can use mappings to suggest a query. Check the [connection permissions](/docs/dockit/ai-permissions) first. Your model provider may receive the prompt, mappings and results returned by tools.
 
-The sidebar AI assistant and Agentic Data Studio have access to your connection, index mappings, cluster state, and query history. When you ask for something, they read live context from your cluster, build the DSL, and can run it against Elasticsearch through verified tools.
+## DocKit vs Kibana {#comparison}
 
-Ask "find the slowest queries from the last hour" — the agent reads your cluster metadata, constructs the query, runs it, and shows you results. Ask "check shard allocation" — it hits `_cat/shards` and returns structured data.
+| Task | DocKit | Kibana |
+| --- | --- | --- |
+| Test a request | Run Query DSL in a desktop editor connected to your cluster. | Open [Console in Dev Tools](https://www.elastic.co/docs/explore-analyze/query-filter/tools/console) in a browser. |
+| Reuse a query | Save a local `.search` file for review with your code. | Return to a request in Console history. |
+| Investigate an index | Inspect mappings and run a filtered search. | Explore matching documents in Discover. |
+| Share a metric | Export the rows returned by a query. | Build a dashboard for the team. |
 
-Read operations run automatically. Destructive operations require explicit confirmation. Your credentials are never sent to the LLM.
+[Try the same request in DocKit and Kibana](/products/dockit/dockit-vs-kibana)
 
-![DocKit AI query generation](/dockit-ai-assistant.png)
+## Connect to Elasticsearch {#getting-started}
 
-### Cluster management
+1. [Download DocKit](/download#dockit), open **New Connection** and select **Elasticsearch**.
+2. Enter the server URL and port. Choose the [authentication method](/docs/dockit/connect-to-server#connect-to-elasticsearch) your cluster accepts, such as Basic or an Elasticsearch API key.
+3. Test and save the connection. Select an index, run the sample above and check a returned document against its mapping.
 
-View index statistics like document counts, shard health, and storage size. You can manage mappings, settings, aliases, and templates from the UI. The app also monitors node health, shard allocation, and active tasks.
-
-![DocKit Elasticsearch cluster management](/dockit-es-manage.png)
-
-### Import and export
-
-Move data using JSON, CSV, or JSONL formats. The export process uses the scroll API to handle large indices reliably.
-
-![DocKit import and export](/dockit-dynamodb-import-export.png)
-
-### Query history
-
-DocKit saves your query history automatically. You can search, copy, or re-run previous queries. This history is connection scoped and stored locally.
-
-![DocKit query history](/dockit-query-history.png)
-
-### Multi-cluster support
-
-Save multiple connection profiles to switch between dev, staging, and production clusters. It supports Basic Auth, API Keys, and client certificates.
-
-<div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin: 24px 0;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-elasticsearch.svg" alt="Elasticsearch" style="width: 32px; height: 32px;" />
-    <span>Elasticsearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-opensearch.png" alt="OpenSearch" style="width: 32px; height: 32px;" />
-    <span>OpenSearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-dynamodb.svg" alt="DynamoDB" style="width: 32px; height: 32px;" />
-    <span>DynamoDB</span>
-  </div>
-</div>
-
-## Comparison
-
-| | DocKit | Kibana | Elasticvue | Dejavu |
-|---|---|---|---|---|
-| **Platform** | Desktop (native) | Web (browser) | Web / extension | Web |
-| **Startup** | < 2 s | 10–30 s | < 5 s | < 5 s |
-| **RAM** | ~150 MB | 500 MB+ | ~200 MB | ~150 MB |
-| **Dev Tools editor** | Monaco + JSON5 | Basic | Basic | None |
-| **AI assistant** | Yes | No | No | No |
-| **Offline mode** | Yes | No | No | No |
-| **Query persistence** | Local files | Saved queries | No | No |
-| **DynamoDB support** | Yes | No | No | No |
-| **OpenSearch support** | Yes | No | No | No |
-| **Open source** | Apache 2.0 | Mixed | MIT | Yes |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free (Basic) | Free | Free |
-
-## Version compatibility
-
-DocKit uses the standard Elasticsearch REST API and works with versions 1.x through 9.x. This includes both Apache 2.0 and Elastic License distributions.
-
-## Quick start
-
-1. [Download DocKit](/download) for macOS, Windows, or Linux.
-2. Create a new Elasticsearch connection.
-3. Enter your host, port, and credentials.
-4. Connect to see indices in the sidebar.
-5. Use Dev Tools to write queries.
-
-See the [connection guide](/docs/dockit/connect-to-server) for more details.
+[Watch the DocKit search editor walkthrough](https://www.youtube.com/watch?v=Y1GpcTnVQTk)
 
 ## FAQ
 
-**Is DocKit a Kibana replacement?**
-It replaces Kibana for query development and index management. It does not include visualizations or dashboards.
+### Do I need Kibana to query Elasticsearch?
 
-**Does it support Elasticsearch 9.x?**
-Yes.
+No. DocKit sends requests directly to the Elasticsearch REST API. Keep Kibana for shared visualizations and dashboards.
 
-**Where is data stored?**
-Credentials and history are stored on your local filesystem.
+### Which versions does DocKit support?
 
-**Is OpenSearch supported?**
-Yes. DocKit supports OpenSearch and DynamoDB. See the [OpenSearch page](/products/dockit/opensearch-gui-client).
+DocKit supports Elasticsearch 1.x through 9.x. Use the request syntax and endpoints available on your cluster version.
 
----
+### What can I do for free?
 
-→ **[DocKit full feature overview](/products/dockit/)** · [Elasticsearch AI assistant guide](/products/dockit/elasticsearch-gui-client) · [Elasticsearch query workflows guide](/products/dockit/elasticsearch-gui-client)
+Community includes the query editor, local files, history and result export. Cluster management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
+
+### Can I use OpenSearch too?
+
+Yes. Save a separate OpenSearch connection and check the endpoint and authentication method for that cluster.

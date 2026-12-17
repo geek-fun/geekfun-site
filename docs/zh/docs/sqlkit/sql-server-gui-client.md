@@ -1,10 +1,12 @@
 ---
-title: Microsoft SQL Server GUI 客户端 | macOS、Windows 与 Linux | SqlKit
-description: 使用 SqlKit 原生 Rust TDS 7.3 驱动（tiberius）直连 Microsoft SQL Server 与 Azure SQL，支持 TLS 加密、Trust Server Certificate、dbo 模式浏览与 T-SQL 执行计划。
+title: 在 Mac 上连接 SQL Server 和运行查询 | SqlKit
+description: SSMS 支持 Windows。在 macOS 上使用 SqlKit 连接 SQL Server 或 Azure SQL，验证 TLS、执行只读 T-SQL 查询并导出结果。
 outline: [2, 3]
 ---
 
-# Microsoft SQL Server
+# 在 Mac 上连接 SQL Server 并执行查询
+
+[SQL Server Management Studio（SSMS）支持 Windows](https://learn.microsoft.com/en-us/ssms/install/install)。在 Mac 上，可以[下载 SqlKit](/zh/download#sqlkit) 连接已有的 SQL Server 或 Azure SQL 实例，浏览表、执行 T-SQL。如果你要用 SSMS 里的 SQL Server Agent 作业管理界面，仍然需要 Windows。下面的连接步骤也适用于 Windows 和 Linux。
 
 <DocsBadge variant="native">原生 Rust 驱动（TDS 7.3）</DocsBadge> <DocsBadge variant="community">社区版</DocsBadge>
 
@@ -42,6 +44,10 @@ SELECT
   SUSER_SNAME() AS login_name,
   @@VERSION AS server_version;
 ```
+
+### 检查结果并导出样例
+
+这条只读查询会返回一行。先核对库名，再操作表。测试导出时，可以单独执行 `SELECT 1 AS connected;`，再从结果工具栏[导出 CSV](/zh/docs/sqlkit/query-editor#browse-and-export-data)。这样文件里只有列名 `connected` 和数值 `1`，不会带上服务器或登录信息。
 
 </DocsSteps>
 

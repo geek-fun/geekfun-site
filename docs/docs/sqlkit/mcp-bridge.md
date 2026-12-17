@@ -1,6 +1,6 @@
 ---
-title: MCP Bridge & Coding Agents (Claude Code, Codex, Cursor) | SqlKit
-description: Start SqlKit's local MCP Bridge, register Data Studio Agent (@geek-fun/data-studio-mcp) in Claude Code, OpenAI Codex, or Cursor, and inspect all 25 available database and DBA tools.
+title: "Connect AI coding agents to SqlKit with MCP"
+description: "Enable the Ultimate MCP Bridge, choose the SqlKit connections available to your coding agent and run a first read-only check from Codex or Claude Code."
 outline: [2, 3]
 ---
 

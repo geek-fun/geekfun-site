@@ -78,4 +78,4 @@ v1.0 并没有添加某个单一的头条功能。每一套系统现在都已经
 - [DocKit 1.0 - 开发者早该拥有的 NoSQL 桌面客户端](/zh/blog/introducing-dockit-v1)
 - [DocKit 官方网站](/zh/products/dockit/)
 - [GitHub 仓库](https://github.com/geek-fun/dockit)
-- [完整更新日志](https://github.com/geek-fun/dockit/blob/main/CHANGELOG.md)
+- [完整更新日志](https://github.com/geek-fun/dockit/blob/master/CHANGELOG.md)

@@ -41,9 +41,9 @@ const products: DocProduct[] = [
   {
     id: 'sqlkit',
     name: 'SqlKit',
-    logo: '/sqlkit.png',
+    logo: '/sqlkit-icon.webp',
     badgeIcon: 'database',
-    badge: { en: '68+ SQL engines', zh: '68+ SQL 引擎' },
+    badge: { en: '68 connection profiles', zh: '68 种连接配置' },
     ecosystemLogos: [
       { name: 'PostgreSQL', src: '/db-logos/postgresql-logo.svg' },
       { name: 'MySQL', src: '/db-logos/mysql-logo.svg' },
@@ -56,8 +56,8 @@ const products: DocProduct[] = [
     ],
     ecosystemExtraCount: 60,
     summary: {
-      en: 'Open-source desktop SQL client for 68+ databases with Monaco SQL editor, visual EXPLAIN plans, ER diagrams, bulk transfer, Agentic Data Studio, and MCP.',
-      zh: '开源桌面 SQL 客户端，支持 68+ 数据库，集成 Monaco SQL 编辑器、可视化执行计划、ER 图、批量导入导出、Agentic Data Studio 与 MCP。',
+      en: 'Open-source desktop SQL client with 68 connection profiles, a Monaco SQL editor, visual EXPLAIN plans, ER diagrams, bulk transfer, Agentic Data Studio, and MCP.',
+      zh: '开源桌面 SQL 客户端，支持 68 种连接配置，集成 Monaco SQL 编辑器、可视化执行计划、ER 图、批量导入导出、Agentic Data Studio 与 MCP。',
     },
     highlights: [
       { icon: 'zap', en: 'Native Rust + JDBC', zh: '原生 Rust + JDBC' },
@@ -122,7 +122,7 @@ const products: DocProduct[] = [
   {
     id: 'dockit',
     name: 'DocKit',
-    logo: '/dockit.png',
+    logo: '/dockit-icon.webp',
     badgeIcon: 'layers',
     badge: { en: 'NoSQL GUI + AI', zh: 'NoSQL 客户端 + AI' },
     ecosystemLogos: [

@@ -1,6 +1,6 @@
 ---
-title: Oracle Database GUI Client (Basic, TNS & Cloud Wallet) | SqlKit
-description: Connect to Oracle Database and Autonomous Database (ATP/ADW) in SqlKit via JDBC (ojdbc11) with Service Name, SID, tnsnames.ora auto-parsing, Cloud Wallet, and NORMAL/SYSDBA/SYSOPER roles.
+title: "Connect to Oracle Database with SqlKit"
+description: "Choose a basic Oracle connection or a TNS configuration in SqlKit, set up the JDBC driver, then check the connection and resolve common errors."
 outline: [2, 3]
 ---
 

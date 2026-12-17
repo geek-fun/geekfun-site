@@ -1,7 +1,9 @@
 ---
-title: MongoDB GUI Client — DocKit Desktop App for Mac, Windows, Linux
-description: DocKit is an open-source MongoDB GUI client with a data AI agent, Monaco-based query editor, collection management, import/export, and local-first persistence. Free MongoDB desktop client for Mac, Windows, and Linux.
-sidebar: false
+title: "MongoDB GUI Client | DocKit"
+description: "Browse MongoDB collections, run queries and inspect nested documents on macOS, Windows or Linux. Connect to Atlas or a local server with DocKit Community."
+layout: dockit-client
+database: MongoDB
+preview: "DocKit shows a MongoDB query next to its document tree. The AI assistant on the right requires Ultimate."
 head:
   - - meta
     - name: keywords
@@ -29,223 +31,82 @@ head:
         "@type": "SoftwareApplication",
         "name": "DocKit",
         "alternateName": ["MongoDB GUI Client", "MongoDB Compass alternative", "Robo 3T alternative", "Studio 3T alternative"],
-        "description": "Open-source desktop MongoDB GUI client with AI query generation, Monaco editor, collection management, import/export, and local-first persistence. Free alternative to MongoDB Compass, Robo 3T, and Studio 3T for Mac, Windows, and Linux.",
+        "description": "Browse MongoDB collections, run queries and inspect nested documents on macOS, Windows or Linux. Connect to Atlas or a local server with DocKit Community.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/download",
+        "downloadUrl": "https://www.geekfun.club/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
-      }
-  - - script
-    - type: application/ld+json
-    - |
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is DocKit a MongoDB Compass alternative?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. DocKit covers the same core workflows — browse collections, run queries, manage indexes — and adds a data AI agent that understands your schema, multi-database support (Elasticsearch, OpenSearch, DynamoDB), and an Agentic Data Studio for natural language database interaction. It is open-source under Apache 2.0."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does DocKit support MongoDB Atlas?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Use the URI Auth mode to paste your Atlas connection string. DocKit connects over TLS and supports replica set configurations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I import and export MongoDB collections?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. DocKit supports JSON, CSV, and JSONL formats for both import and export. Bulk write support handles efficient batch operations on large collections."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it a Robo 3T or Studio 3T replacement?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For query development, collection browsing, and data operations, yes. DocKit adds a data AI agent and multi-database support that neither Robo 3T nor Studio 3T offer. If you need advanced data modeling or aggregation pipeline builders, you may want to keep Studio 3T around."
-            }
-          }
-        ]
       }
 ---
 
-# MongoDB GUI Client
+## Why use DocKit for MongoDB? {#features}
 
-::: tip TL;DR
-DocKit is an open-source (Apache 2.0) desktop MongoDB client built with Rust and Tauri for macOS, Windows, and Linux. It supports MongoDB Atlas, replica sets, TLS, Monaco query editing, inline CRUD, and JSON, CSV, and JSONL import and export. Community is free forever; Ultimate (USD 9.90/mo) adds AI queries with your own model (including offline Ollama and LM Studio) and MCP.
-:::
+A customer’s orders look fine in a table until you need to check an address inside a nested object. In DocKit, switch the same results between **Table**, **Tree** and **JSON** without rerunning the query. You can keep an Elasticsearch connection open in the same desktop app to check what reached the search index.
 
-**DocKit** is an open source NoSQL desktop client for Mac, Windows, and Linux. It supports **MongoDB**, **Elasticsearch**, **OpenSearch**, **DynamoDB**, and **EasySearch** — each with its own editor tuned to how that database works: document browser for MongoDB, DSL editor for Elasticsearch, PartiQL for DynamoDB. There is also a data AI agent that turns natural language into queries for whatever engine you are connected to.
+### Find a document and inspect its fields
 
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download — Free</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
-</div>
+Choose a database in the [MongoDB editor](/docs/dockit/mongodb-workspace). If your collection is called `orders`, try this read-only query. Substitute a collection and field from your own database.
 
-![DocKit MongoDB connection demo](/dockit-mongodb-connection-demo.gif)
+```javascript
+db.orders.find({ status: "open" }).limit(20)
+```
 
-## Why a dedicated MongoDB GUI?
+Run the statement with **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. Expand a document in Tree view. To edit a field, check the collection and the document’s `_id` before saving. You can also clone a document and review it before inserting the copy.
 
-`mongosh` gets the job done for scripting, but you are staring at a terminal with no visual feedback and no query history. `MongoDB Compass` has AI features that feel like a prototype — barely functional, and MongoDB does not seem interested in making them genuinely useful. The app itself is bloated and only works with MongoDB.
+### Manage collections and indexes
 
-<span style="color:var(--vp-c-brand-1);font-weight:700">DocKit</span> gives you VS Code-level editing via Monaco, plus the <span style="color:var(--vp-c-brand-1);font-weight:700">Agentic Data Studio</span>. It knows your collection schema, your index mappings, and your connection — so when you ask "find users who signed up last month" it does not make up field names. It generates the query, runs it, shows you results, and checks with you before doing anything destructive. Works with `OpenAI`, `Anthropic`, `DeepSeek` and more — whatever provider you bring. Your data stays on your machine.
+Open **Manage** in [Ultimate](/pricing) to inspect indexes, document counts and storage by collection. Check the selected database before creating, renaming or dropping a collection. Your MongoDB account needs the corresponding permissions.
 
-The same app connects to `Elasticsearch`, `OpenSearch`, and `DynamoDB` when you need to switch contexts.
+![DocKit collection list with document counts, indexes and storage usage](/dockit-mongodb-manage.webp)
 
-## See DocKit in action
+### Export a sample or transfer a collection
 
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 2rem 0;">
-  <iframe
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    src="https://www.youtube.com/embed/FkKRNhFB0fk"
-    title="DocKit MongoDB GUI client demo"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-</div>
+The result toolbar exports the documents returned by your query. Check the limit before sharing a sample. For a whole collection, use the [Import & Export wizard](/docs/dockit/import-export#mongodb-support) in Ultimate to choose JSON, JSONL or CSV and review field mappings.
 
-## Features
+![Mapping MongoDB fields in the import and export wizard](/dockit-mongodb-import-export.webp)
 
-### Query editor & document browser
+### Reuse a query
 
-Monaco, same engine VS Code runs on.
-![DocKit MongoDB editor with AI assistant](/dockit-mongodb-editor.png)
+Save the statement in a local file or reopen it from [Query History](/docs/dockit/query-history). In Ultimate, the AI assistant can draft a query from a prompt. Check [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive schema information and results returned by tools.
 
-- Syntax highlighting for MongoDB queries and aggregation pipelines
-- Autocomplete pulls field names from your actual collection schema
-- One-click format for documents and queries
-- Cmd/Ctrl + Enter runs it, results show in a structured view
-- Paginated document browsing with inline CRUD — create, edit, delete documents directly in the result table. Syntax-highlighted JSON view.
+## DocKit vs MongoDB Compass {#comparison}
 
-### Manage panel
+| Task | DocKit | MongoDB Compass |
+| --- | --- | --- |
+| Find documents | Write a `find` statement and inspect the results beside the editor. | Enter a filter in the Documents tab. |
+| Build an aggregation | Write and save the pipeline in the editor. | Build a pipeline [stage by stage](https://www.mongodb.com/docs/compass/aggregation-pipeline-builder/). |
+| Use natural language | Connect a model to the AI assistant in Ultimate. | Enable [natural language queries](https://www.mongodb.com/docs/compass/query-with-natural-language/prompt-natural-language-query/) in Compass. |
+| Check a search index | Switch to Elasticsearch or OpenSearch in the same app. | Use Compass for MongoDB and a separate client for the search cluster. |
 
-See what your server is doing and manage collections from the same place.
+[Compare the two clients on the same collection](/products/dockit/dockit-vs-mongodb-compass)
 
-![DocKit MongoDB visual manage panel screenshort](/dockit-mongodb-manage.png)
+## Connect to MongoDB {#getting-started}
 
-**Cluster state** — server host, version, uptime. Connection pool usage, network I/O, memory. If you are running a replica set, you get member roles (primary, secondary, arbiter), health status, replication lag, and ping times. Also works with sharded clusters.
+1. [Download DocKit](/download#dockit), open **New Connection** and choose **MongoDB**.
+2. For Atlas or a replica set, select **URI Auth** and paste the connection string. For a username and password, choose **SCRAM** and check the authentication database. Use **No Auth** only for a local instance configured that way.
+3. Test the connection, save it, then select a database and open a collection. See the [connection guide](/docs/dockit/connect-to-server#connect-to-mongodb) for TLS and tunnel settings.
 
-**Collection management** — create and drop databases. Create, rename, clone, empty (truncate), and delete collections. Each collection shows document count, storage size, index count, and average document size. Search, sort, and favorite collections to keep the ones you use often handy.
+<video controls playsinline preload="none" width="1382" height="864" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="Create a MongoDB connection in DocKit"></video>
 
-### Data AI agent — Agentic Data Studio
-
-The sidebar AI assistant and Agentic Data Studio know your connection, your schema, your index mappings, and what you have done before. You ask something like "find users who signed up last month but haven't verified their email" — it knows the collection structure, writes the query, runs it, and shows you what it found.
-
-Ask "create an index on the `created_at` field" — it prepares the command and asks for your OK before executing. Read operations run on their own. Destructive actions always wait for your say-so. Your credentials never leave your machine.
-
-![DocKit Agentic data studio demo](/dockit-data-studio-list-indices.gif)
-### Import and export
-
-Move data between MongoDB instances or other databases.
-![DocKit MongoDB data import export panel screenshort](/dockit-mongodb-import-export.png)
-- **JSON** for interop
-- **CSV** for spreadsheets
-- **JSONL** for bulk and streaming
-- Bulk write for large collections
-
-### Query history
-
-DocKit saves every query automatically. Search, star, re-run. Local, per connection. Your data stays on your machine.
-
-![DocKit query history](/dockit-query-history.png)
-
-### Multi-database support
-
-DocKit also connects to **Elasticsearch**, **OpenSearch**, **DynamoDB**, and **EasySearch**. Query a MongoDB collection, switch to an Elasticsearch index or a DynamoDB table. No second app needed.
-
-<div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin: 24px 0;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-mongodb.svg" alt="MongoDB" style="width: 32px; height: 32px;" />
-    <span>MongoDB</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-elasticsearch.svg" alt="Elasticsearch" style="width: 32px; height: 32px;" />
-    <span>Elasticsearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-opensearch.png" alt="OpenSearch" style="width: 32px; height: 32px;" />
-    <span>OpenSearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-dynamodb.svg" alt="DynamoDB" style="width: 32px; height: 32px;" />
-    <span>DynamoDB</span>
-  </div>
-</div>
-
-### File browser
-
-Browser-based tools lose your queries the moment a tab refreshes or a session expires. Good luck finding a central place to keep scripts or share them with the team.
-
-DocKit saves everything as local `.mongo` files. Browse, create, and organize them from inside the app. Files open as editor tabs, sortable by name, date, or size. Plain text — share with teammates, check into git, treat them like code.
-
-## Comparison
-
-| | DocKit | MongoDB Compass | Studio 3T | Robo 3T |
-|---|---|---|---|---|
-| **Platform** | Desktop (native) | Desktop | Desktop | Desktop |
-| **Editor** | Monaco (JSON + syntax highlighting) | Basic | Advanced | Basic |
-| **data AI agent** | ✅ | ❌ | ❌ | ❌ |
-| **Agentic Data Studio** | ✅ | ❌ | ❌ | ❌ |
-| **Natural language queries** | ✅ | ❌ | ❌ | ❌ |
-| **Import / Export** | JSON, CSV, JSONL | JSON, CSV | JSON, CSV, SQL | JSON, CSV |
-| **Query history** | Auto | No | Yes | No |
-| **Multi-database** | MongoDB + ES + OS + DynamoDB + EasySearch | MongoDB only | MongoDB only | MongoDB only |
-| **Offline mode** | Yes | No | No | No |
-| **Open source** | Apache 2.0 | No | No | MIT |
-| **Price** | Community: free · Ultimate USD 9.90/mo | Free (Basic) | $149–799/yr | Free |
-
-## Getting started
-
-1. **[Download DocKit](/download)** for macOS, Windows, or Linux.
-2. Open the app and click **New Connection**. Select MongoDB.
-3. Pick a connection method:
-   - **No Auth** for local dev instances
-   - **SCRAM Auth** with username and password
-   - **URI Auth** for Atlas or replica set connection strings
-4. Click **Connect** to see your databases and collections.
-5. Start querying in the **editor** or open the **Agentic Data Studio** for natural language.
-
-See the [connection guide](/docs/dockit/connect-to-server) for detailed setup.
+[Watch the MongoDB walkthrough on YouTube](https://www.youtube.com/watch?v=FkKRNhFB0fk)
 
 ## FAQ
 
-**Is DocKit an alternative to MongoDB Compass?**
+### Is DocKit free for MongoDB?
 
-Yes. It covers the same workflows — browse collections, run queries, manage indexes — and adds a data AI agent, multi-database support, and an Agentic Data Studio. Apache 2.0 open source.
+The open-source Community edition includes connections, queries, document browsing and result export. Collection management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
 
-**Does it support MongoDB Atlas?**
+### Can I connect to MongoDB Atlas?
 
-Yes. Use URI Auth mode to paste your Atlas connection string. TLS and replica set configurations work.
+Yes. Use the URI supplied by Atlas and check TLS, the network access list and your database user’s permissions.
 
-**Can I replace Robo 3T or Studio 3T with DocKit?**
+### Can I replace Robo 3T or Studio 3T?
 
-For querying, browsing, and data operations, yes. DocKit adds a data AI agent and multi-database support. If you depend on Studio 3T's aggregation pipeline builder or data modeler, you might want to keep it around for those.
+Try your regular queries and document edits in DocKit first. If you rely on a visual pipeline builder or a data modeler, check those workflows separately before switching.
 
-**Can I import and export collections?**
+### What works offline?
 
-Yes. JSON, CSV, and JSONL. Bulk write support handles large collections.
-
-**Where is my data stored?**
-
-Locally stored. Credentials and query history do not get sent anywhere else.
-
-**Does DocKit work offline?**
-
-Connections, queries, and history are all local. The data AI agent needs internet only when it sends a prompt to the LLM provider.
-
----
-
-→ **[DocKit full feature overview](/products/dockit/)** · [Connection guide](/docs/dockit/connect-to-server) · [Agentic Data Studio guide](/docs/dockit/agentic-datastudio) · [Best DynamoDB GUI clients 2026](/blog/best-dynamodb-gui-client-2026)
+Saved files and local query history remain available. You can run queries against a running local MongoDB server. Atlas and remote model providers require a network connection.

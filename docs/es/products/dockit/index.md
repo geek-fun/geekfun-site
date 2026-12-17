@@ -79,7 +79,7 @@ head:
           "name": "GEEKFUN",
           "url": "https://www.geekfun.club"
         },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": [
           "https://github.com/geek-fun/dockit",
           "https://www.geekfun.club/products/dockit/"
@@ -91,8 +91,8 @@ hero:
   headline: "Cliente GUI de bases de datos NoSQL"
   animatedText: "Agentic"
   tagline: "Conecta MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch con la edición Community, gratuita y de código abierto. Ultimate añade Agentic Data Studio y MCP para trabajar con tus datos en lenguaje natural."
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: Iniciar prueba gratis
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -114,19 +114,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "Habla con tus bases de datos en lenguaje natural. El agente de IA de datos de DocKit escribe consultas, inspecciona esquemas, crea índices, actualiza documentos y devuelve resultados, con permisos por fuente y una puerta de seguridad para acciones destructivas. Por ejemplo, pide 'busca los pedidos de más de $500 de la semana pasada' para obtener la consulta generada. Funciona con OpenAI, Anthropic y DeepSeek, además de Ollama y LM Studio para usarlo sin conexión."
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "Gestión de datos de múltiples bases de datos"
     body: "Administra MongoDB, DynamoDB, Elasticsearch, OpenSearch y EasySearch desde una sola interfaz. En DynamoDB, ejecuta PartiQL o crea consultas visuales con 12 operadores de filtro, administra índices secundarios globales y configura la recuperación a un momento dado (PITR)."
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "Importación y exportación"
     body: "Importa y exporta datos desde una interfaz interactiva. Elige el origen y el destino, mapea los campos visualmente y selecciona cuáles incluir. Las operaciones se ejecutan en segundo plano con progreso en tiempo real y admiten JSON, CSV y JSONL."
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "Privacidad local primero"
     body: "DocKit se ejecuta como aplicación de escritorio, por lo que una recarga de pestaña no borra tu trabajo. Las credenciales, las consultas y la configuración de LLM permanecen en tu equipo sin usar la nube, y el historial de consultas se conserva entre sesiones. Con Ollama y LM Studio funciona por completo sin conexión."
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

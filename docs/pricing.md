@@ -1,6 +1,6 @@
 ---
 title: Pricing - GEEKFUN Data Studio Community & Ultimate
-description: Community is free forever. Ultimate (USD 9.90/mo or USD 99/yr, 7-day free trial) unlocks AI NL2SQL, MCP, cluster management, and ER diagrams across DocKit, SqlKit, and Data Studio Agent.
+description: "Compare the free Community edition with GEEKFUN Data Studio Ultimate. Check the included features, subscription options and 7-day trial."
 head:
   - - meta
     - name: keywords
@@ -22,5 +22,9 @@ head:
       href: https://www.geekfun.club/pricing
 layout: page
 ---
+
+<script setup>
+import PricingPage from './.vitepress/theme/components/PricingPage.vue'
+</script>
 
 <PricingPage />

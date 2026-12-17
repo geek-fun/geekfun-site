@@ -218,4 +218,4 @@ DocKit 使用 Apache 2.0 许可。社区版核心工作流功能完整——无�
 
 [查看 GitHub](https://github.com/geek-fun/dockit)。
 
-[阅读完整更新日志](https://github.com/geek-fun/dockit/blob/main/CHANGELOG.md)。
+[阅读完整更新日志](https://github.com/geek-fun/dockit/blob/master/CHANGELOG.md)。

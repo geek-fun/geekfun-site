@@ -37,6 +37,9 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
     const { pathname, origin } = new URL(url)
     const pageFile = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '.html')
     const html = await readFile(new URL(pageFile, dist), 'utf8')
+    const levels = [...html.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level))
+    expect(levels.filter(level => level === 1), url).toHaveLength(1)
+    expect(levels.every((level, index) => !index || level <= levels[index - 1] + 1), url).toBe(true)
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(([, href]) => href)
     expect(canonical, url).toEqual([url])
 
@@ -82,6 +85,29 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
     }
   }
 })
+
+for (const prefix of ['', '/zh']) {
+  test(`social previews follow article and download navigation on ${prefix || '/'}`, async ({ page, baseURL }) => {
+    await page.route(url => url.origin !== baseURL, route => route.abort())
+    const path = prefix + '/blog/dbeaver-alternative'
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(prefix + '/blog')
+    await page.locator(`a[href="${path}"]`).first().click()
+    const cover = page.locator('.blog-cover--article img')
+    await expect(cover).toBeVisible()
+    const image = new URL(await cover.getAttribute('src'), 'https://www.geekfun.club').href
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.geekfun.club' + path)
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image)
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image)
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
+
+    await page.locator(`.vp-doc a[href="${prefix}/download#sqlkit"]`).first().click()
+    await expect(page.locator('#sqlkit')).toBeInViewport()
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website')
+    await expect(page.locator('meta[property="article:tag"]')).toHaveCount(0)
+    await expect(page.locator('meta[property="og:image"]')).not.toHaveAttribute('content', image)
+  })
+}
 
 test.describe('language navigation', () => {
   test.beforeEach(async ({ page, baseURL }) => {

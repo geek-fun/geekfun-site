@@ -1,6 +1,6 @@
 ---
-title: DocKit Query DSL Editor for Elasticsearch, OpenSearch, and EasySearch
-description: Run Query DSL requests, use mapping-aware autocomplete, review and export results, and reuse requests in DocKit's search editor.
+title: "Elasticsearch and OpenSearch Query Editor | DocKit"
+description: "Use the DocKit search editor to write Elasticsearch and OpenSearch requests, run Query DSL and inspect the response from your cluster."
 ---
 
 # Run queries in the search editor

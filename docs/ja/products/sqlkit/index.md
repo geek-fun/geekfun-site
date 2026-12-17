@@ -15,8 +15,8 @@ hero:
   name: SqlKit
   headline: "オープンソースの SQL GUI クライアント"
   tagline: "MySQL、PostgreSQL、SQL Server、Oracle、SQLite などに接続し、テーブルの閲覧、SQL の実行、結果の出力ができます。macOS、Windows、Linux に対応。"
-  logo: /sqlkit.png
-  screenshot: /sqlkit-client-ui.png
+  logo: /sqlkit-icon.webp
+  screenshot: /sqlkit-client-ui.webp
   actions:
     - text: "ダウンロード"
       link: "/ja/download#sqlkit"
@@ -41,7 +41,7 @@ SqlKit は MySQL、PostgreSQL、SQL Server、SQLite のドライバーを内蔵�
 ## よくある質問
 
 **SqlKit はどのデータベースに対応していますか？**
-PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery を含む 68 種類の SQL データベースに対応し、Rust ネイティブドライバー、JDBC ブリッジ、HTTP ブリッジで接続できます。
+PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse、Snowflake、BigQuery を含む 68 種類の接続プロファイルに対応し、Rust ネイティブドライバー、JDBC ブリッジ、HTTP ブリッジで接続できます。
 
 **SqlKit は無料で使えますか？**
 はい。Apache 2.0 の Community 版は接続数無制限で永久無料です。GEEKFUN Data Studio Ultimate（月額 USD 9.90 または年額 USD 99.00、7 日間無料トライアル）で手持ちの LLM を使う AI エージェント、MCP ブリッジ、ER 図、一括転送が使えます。

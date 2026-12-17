@@ -1,7 +1,6 @@
 ---
-title: DocKit Monitor and Manage Elasticsearch Cluster
-description: Use DocKit to monitor and manage Elasticsearch including indices and alias management,
-  nodes management, shards management, and templates management. This document outlines how to monitor and manage Elasticsearch in DocKit.
+title: "Monitor an Elasticsearch cluster with DocKit"
+description: "Inspect cluster health, node statistics, indexes and shards in DocKit. Check your Elasticsearch connection and permissions before managing a cluster."
 head:
   - - meta
     - name: keywords

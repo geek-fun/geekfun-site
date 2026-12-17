@@ -1,6 +1,6 @@
 ---
-title: SQL Editor, Execution Plans & Query History | SqlKit
-description: Write and format SQL in SqlKit's Monaco editor with 6-dialect schema autocomplete, gutter play icons, multi-result sets, visual EXPLAIN trees, saved queries, and history.
+title: "SQL editor, execution plans and query history | SqlKit"
+description: "Write and run SQL in SqlKit, inspect execution plans, find previous queries and export selected results to CSV, JSON or SQL."
 outline: [2, 3]
 ---
 

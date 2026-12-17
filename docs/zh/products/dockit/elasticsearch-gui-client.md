@@ -1,7 +1,9 @@
 ---
-title: Elasticsearch GUI 客户端 — DocKit 桌面版 Mac / Windows / Linux
-description: DocKit 是一款开源 Elasticsearch GUI 客户端，提供 Monaco 编辑器、AI 查询助手、集群管理和本地化持久化存储。Kibana 的轻量级桌面替代方案。
-sidebar: false
+title: "Elasticsearch GUI 客户端 | DocKit"
+description: "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。"
+layout: dockit-client
+database: Elasticsearch
+preview: "在 DocKit 中对照 Elasticsearch 请求和 JSON 响应。右侧的 AI 助手需要旗舰版。"
 head:
   - - meta
     - name: keywords
@@ -29,138 +31,86 @@ head:
         "@type": "SoftwareApplication",
         "name": "DocKit",
         "alternateName": "Elasticsearch GUI 客户端",
-        "description": "开源桌面 Elasticsearch GUI 客户端，支持 AI 查询生成、Monaco 编辑器、集群管理和本地化持久化存储。适用于 Mac、Windows 和 Linux 的 Kibana 替代方案。",
+        "description": "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/zh/download",
+        "downloadUrl": "https://www.geekfun.club/zh/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
 
-# Elasticsearch GUI 客户端
+## 为什么用 DocKit 查询 Elasticsearch？ {#features}
 
-::: tip 核心结论
-DocKit 是开源（Apache 2.0）跨平台 Elasticsearch 桌面客户端，兼容 Elasticsearch 1.x 到 9.x。不用启动 Kibana，就能使用 Monaco JSON5 编辑器、基于实时映射的字段补全、ES|QL 补全和本地查询文件持久化。旗舰版（USD 9.90/月）提供自带模型 AI 查询和集群管理。
-:::
+搜索结果比预期少时，可以对照左侧的请求和右侧的 JSON 响应，每次只改一个筛选条件，再执行一次。找到原因后，把验证过的请求保存为 `.search` 文件，和应用代码一起维护。
 
-**DocKit** 是一款适用于 Mac、Windows 和 Linux 的开源桌面 **Elasticsearch GUI 客户端**。它提供 VS Code 级别的查询编辑器、AI 辅助查询生成和可视化集群管理——无需运行 Kibana。
+### 根据索引映射编写查询
 
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/zh/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">下载</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">在 GitHub 上查看</a>
-</div>
+[基于 Monaco 的查询编辑器](/zh/docs/dockit/search-editor)会根据当前集群的映射补全索引名和字段名。可以在 JSON5 中用注释解释筛选条件，也可以格式化请求，或在行号旁的菜单中复制为 cURL。分享前记得检查敏感信息。
 
-## 为什么需要 Elasticsearch 桌面客户端？
+把下面的 `orders` 换成你有读取权限的索引。将光标放在请求内，在 macOS 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter**。
 
-Kibana 非常适合仪表板和可观测性场景。但在日常查询工作中，它过于笨重——启动需要 10–30 秒，内存占用 500 MB 以上，还需要单独运行 Kibana 实例。专用 Elasticsearch GUI 客户端 2 秒内即可启动，内存仅占约 150 MB，查询以本地文件存储，支持离线使用。
+```http
+GET /orders/_search
+{
+  "size": 5,
+  "query": { "match_all": {} }
+}
+```
 
-DocKit 正是为此而生：一款轻量、开源的 Elasticsearch GUI，专为不需要 Kibana 可视化堆栈的工程师打造，替代 Dev Tools 标签页。
+在 `hits.hits` 中查看返回的文档。结果工具栏可以导出本次查询的数据。需要导出整个索引时，使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
 
-## DocKit 中的 Elasticsearch 功能
+### 查看集群状态
 
-### 基于 Monaco 的 Dev Tools 编辑器
+上线后查询失败，先核对索引名、别名和字段映射。在[旗舰版](/zh/pricing)的[管理面板](/zh/docs/dockit/manage-elasticsearch-cluster)里，还可以查看索引健康状态、文档数、存储占用、节点和分片分配情况。
 
-查询编辑器构建于 Monaco 之上——即驱动 VS Code 的引擎。您将获得：
+![DocKit 集群概览中的节点状态和索引统计信息](/dockit-es-manage.webp)
 
-![DocKit Elasticsearch Monaco 编辑器](/dockit-dynamodb-partiql-editor.png)
+### 在另一个集群复查请求
 
-- **JSON5 语法** — 无需严格双引号，支持 `//` 和 `/* */` 行内注释
-- **语法高亮和验证**，适用于 Elasticsearch Query DSL
-- **字段和索引自动补全**，来自您的实时集群 mapping
-- **保存时自动格式化**；一键复制为 `curl` 命令
-- `Cmd/Ctrl + Enter` 执行查询
+为开发和预发布集群分别保存连接。每次切换后核对当前连接和索引名。[查询历史](/zh/docs/dockit/query-history)按连接保存在本机，方便找回上次运行的请求。
 
- ### Data AI Agent — Agentic Data Studio
+![从 DocKit 查询历史中找回 Elasticsearch 聚合请求](/dockit-query-history.webp)
 
-侧边栏 AI 助手和 Agentic Data Studio 能读到你的连接、索引映射、集群状态和查询历史。你提出需求时，它们从集群拉实时上下文，生成 DSL，然后通过验证过的工具直接在 Elasticsearch 上执行。
+### 用 AI 起草 Query DSL
 
-例如"查找过去一小时最慢的查询"——Agent 读集群元数据，构造查询，执行，返回结果。读操作自动执行，写操作需要你确认。凭据不会发给 LLM。
+旗舰版的 AI 助手和 Agentic Data Studio 可以根据字段映射起草查询。请先检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、映射和工具返回的数据。
 
-![DocKit AI 查询助手](/dockit-ai-assistant.png)
+## DocKit 和 Kibana 怎么选？ {#comparison}
 
-### 集群管理
+| 任务 | DocKit | Kibana |
+| --- | --- | --- |
+| 测试请求 | 在桌面编辑器中连接集群，运行 Query DSL。 | 在浏览器中打开 [Dev Tools 的 Console](https://www.elastic.co/docs/explore-analyze/query-filter/tools/console)。 |
+| 复用查询 | 保存为本地 `.search` 文件，和代码一起评审。 | 从 Console 的历史记录中找回请求。 |
+| 排查索引 | 查看映射并运行带筛选条件的查询。 | 在 Discover 中浏览匹配的文档。 |
+| 分享指标 | 导出查询返回的数据。 | 为团队制作可视化仪表盘。 |
 
-浏览所有索引及其实时统计信息（文档数量、分片健康状态、存储大小）。管理 mapping、settings、别名和索引模板。监控节点健康、分片分配和长时间运行的任务——全在同一窗口内完成。
+[用同一条请求对比 DocKit 和 Kibana](/zh/products/dockit/dockit-vs-kibana)
 
-![DocKit Elasticsearch 集群管理](/dockit-es-manage.png)
+## 连接 Elasticsearch {#getting-started}
 
-### 导入与导出
+1. [下载 DocKit](/zh/download#dockit)，打开**新建连接**，选择 Elasticsearch。
+2. 填写服务器地址和端口，按集群要求选择[认证方式](/zh/docs/dockit/connect-to-server)，例如 Basic 或 Elasticsearch API Key。
+3. 测试并保存连接。选择索引，运行上面的示例，对照字段映射检查一条返回的文档。
 
-使用 JSON、CSV 或 JSONL（Elasticsearch bulk 格式）进行数据导入导出。内部使用 scroll API，即使是数千万文档的索引也能可靠导出。
+[观看 DocKit 查询编辑器演示](https://www.youtube.com/watch?v=Y1GpcTnVQTk)
 
-![DocKit 导入与导出](/dockit-dynamodb-import-export.png)
+## 常见问题 {#faq}
 
-### 查询历史
+### 查询 Elasticsearch 必须安装 Kibana 吗？
 
-每次执行的查询均自动保存。支持搜索历史、复制、重新执行或一键加载回编辑器。历史记录按连接隔离，存储在本地，不会上传到任何地方。
+不需要。DocKit 直接调用 Elasticsearch REST API。需要共享图表和仪表盘时，可以继续使用 Kibana。
 
-![DocKit 查询历史](/dockit-query-history.png)
+### 支持哪些 Elasticsearch 版本？
 
-### 多集群支持
+DocKit 支持 Elasticsearch 1.x 至 9.x。请求语法和可用接口取决于集群版本。
 
-保存无限量连接配置（开发 / 测试 / 生产），即时切换，跨环境运行相同查询。支持 Basic Auth、API Key 和客户端证书。
+### 哪些功能可以免费使用？
 
-<div style="display: flex; gap: 32px; align-items: center; justify-content: center; margin: 24px 0;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-elasticsearch.svg" alt="Elasticsearch" style="width: 32px; height: 32px;" />
-    <span>Elasticsearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-opensearch.png" alt="OpenSearch" style="width: 32px; height: 32px;" />
-    <span>OpenSearch</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <img src="/db-dynamodb.svg" alt="DynamoDB" style="width: 32px; height: 32px;" />
-    <span>DynamoDB</span>
-  </div>
-</div>
+社区版包含查询编辑器、本地文件、查询历史和结果导出。集群管理、批量传输、AI 工具和 MCP 桥接需要旗舰版。
 
-## 对比：DocKit 与其他 Elasticsearch GUI 客户端
+### 也可以连接 OpenSearch 吗？
 
-| | DocKit | Kibana | Elasticvue | Dejavu |
-|---|---|---|---|---|
-| **平台** | 桌面（原生） | Web（浏览器） | Web / 插件 | Web |
-| **启动时间** | < 2 秒 | 10–30 秒 | < 5 秒 | < 5 秒 |
-| **内存** | ~150 MB | 500 MB+ | ~200 MB | ~150 MB |
-| **Dev Tools 编辑器** | ✅ Monaco + JSON5 | ✅ 基础版 | ✅ 基础版 | ❌ |
-| **AI 助手** | ✅ | ❌ | ❌ | ❌ |
-| **离线模式** | ✅ | ❌ | ❌ | ❌ |
-| **查询持久化** | ✅ 本地文件 | ✅ 保存查询 | ❌ | ❌ |
-| **DynamoDB 支持** | ✅ | ❌ | ❌ | ❌ |
-| **OpenSearch 支持** | ✅ | ❌ | ❌ | ❌ |
-| **开源协议** | ✅ Apache 2.0 | Mixed | ✅ MIT | ✅ |
-
-## Elasticsearch 版本兼容性
-
-DocKit 使用标准 Elasticsearch REST API，支持 **Elasticsearch 1.x 至 9.x**，包括 Apache 2.0 和 Elastic License 发行版。如遇兼容性问题，欢迎[在 GitHub 上提交 issue](https://github.com/geek-fun/dockit/issues)。
-
-## 快速开始
-
-1. **[下载 DocKit](/zh/download)**（macOS Apple Silicon + Intel、Windows 或 Linux）
-2. 打开 DocKit → 点击**新建连接** → 选择 Elasticsearch
-3. 输入主机地址、端口和凭据（Basic Auth、API Key，或本地免认证）
-4. 点击**连接** — 索引立即出现在侧边栏
-5. 打开 **Dev Tools** 开始编写查询
-
-详细配置请参阅[连接指南](/zh/docs/dockit/connect-to-server)。
-
-## 常见问题
-
-**DocKit 能完全替代 Kibana 吗？**
-在查询开发和索引管理方面，可以。在可视化、仪表板、APM 和告警方面，Kibana 仍然必要。许多团队两者并用——DocKit 用于日常查询，Kibana 用于面向干系人的仪表板。
-
-**支持 Elasticsearch 9.x 吗？**
-是的，DocKit 已针对 Elasticsearch 1.x–9.x 进行测试。
-
-**凭据存储在哪里？**
-存储在您的本地文件系统上，不会离开您的设备。
-
-**可以同时使用 OpenSearch 吗？**
-可以——DocKit 在同一应用中支持 OpenSearch 和 DynamoDB。请参阅 [OpenSearch GUI 客户端页面](/zh/products/dockit/opensearch-gui-client)。
-
----
-
-→ **[DocKit 完整功能概览](/zh/products/dockit/)** · [Elasticsearch AI 助手指南](/zh/products/dockit/elasticsearch-gui-client) · [Elasticsearch GUI 深度解析](/zh/products/dockit/elasticsearch-gui-client)
+可以。单独保存一个 OpenSearch 连接，按目标集群的要求配置端点和认证方式。

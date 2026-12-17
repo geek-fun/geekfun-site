@@ -1,5 +1,5 @@
 ---
-title: How to Set Up DynamoDB Local for Local Development
+title: Set Up DynamoDB Local with Docker or a JAR
 description: Learn how to set up DynamoDB Local with Docker or the downloadable JAR, configure AWS CLI access, create your first table, and connect local DynamoDB to DocKit.
 date: 2026-04-23
 tags: ["DynamoDB", "Tutorial"]
@@ -32,7 +32,7 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "How to Set Up DynamoDB Local for Local Development",
+        "headline": "Set Up DynamoDB Local with Docker or a JAR",
         "description": "Learn how to set up DynamoDB Local with Docker or the downloadable JAR, configure AWS CLI access, create your first table, and connect local DynamoDB to DocKit.",
         "image": "https://www.geekfun.club/blog/covers/setup-dynamodb-local.webp",
         "author": {
@@ -59,7 +59,7 @@ head:
       }
 ---
 
-# How to Set Up DynamoDB Local for Local Development
+# Set Up DynamoDB Local with Docker or a JAR
 
 It's common to spin up a local development stack that mirrors your cloud environment — developers can verify changes instantly with minimal impact. For stacks that use DynamoDB, **DynamoDB Local** is the fastest way to get started. It gives you a local endpoint that behaves like DynamoDB for everyday development tasks such as table creation, item writes, PartiQL experiments, and integration tests.
 
@@ -91,23 +91,24 @@ This is the simplest setup for most teams.
 ```bash
 docker run -d \
   --name dynamodb-local \
-  -p 8000:8000 \
+  -p 127.0.0.1:8000:8000 \
   amazon/dynamodb-local:latest
 ```
 
 This starts DynamoDB Local on:
 
 ```text
-http://localhost:8000
+http://127.0.0.1:8000
 ```
 
 ### Check that it is running
 
 ```bash
-aws dynamodb list-tables --endpoint-url http://localhost:8000
+AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local AWS_DEFAULT_REGION=us-east-1 \
+  aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000 --output json
 ```
 
-If everything is working, you should get a valid JSON response.
+A fresh instance returns `{"TableNames": []}`. The placeholder credentials apply to this command only.
 
 ### Persist data with Docker Compose
 
@@ -120,7 +121,7 @@ services:
     image: "amazon/dynamodb-local:latest"
     container_name: dynamodb-local
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - "./docker/dynamodb:/home/dynamodblocal/data"
     working_dir: /home/dynamodblocal
@@ -178,25 +179,18 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -help
 
 After a DynamoDB server runs on your local machine, you will need some tools to access it. You can use either the AWS CLI or DocKit. Even though DynamoDB Local does **not** require real AWS credentials, the AWS CLI still expects credentials and a region to be configured.
 
-Use any placeholder values:
+In a dedicated shell for this local test, set temporary values so your default AWS profile stays intact. Close the shell when finished.
 
 ```bash
-aws configure
-```
-
-Example values:
-
-```text
-AWS Access Key ID: fakeMyKeyId
-AWS Secret Access Key: fakeSecretAccessKey
-Default region name: us-east-1
-Default output format: json
+export AWS_ACCESS_KEY_ID=local
+export AWS_SECRET_ACCESS_KEY=local
+export AWS_DEFAULT_REGION=us-east-1
 ```
 
 For every local command, remember to pass:
 
 ```bash
---endpoint-url http://localhost:8000
+--endpoint-url http://127.0.0.1:8000
 ```
 
 ## Create Your First Local Table
@@ -209,23 +203,23 @@ aws dynamodb create-table \
   --attribute-definitions AttributeName=userId,AttributeType=S \
   --key-schema AttributeName=userId,KeyType=HASH \
   --billing-mode PAY_PER_REQUEST \
-  --endpoint-url http://localhost:8000
+  --endpoint-url http://127.0.0.1:8000
 ```
 
 Then confirm it exists:
 
 ```bash
 # list tables
-aws dynamodb list-tables --endpoint-url http://localhost:8000 
+aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000
 # Describe specified table
 aws dynamodb describe-table \
   --table-name Users \
-  --endpoint-url http://localhost:8000 
+  --endpoint-url http://127.0.0.1:8000
 
 ```
 
 ## Connect DynamoDB Local from DocKit
-The CLI works, but remembering `--endpoint-url` on every command gets tedious fast. DocKit connects directly — point it at `http://localhost:8000` and you can browse tables, run PartiQL, and inspect data without typing a single flag. For everything you can do once connected, see **[Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally)**.
+The AWS CLI needs `--endpoint-url` on each command. In DocKit, set the endpoint to `http://127.0.0.1:8000` when you connect. You can then browse tables, run PartiQL and inspect items as described in [Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally).
 
 
 
@@ -246,12 +240,12 @@ docker run -d --name dynamodb-local -p 8001:8000 amazon/dynamodb-local:latest
 
 **Set a region** — even locally, most SDKs and the CLI expect something. `us-east-1` works fine.
 
-**Prefer a GUI?** Use **[DocKit](/products/dockit/)** to browse tables, run PartiQL, and inspect data visually. Point it at `http://localhost:8000` — same as the CLI.
+If [DocKit](/products/dockit/) can't see your tables, check that it uses the same endpoint as the CLI (`http://127.0.0.1:8000`).
 
 ## Learn More
 
 - **[Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally)**
 - **[Managing your DynamoDB tables with DocKit make life easier](/products/dockit/dynamodb-gui-client)**
-- **[Download DocKit](/download)**
+- **[Download DocKit](/download#dockit)**
 
 *Last updated: April 2026*

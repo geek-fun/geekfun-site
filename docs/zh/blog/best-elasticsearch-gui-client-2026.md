@@ -63,9 +63,7 @@ head:
 
 # 2026年最佳Elasticsearch GUI客户端：5款工具对比
 
-Elasticsearch 从 2010 年发展至今，围绕它的 GUI 工具生态参差不齐——有的还在持续更新，有的早已停滞多年但 GitHub Star 还挂在那里。Cerebro 最后发布于 2021 年，Elasticsearch Head 是 2018 年，ElasticHQ 是 2019 年。搜索结果里还能找到它们，但对新项目来说基本没有参考价值。
-
-本文梳理 2026 年值得考虑的 5 款 GUI 客户端——DocKit、Kibana、Elasticvue、Elastron 和 Elasticsearch Head——并如实说明哪些还在维护。
+团队要共享仪表盘，Kibana 很合适。临时看一眼索引里的数据，用 Elasticvue 就够了。我们在 GEEKFUN 开发的 DocKit 适合在桌面上同时查询 Elasticsearch 和 OpenSearch。五款工具里，另外两款各有侧重，Elastron 可以监控集群，Elasticsearch Head 可以查看集群拓扑。
 
 ![Elasticsearch GUI Tools](/elasticsearch-gui-tools.png)
 
@@ -79,7 +77,9 @@ Elasticsearch 从 2010 年发展至今，围绕它的 GUI 工具生态参差不�
 | Elastron | 免费 | Mac, Win, Linux | 原生桌面、集群监控 | ✅ MIT |
 | Elasticsearch Head | 免费 | 浏览器（旧版插件） | 经典集群拓扑视图 | ✅ Apache 2.0 |
 
-## 1. [DocKit](https://www.geekfun.club/products/dockit/)
+[下载 DocKit](/zh/download#dockit) 后，用有集群监控权限的账号连接测试集群。在[查询编辑器](/zh/docs/dockit/search-editor)里执行只读请求 `GET /_cluster/health`，返回的 `status` 是集群状态，`number_of_nodes` 是节点数。
+
+## 1. [DocKit](/zh/products/dockit/)
 
 免费、开源。在一个应用里同时支持 Elasticsearch、OpenSearch 和 DynamoDB——如果你的技术栈不止 ES，省去了多工具切换的麻烦。基于 Tauri/Rust 构建，安装包约 33 MB，运行内存 100-200 MB。
 
@@ -104,7 +104,7 @@ Elasticsearch 从 2010 年发展至今，围绕它的 GUI 工具生态参差不�
 
 **试用免费社区版：** 连接开发环境中的 Elasticsearch 集群，浏览一个索引，然后在 DSL 编辑器中执行一次只读搜索。想用自然语言描述查询需求？旗舰版提供 AI 查询助手。
 
-[下载 DocKit](/zh/download) | [阅读 Elasticsearch GUI 指南](/zh/products/dockit/elasticsearch-gui-client)
+[下载 DocKit](/zh/download#dockit) | [阅读 Elasticsearch GUI 指南](/zh/products/dockit/elasticsearch-gui-client)
 
 ## 2. [Kibana](https://www.elastic.co/kibana)
 

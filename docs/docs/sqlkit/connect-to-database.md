@@ -1,6 +1,6 @@
 ---
-title: Connect to a SQL Database in SqlKit | Ports, SSL/TLS & Recovery
-description: Configure TCP, local file, HTTP, and JDBC database connections in SqlKit with SSL/TLS modes, timeouts, Connection Guardian auto-recovery, and troubleshooting.
+title: "Connect to a database in SqlKit"
+description: "Select a connection profile, enter a host or choose a local file, configure the driver and encryption settings, then test and save the connection."
 outline: [2, 3]
 ---
 
@@ -54,7 +54,7 @@ Replace the default port if your server or cloud provider listens on a custom po
 | ClickHouse / Trino / Presto / Turso | <DocsBadge variant="http">HTTP SQL</DocsBadge> | `8123` / `8080` / `443` | HTTP/HTTPS host, port, credentials or token |
 | Cassandra / ScyllaDB | <DocsBadge variant="jdbc">JDBC (CQL)</DocsBadge> | `9042` | Host, port, **Local Datacenter** (default `datacenter1`), **Keyspace** |
 
-See [Supported databases and JDBC drivers](/docs/sqlkit/supported-databases) for all 68 engines.
+See [Supported databases and JDBC drivers](/docs/sqlkit/supported-databases) for all 68 profiles.
 
 ## SSL / TLS encryption
 

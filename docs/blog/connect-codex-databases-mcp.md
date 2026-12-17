@@ -90,6 +90,8 @@ One MCP server discovers the running desktop apps and makes their database tools
 
 You'll need Codex CLI and Node.js with npm/npx installed. Run Codex locally on the same computer as the desktop apps.
 
+The [@geek-fun/data-studio-mcp package](https://www.npmjs.com/package/@geek-fun/data-studio-mcp) is open source. The desktop MCP Bridge requires a **GEEKFUN Data Studio Ultimate** account or a [7-day trial](/pricing#trial). Sign in and run [SqlKit](/download#sqlkit) for SQL or [DocKit](/download#dockit) for NoSQL on the same computer as your agent.
+
 ### 1. Prepare SqlKit or DocKit
 
 Download [SqlKit](/products/sqlkit/) for SQL or [DocKit](/products/dockit/) for NoSQL, then:
@@ -134,6 +136,12 @@ Ask:
 > Use Data Studio to check backend availability and list the database connections I can access. Do not run any writes.
 
 Codex can call `data_studio__get_status` to check the backends and `data_studio__list_connections` to find connections. Check the returned connection name before asking it to run a query.
+
+To test PostgreSQL, use a database role with read-only privileges. Give the agent [read-only access](/docs/data-studio-agent/safety) to just one development connection named `demo_pg`. Try this prompt.
+
+> List the connections I can use. If demo_pg is available, run only `SELECT 1 AS connected` on that connection. Otherwise stop.
+
+The query should return one row with `connected = 1`. If the agent can't find the connection, check that SqlKit is running and the bridge is on, then look for the connection in the list of allowed connections. Stick to sample data because the agent can receive query results.
 
 ## Try it on an API bug
 
@@ -192,6 +200,6 @@ After fixing the setup, ask Codex to call `data_studio__get_status` again. If th
 
 Connect a development database and give Codex a question from your current work. Check a status filter against the stored values, or ask it to compare a field mapping with the code that queries it.
 
-Get started with [SqlKit](/products/sqlkit/) or [DocKit](/products/dockit/), then follow the [Data Studio Agent setup](/products/data-studio-agent/). The MCP package is on [npm](https://www.npmjs.com/package/@geek-fun/data-studio-mcp), and the source and issue tracker are on [GitHub](https://github.com/geek-fun/data-studio-agent).
+Get started with [SqlKit](/products/sqlkit/) or [DocKit](/products/dockit/), then follow the [Data Studio Agent setup](/docs/data-studio-agent/quick-start). The MCP package is on [npm](https://www.npmjs.com/package/@geek-fun/data-studio-mcp), and the source and issue tracker are on [GitHub](https://github.com/geek-fun/data-studio-agent).
 
 If a database or workflow you need is missing, open an issue with the database type, the task you tried, and a sanitized example.

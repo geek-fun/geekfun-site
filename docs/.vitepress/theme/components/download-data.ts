@@ -7,13 +7,13 @@ export const desktopApps = [
   {
     id: 'dockit',
     name: 'DocKit',
-    logo: '/dockit.png',
+    logo: '/dockit-icon.webp',
     version: DOCKIT_VERSION,
   },
   {
     id: 'sqlkit',
     name: 'SqlKit',
-    logo: '/sqlkit.png',
+    logo: '/sqlkit-icon.webp',
     version: SQLKIT_VERSION,
   },
 ] as const
@@ -24,7 +24,7 @@ export const installTools = [
   {
     id: 'serverlessInsight',
     name: 'ServerlessInsight',
-    logo: '/serverlessinsight.png',
+    logo: '/serverlessinsight-icon.webp',
     section: 'serverless',
     command: 'npm install -g @geek-fun/serverlessinsight',
     resource: { label: 'docs', href: 'https://serverlessinsight.com' },
@@ -51,7 +51,7 @@ export const installTools = [
   {
     id: 'jestSearch',
     name: 'jest-search',
-    logo: '/jest-search.png',
+    logo: '/jest-search-icon.webp',
     section: 'developer',
     command: 'npm install --save-dev @geek-fun/jest-search',
     resource: { label: 'npm', href: 'https://www.npmjs.com/package/@geek-fun/jest-search' },

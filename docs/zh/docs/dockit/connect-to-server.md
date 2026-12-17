@@ -64,6 +64,15 @@ SSL 验证在 `https://` 连接下默认开启。点击主机字段旁的锁图�
 
 选择 **OpenSearch**，填写服务器地址和端口，然后根据集群设置选择基础认证或 API Key 认证。
 
+### Amazon OpenSearch Service 的认证要求 {#amazon-opensearch}
+
+连接时填写 OpenSearch 域的 HTTPS 端点。Dashboards 地址用来在浏览器里打开管理界面。确认网络能连到域端点后，再检查域访问策略和细粒度访问控制设置。
+
+- 如果域允许通过内部用户数据库进行 HTTP Basic 认证，请在 DocKit 中选 **Basic**，填写具有目标索引读取权限的内部用户名和密码。
+- 如果域要求 IAM 用户或角色签名，请使用支持 AWS SigV4 的客户端。DocKit 2.1.0 无法给 OpenSearch 请求加上 SigV4 签名。请勿在 **API Key** 栏填写 AWS 访问密钥。AWS 配置文件只适用于 DynamoDB。
+
+请保留域现有的访问控制策略。参阅 [AWS 的认证方式说明](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html)。
+
 ## 连接到 EasySearch
 
 选择 **EasySearch**，填写服务器地址和端口，再根据服务器的配置选择基础认证或 API Key 认证。使用 HTTPS 时请保持证书验证开启。测试并保存后，打开[搜索查询编辑器](/zh/docs/dockit/search-editor)。
@@ -88,7 +97,7 @@ SSL 验证在 `https://` 连接下默认开启。点击主机字段旁的锁图�
 
 选择 MongoDB 作为数据库类型。DocKit 支持三种连接方式：
 
-![连接到 MongoDB](/dockit-mongodb-connection-demo.gif)
+<video controls playsinline preload="none" width="1382" height="864" style="width: 100%; height: auto" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="连接到 MongoDB"><a href="/dockit-mongodb-connection-demo.mp4">连接到 MongoDB</a></video>
 
 **无认证** — 适用于本地开发环境。只需输入主机和端口，可选填默认数据库。
 

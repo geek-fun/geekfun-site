@@ -582,7 +582,7 @@ const translations = {
         {
           question: "What's included in GEEKFUN Data Studio?",
           answer:
-            'GEEKFUN Data Studio includes DocKit (NoSQL database GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch), SqlKit (SQL database GUI for 68 databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse), and Data Studio MCP (an MCP server that lets AI coding agents like Claude Code and Cursor securely access your databases). One subscription gives you access to all premium features across all three tools.'
+            'GEEKFUN Data Studio includes DocKit (NoSQL database GUI for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch), SqlKit (SQL database GUI with 68 connection profiles including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse), and Data Studio MCP (an MCP server that lets AI coding agents like Claude Code and Cursor securely access your databases). One subscription gives you access to all premium features across all three tools.'
         },
         {
           question: 'Can I cancel my subscription anytime?',
@@ -771,7 +771,7 @@ const translations = {
         {
           question: 'GEEKFUN Data Studio 包含哪些内容？',
           answer:
-            'GEEKFUN Data Studio 包括 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch 的 NoSQL 数据库 GUI）、SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle 等 68 种数据库的 SQL 数据库 GUI）和 Data Studio MCP（让 Claude Code、Cursor 等 AI 编程智能体安全访问数据库的 MCP 服务器）。一个订阅即可获得三款工具的所有高级功能。'
+            'GEEKFUN Data Studio 包括 DocKit（支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch 的 NoSQL 数据库 GUI）、SqlKit（支持 PostgreSQL、MySQL、SQL Server、Oracle 等 68 种连接配置的 SQL 数据库 GUI）和 Data Studio MCP（让 Claude Code、Cursor 等 AI 编程智能体安全访问数据库的 MCP 服务器）。一个订阅即可获得三款工具的所有高级功能。'
         },
         {
           question: '我可以随时取消订阅吗？',

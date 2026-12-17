@@ -1,6 +1,6 @@
 ---
-title: Install DocKit - Setup Guide for DynamoDB Elasticsearch GUI Client Mac Windows Linux
-description: Step-by-step DocKit installation guide for Mac, Windows, Linux. Download free DynamoDB, Elasticsearch, OpenSearch GUI client. Quick setup for NoSQL database management with desktop application.
+title: "Install DocKit on Mac, Windows or Linux"
+description: "Choose the right DocKit installer for your operating system. Follow the setup steps, open the desktop app and prepare your first database connection."
 head:
   - - meta
     - name: keywords

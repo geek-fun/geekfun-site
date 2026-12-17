@@ -24,7 +24,7 @@ const copy: Record<string, HomeCopy> = {
     team: 'Team Members',
     products: {
       dockit: 'Open-source desktop GUI client for MongoDB, Elasticsearch, OpenSearch, DynamoDB, and EasySearch, with Agentic Data Studio for natural-language queries. Query, manage, and migrate NoSQL data from one native app.',
-      sqlkit: 'Open-source desktop SQL client for 68 databases including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. Use Agentic Data Studio to draft queries in plain language.',
+      sqlkit: 'Open-source desktop SQL client with 68 connection profiles including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. Use Agentic Data Studio to draft queries in plain language.',
       agent: 'Open-source MCP server that lets AI coding agents (Claude Code, Cursor, and more) query your databases in plain language via DocKit and SqlKit. Local-first and read-safe by default.',
       insight: 'Open-source, vendor-neutral serverless infrastructure platform for Alibaba Cloud, Tencent Cloud, and Volcengine.',
       adapter: 'Serverless adapter for Express and Koa across Alibaba Cloud Function Compute, Tencent SCF, and Volcengine veFaaS with automatic provider detection.',
@@ -47,7 +47,7 @@ const copy: Record<string, HomeCopy> = {
     team: '团队成员',
     products: {
       dockit: '开源 NoSQL 桌面客户端，支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch，内置 Agentic Data Studio，可在本地查询、管理和迁移数据。',
-      sqlkit: '开源 SQL 桌面客户端，支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse 等 68 种数据库。可以用自然语言描述需求，交给 Agentic Data Studio 起草 SQL。',
+      sqlkit: '开源 SQL 桌面客户端，支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse 等 68 种连接配置。可以用自然语言描述需求，交给 Agentic Data Studio 起草 SQL。',
       agent: '开源的 MCP 服务器，让 Claude Code、Cursor 等 AI 编程工具通过 DocKit 和 SqlKit 直接查询数据库。本地运行，默认只读。',
       insight: '开源、无厂商锁定的 Serverless 基础设施与部署框架，支持阿里云、腾讯云和火山引擎。',
       adapter: '面向 Serverless 场景的 Web 框架适配器，支持 Express 和 Koa 运行在阿里云函数计算、腾讯云 SCF 与火山引擎 veFaaS 上。',
@@ -69,7 +69,7 @@ const copy: Record<string, HomeCopy> = {
     team: 'Equipe',
     products: {
       dockit: 'Cliente NoSQL de código aberto para MongoDB, Elasticsearch, OpenSearch, DynamoDB e EasySearch. Consulte, gerencie e migre dados. Use o Agentic Data Studio para fazer consultas em linguagem natural.',
-      sqlkit: 'Cliente SQL de código aberto para 68 bancos de dados, incluindo PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB e ClickHouse. Escreva consultas em linguagem natural com o Agentic Data Studio.',
+      sqlkit: 'Cliente SQL de código aberto para 68 perfis de conexão, incluindo PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB e ClickHouse. Escreva consultas em linguagem natural com o Agentic Data Studio.',
       agent: 'Servidor MCP de código aberto que permite ao Claude Code, Cursor e outros agentes consultar seus bancos pelo DocKit e pelo SqlKit. Funciona localmente e usa acesso de leitura por padrão.',
       insight: 'Plataforma serverless de código aberto para publicar aplicações na Alibaba Cloud, Tencent Cloud e Volcengine sem depender de um único provedor.',
       adapter: 'Adaptador serverless para Express e Koa com detecção automática do provedor. Funciona com Alibaba Cloud Function Compute, Tencent SCF e Volcengine veFaaS.',
@@ -91,7 +91,7 @@ const copy: Record<string, HomeCopy> = {
     team: 'チーム',
     products: {
       dockit: 'MongoDB、Elasticsearch、OpenSearch、DynamoDB、EasySearch に対応するオープンソースの NoSQL デスクトップクライアントです。データの検索や管理、移行ができ、Agentic Data Studio では自然言語で検索できます。',
-      sqlkit: 'PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse など 68 種類のデータベースに対応するオープンソースの SQL デスクトップクライアントです。Agentic Data Studio を使って自然言語でクエリを作成できます。',
+      sqlkit: 'PostgreSQL、MySQL、SQL Server、Oracle、SQLite、DuckDB、ClickHouse など 68 種類の接続プロファイルに対応するオープンソースの SQL デスクトップクライアントです。Agentic Data Studio を使って自然言語でクエリを作成できます。',
       agent: 'Claude Code や Cursor などから DocKit と SqlKit 経由でデータベースを検索できるオープンソースの MCP サーバーです。ローカルで動作し、標準では読み取り専用です。',
       insight: 'Alibaba Cloud、Tencent Cloud、Volcengine にアプリをデプロイできる、特定のクラウドに依存しないオープンソースのサーバーレス基盤です。',
       adapter: 'Express と Koa 向けのサーバーレスアダプターです。Alibaba Cloud Function Compute、Tencent SCF、Volcengine veFaaS を自動で判別します。',
@@ -113,7 +113,7 @@ const copy: Record<string, HomeCopy> = {
     team: '팀 소개',
     products: {
       dockit: 'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch를 지원하는 오픈 소스 NoSQL 데스크톱 클라이언트입니다. 데이터를 조회하고 관리하거나 옮길 수 있으며, Agentic Data Studio에서 자연어로 쿼리할 수 있습니다.',
-      sqlkit: 'PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse 등 68개 데이터베이스를 지원하는 오픈 소스 SQL 데스크톱 클라이언트입니다. Agentic Data Studio에서 자연어로 쿼리를 작성할 수 있습니다.',
+      sqlkit: 'PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, ClickHouse 등 68개 연결 프로필을 지원하는 오픈 소스 SQL 데스크톱 클라이언트입니다. Agentic Data Studio에서 자연어로 쿼리를 작성할 수 있습니다.',
       agent: 'Claude Code, Cursor 등의 AI 코딩 에이전트에서 DocKit과 SqlKit을 통해 데이터베이스를 조회할 수 있게 해 주는 오픈 소스 MCP 서버입니다. 로컬에서 실행되며 기본 설정은 읽기 전용입니다.',
       insight: 'Alibaba Cloud, Tencent Cloud, Volcengine에 앱을 배포할 수 있는 오픈 소스 서버리스 플랫폼입니다. 특정 클라우드 제공업체에 종속되지 않습니다.',
       adapter: 'Express와 Koa용 서버리스 어댑터입니다. Alibaba Cloud Function Compute, Tencent SCF, Volcengine veFaaS를 자동으로 감지합니다.',
@@ -135,7 +135,7 @@ const copy: Record<string, HomeCopy> = {
     team: 'Equipo',
     products: {
       dockit: 'Cliente NoSQL de escritorio y de código abierto para MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch. Consulta, gestiona y migra datos. Usa Agentic Data Studio para hacer consultas en lenguaje natural.',
-      sqlkit: 'Cliente SQL de escritorio y de código abierto para 68 motores, incluidos PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB y ClickHouse. Escribe consultas en lenguaje natural con Agentic Data Studio.',
+      sqlkit: 'Cliente SQL de escritorio y de código abierto para 68 perfiles de conexión, incluidos PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB y ClickHouse. Escribe consultas en lenguaje natural con Agentic Data Studio.',
       agent: 'Servidor MCP de código abierto para que Claude Code, Cursor y otros agentes consulten tus bases de datos a través de DocKit y SqlKit. Se ejecuta localmente y usa acceso de solo lectura por defecto.',
       insight: 'Plataforma serverless de código abierto para desplegar aplicaciones en Alibaba Cloud, Tencent Cloud y Volcengine sin depender de un único proveedor.',
       adapter: 'Adaptador serverless para Express y Koa con detección automática del proveedor. Funciona en Alibaba Cloud Function Compute, Tencent SCF y Volcengine veFaaS.',

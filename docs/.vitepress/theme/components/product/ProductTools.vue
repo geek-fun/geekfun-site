@@ -125,7 +125,7 @@ defineProps<{ tools: ToolsData }>()
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 
   :deep(.reveal) {
@@ -133,7 +133,7 @@ defineProps<{ tools: ToolsData }>()
   }
 
   @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media (max-width: 640px) {
@@ -142,7 +142,9 @@ defineProps<{ tools: ToolsData }>()
 }
 
 .tool-group-card {
-  padding: 28px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(16px, 1.8vw, 28px);
   background-color: var(--gf-c-bg-card);
   border: 1px solid var(--gf-c-border-subtle);
   border-radius: 12px;

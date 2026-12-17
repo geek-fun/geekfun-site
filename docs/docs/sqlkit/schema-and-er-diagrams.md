@@ -1,6 +1,6 @@
 ---
-title: Schema Browser, Visual Create Table, DDL & ER Diagrams | SqlKit
-description: Navigate databases, schemas, tables, views, procedures, and functions in SqlKit. Create tables visually with live DDL preview, inspect CREATE scripts, and open interactive ER diagrams.
+title: "Explore schemas and ER diagrams | SqlKit"
+description: "Browse database objects in SqlKit, inspect table definitions and relationships, and learn how to work with DDL and entity relationship diagrams."
 outline: [2, 3]
 ---
 

@@ -79,7 +79,7 @@ head:
           "name": "GEEKFUN",
           "url": "https://www.geekfun.club"
         },
-        "license": "https://github.com/geek-fun/dockit/blob/main/LICENSE",
+        "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": [
           "https://github.com/geek-fun/dockit",
           "https://www.geekfun.club/products/dockit/"
@@ -91,8 +91,8 @@ hero:
   headline: "NoSQL 데이터베이스 GUI 클라이언트"
   animatedText: "Agentic"
   tagline: "무료 오픈 소스 Community 에디션으로 MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch에 연결하세요. Ultimate 에디션은 자연어로 데이터를 다룰 수 있는 Agentic Data Studio와 MCP를 제공합니다."
-  logo: /dockit.png
-  screenshot: /dockit-client-ui.png
+  logo: /dockit-icon.webp
+  screenshot: /dockit-client-ui.webp
   actions:
     - text: 무료 체험 시작
       link: https://console.geekfun.club/subscribe?intent=trial
@@ -114,19 +114,22 @@ databases:
 showcase:
   - title: "Agentic Data Studio"
     body: "자연어로 데이터베이스를 다룰 수 있습니다. DocKit의 데이터 AI 에이전트는 소스별 권한 설정과 파괴적 작업용 안전 게이트를 적용한 상태에서 쿼리를 작성하고 스키마를 검사하며 인덱스 생성, 문서 업데이트, 결과 조회를 수행합니다. 예를 들어 '지난주 $500을 초과하는 주문 찾아줘'라고 입력하면 해당 쿼리를 생성합니다. OpenAI, Anthropic, DeepSeek는 물론 Ollama와 LM Studio로 오프라인에서도 사용할 수 있습니다."
-    image: /dockit-gui-client-demo.gif
+    image: /dockit-gui-client-demo.webp
+    video: /dockit-gui-client-demo.mp4
     align: left
   - title: "다중 데이터베이스 데이터 관리"
     body: "하나의 인터페이스에서 MongoDB, DynamoDB, Elasticsearch, OpenSearch, EasySearch를 관리하세요. DynamoDB에서 PartiQL을 실행하거나 12개의 필터 연산자로 시각적 쿼리를 만들고, 글로벌 보조 인덱스를 관리하며 지정 시간 복구(PITR)를 설정할 수 있습니다."
-    image: /dockit-multi-database-manage-demo.gif
+    image: /dockit-multi-database-manage-demo.webp
+    video: /dockit-multi-database-manage-demo.mp4
     align: right
   - title: "가져오기 및 내보내기"
     body: "대화형 인터페이스에서 데이터를 가져오고 내보낼 수 있습니다. 소스와 대상을 고르고 필드를 매핑한 뒤 포함할 필드를 선택하면, 실시간 진행률이 표시되는 백그라운드 작업으로 실행됩니다. JSON, CSV, JSONL을 지원합니다."
-    image: /dockit-import-export-demo.gif
+    image: /dockit-import-export-demo.webp
+    video: /dockit-import-export-demo.mp4
     align: left
   - title: "로컬 우선 프라이버시"
     body: "DocKit은 데스크톱 앱으로 실행되므로 브라우저 탭을 새로 고쳐도 작업 내용이 사라지지 않습니다. 자격 증명, 쿼리, LLM 설정은 클라우드에 의존하지 않고 로컬 머신에 저장되며, 쿼리 기록도 세션 간에 유지됩니다. Ollama와 LM Studio를 쓰면 오프라인에서도 동작합니다."
-    image: /dockit-query-history.png
+    image: /dockit-query-history.webp
     align: right
 
 features:

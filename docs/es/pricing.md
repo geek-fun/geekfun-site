@@ -27,4 +27,8 @@ head:
 layout: page
 ---
 
+<script setup>
+import PricingPage from '../.vitepress/theme/components/PricingPage.vue'
+</script>
+
 <PricingPage />

@@ -1,6 +1,6 @@
 ---
-title: GEEKFUN Blog - DynamoDB Elasticsearch GUI Tutorials & Open Source Guides
-description: "Explore GEEKFUN blog for DynamoDB GUI tutorials, Elasticsearch client guides, OpenSearch tips. DocKit features: query history, import/export, PartiQL, AI query generation. Open-source development insights."
+title: "GEEKFUN Blog | Database Guides and Tutorials"
+description: "Read practical guides to querying SQL and NoSQL databases, connecting coding agents through MCP and using SqlKit and DocKit in development."
 outline: false
 lastUpdated: false
 head:
