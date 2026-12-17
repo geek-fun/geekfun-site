@@ -18,8 +18,6 @@ cover:
 
 We make SqlKit at GEEKFUN. We ran the SQL and exported the results in SqlKit 1.1.0 and DBeaver Community 26.3.0. Both free editions were enough to find the error. We used the released interfaces to stage the Data Studio conversations and MCP settings. The numbers come from the queries. We didn't run a live AI or MCP session.
 
-<a href="/examples/november-close.zip" download>Download the complete case (ZIP)</a> or start with just <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the faulty dashboard query</a>. All records are synthetic. Unzip the case and run `python3 check-close.py` to verify the results locally.
-
 ## Desktop experience {#what-changes-when-you-switch}
 
 A sales manager asks why the dashboard says **$698,831.73** when finance closed November at **$689,113.01**. Both teams count 5,717 paid orders. The first thing we'd do is leave the dashboard query intact and open a second tab to inspect one order.
@@ -61,6 +59,8 @@ A visible window may still be loading. We didn't time the first keystroke or a l
 ## The $9,718.72 SQL error {#run-the-same-query-in-both-clients}
 
 The camera shop sells 12 products at 12 locations including its web store. Seven tables hold 1,800 customers, 8,093 orders, 20,156 line items, 9,855 payment attempts and 1,834 refund records. Orders run from October 25 to December 3, 2026. Failed payments and refunds that settle late are in the file too.
+
+> To follow along, download <a href="/examples/sales.sqlite" download>sales.sqlite</a> and <a href="/examples/broken-join.sql" download>the faulty dashboard query</a>. All data is synthetic. To check the results locally, unzip the <a href="/examples/november-close.zip" download>full case (ZIP)</a> and run `python3 check-close.py`.
 
 1. In **SqlKit**, choose **Connections → Add New Connection → SQLite → File → Open**. Select the file, test and save the connection, then open **New Query**. The [SQLite adapter](/docs/sqlkit/sqlite-gui-client#sqlite) is built in.
 2. In **DBeaver**, create a [SQLite connection](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/) to the same file and open an SQL editor. Our fresh workspace prompted us to download the Xerial JDBC driver. Do that before going offline.

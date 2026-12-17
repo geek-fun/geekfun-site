@@ -18,8 +18,6 @@ cover:
 
 我们是开发 SqlKit 的极客范团队。实测用的是 SqlKit 1.1.0 和 DBeaver Community 26.3.0。两款客户端的免费功能都足够查清这笔错账。文中的 Data Studio 对话由我们根据查询结果编写，在已发布版本的界面中演示。MCP 设置图也用于说明配置，这次没有实际调用模型或通过 MCP 查库。
 
-<a href="/examples/november-close.zip" download>下载完整案例包（ZIP）</a>，解压后在目录里运行 `python3 check-close.py` 就能核对结果。只想先查一笔账，也可以单独下载 <a href="/examples/sales.sqlite" download>SQLite 样本库</a>和<a href="/examples/broken-join.sql" download>出错的看板 SQL</a>。所有数据均为模拟生成。
-
 ## 切换查询和启动实测 {#what-changes-when-you-switch}
 
 销售来问，11 月看板上明明是 **698,831.73 美元**，为什么财务结账只有 **689,113.01 美元**？两边的订单数还一笔都不差。我们先保留看板原来的 SQL，另开一个标签页，挑一笔订单看明细。
@@ -61,6 +59,8 @@ cover:
 ## SQLite 里多算的钱 {#run-the-same-query-in-both-clients}
 
 这家相机店有 12 种商品，算上网店一共 12 个销售点。七张表里有 1,800 位顾客、8,093 笔订单、20,156 条商品明细、9,855 次付款尝试和 1,834 条退款记录。下单日期从 2026 年 10 月 25 日到 12 月 3 日，里面有付款失败后重试的订单，也有跨月才退到账的款项。
+
+> 想跟着查一遍，可以下载 <a href="/examples/sales.sqlite" download>SQLite 样本库</a>和<a href="/examples/broken-join.sql" download>出错的看板 SQL</a>。数据均为模拟生成。要在本地核对结果，下载并解压<a href="/examples/november-close.zip" download>完整案例包（ZIP）</a>，在解压目录运行 `python3 check-close.py`。
 
 1. **SqlKit** 里打开「连接 → 新建连接 → SQLite → 文件 → 打开」，选中样本库，测试并保存连接，然后新建查询。[SQLite 驱动](/zh/docs/sqlkit/sqlite-gui-client#sqlite)已经内置。
 2. **DBeaver** 里新建 [SQLite 连接](https://dbeaver.com/docs/dbeaver/Database-driver-SQLite/)，指向同一个文件，打开 SQL 编辑器。我们新建工作区时遇到了下载 Xerial JDBC 驱动的提示。打算离线用的话，提前连一次。
