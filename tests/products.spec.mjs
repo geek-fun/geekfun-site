@@ -29,8 +29,17 @@ test('SqlKit screenshots and FAQ match each localized landing page', async ({ pa
     await expect(studio).toHaveAttribute('src', prefix === '/zh' ? '/sqlkit/studio-zh.webp' : '/sqlkit/studio.webp')
     await expect(main.locator('.workflow article h2')).toHaveCount(8)
     await expect(main.locator('.extras li h3')).toHaveCount(9)
-    await expect(main.locator('#work-editor .capabilities li')).toHaveCount(6)
-    await expect(main.locator('#work-grid .capabilities li')).toHaveCount(6)
+    for (const key of ['connections', 'editor', 'grid', 'mcp']) {
+      await expect(main.locator('#work-' + key + ' .capabilities li')).toHaveCount(6)
+    }
+    await expect(main.locator('#agentic-data-studio .ollama path')).toHaveCount(1)
+    await expect(main.locator('#work-connections .capabilities')).toContainText('SSH')
+    await expect(main.locator('#work-ssh h2 .gf-tag')).toHaveText('Ultimate')
+    await expect(main.locator('#work-ssh .capabilities li')).toHaveCount(4)
+    const logos = main.locator('#work-mcp .glyph img')
+    await logos.first().scrollIntoViewIfNeeded()
+    await expect(logos).toHaveCount(3)
+    await expect.poll(() => logos.evaluateAll(images => images.every(img => img.naturalWidth > 0))).toBe(true)
     await expect(main.locator('#work-connections img')).toHaveAttribute('src',
       prefix === '/zh' ? '/sqlkit/connections-zh.webp' : '/sqlkit/connections.webp')
     await expect(main.locator('#work-connections a').first()).toHaveAttribute('href',
@@ -38,8 +47,8 @@ test('SqlKit screenshots and FAQ match each localized landing page', async ({ pa
     await expect(main.locator('#work-connections a[href="#multi-database-architecture"]')).toBeVisible()
     await expect(main.locator('#multi-database-architecture .guides a').first()).toHaveAttribute('href',
       (prefix === '/zh' ? prefix : '') + '/docs/sqlkit/supported-databases')
-    await expect(main.locator('.capabilities li')).toHaveCount(36)
-    await expect(main.locator('.capabilities li .glyph svg:not(:empty)')).toHaveCount(36)
+    await expect(main.locator('.capabilities li')).toHaveCount(40)
+    await expect(main.locator('.capabilities li .glyph:has(svg:not(:empty), img)')).toHaveCount(40)
     await expect(main.locator('#work-grid img')).toHaveAttribute('src',
       prefix === '/zh' ? '/sqlkit/grid-zh.webp' : '/sqlkit/grid.webp')
     await studio.scrollIntoViewIfNeeded()
@@ -68,7 +77,7 @@ test('SqlKit screenshots and FAQ match each localized landing page', async ({ pa
       expect(stackedFAQ, `${prefix} FAQ at ${width}px`).toBe(true)
       const rows = await main.locator('.workflow article').evaluateAll(articles => articles.map(article => {
         const text = article.querySelector('.capabilities').getBoundingClientRect()
-        const image = article.querySelector('img').getBoundingClientRect()
+        const image = article.querySelector('figure img').getBoundingClientRect()
         return { imageFirst: image.right <= text.left, stacked: image.bottom <= text.top + 1 }
       }))
       if (width <= 840) {

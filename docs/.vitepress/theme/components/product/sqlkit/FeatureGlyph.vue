@@ -1,19 +1,19 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress'
 import DocsIcon, { type DocsIconName } from '../../docs/DocsIcon.vue'
+import { data as ollama } from './ollama.data.mts'
 
 defineProps<{ name: string }>()
 
 // Short examples stay decorative. The visible label next to each one is localized.
 const examples: Record<string, [DocsIconName, string]> = {
-  models: ['server', 'Ollama'],
-  approval: ['shield', 'Ask'],
   open: ['table', 'orders'],
   inspect: ['database', 'public'],
   read: ['lock', 'SELECT'],
   auth: ['lock', 'id_rsa'],
   alias: ['terminal', 'ssh db'],
   proxy: ['globe', 'HTTP'],
-  clients: ['terminal', 'Codex'],
+  setup: ['terminal', 'MCP'],
   export: ['download', 'CSV'],
   filter: ['code', 'WHERE'],
 }
@@ -21,18 +21,63 @@ const examples: Record<string, [DocsIconName, string]> = {
 
 <template>
   <div aria-hidden="true" class="glyph">
-    <template v-if="examples[name]">
+    <template v-if="name === 'models'">
+      <svg class="ollama" width="32" height="32" viewBox="0 0 24 24" v-html="ollama" />
+      <span>Ollama</span>
+    </template>
+    <template v-else-if="name === 'agents'">
+      <img
+        v-for="agent in ['codex', 'claude-code', 'cursor']"
+        :key="agent"
+        :src="withBase('/agent-logos/' + agent + '-logo.png')"
+        alt=""
+        width="28"
+        height="28"
+        loading="lazy"
+      />
+    </template>
+    <template v-else-if="examples[name]">
       <DocsIcon :name="examples[name][0]" :size="24" />
       <span>{{ examples[name][1] }}</span>
     </template>
-    <svg v-else viewBox="0 0 96 52">
-      <g v-if="name === 'context'">
+    <svg v-else class="illustration" viewBox="0 0 96 52">
+      <g v-if="name === 'chat'">
+        <path d="M16 6h41a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H27l-10 8v-8h-1a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" class="blue"/>
+        <path d="M20 14h31m-31 6h12" class="blue"/>
+        <path d="M43 20h37a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-2v6l-9-6H43a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5Z" class="violet" fill="var(--surface)"/>
+        <text x="62" y="35" text-anchor="middle" class="violet selection">SQL</text>
+      </g>
+      <g v-else-if="name === 'approval'" class="green" stroke-width="3">
+        <path d="M48 5 66 12v12q0 15-18 23Q30 39 30 24V12Z"/>
+        <path d="m40 25 6 6 11-12"/>
+      </g>
+      <g v-else-if="name === 'context'">
         <g class="blue">
           <ellipse cx="28" cy="15" rx="14" ry="5"/>
           <path d="M14 15v21a14 5 0 0 0 28 0V15M14 25a14 5 0 0 0 28 0"/>
         </g>
-        <path d="M52 9h27q4 0 4 4v14q0 4-4 4H63l-9 8v-8h-2q-4 0-4-4V13q0-4 4-4Z" class="violet"/>
-        <path d="M56 17h19m-19 6h12" class="muted"/>
+        <g class="amber" fill="var(--surface)">
+          <path d="M56 19v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/>
+          <rect x="46" y="19" width="36" height="23" rx="4"/>
+          <path d="M46 28q18 6 36 0M64 29v5"/>
+        </g>
+      </g>
+      <g v-else-if="name === 'sshProfiles'">
+        <g class="blue">
+          <circle cx="20" cy="23" r="9"/>
+          <path d="M29 23h20m-5 0v7m-8-7v5"/>
+        </g>
+        <g class="muted">
+          <path d="M58 12h26M58 26h26M58 40h26"/>
+          <circle cx="66" cy="12" r="3.5" fill="var(--surface)"/>
+          <circle cx="77" cy="26" r="3.5" fill="var(--surface)"/>
+          <circle cx="69" cy="40" r="3.5" fill="var(--surface)"/>
+        </g>
+      </g>
+      <g v-else-if="name === 'clients'">
+        <rect x="19" y="8" width="55" height="35" rx="5" class="blue"/>
+        <path d="m29 18 7 7-7 7m13 0h12"/>
+        <circle cx="71" cy="38" r="8" fill="var(--green)" stroke="var(--surface)" stroke-width="3"/>
       </g>
       <g v-else-if="name === 'views'">
         <g class="blue">
@@ -163,7 +208,9 @@ const examples: Record<string, [DocsIconName, string]> = {
   border: 1px solid var(--vp-c-divider);
   font: 650 clamp(14px, 1.2vw, 17px)/1.25 var(--vp-font-family-mono);
 }
-.glyph > svg:not(.docs-icon) {
+.glyph img { width: min(23%, 28px); height: auto; border-radius: 22%; }
+.ollama { width: 26%; height: auto; }
+.illustration {
   width: 88%;
   height: 88%;
   fill: none;

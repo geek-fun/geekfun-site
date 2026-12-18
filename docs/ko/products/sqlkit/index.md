@@ -52,31 +52,33 @@ landing:
   modules:
     studio:
       title: "Agentic Data Studio"
-      summary: "사용할 모델과 데이터베이스를 선택하고 평소 쓰는 말로 질문하세요. 배송 지연 건수를 확인한 다음 같은 대화에서 창고별, 운송사별 내역을 물어볼 수 있습니다."
+      summary: "일상적인 말로 데이터를 조회하거나 수정할 수 있습니다. 연결 설정에 배송 지연 기준을 저장해 두면 다음부터는 “배송 지연이 가장 많았던 운송사는 어디야?”라고 바로 물어볼 수 있습니다."
       alt: "오클랜드 창고의 운송사별 배송 건수와 지연율을 보여 주는 Data Studio 화면."
       link: "모델 설정하기"
       features:
-        sources: "여러 데이터베이스 연결"
+        chat: "대화로 데이터베이스 관리"
+        context: "업무 규칙 반영"
         models: "클라우드와 로컬 모델"
-        approval: "세션별 승인 설정"
-        context: "연결별 업무 규칙"
+        approval: "변경 실행 전 승인"
     connections:
       title: "연결 관리"
-      summary: "MySQL에서 주문을 조회하다가 PostgreSQL 탭으로 옮겨 배송 기록을 확인할 수 있습니다. 원래 탭으로 돌아오면 쿼리와 결과가 그대로 남아 있습니다."
+      summary: "MySQL에서 주문을 조회하다가 PostgreSQL에서 배송 기록을 확인해도 탭마다 쿼리와 결과가 남습니다. Ultimate에서 SSH 프로필의 점프 호스트를 바꾸면 해당 프로필을 쓰는 모든 연결에 반영됩니다."
       alt: "저장된 연결 12개, SSH 프로필 3개와 MySQL, PostgreSQL, ClickHouse, SQL Server의 활성 세션 4개가 표시된 연결 관리 화면."
       link: "연결 추가"
       features:
+        sources: "여러 데이터베이스 연결"
+        sshProfiles: "SSH 터널 프로필 관리"
         search: "이름, 호스트, 종류로 검색"
         views: "그리드와 목록 보기"
         test: "연결 테스트"
         sessions: "활성 세션 확인"
     editor:
-      title: "자동 완성을 지원하는 SQL 편집기"
-      summary: "SQL을 입력하면 현재 데이터베이스에 있는 테이블과 열 이름이 후보로 표시됩니다. 스키마는 다른 탭에서 확인할 수 있습니다."
+      title: "스키마 기반 자동 완성을 지원하는 SQL 편집기"
+      summary: "SQL을 입력하면 연결된 데이터베이스의 테이블과 열 이름이 후보로 표시됩니다. 선택한 부분만 실행하거나 기록에서 이전 쿼리를 찾을 수 있습니다."
       alt: "지연율순으로 정렬한 쿼리 결과와 SQL 편집기."
       link: "SQL 편집기 사용법"
       features:
-        complete: "스키마 기반 자동 완성"
+        complete: "테이블 및 열 이름 제안"
         syntax: "구문 강조"
         tabs: "연결별 탭"
         format: "SQL 서식 정리"
@@ -126,10 +128,12 @@ landing:
         proxy: "HTTP CONNECT 프록시"
     mcp:
       title: "MCP로 코딩 에이전트 연결"
-      summary: "Codex, Claude Code, Cursor가 MCP를 통해 스키마를 조회합니다. 데이터베이스 비밀번호는 에이전트에 전달되지 않습니다."
+      summary: "MCP로 Codex, Claude Code, Cursor 등을 SqlKit에 연결하세요. 연결별로 스키마 조회와 읽기 전용 쿼리를 허용할 수 있으며 데이터베이스 비밀번호는 기기에 남습니다."
       alt: "Codex 설정 명령과 읽기 전용 권한을 보여 주는 MCP 브리지."
       link: "MCP 설정하기"
       features:
+        agents: "여러 코딩 에이전트 지원"
+        setup: "클라이언트 설정 명령어"
         inspect: "스키마 조회"
         read: "읽기 전용 쿼리"
         policy: "연결별 권한 설정"

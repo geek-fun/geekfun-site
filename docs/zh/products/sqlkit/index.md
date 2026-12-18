@@ -103,31 +103,33 @@ landing:
   modules:
     studio:
       title: "Agentic Data Studio"
-      summary: "选好模型和数据库，用自然语言询问延误总数。想知道延误集中在哪个仓库、哪家承运商，可以在同一段对话里接着问。"
+      summary: "用自然语言查询或修改数据。把配送延误的判断标准保存在连接设置里，以后就能直接问助手「哪家承运商的延误件数最多？」"
       alt: "SqlKit 数据工作台按承运商列出奥克兰仓的发货量、延误单量和延误率。"
       link: "接入自己的模型"
       features:
-        sources: "同时接入多个数据库"
+        chat: "用对话操作数据库"
+        context: "理解你的业务规则"
         models: "云端或本地模型"
-        approval: "按会话设置审批"
-        context: "为每个库补充业务背景"
+        approval: "修改数据前确认"
     connections:
       title: "连接管理"
-      summary: "在 MySQL 标签页里查订单，切到 PostgreSQL 核对发货记录。切回来时，原来的查询和结果都还在。"
+      summary: "在 MySQL 里查订单，切到 PostgreSQL 核对发货记录，原来的查询和结果都还在。用 Ultimate 管理 SSH 隧道时，跳板机地址改一次，所有共用这份配置的连接都会生效。"
       alt: "连接管理页列出 12 个已保存的连接和 3 份 SSH 配置。MySQL、PostgreSQL、ClickHouse 和 SQL Server 各有一个活跃会话。"
       link: "添加连接"
       features:
+        sources: "同时接入多个数据库"
+        sshProfiles: "管理 SSH 隧道配置"
         search: "按名称、主机或类型搜索"
         views: "网格与列表视图"
         test: "测试连接"
         sessions: "查看活跃会话"
     editor:
-      title: "SQL 编辑器与自动补全"
-      summary: "写 SQL 时，编辑器会提示当前数据库的表名和列名。要核对表结构，可以另开一个标签页。"
+      title: "支持表名和列名自动补全的 SQL 编辑器"
+      summary: "SqlKit 根据当前数据库的表结构提示补全选项。写好 SQL 后，可以只运行选中的部分，也可以从历史记录里找回之前的查询。"
       alt: "编辑器中的物流查询和按延误率排序的结果。"
       link: "查看编辑器快捷键"
       features:
-        complete: "表名和列名补全"
+        complete: "表名和列名提示"
         syntax: "语法高亮"
         tabs: "多标签页切换连接"
         format: "SQL 格式化"
@@ -177,10 +179,12 @@ landing:
         proxy: "HTTP CONNECT 代理"
     mcp:
       title: "通过 MCP 接入编程助手"
-      summary: "Codex、Claude Code 和 Cursor 可以通过 SqlKit 的 MCP 桥接查看表结构。数据库密码留在本机。"
+      summary: "通过 MCP 把 Codex、Claude Code 或 Cursor 接入 SqlKit。你可以逐个设置连接权限，让助手查看表结构或执行只读查询，数据库密码留在本机。"
       alt: "MCP 桥接界面中的 Codex 命令和只读权限。"
       link: "配置 MCP 桥接"
       features:
+        agents: "支持多种编程助手"
+        setup: "客户端配置命令"
         inspect: "查看表结构"
         read: "只读查询"
         policy: "按连接设置权限"

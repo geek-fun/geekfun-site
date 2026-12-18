@@ -52,31 +52,33 @@ landing:
   modules:
     studio:
       title: "Agentic Data Studio"
-      summary: "Escolha o modelo e os bancos de dados que quer consultar. Depois de perguntar quantas entregas atrasaram, peça os números por depósito ou por transportadora na mesma conversa."
+      summary: "Consulte e altere dados em linguagem natural. Salve na conexão o critério que sua equipe usa para definir um atraso e pergunte qual transportadora teve mais entregas fora do prazo."
       alt: "Entregas atrasadas por transportadora em Oakland."
       link: "Configurar seu modelo"
       features:
-        sources: "Várias conexões"
+        chat: "Converse com seu banco de dados"
+        context: "Regras do seu negócio"
         models: "Modelos locais ou na nuvem"
-        approval: "Aprovação por sessão"
-        context: "Contexto por conexão"
+        approval: "Aprovar alterações antes da execução"
     connections:
       title: "Gerenciador de conexões"
-      summary: "Consulte os pedidos no MySQL e confira os envios em outra aba, no PostgreSQL. Quando você volta à primeira aba, a consulta e os resultados continuam lá."
+      summary: "Alterne entre os pedidos no MySQL e os envios no PostgreSQL sem perder as consultas nem os resultados. No Ultimate, basta alterar o servidor de salto no perfil SSH para atualizar todas as conexões que usam esse perfil."
       alt: "O SqlKit mostra 12 conexões salvas, três perfis SSH e quatro sessões ativas no MySQL, PostgreSQL, ClickHouse e SQL Server."
       link: "Adicionar conexão"
       features:
+        sources: "Várias conexões"
+        sshProfiles: "Gerenciar perfis de túnel SSH"
         search: "Buscar por nome, host ou banco"
         views: "Grade e lista"
         test: "Testar a conexão"
         sessions: "Sessões ativas"
     editor:
-      title: "Editor SQL com preenchimento automático"
-      summary: "Enquanto você digita, o SqlKit sugere nomes de tabelas e colunas do banco atual. Você pode consultar o esquema em outra aba."
+      title: "Editor SQL com sugestões baseadas no esquema"
+      summary: "Ao digitar, você recebe sugestões de tabelas e colunas do banco atual. Execute só o SQL selecionado ou recupere uma consulta anterior no histórico."
       alt: "Consulta e resultados ordenados pela taxa de atraso."
       link: "Usar o editor SQL"
       features:
-        complete: "Nomes de tabelas e colunas"
+        complete: "Sugestões de tabelas e colunas"
         syntax: "Realce de sintaxe"
         tabs: "Abas por conexão"
         format: "Formatação SQL"
@@ -126,10 +128,12 @@ landing:
         proxy: "Proxy HTTP CONNECT"
     mcp:
       title: "MCP para agentes de código"
-      summary: "O Codex, o Claude Code e o Cursor podem consultar o esquema pela ponte MCP do SqlKit sem receber a senha do banco."
+      summary: "Conecte o Codex, o Claude Code, o Cursor ou outros agentes ao SqlKit via MCP. Você escolhe em quais conexões eles podem consultar o esquema e executar consultas de leitura. A senha fica no seu computador."
       alt: "Configuração do Codex com acesso de leitura."
       link: "Configurar MCP"
       features:
+        agents: "Vários agentes de IA"
+        setup: "Comandos para copiar"
         inspect: "Inspeção do esquema"
         read: "Consultas somente de leitura"
         policy: "Permissões por conexão"

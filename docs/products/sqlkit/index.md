@@ -98,31 +98,33 @@ landing:
   modules:
     studio:
       title: "Agentic Data Studio"
-      summary: "Connect your own model to one or more databases. Ask how many deliveries were late, then follow up in the same chat for a breakdown by warehouse or carrier."
+      summary: "Query and update data in plain language. Save your team’s definition of a late delivery with the connection, then ask which carrier had the most delays."
       alt: "Data Studio lists shipment counts, late deliveries and late delivery rates for each carrier in Oakland."
       link: "Connect your model"
       features:
-        sources: "Multiple connections"
+        chat: "Chat with your database"
+        context: "Understands your business rules"
         models: "Cloud or local models"
-        approval: "Per-session approval"
-        context: "Database-specific instructions"
+        approval: "Approve changes before execution"
     connections:
       title: "Connection manager"
-      summary: "Check orders in MySQL while you look up shipments in PostgreSQL. Each tab keeps its query and results when you switch connections."
+      summary: "Switch between orders in MySQL and shipments in PostgreSQL without losing your queries or results. With Ultimate, edit one SSH profile to update the jump host for every connection that uses it."
       alt: "SqlKit shows 12 saved connections, three SSH profiles and four active sessions for MySQL, PostgreSQL, ClickHouse and SQL Server."
       link: "Add a connection"
       features:
+        sources: "Multiple connections"
+        sshProfiles: "Manage SSH tunnel profiles"
         search: "Search by name, host or type"
         views: "Grid and list views"
         test: "Test a connection"
         sessions: "Active sessions"
     editor:
-      title: "SQL editor with autocomplete"
-      summary: "As you type, SqlKit suggests table and column names from the current database. You can check the schema in another tab."
+      title: "SQL editor with schema-aware autocomplete"
+      summary: "SqlKit suggests table and column names from the connected database as you type. Run just the selected SQL or look up a previous query in your history."
       alt: "SQL editor with the shipment query and results ranked by late delivery rate."
       link: "SQL editor guide"
       features:
-        complete: "Schema autocomplete"
+        complete: "Table and column suggestions"
         syntax: "Syntax highlighting"
         tabs: "Connection tabs"
         format: "SQL formatting"
@@ -172,10 +174,12 @@ landing:
         proxy: "HTTP CONNECT proxy"
     mcp:
       title: "MCP for coding agents"
-      summary: "Codex, Claude Code and Cursor can inspect your schema through SqlKit’s MCP Bridge. Your database password stays on your computer."
+      summary: "Connect Codex, Claude Code, Cursor or another MCP client to SqlKit. Choose which connections agents can use to inspect schemas and run read-only queries. Your database password stays on your computer."
       alt: "MCP Bridge settings with the Codex command and read-only access selected."
       link: "Set up MCP"
       features:
+        agents: "Multiple coding agents"
+        setup: "Setup commands"
         inspect: "Schema inspection"
         read: "Read-only queries"
         policy: "Per-connection access"

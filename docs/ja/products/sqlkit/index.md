@@ -52,31 +52,33 @@ landing:
   modules:
     studio:
       title: "Agentic Data Studio"
-      summary: "使いたいモデルと接続先を選んで、普段の言葉で質問します。遅延件数を調べたら、同じ会話で倉庫別や配送業者別の内訳も聞けます。"
+      summary: "普段の言葉でデータを検索したり、更新したりできます。配送遅延の判定基準を接続設定に保存しておけば、「遅延が最も多い配送会社は？」と聞くだけです。"
       alt: "オークランド倉庫の配送件数と遅延率を業者別に集計した画面。"
       link: "モデルを設定する"
       features:
-        sources: "複数の接続先"
+        chat: "対話でデータベースを操作"
+        context: "業務ルールを反映"
         models: "クラウドとローカルのモデル"
-        approval: "セッションごとの承認設定"
-        context: "接続先ごとの業務ルール"
+        approval: "変更を実行前に承認"
     connections:
       title: "接続の管理"
-      summary: "MySQL で注文を調べながら、別のタブで PostgreSQL の出荷記録を確認できます。元のタブに戻ると、クエリも結果もそのままです。"
+      summary: "MySQL で注文を調べ、PostgreSQL で出荷記録を確認しても、各タブにクエリと結果が残ります。Ultimate では SSH プロファイルで踏み台のアドレスを変更すると、その設定を使うすべての接続に反映されます。"
       alt: "保存済みの接続 12 件、SSH プロファイル 3 件、MySQL、PostgreSQL、ClickHouse、SQL Server のアクティブなセッション 4 件。"
       link: "接続を追加"
       features:
+        sources: "複数の接続先"
+        sshProfiles: "SSH プロファイルの管理"
         search: "名前・ホスト・種類で検索"
         views: "グリッドとリスト表示"
         test: "接続テスト"
         sessions: "接続中のセッション"
     editor:
-      title: "自動補完付き SQL エディタ"
-      summary: "SQL を入力すると、接続中のデータベースにあるテーブル名や列名が候補に出ます。スキーマは別のタブで確認できます。"
+      title: "スキーマに基づく自動補完付き SQL エディタ"
+      summary: "SQL を入力すると、接続中のデータベースのテーブル名や列名が候補に出ます。選択した部分だけを実行したり、以前のクエリを履歴から探したりできます。"
       alt: "SQL エディタと配送遅延率順の集計結果。"
       link: "SQL エディタの使い方"
       features:
-        complete: "スキーマに基づく補完"
+        complete: "テーブル名・列名の候補"
         syntax: "構文の色分け"
         tabs: "接続ごとのタブ"
         format: "SQL の整形"
@@ -126,10 +128,12 @@ landing:
         proxy: "HTTP CONNECT プロキシ"
     mcp:
       title: "MCP で開発ツールと接続"
-      summary: "Codex、Claude Code、Cursor から MCP 経由でスキーマを調べられます。データベースのパスワードは開発ツールに渡りません。"
+      summary: "Codex、Claude Code、Cursor などの開発ツールを MCP 経由で SqlKit に接続できます。スキーマの確認や読み取り専用クエリの権限は接続ごとに設定でき、パスワードは手元に残ります。"
       alt: "Codex の設定コマンドと読み取り専用権限。"
       link: "MCP の設定"
       features:
+        agents: "複数のコーディングエージェントに対応"
+        setup: "設定コマンド"
         inspect: "スキーマの確認"
         read: "読み取り専用クエリ"
         policy: "接続ごとの権限"
