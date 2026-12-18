@@ -1,23 +1,31 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { trackInstallerClick } from '../../../analytics'
-import { getLocalizedSitePath } from '../../../../site-navigation'
-import { downloadCopy } from '../../download-copy'
+import { useData } from 'vitepress'
+import { trackInstallerClick } from '../../analytics'
+import { getLocalizedSitePath } from '../../../site-navigation'
+import { downloadCopy } from '../download-copy'
 import {
   appInstallers,
   desktopApps,
   installerPlatforms,
   packageLabels,
+  type DesktopApp,
   type DownloadLanguage,
   type PackageType,
-} from '../../download-data'
+} from '../download-data'
 
-const props = defineProps<{ language: DownloadLanguage; label: string; id: string }>()
+const props = defineProps<{
+  product: DesktopApp['id']
+  id: string
+  pill?: boolean
+}>()
+const { lang } = useData()
+const language = computed(() => lang.value as DownloadLanguage)
 type Platform = (typeof installerPlatforms)[number]
-const app = desktopApps.find((item) => item.id === 'dockit')!
-const packages = appInstallers(app)
-const copy = computed(() => downloadCopy[props.language])
-const all = computed(() => getLocalizedSitePath('/download', props.language) + '#dockit')
+const app = computed(() => desktopApps.find((item) => item.id === props.product)!)
+const packages = computed(() => appInstallers(app.value))
+const copy = computed(() => downloadCopy[language.value])
+const all = computed(() => getLocalizedSitePath('/download', language.value) + '#' + app.value.id)
 const root = ref<HTMLElement>()
 const trigger = ref<HTMLButtonElement>()
 const menu = ref<HTMLElement>()
@@ -29,7 +37,7 @@ const notes: Partial<Record<PackageType, string>> = { deb: 'Debian / Ubuntu', rp
 
 function select(os: Platform, pkg: PackageType) {
   open.value = false
-  trackInstallerClick(app, os.id, pkg, props.language)
+  trackInstallerClick(app.value, os.id, pkg, language.value)
 }
 
 async function showMenu(focusFirst = false) {
@@ -92,17 +100,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" class="download" @keydown.esc.stop="close">
+  <div ref="root" class="download" :class="{ pill }" @keydown.esc.stop="close">
     <a
       class="get-app"
       :key="format"
       :href="format ? packages[format] : all"
-      :aria-label="platform ? undefined : copy.download + ' DocKit'"
+      :aria-label="platform ? undefined : copy.download + ' ' + app.name"
       @click="platform && format && select(platform, format)"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg>
-      <template v-if="platform">{{ label.replace('{os}', platform.name) }}</template>
-      <span v-else>{{ copy.download }}<span class="product-name"> DocKit</span></span>
+      <template v-if="platform">{{ copy.downloadFor.replace('{os}', platform.name) }}</template>
+      <span v-else>{{ copy.download }}<span class="product-name"> {{ app.name }}</span></span>
     </a>
     <button
       ref="trigger"
@@ -134,7 +142,7 @@ onUnmounted(() => {
             >
           </div>
         </div>
-        <a class="all" :href="all" @click="open = false">{{ copy.title }} · DocKit {{ app.version }}</a>
+        <a class="all" :href="all" @click="open = false">{{ copy.title }} · {{ app.name }} {{ app.version }}</a>
       </div>
     </Transition>
   </div>
@@ -146,6 +154,7 @@ onUnmounted(() => {
   position: relative;
   align-items: stretch;
   max-width: 100%;
+  --radius: 12px;
   color: var(--gf-c-text-on-brand);
 }
 .get-app,
@@ -164,14 +173,42 @@ button {
   font-size: 16px;
   font-weight: 650;
   white-space: nowrap;
-  border-radius: 12px 0 0 12px;
+  border-radius: var(--radius) 0 0 var(--radius);
   line-height: 1.25;
 }
 button {
   width: 44px;
   flex: none;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
   border-left: 1px solid #24150535;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pill {
+  --radius: var(--gf-btn-radius);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --accent: #a24708;
+  line-height: 1.6;
+}
+.dark .pill { --accent: var(--gf-c-brand-display); }
+.pill :is(.get-app, button) { min-height: 36px; }
+.pill .get-app {
+  padding-inline: 18px 13px;
+  font-size: .9375rem;
+  font-weight: 500;
+  gap: 7px;
+}
+.pill :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 button svg {
   transition: transform 0.22s var(--ease);
@@ -193,7 +230,7 @@ button:hover,
   scroll-margin: calc(var(--vp-nav-height) + 18px) 0 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--line);
+  border: 1px solid var(--vp-c-divider);
   padding: 14px 18px;
   background: var(--vp-c-bg-elv);
   border-radius: 14px;
@@ -259,12 +296,15 @@ small {
     padding-inline: 12px;
   }
 }
+@media (pointer: coarse), (max-width: 540px) {
+  .pill :is(.get-app, button) { min-height: 44px; }
+}
 @media (max-width: 540px) {
   .download {
     /* Center the installer menu on the whole row. */
     position: static;
   }
-  .get-app {
+  .get-app, .pill .get-app {
     flex: 1;
     gap: 6px;
     padding-inline: 6px;
@@ -278,5 +318,8 @@ small {
   .get-app svg {
     display: none;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picker-enter-active, .picker-leave-active, button svg { transition: none; }
 }
 </style>

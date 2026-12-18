@@ -1,17 +1,11 @@
 <script setup lang="ts">
 import Reveal from '../Reveal.vue'
-
-type Action = {
-  text: string
-  link: string
-  theme: 'brand' | 'alt'
-  external?: boolean
-}
+import ProductActions, { type ProductAction } from './ProductActions.vue'
 
 type CTAData = {
   title: string
   body: string
-  actions: Action[]
+  actions: ProductAction[]
 }
 
 defineProps<{ cta: CTAData }>()
@@ -25,16 +19,7 @@ defineProps<{ cta: CTAData }>()
         <h2 class="cta-title">{{ cta.title }}</h2>
         <p class="cta-body">{{ cta.body }}</p>
         <div v-if="cta.actions && cta.actions.length" class="cta-actions">
-          <a
-            v-for="action in cta.actions"
-            :key="action.link"
-            :href="action.link"
-            :class="['gf-btn', action.theme === 'brand' ? 'gf-btn-primary' : 'gf-btn-secondary']"
-            :target="action.external ? '_blank' : undefined"
-            :rel="action.external ? 'noopener noreferrer' : undefined"
-          >
-            {{ action.text }}
-          </a>
+          <ProductActions :actions="cta.actions" menu-id="footer-packages" />
         </div>
       </div>
     </Reveal>

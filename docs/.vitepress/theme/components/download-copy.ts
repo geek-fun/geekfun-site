@@ -14,6 +14,7 @@ type DownloadCopy = {
   packageType: string
   portable: string
   download: string
+  downloadFor: string
   learnMore: string
   allVersions: string
   docs: string
@@ -39,6 +40,7 @@ export const downloadCopy = {
     packageType: 'Package',
     portable: 'Portable',
     download: 'Download',
+    downloadFor: 'Download for {os}',
     learnMore: 'Learn More',
     allVersions: 'All Versions',
     docs: 'Docs',
@@ -67,6 +69,7 @@ export const downloadCopy = {
     packageType: '安装包',
     portable: '便携版',
     download: '下载',
+    downloadFor: '下载 {os} 版',
     learnMore: '了解更多',
     allVersions: '所有版本',
     docs: '文档',
@@ -95,6 +98,7 @@ export const downloadCopy = {
     packageType: 'Pacote',
     portable: 'Portátil',
     download: 'Baixar',
+    downloadFor: 'Baixar para {os}',
     learnMore: 'Saiba mais',
     allVersions: 'Todas as versões',
     docs: 'Documentação',
@@ -123,6 +127,7 @@ export const downloadCopy = {
     packageType: 'パッケージ',
     portable: 'ポータブル版',
     download: 'ダウンロード',
+    downloadFor: '{os} 版をダウンロード',
     learnMore: '詳細を見る',
     allVersions: 'すべてのバージョン',
     docs: 'ドキュメント',
@@ -151,6 +156,7 @@ export const downloadCopy = {
     packageType: '패키지',
     portable: '포터블',
     download: '다운로드',
+    downloadFor: '{os}용 다운로드',
     learnMore: '자세히 보기',
     allVersions: '모든 버전',
     docs: '문서',
@@ -179,6 +185,7 @@ export const downloadCopy = {
     packageType: 'Paquete',
     portable: 'Portable',
     download: 'Descargar',
+    downloadFor: 'Descargar para {os}',
     learnMore: 'Más información',
     allVersions: 'Todas las versiones',
     docs: 'Documentación',

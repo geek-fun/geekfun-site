@@ -7,7 +7,6 @@ ogImage: https://www.geekfun.club/og/dockit-en.png
 landing:
   category: "NoSQL GUI 클라이언트"
   intro: "오픈 소스 데스크톱 앱 하나로 MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch를 조회하세요. 레코드가 보이지 않으면 DocKit Ultimate의 AI 에이전트가 여러 데이터베이스에서 찾아줍니다."
-  download: "{os}용 다운로드"
   trial: "무료 체험"
   trial7: "Ultimate 7일 무료 체험"
   free: "무료 오픈 소스"

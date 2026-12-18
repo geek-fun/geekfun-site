@@ -127,25 +127,62 @@ for (const [platform, ua, format] of [
   ['linux', 'X11; Linux x86_64', 'appimage'],
   ['macos', 'Macintosh; Intel Mac OS X 10_15_7', 'dmg'],
 ]) {
-  test('DocKit chooses a desktop installer and tracks one click on ' + platform, async ({ browser, baseURL }) => {
-    const page = await browser.newPage({ userAgent: 'Mozilla/5.0 (' + ua + ')' })
-    await page.route(url => url.origin !== baseURL, route => route.abort())
-    await page.goto(baseURL + '/products/dockit/')
-    const hero = page.locator('.intro .download')
-    const link = hero.locator('.get-app')
-    await expect(link).toHaveAttribute('href', new RegExp('\\.' + format + '$', 'i'))
-    const menu = hero.getByRole('button')
-    await menu.click()
-    await expect(hero.locator('.formats a')).toHaveCount(6)
-    await page.keyboard.press('Escape')
-    await expect(menu).toHaveAttribute('aria-expanded', 'false')
-    await expect(menu).toBeFocused()
-    await page.evaluate(() => document.addEventListener('click', e => e.preventDefault(), { once: true, capture: true }))
-    await link.click()
-    const clicks = await page.evaluate(() => window.dataLayer.filter(entry => entry[1] === 'installer_click').map(entry => entry[2]))
-    expect(clicks).toEqual([expect.objectContaining({ os: platform, package_format: format, product: 'dockit' })])
-    await page.setViewportSize({ width: 390, height: 844 })
-    await expect(link).toHaveAttribute('href', '/download#dockit')
-    await page.close()
-  })
+  for (const [product, selector] of [['dockit', '.intro'], ['sqlkit', '.hero-actions']]) {
+    test(`${product} chooses a desktop installer and tracks one click on ${platform}`, async ({ browser, baseURL }) => {
+      const page = await browser.newPage({ userAgent: 'Mozilla/5.0 (' + ua + ')' })
+      await page.route(url => url.origin !== baseURL, route => route.abort())
+      await page.goto(`${baseURL}/products/${product}/`)
+      const hero = page.locator(selector + ' .download')
+      const link = hero.locator('.get-app')
+      await expect(link).toHaveAttribute('href', new RegExp('\\.' + format + '$', 'i'))
+      const menu = hero.getByRole('button')
+      await menu.click()
+      await expect(hero.locator('.formats a')).toHaveCount(6)
+      await page.keyboard.press('Escape')
+      await expect(menu).toHaveAttribute('aria-expanded', 'false')
+      await expect(menu).toBeFocused()
+      await page.evaluate(() => document.addEventListener('click', e => e.preventDefault(), { once: true, capture: true }))
+      await link.click()
+      const clicks = await page.evaluate(() => window.dataLayer.filter(entry => entry[1] === 'installer_click').map(entry => entry[2]))
+      expect(clicks).toEqual([expect.objectContaining({ os: platform, package_format: format, product })])
+      await page.setViewportSize({ width: 390, height: 844 })
+      await expect(link).toHaveAttribute('href', `/download#${product}`)
+      await page.close()
+    })
+  }
 }
+
+test('SqlKit offers the same installer choices at both ends of the page on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/zh/products/sqlkit/')
+  await page.evaluate(() => {
+    document.addEventListener('click', event => {
+      if (event.target.closest('.formats a')) event.preventDefault()
+    }, { capture: true })
+  })
+  for (const section of ['.hero-actions', '.cta-actions']) {
+    const picker = page.locator(section + ' .download')
+    const trigger = picker.getByRole('button')
+    const panel = picker.locator('.packages')
+    await expect(trigger).toBeEnabled()
+    await trigger.press('ArrowDown')
+    await expect(panel).toBeInViewport({ ratio: 1 })
+    await expect(panel.locator('.formats a').first()).toBeFocused()
+    await expect(panel.locator('.all')).toHaveAttribute('href', '/zh/download#sqlkit')
+    await expect(panel.locator('.formats a')).toHaveText(installerFormats.flatMap(([, formats]) => formats))
+    const rpm = panel.getByRole('link', { name: /Linux .*rpm/ })
+    await expect(rpm).toHaveAttribute('href',
+      `https://github.com/geek-fun/sqlkit/releases/download/v${SQLKIT_VERSION}/SqlKit-${SQLKIT_VERSION}-1.x86_64.rpm`)
+    if (section === '.hero-actions') {
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+    } else {
+      await rpm.click()
+    }
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  }
+  const clicks = await page.evaluate(() => window.dataLayer.filter(entry => entry[1] === 'installer_click').map(entry => entry[2]))
+  expect(clicks).toEqual([expect.objectContaining({
+    product: 'sqlkit', os: 'linux', package_format: 'rpm', site_language: 'zh', release_version: SQLKIT_VERSION,
+  })])
+})

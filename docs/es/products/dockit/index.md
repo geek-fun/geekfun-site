@@ -7,7 +7,6 @@ ogImage: https://www.geekfun.club/og/dockit-en.png
 landing:
   category: "Cliente NoSQL de escritorio"
   intro: "Consulta MongoDB, Elasticsearch, OpenSearch, DynamoDB y EasySearch en una sola aplicación de escritorio de código abierto. Si falta un registro, el agente de IA de DocKit Ultimate puede buscarlo en varias bases de datos."
-  download: "Descargar para {os}"
   trial: "Prueba gratuita"
   trial7: "Probar Ultimate gratis 7 días"
   free: "Gratis y de código abierto"

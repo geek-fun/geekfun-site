@@ -1,15 +1,12 @@
 ---
 layout: product
-showBody: true
+showBody: sqlkit
 title: SqlKit | Open-Source Desktop SQL Client by GEEKFUN
 titleTemplate: false
-description: SqlKit is an open-source desktop SQL client by GEEKFUN for macOS, Windows and Linux. Choose from 68 connection profiles to browse tables, run SQL and export data.
+description: "SqlKit by GEEKFUN is an open-source SQL client for macOS, Windows and Linux. Query PostgreSQL, MySQL and SQL Server, view plans and write SQL with your own AI model."
 ogImage: https://www.geekfun.club/og/sqlkit-en-agentic.png
-ogImageAlt: SqlKit desktop SQL editor, database explorer and AI assistant
+ogImageAlt: "SqlKit desktop SQL editor, database explorer and AI assistant"
 head:
-  - - meta
-    - name: keywords
-      content: SQL client, database client, PostgreSQL GUI, MySQL GUI, SQL Server GUI, SQLite GUI, DuckDB GUI, ClickHouse GUI, Oracle GUI, Snowflake GUI, BigQuery GUI, open source database tool, SqlKit, desktop SQL client, AI database client, agentic data studio, natural language SQL, cross-platform SQL client, Mac SQL client, Windows SQL client, Linux SQL client, database management, SQL editor, Monaco SQL editor, SSH tunnel, JDBC bridge, data migration
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/sqlkit/
@@ -32,8 +29,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "SqlKit",
-        "alternateName": ["agentic SQL client", "database GUI", "SQL database manager", "AI SQL agent", "database desktop client", "open source SQL client"],
-        "description": "SqlKit is an open-source desktop SQL client by GEEKFUN for macOS, Windows and Linux. Choose from 68 connection profiles to browse tables, run SQL and export data.",
+        "description": "SqlKit by GEEKFUN is an open-source SQL client for macOS, Windows and Linux. Query PostgreSQL, MySQL and SQL Server, view plans and write SQL with your own AI model.",
         "url": "https://www.geekfun.club/products/sqlkit/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
@@ -45,44 +41,13 @@ head:
           "url": "https://www.geekfun.club/pricing"
         },
         "featureList": [
-          "Connects to PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and more",
-          "AI agentic data studio",
-          "Natural language to SQL",
-          "SQL optimization and execution plan visualization",
-          "Agentic error fixing",
-          "OpenAI, Anthropic, DeepSeek, Ollama integration",
-          "PostgreSQL GUI client",
-          "MySQL GUI client",
-          "SQL Server GUI client",
-          "SQLite GUI client",
-          "Oracle database GUI client",
-          "DuckDB GUI client",
-          "ClickHouse GUI client",
-          "Firebird GUI client",
-          "Snowflake data cloud client",
-          "BigQuery GUI client",
-          "JDBC bridge for 20+ databases",
-          "SSH tunnel support",
-          "ER diagram visualization",
-          "Smart Query Editor with Monaco",
-          "Visual schema browser",
-          "Visual query execution plan",
-          "SQL formatting",
-          "Virtual-scrolled data grid",
-          "Data import and export",
-          "Connection management",
-          "SSL/TLS encrypted connections",
-          "Encrypted credential storage",
-          "Query history tracking",
-          "Multi-tab editing",
-          "DDL viewer",
-          "Object search",
-          "Saved queries",
-          "Auto-update",
-          "HTTP proxy for LLM connections",
-          "Multilingual interface"
+          "SQL editor with schema-aware autocomplete",
+          "Visual query plans",
+          "Table filters and export",
+          "AI Assistant and Agentic Data Studio (Ultimate)",
+          "MCP Bridge, SSH tunnels and ER diagrams (Ultimate)"
         ],
-        "screenshot": "https://www.geekfun.club/sqlkit-client-ui.png",
+        "screenshot": "https://www.geekfun.club/sqlkit-client-ui.webp",
         "downloadUrl": "https://www.geekfun.club/download#sqlkit",
         "author": {
           "@type": "Organization",
@@ -99,201 +64,189 @@ head:
 hero:
   name: SqlKit
   headline: "Open-source SQL database GUI"
-  tagline: GEEKFUN’s desktop client for macOS, Windows and Linux. Browse tables, query PostgreSQL, MySQL or SQL Server, and export your results.
+  tagline: "One desktop app for all your SQL databases. Query PostgreSQL, MySQL and SQL Server on macOS, Windows or Linux."
   logo: /sqlkit-icon.webp
   screenshot: /sqlkit-client-ui.webp
+  screenshotSize: [2944, 1952]
+  screenshotAlt: "MySQL, PostgreSQL, ClickHouse and SQL Server open in separate SqlKit tabs. The AI Assistant helps write a query for late deliveries in the PostgreSQL tab."
   actions:
-    - text: Start Free Trial
-      link: https://console.geekfun.club/subscribe?intent=trial
-      theme: brand
-      external: true
-    - text: Download
-      link: /download#sqlkit
-      theme: alt
-    - text: Documentation
-      link: /docs/sqlkit/
-      theme: alt
-
-databases:
-  title: "Supported databases"
-  items:
-    - { name: Oracle, logo: /db-logos/oracle-logo.svg }
-    - { name: MySQL, logo: /db-logos/mysql-logo.svg }
-    - { name: SQL Server, logo: /db-logos/sqlserver-logo.svg }
-    - { name: PostgreSQL, logo: /db-logos/postgresql-logo.svg }
-    - { name: Snowflake, logo: /db-logos/snowflake-logo.svg }
-    - { name: Databricks, logo: /db-logos/databricks-logo.svg }
-    - { name: DB2, logo: /db-logos/db2-logo.svg }
-    - { name: Cassandra, logo: /db-logos/cassandra-logo.svg }
-    - { name: SQLite, logo: /db-logos/sqlite-logo.svg }
-    - { name: MariaDB, logo: /db-logos/mariadb-logo.svg }
-    - { name: Hive, logo: /db-logos/hive-logo.svg }
-    - { name: Microsoft Access, logo: /db-logos/access-logo.svg }
-    - { name: BigQuery, logo: /db-logos/bigquery-logo.svg }
-    - { name: SAP HANA, logo: /db-logos/hana-logo.svg }
-    - { name: Teradata, logo: /db-logos/teradata-logo.svg }
-    - { name: ClickHouse, logo: /db-logos/clickhouse-logo.svg }
-    - { name: Firebird, logo: /db-logos/clickhouse-logo.svg }
-    - { name: Redshift, logo: /db-logos/redshift-logo.svg }
-    - { name: Informix, logo: /db-logos/informix-logo.svg }
-    - { name: DuckDB, logo: /db-logos/duckdb-logo.svg }
-    - { name: Vertica, logo: /db-logos/vertica-logo.svg }
-    - { name: H2, logo: /db-logos/h2-logo.svg }
-    - { name: Trino, logo: /db-logos/trino-logo.svg }
-    - { name: Presto, logo: /db-logos/presto-logo.svg }
-    - { name: TimescaleDB, logo: /db-logos/timescaledb-logo.svg }
-    - { name: CockroachDB, logo: /db-logos/cockroachdb-logo.svg }
-    - { name: QuestDB, logo: /db-logos/questdb-logo.svg }
-    - { name: Derby, logo: /db-logos/sqlite-logo.svg }
-    - { name: InterSystems IRIS, logo: /db-logos/iris-logo.svg }
-    - { name: YugabyteDB, logo: /db-logos/yugabytedb-logo.svg }
-    - { name: Exasol, logo: /db-logos/exasol-logo.svg }
-    - { name: Manticore Search, logo: /db-logos/manticore-logo.svg }
-    - { name: TiDB, logo: /db-logos/tidb-logo.svg }
-    - { name: PolarDB, logo: /db-logos/polardb-logo.svg }
-    - { name: TDengine, logo: /db-logos/clickhouse-logo.svg }
-    - { name: OceanBase, logo: /db-logos/oceanbase-logo.svg }
-    - { name: GBase, logo: /db-logos/gbase-logo.svg }
-    - { name: StarRocks, logo: /db-logos/starrocks-logo.svg }
-    - { name: TDSQL, logo: /db-logos/tdsql-logo.svg }
-    - { name: openGauss, logo: /db-logos/opengauss-logo.svg }
-    - { name: Kylin, logo: /db-logos/kylin-logo.svg }
-    - { name: KingbaseES, logo: /db-logos/kingbasees-logo.svg }
-    - { name: Doris, logo: /db-logos/doris-logo.svg }
-    - { name: Databend, logo: /db-logos/databend-logo.svg }
-    - { name: DM8, logo: /db-logos/dm8-logo.svg }
-    - { name: GoldenDB, logo: /db-logos/goldendb-logo.svg }
-    - { name: GaussDB, logo: /db-logos/gaussdb-logo.svg }
-    - { name: HighGo, logo: /db-logos/highgo-logo.svg }
-    - { name: UXDB, logo: /db-logos/uxdb-logo.svg }
-    - { name: Vastbase, logo: /db-logos/vastbase-logo.svg }
-    - { name: YashanDB, logo: /db-logos/yashandb-logo.svg }
-    - { name: Xugudb, logo: /db-logos/xugudb-logo.svg }
-    - { name: SelectDB, logo: /db-logos/selectdb-logo.svg }
-    - { name: rqlite, logo: /db-logos/sqlite-logo.svg }
-    - { name: Turso, logo: /db-logos/sqlite-logo.svg }
-
-showcase:
-  - title: "Agentic Data Studio"
-    body: "Tell it what you need. It reads your schema, writes queries, explains execution plans, and fixes errors. Works with OpenAI, Anthropic, DeepSeek, and Ollama. Bring your own key — credentials stay on your machine."
-    image: /sqlkit-data-studio-ui.webp
-    align: left
-  - title: "Connect to the databases you use"
-    body: "Connect to PostgreSQL, MySQL, SQL Server, and SQLite with built-in drivers. SqlKit uses JDBC for Oracle and DuckDB, wire-compatible drivers for databases such as MariaDB and CockroachDB, and HTTP for ClickHouse, Trino, and Presto."
-    image: /sqlkit-sql-editor-ui.webp
-    align: right
-  - title: "Browse & Visualize Your Data"
-    body: "Tree view of databases, schemas, tables, and columns. Virtual-scrolled data grid with sort, filter, and inline editing. ER diagrams for schema relationships. DDL viewer, object search — everything you need to explore your data."
-    image: /sqlkit-data-view-table-ui.webp
-    align: left
-  - title: "Enterprise Connectivity"
-    body: "SSH tunnels with key or password auth. SSL/TLS. Credentials in your OS keychain. Auto-reconnect keeps things running when connections drop."
-    image: /sqlkit-er-diagram-ui.webp
-    align: right
-
-features:
-  title: "What you can do with SqlKit"
-  guide: {"text": "Explore the capabilities guide", "link": "/docs/sqlkit/capabilities"}
-  items:
-    - {"title": "Connect to your databases", "body": "Save server connections and open local database files. See which profiles use built-in drivers, JDBC, or HTTP.", "icon": "database"}
-    - {"title": "Write and troubleshoot SQL", "body": "Run a statement or a selection, save queries, and inspect execution plans on supported engines.", "icon": "code"}
-    - {"title": "Explore schemas and relationships", "body": "Open table definitions to inspect columns, keys, and indexes. Use ER diagrams in Ultimate to follow foreign keys.", "icon": "layers"}
-    - {"title": "Edit rows and move data", "body": "Filter and edit data on supported engines. Export query results, or use Transfer in Ultimate to import files and export tables.", "icon": "table"}
-    - {"title": "Draft queries with AI", "body": "In Ultimate, connect your own model to Agentic Data Studio and review SQL drafted with your schema context.", "icon": "sparkles"}
-    - {"title": "Connect coding agents with MCP", "body": "Use the Ultimate MCP Bridge and Data Studio Agent to share selected connections with tools such as Codex.", "icon": "terminal"}
+    - { installer: sqlkit }
+    - { text: "Unlock Ultimate", link: "https://console.geekfun.club/subscribe?intent=trial", theme: "alt", external: true }
 
 platforms:
-  title: "Available on all platforms"
+  title: "Supported operating systems"
   items:
     - { name: macOS, logo: /platform/platform-macos.svg }
     - { name: Windows, logo: /platform/platform-windows.svg }
     - { name: Linux, logo: /platform/platform-linux.svg }
 
 cta:
-  title: "Stop fighting your database client"
-  body: "Download SqlKit for macOS, Windows, or Linux and connect to your database."
+  title: "Try SqlKit with your own database"
+  body: "Download SqlKit Community for free. The seven-day Ultimate trial includes Agentic Data Studio."
   actions:
-    - { text: "Start Free Trial", link: "https://console.geekfun.club/subscribe?intent=trial", theme: "brand", external: true }
-    - { text: "Download", link: "/download#sqlkit", theme: "alt" }
-    - { text: "Try DocKit →", link: "/products/dockit/", theme: "alt" }
+    - { installer: sqlkit }
+    - { text: "Unlock Ultimate", link: "https://console.geekfun.club/subscribe?intent=trial", theme: "alt", external: true }
+
+landing:
+  zoom: "Enlarge screenshot"
+  close: "Close"
+  prompt: "“Which warehouse had the most late deliveries in November?”"
+  example: "Data Studio queried the shipping database in read-only mode. Of the 225 late deliveries from Oakland, Northline handled 154 (68.4%)."
+  studioLearn: "How the AI SQL client works"
+  sample: "The screenshots use sample data and simulated conversations."
+  featuresGuide: "SqlKit feature guide"
+  modules:
+    studio:
+      title: "Agentic Data Studio"
+      summary: "Query and update data in plain language. Save your team’s definition of a late delivery with the connection, then ask which carrier had the most delays."
+      alt: "Data Studio lists shipment counts, late deliveries and late delivery rates for each carrier in Oakland."
+      link: "Connect your model"
+      features:
+        chat: "Chat with your database"
+        context: "Understands your business rules"
+        models: "Cloud or local models"
+        approval: "Approve changes before execution"
+    connections:
+      title: "Connection manager"
+      summary: "Switch between orders in MySQL and shipments in PostgreSQL without losing your queries or results. With Ultimate, edit one SSH profile to update the jump host for every connection that uses it."
+      alt: "SqlKit shows 12 saved connections, three SSH profiles and four active sessions for MySQL, PostgreSQL, ClickHouse and SQL Server."
+      link: "Add a connection"
+      features:
+        sources: "Multiple connections"
+        sshProfiles: "Manage SSH tunnel profiles"
+        search: "Search by name, host or type"
+        views: "Grid and list views"
+        test: "Test a connection"
+        sessions: "Active sessions"
+    editor:
+      title: "SQL editor with schema-aware autocomplete"
+      summary: "SqlKit suggests table and column names from the connected database as you type. Run just the selected SQL or look up a previous query in your history."
+      alt: "SQL editor with the shipment query and results ranked by late delivery rate."
+      link: "SQL editor guide"
+      features:
+        complete: "Table and column suggestions"
+        syntax: "Syntax highlighting"
+        tabs: "Connection tabs"
+        format: "SQL formatting"
+        run: "Run selected SQL"
+        saved: "Favorites and history"
+    plan:
+      title: "Visual query plans"
+      summary: "Press F6 to see how PostgreSQL plans to run your query. In this example, the final sort has the highest estimated cost."
+      alt: "PostgreSQL execution plan with a bitmap index scan, hash joins and a final sort."
+      link: "Read an execution plan"
+      features:
+        tree: "Operator tree"
+        cost: "Highest estimated cost"
+        summary: "Plan summary"
+        raw: "Raw engine output"
+    grid:
+      title: "Table browser and row editor"
+      summary: "Filter the shipments table to see Northline’s 154 late deliveries from Oakland. In Ultimate, the AI Assistant can write the WHERE clause for you."
+      alt: "Shipment dates, delivery deadlines and actual delivery dates beside the AI Assistant’s suggested filter for late Northline deliveries."
+      link: "Browse and filter tables"
+      features:
+        search: "Table search"
+        filter: "Column and SQL filters"
+        sort: "Multi-column sort"
+        edit: "Edit and duplicate rows"
+        json: "JSON viewer"
+        export: "Export query results"
+    diagram:
+      title: "Interactive ER diagrams"
+      summary: "Before writing a JOIN, follow the foreign keys from shipments to orders, warehouses and carriers."
+      alt: "ER diagram of eight tables in the commerce database."
+      link: "Read an ER diagram"
+      features:
+        relations: "Foreign key links"
+        related: "Highlight related tables"
+        arrange: "Drag to rearrange"
+        open: "Double-click to open a table"
+    ssh:
+      title: "SSH tunnels"
+      summary: "Save your jump host settings in one SSH profile and reuse it across database connections."
+      alt: "SSH profile for the West Coast bastion with SSH Agent selected."
+      link: "Set up a bastion host"
+      features:
+        hops: "Multiple hops"
+        auth: "Key, agent or password"
+        alias: "SSH host aliases"
+        proxy: "HTTP CONNECT proxy"
+    mcp:
+      title: "MCP for coding agents"
+      summary: "Connect Codex, Claude Code, Cursor or another MCP client to SqlKit. Choose which connections agents can use to inspect schemas and run read-only queries. Your database password stays on your computer."
+      alt: "MCP Bridge settings with the Codex command and read-only access selected."
+      link: "Set up MCP"
+      features:
+        agents: "Multiple coding agents"
+        setup: "Setup commands"
+        inspect: "Schema inspection"
+        read: "Read-only queries"
+        policy: "Per-connection access"
+        clients: "Connected clients"
+  extras:
+    title: "More SQL tools"
+    jdbc:
+      title: "JDBC drivers"
+      body: "SqlKit can download the Java runtime and JDBC driver a connection needs."
+    tls:
+      title: "TLS certificates"
+      body: "Verify the server with your own CA and use a client certificate."
+    ddl:
+      title: "DDL viewer"
+      body: "Copy the CREATE statement for a table or view."
+    create:
+      title: "Visual table designer"
+      body: "Choose columns, keys and default values. Preview the SQL before you create the table."
+    keyboard:
+      title: "Keyboard shortcuts"
+      body: "Press ⌘ + Enter or Ctrl + Enter to run the statement under the cursor."
+    themes:
+      title: "Light and dark themes"
+      body: "Follow the system theme or pick one for SqlKit."
+    local:
+      title: "Local files"
+      body: "Open a SQLite database and save SQL scripts on your computer."
+    transfer:
+      title: "Bulk import and export"
+      body: "Map columns and test your import before loading a CSV, JSONL, SQL or Excel file."
+    assistant:
+      title: "AI Assistant"
+      body: "The assistant in the editor sidebar can write SQL for your schema or help you troubleshoot a query error."
+  databases:
+    title: "Supported databases"
+    guide: "Database and driver guide"
+  install: "Install SqlKit"
+  query: "Run your first query"
+  compare:
+    title: "A lighter alternative to DBeaver"
+    body: "On our M5 Mac, SqlKit opened its first window in 0.35 seconds, compared with 2.76 seconds for DBeaver Community. If you rely on custom JDBC drivers or saved transfer tasks, test them in SqlKit before switching."
+    download: "DMG size"
+    window: "First window"
+    memory: "Idle memory"
+    note: "Launch times are medians of five runs per app with no database connected. Download sizes are for SqlKit’s universal DMG and DBeaver’s Apple silicon DMG."
+    guide: "See the full comparison and how we tested"
+  questions: "Frequently asked questions"
+  docs: "SqlKit documentation"
+  faq:
+    - question: "What’s free in SqlKit Community?"
+      answer: "You can save as many connections as you need, edit SQL, inspect query plans and export results to CSV or JSON. GEEKFUN publishes SqlKit Community as open source under Apache 2.0."
+    - question: "What does Ultimate include?"
+      answer: "One subscription covers SqlKit and DocKit. In SqlKit, you get the AI Assistant, Agentic Data Studio, MCP, SSH tunnels, ER diagrams and bulk transfers. You can try Ultimate free for seven days."
+      link: ["Compare plans","/pricing"]
+    - question: "Can I use MySQL and SQL Server on Linux without Java?"
+      answer: "Yes. SqlKit ships with MySQL, SQL Server and PostgreSQL drivers for Linux, macOS and Windows. If another database needs JDBC, SqlKit can download the Java runtime and driver for you."
+      link: ["Connect a database","connect-to-database"]
+    - question: "Can I use Ollama or LM Studio offline?"
+      answer: "Yes. Download the model and any drivers you need before going offline. Start the local model server, select it in SqlKit Ultimate and open a local database such as SQLite. Remote databases still need a network connection."
+      link: ["Set up a local model","agentic-datastudio"]
+    - question: "How do I give Codex or Claude Code read-only access?"
+      answer: "In SqlKit Ultimate, set the default AI permissions to “No access” and choose “Read-only” for the connection you want to share. Register the MCP Bridge in your coding agent so it can use the saved connection without seeing the password."
+      link: ["Configure the MCP Bridge","mcp-bridge"]
+    - question: "What data can my AI provider see?"
+      answer: "Your provider may receive your prompts, schema details and query results. Database credentials stay on your computer. You choose which connections the agent can use and what it can do on each one."
+      link: ["Review AI permissions","ai-permissions"]
+    - question: "Which app should I use for MongoDB or DynamoDB?"
+      answer: "DocKit is our NoSQL client. Its free Community edition supports MongoDB, DynamoDB, Elasticsearch, OpenSearch and EasySearch."
+      link: ["Explore DocKit","/products/dockit/"]
 ---
-
-## Agentic Data Studio
-
-SqlKit's **Agentic Data Studio** lets you work with databases without writing SQL from scratch. Describe what you need, the agent reads your schema, writes queries, optimizes slow ones, explains execution plans, and fixes errors.
-
-- **Natural language to SQL** — schema-aware context generation with your actual table and column names
-- **SQL optimization** — rewrite slow queries and visualize execution plans as structured trees with cost highlights
-- **Error fixing** — agent diagnoses and fixes SQL errors automatically
-- **Safety** — per-source permissions and explicit confirmation for destructive operations; credentials never exposed to the LLM
-- **Bring your own key** — supports OpenAI, Anthropic, DeepSeek, Ollama, and LM Studio. Fully offline with local models.
-
-## Multi-Database Architecture
-
-Check [supported databases and drivers](/docs/sqlkit/supported-databases) to see how to connect to your database.
-
-| Strategy | Databases |
-|----------|-----------|
-| **Native** (Rust) | PostgreSQL, MySQL, SQL Server, SQLite |
-| **PG-wire compat** | CockroachDB, Redshift, YugabyteDB, TimescaleDB, QuestDB, Vastbase, and more |
-| **MySQL-wire compat** | MariaDB, TiDB, OceanBase, StarRocks, Databend, ManticoreSearch, and more |
-| **JDBC bridge** | Oracle, DuckDB, Firebird, Snowflake, DB2, H2, BigQuery, Databricks, Hive, Hana, Teradata, Vertica, Exasol, Informix, Cassandra, TDengine, and more |
-| **HTTP bridge** | ClickHouse, Trino, Presto, rqlite, Turso |
-
-## Is SqlKit a DBeaver alternative?
-
-Try a read-only query in both clients using the same account on a development database. Run `SELECT 1 AS connected;` and export the result to CSV. Each file should have one data row with the value `1`. Repeat the test with a query you run often and your usual export settings.
-
-| Decision | SqlKit | DBeaver Community |
-|---|---|---|
-| Connecting | Built-in drivers for PostgreSQL, MySQL and SQL Server. Some [connection profiles](/docs/sqlkit/supported-databases) require a Java runtime and JDBC driver. | Check the [supported drivers](https://dbeaver.io/about/) for your database. |
-| Query and export | Community includes the SQL editor and [result export](/docs/sqlkit/query-editor#browse-and-export-data). Bulk transfer requires Ultimate. | The [data transfer wizard](https://dbeaver.com/docs/dbeaver/Data-transfer/) supports configurable exports. |
-| Existing workflows | Choose SqlKit if you want a desktop SQL editor with optional [MCP access](/docs/sqlkit/mcp-bridge) through Ultimate. | Keep DBeaver if you depend on a driver or saved transfer configuration you have yet to reproduce in SqlKit. |
-
-[Compare SqlKit and DBeaver](/blog/dbeaver-alternative) on Mac startup time, memory use, database drivers and subscription costs.
-
-On a Mac, you can [connect to SQL Server](/docs/sqlkit/sql-server-gui-client) or [inspect a PostgreSQL query plan](/docs/sqlkit/postgresql-gui-client). If you'll be working offline, install the drivers in advance and check that you can still reach the database.
-
-## Everyday features
-
-- **Multi-tab editing** — work on multiple queries simultaneously with familiar tab management
-- **Schema browser** — tree view of databases, schemas, tables, columns, indexes, views, procedures, and functions
-- **Virtual data grid** — sort, filter, search inline, edit records, and export results to CSV, JSON, or Markdown
-- **Query history** — auto-saved, searchable, replayable. Saved queries with file management and platform-aware shortcuts
-- **ER diagrams** — interactive relationship visualization with smart graph layout
-- **SQL formatting** — configurable dialect and style with `Shift+Alt+F`
-- **DDL viewer** — inspect CREATE statements for any object in your database
-- **Object search** — quickly find tables, views, and procedures across any schema
-- **Dark mode** — built-in theme system with light and dark variants
-
-## Connectivity & Security
-
-- **SSH tunnel** — connect through SSH with key or password authentication
-- **Encrypted storage** — credentials secured by OS keychain (macOS Keychain, Windows Credential Manager, Linux Secret Service)
-- **SSL/TLS** — encrypted connections to supported databases
-- **HTTP proxy** — configurable proxy for LLM provider connections
-- **Auto-reconnect** — resilient connection handling
-- **Auto-update** — automatic update checks via GitHub Releases (configurable)
-
-## Frequently asked questions
-
-**What databases does SqlKit support?**
-Use SqlKit with PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and other SQL databases and data warehouses. The [database and driver guide](/docs/sqlkit/supported-databases) explains what you need to connect to each one.
-
-**Is SqlKit really free?**
-Yes. The Community edition is free and open source (Apache 2.0), and it includes the full local database workflow with no connection limits. Advanced capabilities (AI agent with your own LLM, MCP, cluster management, ER diagrams, bulk import/export, and cross-device sync) are part of the paid GEEKFUN Data Studio Ultimate subscription (USD 9.90/month or USD 99.00/year, with a 7-day free trial). Every version released while you're subscribed stays yours even if you cancel later.
-
-**Does SqlKit work offline?**
-Local databases work offline once the required drivers are installed. Remote databases must be reachable. AI features need network access to your model endpoint, or you can run a local model via Ollama or LM Studio.
-
-**Does SqlKit collect telemetry?**
-No. SqlKit checks GitHub Releases for updates. You can turn off those checks in Settings. SqlKit uses saved credentials to connect to your database. If you enable AI, your model provider may receive prompts, schema information and query results.
-
-**How is SqlKit different from DBeaver or DataGrip?**
-SqlKit is a desktop app built with Rust and Tauri. It includes Agentic Data Studio and stores connection credentials in your OS keychain. JDBC connections use a Java runtime that SqlKit can set up on demand.
-
-**Can I use my own AI provider?**
-Yes. SqlKit supports OpenAI, Anthropic, DeepSeek, and any Ollama-compatible endpoint. Configure your provider and key in Settings. The agent never exposes your database credentials to the LLM.
-
-**Do you also support NoSQL databases?**
-SqlKit is purpose-built for SQL databases. If you need MongoDB, Elasticsearch, OpenSearch, or DynamoDB support, check out [**DocKit**](/products/dockit/) — our companion open-source NoSQL desktop client from the same team.

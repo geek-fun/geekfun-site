@@ -8,7 +8,6 @@ ogImageAlt: DocKit query editor, results table, and AI Assistant alongside five 
 landing:
   category: "NoSQL GUI Client"
   intro: "Query MongoDB, Elasticsearch, OpenSearch, DynamoDB and EasySearch in one open-source desktop app. If a record goes missing, ask the AI agent in DocKit Ultimate to look for it across databases."
-  download: "Download for {os}"
   trial: "Start free trial"
   trial7: "Try Ultimate free for 7 days"
   free: "Free & open source"

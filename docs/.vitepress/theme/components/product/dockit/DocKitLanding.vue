@@ -6,7 +6,7 @@ import { downloadCopy } from '../../download-copy'
 import { type DownloadLanguage, installerPlatforms } from '../../download-data'
 import ProductTypewriter from '../ProductTypewriter.vue'
 import DemoClip from './DemoClip.vue'
-import DocKitDownload from './DocKitDownload.vue'
+import ProductDownload from '../ProductDownload.vue'
 import ScreenshotZoom from './ScreenshotZoom.vue'
 import ShowcaseTabs from './ShowcaseTabs.vue'
 
@@ -139,7 +139,7 @@ async function enlarge(src: string, alt: string) {
       </h1>
       <p class="lede">{{ copy.intro }}</p>
       <div class="actions">
-        <DocKitDownload id="hero-packages" :language="language" :label="copy.download" />
+        <ProductDownload product="dockit" id="hero-packages" />
         <a class="secondary" :href="trial">{{ copy.trial }}</a>
       </div>
       <div class="systems">
@@ -296,7 +296,7 @@ async function enlarge(src: string, alt: string) {
       <img width="62" height="62" loading="lazy" src="/dockit-icon.webp" alt="" />
       <h2 data-enter>{{ copy.final }}</h2>
       <div class="actions" data-enter>
-        <DocKitDownload id="footer-packages" :language="language" :label="copy.download" />
+        <ProductDownload product="dockit" id="footer-packages" />
         <a class="secondary" :href="guide('installation')">{{ copy.install }}</a>
       </div>
     </section>
