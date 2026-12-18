@@ -1,7 +1,144 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page, baseURL }) => {
   await page.route((url) => url.origin !== baseURL, (route) => route.abort())
+})
+
+test('SqlKit screenshots and FAQ match each localized landing page', async ({ page }) => {
+  for (const prefix of ['', '/zh', '/ja', '/es', '/ko', '/pt-BR']) {
+    await page.goto(prefix + '/products/sqlkit/')
+    const main = page.locator('main')
+    const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(
+      nodes => nodes.map(node => JSON.parse(node.textContent)))
+    const app = schemas.find(schema => schema['@type'] === 'SoftwareApplication')
+    const questions = schemas.find(schema => schema['@type'] === 'FAQPage').mainEntity
+    await expect(main.locator('h1')).toHaveCount(1)
+    await expect(main.locator('.hero-image')).toHaveAttribute('src', new URL(app.screenshot).pathname)
+    await expect(main.locator('.hero-image')).toHaveAttribute('src',
+      prefix === '/zh' ? '/sqlkit/assistant-zh.webp' : '/sqlkit-client-ui.webp')
+    await expect(main.locator('#work-mcp a')).toHaveAttribute('href', prefix + '/docs/sqlkit/mcp-bridge')
+    await expect(main.locator('#agentic-data-studio a').first()).toHaveAttribute('href',
+      (prefix === '/zh' ? prefix : '') + '/products/sqlkit/agentic-sql-client')
+    await expect(main.locator('.hero-tagline')).not.toContainText(/\d/)
+    await expect(main.locator('.questions summary')).toHaveText(questions.map(q => q.name))
+    await expect(main.locator('.questions details p')).toHaveText(questions.map(q => q.acceptedAnswer.text))
+    await main.locator('.questions summary').last().click()
+    await expect(main.locator('.questions details[open] a')).toHaveAttribute('href', prefix + '/products/dockit/')
+    const studio = main.locator('#agentic-data-studio img')
+    await expect(studio).toHaveAttribute('src', prefix === '/zh' ? '/sqlkit/studio-zh.webp' : '/sqlkit/studio.webp')
+    await expect(main.locator('.workflow article h2')).toHaveCount(8)
+    await expect(main.locator('.extras li h3')).toHaveCount(9)
+    await expect(main.locator('#work-editor .capabilities li')).toHaveCount(6)
+    await expect(main.locator('#work-grid .capabilities li')).toHaveCount(6)
+    await expect(main.locator('#work-connections img')).toHaveAttribute('src',
+      prefix === '/zh' ? '/sqlkit/connections-zh.webp' : '/sqlkit/connections.webp')
+    await expect(main.locator('#work-connections a').first()).toHaveAttribute('href',
+      prefix + '/docs/sqlkit/connect-to-database')
+    await expect(main.locator('#work-connections a[href="#multi-database-architecture"]')).toBeVisible()
+    await expect(main.locator('#multi-database-architecture .guides a').first()).toHaveAttribute('href',
+      (prefix === '/zh' ? prefix : '') + '/docs/sqlkit/supported-databases')
+    await expect(main.locator('.capabilities li')).toHaveCount(36)
+    await expect(main.locator('.capabilities li .glyph svg:not(:empty)')).toHaveCount(36)
+    await expect(main.locator('#work-grid img')).toHaveAttribute('src',
+      prefix === '/zh' ? '/sqlkit/grid-zh.webp' : '/sqlkit/grid.webp')
+    await studio.scrollIntoViewIfNeeded()
+    await expect.poll(() => studio.evaluate(el => el.naturalWidth)).toBeGreaterThan(0)
+    for (const width of [320, 390, 541, 768, 820, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
+      if (width === 320) {
+        for (const section of ['.hero-actions', '.cta-actions']) {
+          await expect(main.locator(section + ' > *')).toHaveCount(2)
+          await expect(main.locator(section + ' .get-app')).toHaveAttribute('href', prefix + '/download#sqlkit')
+          await expect(main.locator(section + ' .gf-btn')).toHaveAttribute('href',
+            'https://console.geekfun.club/subscribe?intent=trial')
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), prefix).toBe(width)
+      const heading = await main.locator('h1').boundingBox()
+      expect(heading.x, prefix).toBeGreaterThanOrEqual(0)
+      expect(heading.x + heading.width, prefix).toBeLessThanOrEqual(width)
+      const stackedFAQ = await main.locator('.questions').evaluate(section => {
+        const title = section.querySelector('h2').getBoundingClientRect()
+        const first = section.querySelector('summary').getBoundingClientRect()
+        const last = section.querySelector('details:last-child').getBoundingClientRect()
+        const docs = section.querySelector(':scope > a').getBoundingClientRect()
+        return first.top >= title.bottom && docs.top >= last.bottom
+      })
+      expect(stackedFAQ, `${prefix} FAQ at ${width}px`).toBe(true)
+      const rows = await main.locator('.workflow article').evaluateAll(articles => articles.map(article => {
+        const text = article.querySelector('.capabilities').getBoundingClientRect()
+        const image = article.querySelector('img').getBoundingClientRect()
+        return { imageFirst: image.right <= text.left, stacked: image.bottom <= text.top + 1 }
+      }))
+      if (width <= 840) {
+        expect(rows).toHaveLength(8)
+        expect(rows.every(row => row.stacked), prefix).toBe(true)
+      } else {
+        expect(rows.map(row => row.imageFirst)).toEqual([false, true, false, true, false, true, false, true])
+      }
+    }
+  }
+})
+
+test('SqlKit walkthrough opens each screenshot and switches measurements', async ({ page }) => {
+  await page.goto('/products/sqlkit/#connectivity-security')
+  await expect(page.locator('#work-ssh')).toBeInViewport()
+  for (const key of ['connections', 'editor', 'plan', 'grid', 'diagram', 'ssh', 'mcp']) {
+    await page.locator('#work-' + key).getByRole('button').click()
+    const image = page.getByRole('dialog').locator('img')
+    await expect(image).toHaveAttribute('src', '/sqlkit/' + key + '.webp')
+    await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+  const comparison = page.locator('.comparison')
+  for (const [metric, unit] of [['DMG size', ' MB'], ['First window', ' s'], ['Idle memory', ' MiB']]) {
+    const button = comparison.getByRole('button', { name: metric })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await expect(comparison.locator('.result strong')).toContainText([unit, unit])
+  }
+})
+
+test('SqlKit mobile preview opens on the AI Assistant and resets for other images', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/zh/products/sqlkit/')
+  const actions = page.locator('.hero-actions a')
+  expect((await actions.nth(0).boundingBox()).y).toBe((await actions.nth(1).boundingBox()).y)
+  const hero = page.locator('.hero-preview')
+  await hero.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/sqlkit/assistant-zh.webp')
+  await expect.poll(() => dialog.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+  await dialog.getByRole('button').click()
+  await expect(hero).toBeFocused()
+  await page.locator('#work-plan .zoom').click()
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate(el => el.scrollLeft)).toBe(0)
+})
+
+test('SqlKit shows the full driver guide in its original logo grid', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/products/sqlkit/')
+  await page.locator('#work-connections a[href="#multi-database-architecture"]').click()
+  const grid = page.locator('.database-grid')
+  await expect(grid).toBeInViewport()
+  const items = grid.locator('.database-item')
+  const guide = readFileSync('docs/docs/sqlkit/supported-databases.md', 'utf8')
+  const names = Array.from(guide.matchAll(/<DocsDb [^>]*label="([^"]+)"/g), match => match[1])
+  await expect(items).toHaveCount(names.length)
+  expect(await items.evaluateAll(cards => cards.map(card => card.title).sort())).toEqual(names.sort())
+  await expect(grid.locator('img')).toHaveCount(names.length)
+  await expect(grid.getByRole('link', { name: 'PostgreSQL' })).toHaveAttribute('href', '/docs/sqlkit/postgresql-gui-client')
+  expect(await items.evaluateAll(cards => cards.slice(0, 4).map(card => card.innerText))).toEqual([
+    'Oracle', 'MySQL', 'SQL Server', 'PostgreSQL',
+  ])
+  for (const width of [320, 390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    expect(await items.evaluateAll(cards => cards.every(card =>
+      card.scrollWidth <= card.clientWidth && card.scrollHeight <= card.clientHeight))).toBe(true)
+  }
 })
 
 const clients = ['MongoDB', 'DynamoDB', 'Elasticsearch', 'OpenSearch']

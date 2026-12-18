@@ -1,92 +1,89 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
+import DocsDb from '../docs/DocsDb.vue'
+import { data as profiles } from './sqlkit/profiles.data.mts'
 
-type DatabaseItem = {
-  name: string
-  logo: string
-  link?: string
-}
-
-type DatabaseData = {
-  title?: string
-  items: DatabaseItem[]
-}
-
-const props = defineProps<{ databases: DatabaseData }>()
+defineProps<{ title: string; anchor?: string }>()
 const { lang } = useData()
 
-const databaseLabels: Record<string, string> = {
-  en: 'Databases',
-  zh: '支持的数据库',
-  'pt-BR': 'Bancos de dados',
-  ja: '対応データベース',
-  ko: '지원 데이터베이스',
-  es: 'Bases de datos',
-}
-
-const dbTones: Record<string, string> = {
-  MySQL: '#4479a1',
-  PostgreSQL: '#4169e1',
-  'SQL Server': '#cc2927',
-  Oracle: '#f80000',
-  SQLite: '#5aa6d6',
-  DuckDB: '#fff000',
-  ClickHouse: '#fccb00',
-  Snowflake: '#29b5e8',
-  BigQuery: '#669df6',
-  MariaDB: '#c0765a',
-  MongoDB: '#47a248',
-  Redis: '#ff4438',
-  Elasticsearch: '#00bfb3',
-  DynamoDB: '#4053d6',
-  TiDB: '#e6002b',
-  OceanBase: '#ff6a00',
-  PolarDB: '#00a1d6',
-  'SAP HANA': '#0099cc',
-  Teradata: '#f37421',
-  DB2: '#054ada',
-  Informix: '#0089d1',
-  Cassandra: '#1287b1',
-  Hive: '#fdee00',
-  Trino: '#dd00a1',
-  Presto: '#58c1c8',
-  Redshift: '#8b4dff',
-  CockroachDB: '#6933ff',
-  Firebird: '#e66510',
-  Exasol: '#e20074',
-  Neo4j: '#008cc1',
-  DM8: '#c9372d',
-  KingbaseES: '#0d6efd',
-  GaussDB: '#1e88e5',
-  GBase: '#1a73e8',
-  TDSQL: '#0052d9',
-  openGauss: '#0056d2',
-  YashanDB: '#0a5c8a',
-  Vastbase: '#0066b4',
-  StarRocks: '#5b2ad4',
-  Doris: '#1b7dfa',
-  Databend: '#e5143d',
-  TDengine: '#f90',
-  HighGo: '#1ba0e2',
-  UXDB: '#1e3a5f',
-  Xugudb: '#004080',
-  SelectDB: '#ff6900',
-  Kylin: '#00968b',
-  Databricks: '#ff3621',
-  Manticore: '#f68121',
-  Derby: '#9b2b2b',
-  H2: '#1a6b3c',
+// Keep the original logo order. New entries from the driver guide follow it.
+const tones: Record<string, string> = {
+  oracle: '#f80000',
+  mysql: '#4479a1',
+  sqlserver: '#cc2927',
+  postgresql: '#4169e1',
+  snowflake: '#29b5e8',
+  databricks: '#ff3621',
+  db2: '#054ada',
+  cassandra: '#1287b1',
+  sqlite: '#5aa6d6',
+  mariadb: '#c0765a',
+  hive: '#fdee00',
+  access: '#a4373a',
+  bigquery: '#669df6',
+  hana: '#0099cc',
+  teradata: '#f37421',
+  clickhouse: '#fccb00',
+  firebird: '#e66510',
+  redshift: '#8b4dff',
+  informix: '#0089d1',
+  duckdb: '#fff000',
+  vertica: '#e6742d',
+  h2: '#1a6b3c',
+  trino: '#dd00a1',
+  presto: '#58c1c8',
+  timescaledb: '#fdb515',
+  cockroachdb: '#6933ff',
+  questdb: '#e34a6f',
+  derby: '#9b2b2b',
+  iris: '#ba0c2f',
+  yugabytedb: '#1a8cff',
+  exasol: '#e20074',
+  manticore: '#f68121',
+  tidb: '#e6002b',
+  polardb: '#00a1d6',
+  tdengine: '#f90',
+  oceanbase: '#ff6a00',
+  gbase: '#1a73e8',
+  starrocks: '#5b2ad4',
+  tdsql: '#0052d9',
+  opengauss: '#0056d2',
+  kylin: '#00968b',
+  kingbasees: '#0d6efd',
+  doris: '#1b7dfa',
+  databend: '#e5143d',
+  dm8: '#c9372d',
+  goldendb: '#d6a235',
+  gaussdb: '#1e88e5',
+  highgo: '#1ba0e2',
+  uxdb: '#1e3a5f',
+  vastbase: '#0066b4',
+  yashandb: '#0a5c8a',
+  xugudb: '#004080',
+  selectdb: '#ff6900',
   rqlite: '#3b66bc',
-  Turso: '#4ff8d2',
-  QuestDB: '#e34a6f',
-  TimescaleDB: '#fdb515',
-  YugabyteDB: '#1a8cff',
-  Vertica: '#e6742d',
-  InterSystems: '#ba0c2f',
+  turso: '#4ff8d2',
+  sqlcipher: '#276d91',
+  alloydb: '#4285f4',
+  cloudsqlpg: '#4285f4',
+  cloudsqlmysql: '#4285f4',
+  cratedb: '#1e8ae0',
+  enterprisedb: '#336791',
+  fujitsupg: '#4169e1',
+  greenplum: '#31a868',
+  materialize: '#7d4bc6',
+  singlestore: '#a052cf',
+  scylladb: '#32a9df',
 }
 
-function getDbTone(name: string): string {
-  return dbTones[name] || '#888'
+const order = new Map(Object.keys(tones).map((key, index) => [key, index]))
+const rank = (id: string) => order.get(id) ?? order.size
+const databases = [...profiles].sort((a, b) => rank(a.id) - rank(b.id))
+
+const guide = (path?: string) => {
+  if (!path) return
+  const localized = !['en', 'zh'].includes(lang.value) ? path.split('#')[0] : path
+  return (lang.value === 'en' ? '' : '/' + lang.value) + localized
 }
 </script>
 
@@ -94,23 +91,22 @@ function getDbTone(name: string): string {
   <section class="database-section">
     <div class="container">
       <div class="database-header">
-        <span class="database-label">{{ databaseLabels[lang] ?? databaseLabels.en }}</span>
-        <h2 v-if="databases.title" class="database-title">{{ databases.title }}</h2>
+        <h2 :id="anchor" class="database-title">{{ title }}</h2>
       </div>
-
-      <div class="database-grid">
-        <div
-          v-for="item in databases.items"
-          :key="item.name"
-          class="database-item"
-          :style="{ '--db-tone': getDbTone(item.name) }"
-        >
-          <div class="database-chip">
-            <img :src="item.logo" :alt="item.name" class="database-logo" loading="lazy" />
-          </div>
-          <span class="database-name">{{ item.name }}</span>
-        </div>
-      </div>
+      <ul class="database-grid">
+        <li v-for="item in databases" :key="item.label">
+          <component
+            :is="item.guide ? 'a' : 'div'"
+            :href="guide(item.guide)"
+            class="database-item"
+            :title="item.label"
+            :style="{ '--db-tone': tones[item.id] ?? 'var(--vp-c-brand-1)' }"
+          >
+            <DocsDb :id="item.id" :label="item.name" />
+          </component>
+        </li>
+      </ul>
+      <slot />
     </div>
   </section>
 </template>
@@ -150,17 +146,8 @@ function getDbTone(name: string): string {
   margin-bottom: 40px;
 }
 
-.database-label {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 8px;
-}
-
 .database-title {
+  scroll-margin-top: calc(var(--vp-nav-height) + 20px);
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -174,6 +161,9 @@ function getDbTone(name: string): string {
 }
 
 .database-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -199,18 +189,20 @@ function getDbTone(name: string): string {
   border: 1px solid var(--gf-c-border-subtle, var(--vp-c-divider));
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
-  &:hover {
+  &:hover, &:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--db-tone) 20%, transparent);
     border-color: var(--db-tone);
   }
 
   @media (max-width: 768px) {
-    width: 88px;
+    width: min(88px, calc((100vw - 68px) / 3));
   }
 }
 
-.database-chip {
+.database-item :deep(.docs-db) { display: contents; }
+
+.database-item :deep(.docs-db__icon) {
   width: 44px;
   height: 44px;
   display: flex;
@@ -227,26 +219,28 @@ function getDbTone(name: string): string {
   }
 }
 
-.database-logo {
+.database-item :deep(img) {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.database-name {
+.database-item :deep(.docs-db__label) {
   font-size: 0.6875rem;
   font-weight: 500;
   color: var(--vp-c-text-2);
   text-align: center;
   line-height: 1.3;
   max-width: 88px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 
   @media (max-width: 768px) {
     font-size: 0.625rem;
-    max-width: 74px;
+    max-width: min(74px, 100%);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .database-item, .database-item:hover, .database-item:focus-visible { transition: none; transform: none; }
 }
 </style>

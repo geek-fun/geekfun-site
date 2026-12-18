@@ -8,7 +8,6 @@ ogImageAlt: DocKit 的查询编辑器、结果表格和 AI 助手，附五种受
 landing:
   category: "NoSQL 桌面客户端"
   intro: "在同一个开源桌面客户端里查询 MongoDB、Elasticsearch、OpenSearch、DynamoDB 和 EasySearch。找不到某条记录时，可以让 DocKit 旗舰版的 AI 智能体跨库排查。"
-  download: "下载 {os} 版"
   trial: "免费试用"
   trial7: "免费试用旗舰版 7 天"
   free: "社区版免费开源"

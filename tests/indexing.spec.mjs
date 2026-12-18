@@ -243,7 +243,7 @@ test.describe('language navigation', () => {
     for (const [lang, prefix] of [['en', ''], ['zh', '/zh']]) {
       await page.goto(`${prefix}/products/sqlkit/`)
       const features = page.locator('.features-section')
-      await expect(features.locator('.feature-card')).toHaveCount(6)
+      await expect(features.locator('article .zoom img')).toHaveCount(8)
       await features.locator('.features-guide').click()
       const path = `${prefix}/docs/sqlkit/capabilities`
       await expect(page).toHaveURL(path)

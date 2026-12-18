@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import ProductTypewriter from './ProductTypewriter.vue'
-
-type Action = {
-  text: string
-  link: string
-  theme: 'brand' | 'alt'
-  external?: boolean
-}
+import ProductActions, { type ProductAction } from './ProductActions.vue'
 
 type HeroData = {
   eyebrow?: string
@@ -15,7 +9,7 @@ type HeroData = {
   tagline: string
   logo?: string
   screenshot?: string
-  actions?: Action[]
+  actions?: ProductAction[]
   animatedText?: string
   highlights?: string[]
 }
@@ -44,16 +38,7 @@ defineProps<{ hero: HeroData }>()
           </span>
         </div>
         <div v-if="hero.actions && hero.actions.length" class="hero-actions hero-reveal">
-          <a
-            v-for="action in hero.actions"
-            :key="action.link"
-            :href="action.link"
-            :class="['gf-btn', action.theme === 'brand' ? 'gf-btn-primary' : 'gf-btn-secondary']"
-            :target="action.external ? '_blank' : undefined"
-            :rel="action.external ? 'noopener noreferrer' : undefined"
-          >
-            {{ action.text }}
-          </a>
+          <ProductActions :actions="hero.actions" menu-id="hero-packages" />
         </div>
       </div>
       <div v-if="hero.screenshot" class="hero-visual">
