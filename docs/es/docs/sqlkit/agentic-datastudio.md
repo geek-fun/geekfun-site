@@ -23,7 +23,7 @@ Por ejemplo, pide que identifique la tabla de pedidos y su columna de fecha y qu
 
 [Conectar una base de datos](/es/docs/sqlkit/connect-to-database) · [Permisos de IA](/es/docs/sqlkit/ai-permissions)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="Data Studio en SqlKit con una consulta SQL generada" caption="Data Studio usa el esquema de una conexión adjunta para preparar SQL." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="Data Studio muestra las entregas tardías del almacén de Oakland por transportista." caption="De las 225 entregas que llegaron tarde, 154 corresponden a Northline." :width="2944" :height="1952" />
 
 ## Usar el asistente junto a una consulta {#assistant}
 

@@ -47,13 +47,13 @@ Agentic Data Studio 是一个全屏工作区，覆盖 PostgreSQL、MySQL、SQL S
 
 在 Queries 页面里，点开右侧就能拉出 AI Assistant 侧边栏，适用于任意已连接引擎。它直接能看到你当前连着哪个库、选了哪个 Schema 以及编辑器里写到一半的 SQL，想解释语句、查报错或者改写慢查询，不用切出当前标签页。
 
-直接用自然语言说你要查什么就行：
+我们用六个仓库的 8,360 条模拟发货记录试了这样一个问题。
 
-> "查一下这个季度营收前 10 的客户"
+> 按每单的承诺送达日，查一下 11 月发货的包裹，哪个仓延误最多？
 
-Agent 会先读实时 Schema，找到对应的表、字段和关联关系，按当前数据库方言写出 SQL 并跑出只读结果。把慢查询丢给它，它会顺着索引和执行计划改写 SQL，顺带指出瓶颈出在哪。
+奥克兰仓有 225 单延迟送达。我们又让数据工作室按承运商拆分，发现其中 154 单由 Northline 承运，占全仓延迟单的 68.4%。换个角度看，Northline 共承运 359 单，其中 154 单延迟，所以它自己的延迟率是 42.9%。
 
-![SqlKit Agentic Data Studio 回答自然语言营收问题：并行调用只读 SQLite 查询工具，直接返回汇总结果表与生成的 SQL 语句](/blog/introducing-sqlkit/sqlkit-data-studio-query.png)
+![SqlKit 数据工作室按承运商拆分奥克兰仓的 225 单延迟配送，其中 154 单由 Northline 承运。](/sqlkit/studio-zh.webp)
 
 ### 五层安全防线
 
@@ -101,7 +101,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 光标停在语句上按 `F6`（或右键点 Explain），不用框选就能跑 `EXPLAIN` 或 `EXPLAIN ANALYZE`。结果同时提供三个视图：标出总预估成本和最高开销节点的交互式 Tree View、平铺的 Summary Table，以及引擎原始输出的 Raw Output。
 
-![SqlKit Queries 工作区展示 PostgreSQL 联表查询与可视化 EXPLAIN Tree 视图，高亮预估总成本与开销最高的 Sort 节点](/sqlkit-explain-tree.png)
+![PostgreSQL 发货查询的执行计划树，排序节点下方依次是聚合和多表连接。](/sqlkit/plan.webp)
 
 ## 浏览数据表、Schema 和 ER 图
 
@@ -109,11 +109,13 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 数据网格用了虚拟滚动，几万行翻起来也不卡。你可以跨列搜索、直接在过滤栏写 SQL `WHERE` 条件、用列筛选符（`=`、`!=`、`LIKE`、`>=`、`<=`、`BETWEEN`）、在专门的查看器里展开嵌套 JSON，还能带着主键校验做行内编辑、复制或批量删除。单表 `SELECT` 跑出来的结果集也会自动判断是否可编辑，改完直接保存，或者导出成 CSV、JSON、SQL。
 
-![SqlKit 数据表浏览界面，展示虚拟滚动网格、SQL WHERE 筛选栏、字段类型和行操作](/sqlkit-data-view-table-ui.webp)
+要复核这 154 单，可以在 `shipments` 表里按仓库、承运商和发货日期筛选，再加上 `delivered_at > due_date`。11 月发货、12 月才送达的包裹也要算在内。
+
+![SqlKit 在发货表中筛出奥克兰仓由 Northline 承运的 154 单延迟配送，右侧 AI 助手给出日期筛选条件。](/sqlkit/grid-zh.webp)
 
 针对表关系梳理和批量数据流转，SqlKit 还内置了两个可视化工具。交互式 ER 图按数据库里的真实外键自动用 Dagre 排版，支持 Schema 筛选、搜表、长字段列表折叠展开、拖拽排表卡片、画布平移和双指缩放、一键适配屏幕与重置布局、高亮关联表，以及双击卡片直接打开对应的表。Bulk Transfer 提供分步式导出（2 步）和导入（3 步）向导，支持表、库和实例级导出，以及 CSV、JSONL、SQL、Excel（`.xlsx`）导入，带格式与编码自动识别、10 行数据预览、字段映射、`Skip` / `Replace` / `Upsert` / `Abort` 冲突策略、Dry Run 预检和后台任务管理。
 
-![SqlKit 交互式 ER 图，直观呈现表结构、字段类型、主键与外键关联关系](/sqlkit-er-diagram-ui.webp)
+![SqlKit ER 图展示发货表通过外键关联仓库、承运商和订单表。](/sqlkit/diagram.webp)
 
 ## 安全连接、SSL 与 SSH 隧道
 
@@ -121,7 +123,7 @@ codex mcp add data-studio -- npx -y @geek-fun/data-studio-mcp@latest
 
 面对内网与跳板机环境，你可以保存可复用的 SSH 隧道配置，拖拽编排多跳跳板机链路并实时预览链路路径，直接解析 `~/.ssh/config` 里的主机别名，把第一跳串联到系统 HTTP CONNECT 代理，支持密码、带口令私钥、Unix SSH Agent 和 Windows Pageant 认证，并带隧道保活与断线自动重连。
 
-![SqlKit 编辑连接对话框，展示 SSL/TLS 模式、SSH 隧道配置与单连接 AI 权限控制](/sqlkit-ssh-tunnel-ui.png)
+![SqlKit 的 West Coast Bastion 跳板机配置，已选 SSH Agent 认证，可在保存前测试连接。](/sqlkit/ssh.webp)
 
 ## 与 DBeaver 社区版对比 {#与主流-sql-客户端对比}
 

@@ -23,6 +23,7 @@ export const pricingKo = {
     },
     sqlkit: {
       title: 'SqlKit',
+      screenshotAlt: 'SqlKit SQL 편집기, PostgreSQL 쿼리 결과 및 AI 도우미',
       description: '관계형 데이터베이스를 관리하는 SQL 데스크톱 GUI입니다.',
       features: [
         'PostgreSQL, MySQL, SQL Server 등 지원',

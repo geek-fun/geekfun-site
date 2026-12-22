@@ -28,7 +28,7 @@ Open **Connections** to view saved database profiles in grid or list view, searc
 
 [Connections, TLS & recovery](/docs/sqlkit/connect-to-database) · [SSH tunnels & jump chains](/docs/sqlkit/ssh-tunnel)
 
-<DocsFigure src="/sqlkit-client-ui.png" alt="SqlKit Connections workspace with saved database profiles" caption="Manage saved connections in grid or list view, test connectivity, and open the Queries workspace directly from any card." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/connections.webp" alt="SqlKit Connections workspace with saved database profiles" caption="Manage saved connections in grid or list view, test connectivity, and open the Queries workspace directly from any card." :width="2944" :height="1952" />
 
 ## Write SQL & inspect execution plans {#query}
 
@@ -42,7 +42,7 @@ Open **Queries** for the database object tree, multi-tab Monaco Editor, Saved Qu
 
 [SQL editor, plans & history](/docs/sqlkit/query-editor) · [Keyboard shortcuts](/docs/sqlkit/keyboard-shortcuts)
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit object tree, SQL editor, and results grid in the same workspace" caption="The object tree, Monaco SQL editor, and query result grid stay in view in one multi-tab workspace." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit object tree, SQL editor, and results grid in the same workspace" caption="The object tree, Monaco SQL editor, and query result grid stay in view in one multi-tab workspace." :width="2944" :height="1952" />
 
 ## Explore schemas, DDL & ER diagrams {#schema}
 
@@ -55,7 +55,7 @@ Use the left sidebar object tree to browse databases, schemas, tables, views, st
 
 [Schema browser, DDL & ER diagrams](/docs/sqlkit/schema-and-er-diagrams)
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="SqlKit ER diagram showing tables, columns, and foreign-key links" caption="Interactive ER diagrams plot columns and foreign-key edges reported by the database and open any table on double-click." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="SqlKit ER diagram showing tables, columns, and foreign-key links" caption="Interactive ER diagrams plot columns and foreign-key edges reported by the database and open any table on double-click." :width="2944" :height="1952" />
 
 ## Browse, edit & transfer data {#data}
 
@@ -69,7 +69,7 @@ Double-click any table in the sidebar to inspect and edit rows, or open **Transf
 
 [Data grid & table browser](/docs/sqlkit/table-browser) · [Bulk import & export](/docs/sqlkit/import-export)
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="SqlKit table grid with filter controls and row actions" caption="Search, filter, inspect, and edit table rows without leaving the active workspace." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid.webp" alt="SqlKit table grid with filter controls and row actions" caption="Search, filter, inspect, and edit table rows without leaving the active workspace." :width="2944" :height="1952" />
 
 ## Use AI inside SqlKit {#ai}
 
@@ -83,7 +83,7 @@ SqlKit includes two AI workspaces backed by your own API keys or local model ser
 
 [Set up Agentic Data Studio](/docs/sqlkit/agentic-datastudio)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SqlKit Agentic Data Studio showing schema context and generated SQL" caption="Agentic Data Studio inspects live schemas on attached connections, runs permitted read checks, and drafts SQL you can review." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="SqlKit Data Studio breaks down Oakland’s 225 late deliveries by carrier. Northline accounts for 154." caption="Ask which warehouse had the most late deliveries, then break down the results by carrier in the same conversation." :width="2944" :height="1952" />
 
 ## Connect coding agents through MCP {#mcp}
 

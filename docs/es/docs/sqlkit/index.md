@@ -15,7 +15,7 @@ SqlKit es un cliente de bases de datos de código abierto para macOS, Windows y 
 
 </div>
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="Árbol de objetos, editor SQL y resultados de consulta en SqlKit" caption="El espacio de consultas muestra la estructura de la base, el editor y los resultados." :width="3424" :height="2224" eager />
+<DocsFigure src="/sqlkit/editor.webp" alt="Árbol de objetos, editor SQL y resultados de consulta en SqlKit" caption="El espacio de consultas muestra la estructura de la base, el editor y los resultados." :width="2944" :height="1952" eager />
 
 1. [Instala SqlKit](/es/docs/sqlkit/installation).
 2. [Añade y prueba una conexión](/es/docs/sqlkit/connect-to-database).

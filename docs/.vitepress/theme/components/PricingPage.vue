@@ -321,7 +321,14 @@
 
         <div class="feature-row reverse">
           <div class="feature-visual" @mousemove="handleCardPointerMove">
-            <img src="/pricing/sqlkit-screenshot.png" alt="SqlKit" />
+            <img
+              :src="withBase(lang === 'zh' ? '/sqlkit/assistant-zh.webp' : '/sqlkit-client-ui.webp')"
+              :alt="t.features.sqlkit.screenshotAlt"
+              width="2944"
+              height="1952"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="feature-copy">
             <a :href="localePath('/products/sqlkit/')" class="feature-logo-link">
@@ -434,6 +441,7 @@ const translations = {
       },
       sqlkit: {
         title: 'SqlKit',
+        screenshotAlt: 'SqlKit SQL editor with PostgreSQL results and the AI Assistant',
         description: 'Professional SQL database GUI client for relational databases.',
         features: [
           'Multi-database support: PostgreSQL, MySQL, MSSQL, and more',
@@ -637,6 +645,7 @@ const translations = {
       },
       sqlkit: {
         title: 'SqlKit',
+        screenshotAlt: 'SqlKit 的 SQL 编辑器、PostgreSQL 查询结果和 AI 助手',
         description: '面向关系型数据库的专业 SQL 数据库 GUI 客户端。',
         features: [
           '多数据库支持：PostgreSQL、MySQL、MSSQL 等',

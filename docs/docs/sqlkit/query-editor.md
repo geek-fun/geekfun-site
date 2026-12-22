@@ -8,7 +8,7 @@ outline: [2, 3]
 
 The **Queries** workspace puts the database object tree, multi-tab Monaco Editor, Saved Queries panel, visual execution plan panel, and result grid in one window.
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit Queries workspace with object tree, Monaco SQL editor, and result grid" caption="Run single statements, selections, or full scripts while keeping schema metadata and results in view." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit Queries workspace with object tree, Monaco SQL editor, and result grid" caption="Run single statements, selections, or full scripts while keeping schema metadata and results in view." :width="2944" :height="1952" />
 
 ## Run your first query {#run-your-first-query}
 
@@ -56,7 +56,7 @@ The character-level statement scanner splits multi-statement scripts without bre
 
 Press <kbd>F6</kbd> or click **Explain** in the toolbar to inspect how the database plans a query. Switch between **EXPLAIN** (estimated plan without running the query) and **EXPLAIN ANALYZE** (runs the query to collect real timings and row counts).
 
-<DocsFigure src="/sqlkit-explain-tree.png" alt="SqlKit visual EXPLAIN plan Tree view for a PostgreSQL join across partitioned tables showing estimated total cost, most expensive operator, and per-node cost and row metrics" caption="Visual EXPLAIN Tree view shows estimated total cost, the most expensive operator, and nested scan and join nodes alongside the Summary and Raw tabs." :width="3842" :height="2306" />
+<DocsFigure src="/sqlkit/plan.webp" alt="PostgreSQL execution plan for the November shipment query, with a Sort above the aggregate and joins." caption="Visual EXPLAIN Tree view shows estimated total cost, the most expensive operator, and nested scan and join nodes alongside the Summary and Raw tabs." :width="2944" :height="1952" />
 
 ::: warning EXPLAIN ANALYZE executes the statement
 Use `EXPLAIN ANALYZE` only on read-only `SELECT` statements unless you intend to run a write statement on the target database.

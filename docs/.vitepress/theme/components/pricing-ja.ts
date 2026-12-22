@@ -23,6 +23,7 @@ export const pricingJa = {
     },
     sqlkit: {
       title: 'SqlKit',
+      screenshotAlt: 'SqlKit の SQL エディター、PostgreSQL のクエリ結果、AI アシスタント',
       description: 'リレーショナルデータベースを扱う SQL デスクトップ GUI です。',
       features: [
         'PostgreSQL、MySQL、SQL Server などに対応',

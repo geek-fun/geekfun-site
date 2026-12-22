@@ -28,7 +28,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 
 [连接数据库、TLS 与重连](/zh/docs/sqlkit/connect-to-database) · [SSH 隧道与多跳堡垒机](/zh/docs/sqlkit/ssh-tunnel)
 
-<DocsFigure src="/sqlkit-client-ui.png" alt="SqlKit 连接管理页中的多个已保存数据库连接卡片" caption="支持网格和列表视图切换与搜索，双击卡片即可连接并进入查询工作区。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/connections-zh.webp" alt="SqlKit 连接管理页中的多个已保存数据库连接卡片" caption="支持网格和列表视图切换与搜索，双击卡片即可连接并进入查询工作区。" :width="2944" :height="1952" />
 
 ## 编写 SQL 与查看执行计划 {#query}
 
@@ -42,7 +42,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 
 [SQL 编辑器、执行计划与历史](/zh/docs/sqlkit/query-editor) · [快捷键](/zh/docs/sqlkit/keyboard-shortcuts)
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit 查询工作区并列展示对象树、Monaco SQL 编辑器和结果表格" caption="对象树、多标签页 SQL 编辑器与结果表格在同一工作区内联动显示。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit 查询工作区并列展示对象树、Monaco SQL 编辑器和结果表格" caption="对象树、多标签页 SQL 编辑器与结果表格在同一工作区内联动显示。" :width="2944" :height="1952" />
 
 ## 浏览表结构、DDL 与 ER 图 {#schema}
 
@@ -55,7 +55,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 
 [结构浏览、建表与 ER 图](/zh/docs/sqlkit/schema-and-er-diagrams)
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="SqlKit 交互式 ER 图展示多张表、字段类型和外键连线" caption="ER 图直接读取数据库外键关系，支持点击高亮关联表和双击打开数据表。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="SqlKit 交互式 ER 图展示多张表、字段类型和外键连线" caption="ER 图直接读取数据库外键关系，支持点击高亮关联表和双击打开数据表。" :width="2944" :height="1952" />
 
 ## 浏览、编辑与批量传输数据 {#data}
 
@@ -69,7 +69,7 @@ SqlKit 将连接管理、SQL 编写、结构与数据编辑、批量传输以及
 
 [数据表格与行编辑](/zh/docs/sqlkit/table-browser) · [批量导入与导出](/zh/docs/sqlkit/import-export)
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="SqlKit 表格数据浏览器的筛选控件与行操作菜单" caption="搜索、SQL 过滤、列显隐和行操作集中在同一工具栏中。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid-zh.webp" alt="SqlKit 表格数据浏览器的筛选控件与行操作菜单" caption="搜索、SQL 过滤、列显隐和行操作集中在同一工具栏中。" :width="2944" :height="1952" />
 
 ## 在 SqlKit 内使用 AI {#ai}
 
@@ -83,7 +83,7 @@ SqlKit 内置两套 AI 界面，都使用你自带的模型密钥或本地推理
 
 [配置 Agentic Data Studio](/zh/docs/sqlkit/agentic-datastudio)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SqlKit Agentic Data Studio 展示表结构上下文、模型选择器和生成的 SQL" caption="Agentic Data Studio 读取真实表结构起草 SQL，并展示每次工具调用。" :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio-zh.webp" alt="SqlKit 数据工作室按承运商拆分奥克兰仓的 225 单延迟配送，其中 154 单由 Northline 承运。" caption="先问哪个仓库延误最多，再在同一段对话里追问各家承运商分别延误了多少单。" :width="2944" :height="1952" />
 
 ## 通过 MCP 接入外部编程智能体 {#mcp}
 

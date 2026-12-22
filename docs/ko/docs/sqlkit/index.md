@@ -15,7 +15,7 @@ SqlKit은 macOS, Windows, Linux에서 실행되는 오픈 소스 데스크톱 �
 
 </div>
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit의 데이터베이스 개체 트리, SQL 편집기, 쿼리 결과" caption="쿼리 작업 공간에서 데이터베이스 구조, 편집기, 실행 결과를 함께 볼 수 있습니다." :width="3424" :height="2224" eager />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit의 데이터베이스 개체 트리, SQL 편집기, 쿼리 결과" caption="쿼리 작업 공간에서 데이터베이스 구조, 편집기, 실행 결과를 함께 볼 수 있습니다." :width="2944" :height="1952" eager />
 
 [앱을 설치](/ko/docs/sqlkit/installation)하고 [데이터베이스 연결을 추가](/ko/docs/sqlkit/connect-to-database)합니다. [읽기 전용 쿼리](/ko/docs/sqlkit/query-editor)로 접속을 확인한 뒤, 자주 쓰는 작업은 [키보드 단축키](/ko/docs/sqlkit/keyboard-shortcuts)로 실행할 수 있습니다.
 

@@ -10,7 +10,7 @@ const { lang } = useData()
 
 const products = [
   { id: 'dockit', name: 'DocKit', logo: '/dockit-icon.webp', preview: '/hero-slice-image/dockit-image.webp', url: '/products/dockit/' },
-  { id: 'sqlkit', name: 'SqlKit', logo: '/sqlkit-icon.webp', preview: '/hero-slice-image/sqlkit-image.webp', url: '/products/sqlkit/' },
+  { id: 'sqlkit', name: 'SqlKit', logo: '/sqlkit-icon.webp', preview: '/sqlkit-client-ui.webp', url: '/products/sqlkit/' },
   { id: 'agent', name: 'Data Studio Agent', logo: '/data-studio-agent.svg', preview: '/hero-slice-image/data-studio-agent-terminal.svg', url: '/products/data-studio-agent/' },
   { id: 'insight', name: 'ServerlessInsight', logo: '/serverlessinsight-icon.webp', preview: '/serverlessinsight-preview.webp', url: 'https://serverlessinsight.com/' },
   { id: 'adapter', name: 'serverless-adapter', logo: '/serverless-adapter.svg', preview: '/serverless-adapter-preview.svg', url: 'https://github.com/geek-fun/serverless-adapter' },
@@ -40,6 +40,7 @@ const content = computed(() => {
     sections: { products: copy.productsLabel, values: copy.values, team: copy.team },
     products: products.map(({ id, url, ...product }) => ({
       ...product,
+      preview: id === 'sqlkit' && lang.value === 'zh' ? '/sqlkit/assistant-zh.webp' : product.preview,
       description: copy.products[id],
       url: url.startsWith('/') ? localLink(url) : url,
     })),

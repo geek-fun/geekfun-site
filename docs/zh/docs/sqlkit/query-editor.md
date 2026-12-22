@@ -8,7 +8,7 @@ outline: [2, 3]
 
 **查询**工作区把数据库对象树、多标签页 Monaco 编辑器、已保存查询面板、可视化执行计划面板和结果表格放在同一个窗口中。
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit 查询工作区：对象树、Monaco SQL 编辑器和结果表格" caption="支持执行单条语句、选中片段或整份脚本，结构树和结果集同屏可见。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit 查询工作区：对象树、Monaco SQL 编辑器和结果表格" caption="支持执行单条语句、选中片段或整份脚本，结构树和结果集同屏可见。" :width="2944" :height="1952" />
 
 ## 运行第一条查询 {#run-your-first-query}
 
@@ -56,7 +56,7 @@ SqlKit 内嵌 Monaco Editor，自动同步浅色或深色主题。在**设置 �
 
 按 <kbd>F6</kbd> 或点击工具栏**解释（Explain）**分析 SQL 执行计划，可在 **EXPLAIN**（估算计划，不执行语句）和 **EXPLAIN ANALYZE**（实际执行并采集耗时与行数）之间切换。
 
-<DocsFigure src="/sqlkit-explain-tree.png" alt="SqlKit PostgreSQL 分区表连接查询的可视化 EXPLAIN 树状视图，显示总估算开销、最高开销算子及各节点行数指标" caption="可视化 EXPLAIN 树状视图标注了总估算开销、开销最高算子以及各层扫描与连接节点，并支持在 Tree、Summary、Raw 视图间切换。" :width="3842" :height="2306" />
+<DocsFigure src="/sqlkit/plan.webp" alt="PostgreSQL 发货查询的执行计划树，排序节点下方依次是聚合和多表连接。" caption="可视化 EXPLAIN 树状视图标注了总估算开销、开销最高算子以及各层扫描与连接节点，并支持在 Tree、Summary、Raw 视图间切换。" :width="2944" :height="1952" />
 
 ::: warning EXPLAIN ANALYZE 会实际执行语句
 分析执行计划时请优先使用只读 `SELECT` 语句；除非确有必要，不要对写操作执行 `EXPLAIN ANALYZE`。

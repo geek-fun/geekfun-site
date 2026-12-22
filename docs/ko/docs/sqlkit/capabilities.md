@@ -21,7 +21,7 @@ SqlKit에서 데이터베이스에 연결하고, 테이블 구조를 확인하�
 
 [연결 추가 및 테스트](/ko/docs/sqlkit/connect-to-database) · [SSH 터널 설정(영어)](/docs/sqlkit/ssh-tunnel)
 
-<DocsFigure src="/sqlkit-client-ui.png" alt="SqlKit 연결 관리 화면에 표시된 저장된 데이터베이스 연결" caption="연결 카드에서 데이터베이스를 열거나 연결을 수정할 수 있습니다." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/connections.webp" alt="SqlKit 연결 관리 화면에 표시된 저장된 데이터베이스 연결" caption="연결 카드에서 데이터베이스를 열거나 연결을 수정할 수 있습니다." :width="2944" :height="1952" />
 
 ## SQL 실행 및 실행 계획 확인 {#query}
 
@@ -29,7 +29,7 @@ SqlKit에서 데이터베이스에 연결하고, 테이블 구조를 확인하�
 
 [SQL 편집기와 결과](/ko/docs/sqlkit/query-editor) · [키보드 단축키](/ko/docs/sqlkit/keyboard-shortcuts)
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit의 개체 트리, SQL 편집기, 쿼리 결과 그리드" caption="쿼리를 실행하면 편집기 아래에 결과가 표시됩니다." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit의 개체 트리, SQL 편집기, 쿼리 결과 그리드" caption="쿼리를 실행하면 편집기 아래에 결과가 표시됩니다." :width="2944" :height="1952" />
 
 ## 스키마와 테이블 관계 살펴보기 {#schema}
 
@@ -37,7 +37,7 @@ SqlKit에서 데이터베이스에 연결하고, 테이블 구조를 확인하�
 
 [테이블 구조와 데이터 보기(영어)](/docs/sqlkit/table-browser)
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="테이블과 외래 키 관계를 보여 주는 SqlKit ER 다이어그램" caption="ER 다이어그램에서 테이블 사이의 외래 키 관계를 확인할 수 있습니다." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="테이블과 외래 키 관계를 보여 주는 SqlKit ER 다이어그램" caption="ER 다이어그램에서 테이블 사이의 외래 키 관계를 확인할 수 있습니다." :width="2944" :height="1952" />
 
 ## 데이터 조회, 편집 및 전송 {#data}
 
@@ -45,7 +45,7 @@ SqlKit에서 데이터베이스에 연결하고, 테이블 구조를 확인하�
 
 [행 조회와 편집(영어)](/docs/sqlkit/table-browser) · [파일 가져오기와 내보내기(영어)](/docs/sqlkit/import-export)
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="필터와 행 작업이 있는 SqlKit 데이터 그리드" caption="데이터와 필터, 행 작업을 같은 탭에서 확인할 수 있습니다." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid.webp" alt="필터와 행 작업이 있는 SqlKit 데이터 그리드" caption="데이터와 필터, 행 작업을 같은 탭에서 확인할 수 있습니다." :width="2944" :height="1952" />
 
 ## SqlKit에서 AI 사용 {#ai}
 
@@ -53,7 +53,7 @@ Ultimate의 Agentic Data Studio에 사용할 모델 서비스나 로컬 엔드�
 
 [Agentic Data Studio 설정](/ko/docs/sqlkit/agentic-datastudio)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="스키마 정보와 생성된 SQL을 보여 주는 SqlKit AI 도우미" caption="도우미가 작성한 SQL을 편집기에서 검토한 뒤 실행할 수 있습니다." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="Data Studio에서 오클랜드 창고의 배송 지연 건수를 운송사별로 집계한 화면" caption="배송이 지연된 225건 중 154건은 Northline이 운송했습니다." :width="2944" :height="1952" />
 
 ## MCP로 코딩 에이전트 연결 {#mcp}
 

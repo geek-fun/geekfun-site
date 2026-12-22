@@ -17,7 +17,7 @@ SqlKit is an open-source desktop SQL client built with Rust, Tauri v2, and Vue 3
 
 </div>
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit desktop workspace showing the schema object tree, Monaco SQL editor, and virtual-scrolled query result grid" caption="The object tree, multi-tab Monaco SQL editor, and query result grid sit side by side in the Queries workspace." :width="3424" :height="2224" eager />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit desktop workspace showing the schema object tree, Monaco SQL editor, and virtual-scrolled query result grid" caption="The object tree, multi-tab Monaco SQL editor, and query result grid sit side by side in the Queries workspace." :width="2944" :height="1952" eager />
 
 ## Core workflows
 

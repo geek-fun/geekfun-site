@@ -65,7 +65,9 @@ With the [sample sales database](/blog/dbeaver-alternative#run-the-same-query-in
 
 In Data Studio, choose which data sources the assistant can use in this conversation. If you're already working in Queries, ask about a filter in the sidebar. The assistant can see your active connection, the schema and the SQL in the editor.
 
-![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
+In this [simulated shipping example](/blog/introducing-sqlkit), we asked which warehouse had the most late deliveries in November, then asked who carried those packages. Northline handled 154 of Oakland’s 225 late deliveries.
+
+![SqlKit Data Studio breaks down Oakland’s 225 late deliveries by carrier. Northline accounts for 154.](/sqlkit/studio.webp)
 
 ### Natural language to SQL
 
@@ -87,7 +89,9 @@ In [model settings](/docs/sqlkit/agentic-datastudio#configure-a-provider), choos
 
 The editor is Monaco — same engine VS Code uses. Syntax highlighting for every dialect, autocomplete from live schema metadata, multiple tabs, configurable formatting with `Shift+Alt+F`.
 
-![SqlKit SQL editor](/sqlkit-sql-editor-ui.webp)
+Why does the query show 42.9% for Northline when Data Studio reported 68.4%? The sidebar assistant can read the SQL and explain the difference. The query divides 154 by the 359 packages Northline carried from Oakland. Data Studio divided it by all 225 late deliveries from that warehouse.
+
+![SqlKit with several database tabs, a PostgreSQL query and the AI Assistant explaining the late delivery rate.](/sqlkit-client-ui.webp)
 
 Run selected SQL or the statement at the cursor with `⌘ + Enter` or `Ctrl + Enter`. Use **Explain** for an execution plan on supported engines. See the [SQL editor shortcuts](/docs/sqlkit/keyboard-shortcuts).
 
@@ -109,7 +113,7 @@ Tree view of databases, schemas, tables, and columns. Virtual-scrolled data grid
 
 In Ultimate, open an ER diagram to trace foreign keys between tables. Pan or zoom to inspect connected tables and indexes.
 
-![SqlKit ER diagram](/sqlkit-er-diagram-ui.webp)
+![SqlKit ER diagram linking shipments to warehouses, carriers and orders through foreign keys.](/sqlkit/diagram.webp)
 
 ## Which edition do I need? {#comparison}
 
