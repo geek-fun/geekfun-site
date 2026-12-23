@@ -1,13 +1,10 @@
 ---
-title: "OpenSearch GUI Client | DocKit"
-description: "Inspect OpenSearch indexes and run Query DSL without installing Dashboards. DocKit is an open-source desktop client for macOS, Windows and Linux."
+title: "OpenSearch GUI Client for Log Search and Shard Allocation | DocKit"
+description: "Search OpenSearch logs with Query DSL from your desktop. If an index turns yellow, inspect shard allocation and node health in DocKit Ultimate."
 layout: dockit-client
 database: OpenSearch
 preview: "DocKit’s shared index manager shows index health and aliases. This workspace requires Ultimate."
 head:
-  - - meta
-    - name: keywords
-      content: opensearch gui client, opensearch desktop client, opensearch dashboards alternative, aws opensearch client, opensearch query builder, opensearch cluster management, open source opensearch client, opensearch mac client, opensearch windows client
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/opensearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "OpenSearch GUI Client",
-        "description": "Inspect OpenSearch indexes and run Query DSL without installing Dashboards. DocKit is an open-source desktop client for macOS, Windows and Linux.",
+        "description": "Search OpenSearch logs with Query DSL from your desktop. If an index turns yellow, inspect shard allocation and node health in DocKit Ultimate.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -90,9 +86,9 @@ The AI assistant and Agentic Data Studio in Ultimate can draft Query DSL. Review
 
 ## Connect to OpenSearch {#getting-started}
 
-1. [Download DocKit](/download#dockit), open **New Connection** and choose **OpenSearch**.
-2. Enter the cluster endpoint and port. Use the authentication method configured on the server. For Amazon OpenSearch Service, check the domain requirements below.
-3. Test and save the connection. Choose an index and open the search editor. Start with a read-only request to check your permissions.
+1. [Download DocKit](/download#dockit). On Mac, the universal DMG supports Apple Silicon and Intel. Use EXE or MSI on Windows x64, or DEB, RPM or AppImage on Linux x86-64.
+2. Choose **New Connection → OpenSearch**. Enter your cluster endpoint and port, then choose the authentication method your server accepts. For Amazon OpenSearch Service, check the signing requirements below.
+3. Test and save the connection. Run `GET /orders/_mapping` in the search editor, replacing `orders` with an index whose mapping you can read. Check the field types in the response.
 
 ### Amazon OpenSearch Service {#aws-opensearch-workflow}
 
@@ -118,6 +114,6 @@ DocKit supports OpenSearch 1.x through 3.x over the REST API. You can also save 
 
 DocKit stores credentials locally and uses them to authenticate to the server. Remove sensitive values before sharing a query or support request.
 
-### What can I use for free?
+### What should I check when an OpenSearch index turns yellow?
 
-Community includes the search editor, saved connections, query history and result export. Cluster management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
+Yellow means the primary shards are assigned but at least one replica is unassigned. Check shard allocation and node health in Ultimate’s Manage view. You can also run `GET /_cat/shards?v` in the Community editor and look for `UNASSIGNED`. Both methods require the appropriate cluster permissions.

@@ -1,13 +1,10 @@
 ---
-title: "MongoDB GUI Client | DocKit"
-description: "Browse MongoDB collections, run queries and inspect nested documents on macOS, Windows or Linux. Connect to Atlas or a local server with DocKit Community."
+title: "MongoDB GUI Client for Atlas and Local Databases | DocKit"
+description: "Query nested documents in MongoDB Atlas or a local database. With DocKit Ultimate, inspect collection indexes, import CSV files in bulk or ask AI to draft a query."
 layout: dockit-client
 database: MongoDB
 preview: "DocKit shows a MongoDB query next to its document tree. The AI assistant on the right requires Ultimate."
 head:
-  - - meta
-    - name: keywords
-      content: mongodb gui client, mongodb desktop client, mongodb gui, mongodb compass alternative, robo 3t alternative, studio 3t alternative, mongodb query editor, mongodb collection browser, open source mongodb client, mongodb mac client, mongodb windows client, mongodb linux client, mongodb ai agent, mongodb natural language query
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/mongodb-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": ["MongoDB GUI Client", "MongoDB Compass alternative", "Robo 3T alternative", "Studio 3T alternative"],
-        "description": "Browse MongoDB collections, run queries and inspect nested documents on macOS, Windows or Linux. Connect to Atlas or a local server with DocKit Community.",
+        "description": "Query nested documents in MongoDB Atlas or a local database. With DocKit Ultimate, inspect collection indexes, import CSV files in bulk or ask AI to draft a query.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,19 +38,20 @@ head:
       }
 ---
 
-## Why use DocKit for MongoDB? {#features}
+## Find orders with a missing postal code {#features}
 
-A customer’s orders look fine in a table until you need to check an address inside a nested object. In DocKit, switch the same results between **Table**, **Tree** and **JSON** without rerunning the query. You can keep an Elasticsearch connection open in the same desktop app to check what reached the search index.
-
-### Find a document and inspect its fields
-
-Choose a database in the [MongoDB editor](/docs/dockit/mongodb-workspace). If your collection is called `orders`, try this read-only query. Substitute a collection and field from your own database.
+Support has flagged a batch of orders that won't print shipping labels. In the [MongoDB query editor](/docs/dockit/mongodb-workspace), select the database that holds your orders. If you store the postal code in `shipping.address.postcode`, this query returns up to 20 open orders where that field is missing.
 
 ```javascript
-db.orders.find({ status: "open" }).limit(20)
+db.orders.find({
+  status: "open",
+  "shipping.address.postcode": { $exists: false }
+}).limit(20)
 ```
 
-Run the statement with **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. Expand a document in Tree view. To edit a field, check the collection and the document’s `_id` before saving. You can also clone a document and review it before inserting the copy.
+Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Find an order in **Table**, switch to **Tree** and expand `shipping` and `address`. Open **JSON** to see the whole document. All three views use the same results.
+
+A postal code set to `null` or an empty string still exists. To check for empty strings separately, change the condition to `"shipping.address.postcode": ""`. Check the document’s `_id` before editing.
 
 ### Manage collections and indexes
 
@@ -62,9 +59,9 @@ Open **Manage** in [Ultimate](/pricing) to inspect indexes, document counts and 
 
 ![DocKit collection list with document counts, indexes and storage usage](/dockit-mongodb-manage.webp)
 
-### Export a sample or transfer a collection
+### Import a CSV file into MongoDB
 
-The result toolbar exports the documents returned by your query. Check the limit before sharing a sample. For a whole collection, use the [Import & Export wizard](/docs/dockit/import-export#mongodb-support) in Ultimate to choose JSON, JSONL or CSV and review field mappings.
+A postal code like `02139` loses its leading zero if it becomes a number. Check the field mappings in the Ultimate [Import & Export wizard](/docs/dockit/import-export#mongodb-support). Load a few rows into a test collection and confirm the postal codes are strings before importing the full file. The wizard also supports JSON and JSONL.
 
 ![Mapping MongoDB fields in the import and export wizard](/dockit-mongodb-import-export.webp)
 
@@ -83,11 +80,14 @@ Save the statement in a local file or reopen it from [Query History](/docs/docki
 
 [Compare the two clients on the same collection](/products/dockit/dockit-vs-mongodb-compass)
 
-## Connect to MongoDB {#getting-started}
+## Connect to MongoDB Atlas or a local server {#getting-started}
 
-1. [Download DocKit](/download#dockit), open **New Connection** and choose **MongoDB**.
-2. For Atlas or a replica set, select **URI Auth** and paste the connection string. For a username and password, choose **SCRAM** and check the authentication database. Use **No Auth** only for a local instance configured that way.
-3. Test the connection, save it, then select a database and open a collection. See the [connection guide](/docs/dockit/connect-to-server#connect-to-mongodb) for TLS and tunnel settings.
+[Download DocKit](/download#dockit). Choose EXE or MSI for Windows x64, the universal DMG for Mac, or DEB, RPM or AppImage for Linux x86-64. Open **New Connection** and choose **MongoDB**.
+
+- **Atlas** — Choose **URI Auth** and paste the `mongodb+srv://` connection string from Atlas. Use a database user’s credentials and check the project’s [IP access list](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/).
+- **Local MongoDB** — The default address is usually `127.0.0.1:27017`. For password authentication, choose **SCRAM** and check the authentication database. Use **No Auth** only for a local development server with authentication disabled.
+
+Test and save the connection, then open a collection. See the [connection guide](/docs/dockit/connect-to-server#connect-to-mongodb) for TLS and replica set settings.
 
 <video controls playsinline preload="none" width="1382" height="864" poster="/dockit-mongodb-connection-demo.webp" src="/dockit-mongodb-connection-demo.mp4" aria-label="Create a MongoDB connection in DocKit"></video>
 
@@ -95,13 +95,13 @@ Save the statement in a local file or reopen it from [Query History](/docs/docki
 
 ## FAQ
 
-### Is DocKit free for MongoDB?
+### When do I need Ultimate for MongoDB?
 
-The open-source Community edition includes connections, queries, document browsing and result export. Collection management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
+Community covers Atlas connections, document queries and exports of the current results. Use [Ultimate](/pricing) to manage collections, transfer data in bulk or give tools such as Claude Code access to selected connections through MCP.
 
-### Can I connect to MongoDB Atlas?
+### Why can I sign in to Atlas but not connect to my cluster?
 
-Yes. Use the URI supplied by Atlas and check TLS, the network access list and your database user’s permissions.
+Your Atlas sign-in gives you access to the web console. A database connection uses a separate database user. Check its read permissions, the cluster address and the project’s IP access list.
 
 ### Can I replace Robo 3T or Studio 3T?
 

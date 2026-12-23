@@ -1,13 +1,10 @@
 ---
-title: "Elasticsearch GUI 客户端 | DocKit"
-description: "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。"
+title: "Elasticsearch GUI 客户端，在桌面调试 Query DSL | DocKit"
+description: "发布后查不到订单？用 DocKit 运行 Elasticsearch Query DSL，核对别名指向的索引和字段映射。在旗舰版中对照新旧索引的文档数和健康状态。"
 layout: dockit-client
 database: Elasticsearch
 preview: "在 DocKit 中对照 Elasticsearch 请求和 JSON 响应。右侧的 AI 助手需要旗舰版。"
 head:
-  - - meta
-    - name: keywords
-      content: elasticsearch gui客户端, elasticsearch桌面客户端, kibana替代方案, elasticsearch查询工具, elasticsearch集群管理, 开源elasticsearch客户端, elasticsearch mac客户端, elasticsearch windows客户端
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/products/dockit/elasticsearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "Elasticsearch GUI 客户端",
-        "description": "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。",
+        "description": "发布后查不到订单？用 DocKit 运行 Elasticsearch Query DSL，核对别名指向的索引和字段映射。在旗舰版中对照新旧索引的文档数和健康状态。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -62,9 +58,11 @@ GET /orders/_search
 
 在 `hits.hits` 中查看返回的文档。结果工具栏可以导出本次查询的数据。需要导出整个索引时，使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
 
-### 查看集群状态
+### 部署后查不到订单，先检查索引别名
 
-上线后查询失败，先核对索引名、别名和字段映射。在[旗舰版](/zh/pricing)的[管理面板](/zh/docs/dockit/manage-elasticsearch-cluster)里，还可以查看索引健康状态、文档数、存储占用、节点和分片分配情况。
+假设应用读的是 `orders` 别名。用社区版运行 `GET /_alias/orders`，查看响应顶层列出的实际索引。再运行 `GET /orders/_mapping`，核对查询使用的字段名和类型。需要相应的索引元数据读取权限。
+
+在[旗舰版](/zh/pricing)的[管理面板](/zh/docs/dockit/manage-elasticsearch-cluster)中，可以并排核对索引健康状态、文档数和存储占用，再查看节点和分片分配。
 
 ![DocKit 集群概览中的节点状态和索引统计信息](/dockit-es-manage.webp)
 
@@ -107,9 +105,9 @@ GET /orders/_search
 
 DocKit 支持 Elasticsearch 1.x 至 9.x。请求语法和可用接口取决于集群版本。
 
-### 哪些功能可以免费使用？
+### 怎么检查别名是否切到了新索引？
 
-社区版包含查询编辑器、本地文件、查询历史和结果导出。集群管理、批量传输、AI 工具和 MCP 桥接需要旗舰版。
+在社区版编辑器里运行 `GET /_alias/orders`，把 `orders` 换成实际的别名。如果响应里有多个索引，需要逐一核对。旗舰版管理面板可以对照这些索引的文档数和健康状态。
 
 ### 也可以连接 OpenSearch 吗？
 

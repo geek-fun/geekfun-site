@@ -1,13 +1,10 @@
 ---
-title: "OpenSearch GUI 客户端 | DocKit"
-description: "无需安装 Dashboards，就可以在 DocKit 中检查 OpenSearch 索引、编写 Query DSL 并运行请求。开源桌面版支持 macOS、Windows 和 Linux。"
+title: "OpenSearch GUI 客户端，查询日志和查看分片分配 | DocKit"
+description: "在桌面上用 Query DSL 筛选 OpenSearch 日志。遇到索引状态异常，在 DocKit 旗舰版中查看分片分配和节点健康状态。"
 layout: dockit-client
 database: OpenSearch
 preview: "DocKit 共用的索引管理面板可以查看索引健康状态和别名。此面板需要旗舰版。"
 head:
-  - - meta
-    - name: keywords
-      content: opensearch gui客户端, opensearch桌面客户端, opensearch dashboards替代方案, aws opensearch客户端, opensearch查询工具, opensearch集群管理, 开源opensearch客户端, opensearch mac客户端
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/products/dockit/opensearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "OpenSearch GUI 客户端",
-        "description": "无需安装 Dashboards，就可以在 DocKit 中检查 OpenSearch 索引、编写 Query DSL 并运行请求。开源桌面版支持 macOS、Windows 和 Linux。",
+        "description": "在桌面上用 Query DSL 筛选 OpenSearch 日志。遇到索引状态异常，在 DocKit 旗舰版中查看分片分配和节点健康状态。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -90,9 +86,9 @@ GET /app-logs-*/_search
 
 ## 连接 OpenSearch {#getting-started}
 
-1. [下载 DocKit](/zh/download#dockit)，打开**新建连接**，选择 OpenSearch。
-2. 填写集群端点和端口，按服务端配置选择认证方式。使用 Amazon OpenSearch Service 时，请先核对下方的域访问要求。
-3. 测试并保存连接。选择索引，打开查询编辑器，先执行一条只读请求确认权限。
+1. [下载 DocKit](/zh/download#dockit)。Mac 上使用通用 DMG，兼容 Apple 芯片和 Intel。Windows x64 可选 EXE 或 MSI，Linux x86-64 可选 DEB、RPM 或 AppImage。
+2. 在**新建连接**中选 **OpenSearch**，填写集群端点和端口，按服务端配置选择认证方式。使用 Amazon OpenSearch Service 时，先核对下方的签名要求。
+3. 测试并保存连接。在查询编辑器中运行 `GET /orders/_mapping`，把 `orders` 换成你有权读取映射的索引名，核对响应里的字段类型。
 
 ### 连接 Amazon OpenSearch Service {#aws-opensearch-workflow}
 
@@ -118,6 +114,6 @@ DocKit 通过 REST API 支持 OpenSearch 1.x 至 3.x，也可以单独保存 Ela
 
 DocKit 将凭据保存在本机，向服务器发送请求时用于认证。分享查询或提交问题前，请先移除敏感信息。
 
-### 哪些功能可以免费使用？
+### OpenSearch 索引变黄时，先查哪里？
 
-社区版包含查询编辑器、连接配置、查询历史和结果导出。集群管理、批量传输、AI 工具和 MCP 桥接需要旗舰版。
+黄色表示主分片都已分配，但仍有副本分片未分配。在旗舰版的管理面板查看分片分配和节点状态。也可以在社区版编辑器中运行 `GET /_cat/shards?v`，查找 `UNASSIGNED`。这两种方式都需要集群授予相应的读取权限。

@@ -1,13 +1,10 @@
 ---
-title: "DynamoDB GUI Client | DocKit"
-description: "Query AWS tables or DynamoDB Local with PartiQL and a visual query builder. DocKit Community runs on macOS, Windows and Linux."
+title: "DynamoDB GUI Client for AWS SSO and PartiQL | DocKit"
+description: "Sign in with AWS SSO and choose an account and role with DocKit Ultimate. Run PartiQL, inspect secondary indexes and check table capacity. You can also connect to DynamoDB Local."
 layout: dockit-client
 database: DynamoDB
 preview: "The PartiQL editor shows each item’s attributes below the statement. The AI assistant on the right requires Ultimate."
 head:
-  - - meta
-    - name: keywords
-      content: dynamodb gui client, dynamodb desktop client, dynamodb gui, dynobase alternative, nosql workbench alternative, dynamodb partiql editor, dynamodb query builder, open source dynamodb client, dynamodb mac client, dynamodb windows client
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/dynamodb-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": ["DynamoDB GUI Client", "Dynobase alternative"],
-        "description": "Query AWS tables or DynamoDB Local with PartiQL and a visual query builder. DocKit Community runs on macOS, Windows and Linux.",
+        "description": "Sign in with AWS SSO and choose an account and role with DocKit Ultimate. Run PartiQL, inspect secondary indexes and check table capacity. You can also connect to DynamoDB Local.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,9 +38,23 @@ head:
       }
 ---
 
-## Why use DocKit for DynamoDB? {#features}
+## Connect to DynamoDB with AWS SSO {#features}
 
-Reproduce a query against DynamoDB Local before you try it on AWS. Keep a separate connection for each environment and check the table, region and key names before running the same statement again.
+Suppose your staging and production accounts both have an `Orders` table. In Ultimate, choose **SSO**, sign in through AWS IAM Identity Center and select the production account, a read-only role and the table’s region. Name the connection `prod-readonly · us-east-1` so you can check the environment before you run a query.
+
+Already have a named AWS CLI profile? Choose **Profile** to reuse it. For cross-account access, [connect with Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) and specify the source profile and target role ARN.
+
+### Test a query with DynamoDB Local
+
+[Start DynamoDB Local](/blog/setup-dynamodb-local), then choose **New Connection → DynamoDB → Local** in DocKit. Enter the endpoint, for example `http://127.0.0.1:8000`. Local mode supplies placeholder credentials, so you can work without an AWS account.
+
+If you created the `Users` table and added the sample item from the [setup guide](/blog/setup-dynamodb-local#test-item), run this read-only query in the PartiQL editor.
+
+```sql
+SELECT * FROM "Users" WHERE "userId" = 'demo-1'
+```
+
+Expect one item. If the table opens but the result is empty, check the value of `userId`. If the CLI lists a table that DocKit can’t see, check the [local database settings](#local-tables).
 
 ### Look up an item by key
 
@@ -81,15 +91,24 @@ In [Ultimate](/pricing), open **Manage** to check indexes, capacity and CloudWat
 | Export data | Export query results or use Ultimate for bulk transfers. | Export selected items or schedule local exports. |
 | Follow an order across services | Open DynamoDB and a search cluster in the same client. | Work in a dedicated DynamoDB client. |
 
-For visual modeling before you create a table, consider AWS NoSQL Workbench. The [five-client comparison](/blog/best-dynamodb-gui-client-2026) also covers DynamoDB Admin and Dynomate.
+[Compare DocKit and Dynobase on pricing, AWS sign-in and AI tools](/products/dockit/dockit-vs-dynobase)
 
-[Compare DocKit and Dynobase in detail](/products/dockit/dockit-vs-dynobase)
+### When should I use NoSQL Workbench?
 
-## Connect to DynamoDB {#getting-started}
+Use [AWS NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html) to model partition keys and secondary indexes before you create a table. Once the table exists, use DocKit to look up an order in DynamoDB and switch to OpenSearch to check whether the indexed status matches.
 
-1. [Download DocKit](/download#dockit), open **New Connection** and select **DynamoDB**.
-2. For [DynamoDB Local](/blog/setup-dynamodb-local), use your local endpoint, typically `http://localhost:8000`, with a region and nonempty placeholder credentials. For AWS, use the table’s region and the [authentication method](/docs/dockit/connect-to-server#connect-to-dynamodb) your account requires.
-3. Test and save the connection. Select a table and run a partition key lookup before editing any items.
+[Compare five DynamoDB clients on the same table](/blog/best-dynamodb-gui-client-2026)
+
+## Connect to a local instance or AWS {#getting-started}
+
+[Download DocKit](/download#dockit). Choose the universal DMG for Mac, EXE or MSI for Windows x64, or DEB, RPM or AppImage for Linux x86-64. Open **New Connection** and choose **DynamoDB**.
+
+- **Local development** — Select **Local** and enter the DynamoDB Local endpoint. Test and save the connection, open a table and look up a known partition key.
+- **AWS** — Choose the table’s region. Community supports access keys. [AWS profiles, SSO and Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) require Ultimate.
+
+### Why can the CLI see a local table that DocKit can’t? {#local-tables}
+
+Check the endpoint first. Without [`-sharedDb`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html), DynamoDB Local selects a database file by access key ID and region. DocKit 2.1.0 uses `dummy` and `us-east-1` in Local mode. For a fresh test, start the instance with `-sharedDb` before creating the table so both clients use the same file. Existing tables don’t move automatically.
 
 <video controls playsinline preload="none" width="1382" height="864" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="Connect DocKit to DynamoDB"></video>
 
@@ -221,11 +240,11 @@ Define local secondary indexes (LSIs) when you create the table. You can add or 
 
 ### Can I use DynamoDB Local without an AWS account?
 
-Yes. Start a local instance and point DocKit to its endpoint. Use placeholder credentials for that instance. Keep the region and endpoint consistent across clients.
+Yes. Choose Local and enter the endpoint of a running DynamoDB Local instance. Save a separate connection for tables on AWS.
 
-### What is included in Community?
+### Can I use my team’s AWS profiles and MFA?
 
-The open-source Community edition includes the visual query builder, PartiQL editor and query history. AWS profiles, SSO, Assume Role, table management, bulk transfers and AI tools require Ultimate.
+Yes. Ultimate reads `~/.aws/config` and `~/.aws/credentials` and supports SSO profiles and roles that require MFA. For connections using access keys or DynamoDB Local, Community includes the visual query builder and PartiQL editor.
 
 ### Where are AWS credentials stored?
 

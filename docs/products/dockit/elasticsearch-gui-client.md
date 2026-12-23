@@ -1,13 +1,10 @@
 ---
-title: "Elasticsearch GUI Client | DocKit"
-description: "Write Elasticsearch Query DSL, inspect JSON responses and save requests as local files. DocKit is an open-source desktop client for macOS, Windows and Linux."
+title: "Elasticsearch GUI Client for Query DSL and Indexes | DocKit"
+description: "Missing search results after a deployment? Run Elasticsearch Query DSL and check alias targets and mappings. Compare index health and document counts in DocKit Ultimate."
 layout: dockit-client
 database: Elasticsearch
 preview: "An Elasticsearch request and its JSON response in DocKit. The AI assistant on the right requires Ultimate."
 head:
-  - - meta
-    - name: keywords
-      content: elasticsearch gui client, elasticsearch desktop client, kibana alternative, elasticsearch dev tools, elasticsearch query builder, elasticsearch cluster management, open source elasticsearch client, elasticsearch mac client, elasticsearch windows client
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/elasticsearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "Elasticsearch GUI Client",
-        "description": "Write Elasticsearch Query DSL, inspect JSON responses and save requests as local files. DocKit is an open-source desktop client for macOS, Windows and Linux.",
+        "description": "Missing search results after a deployment? Run Elasticsearch Query DSL and check alias targets and mappings. Compare index health and document counts in DocKit Ultimate.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -62,9 +58,11 @@ GET /orders/_search
 
 Check `hits.hits` for the returned documents. Use the result toolbar to export those rows. For a whole index, use [Import & Export](/docs/dockit/import-export) in Ultimate.
 
-### Inspect a cluster
+### Check an index alias after a deployment
 
-If a request fails after a rollout, check the index name, aliases and field mappings. In [Ultimate](/pricing), the [Manage workspace](/docs/dockit/manage-elasticsearch-cluster) shows index health, document counts, storage, nodes and shard allocation.
+If your application reads from an alias called `orders`, run `GET /_alias/orders` in Community. The top-level keys show which indexes the alias points to. Run `GET /orders/_mapping` to check the field names and types against your query. Both requests need permission to read index metadata.
+
+In [Ultimate](/pricing), the [Manage workspace](/docs/dockit/manage-elasticsearch-cluster) shows index health, document counts and storage side by side. Open the node and shard views to check allocation.
 
 ![DocKit cluster overview with node health and index statistics](/dockit-es-manage.webp)
 
@@ -107,9 +105,9 @@ No. DocKit sends requests directly to the Elasticsearch REST API. Keep Kibana fo
 
 DocKit supports Elasticsearch 1.x through 9.x. Use the request syntax and endpoints available on your cluster version.
 
-### What can I do for free?
+### How can I check whether an alias points to the new index?
 
-Community includes the query editor, local files, history and result export. Cluster management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
+Run `GET /_alias/orders` in the Community editor, replacing `orders` with your alias. An alias can point to several indexes, so check each name in the response. In Ultimate, compare their document counts and health in Manage.
 
 ### Can I use OpenSearch too?
 

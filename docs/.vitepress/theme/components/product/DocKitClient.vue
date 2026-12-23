@@ -20,8 +20,8 @@ const hero = computed(() => ({
   tagline: frontmatter.value.description,
   screenshot: preview.value.src,
   actions: [
-    { text: zh.value ? '免费下载 DocKit' : 'Download DocKit', link: base.value + '/download#dockit', theme: 'brand' as const },
-    { text: zh.value ? '在 GitHub 上查看' : 'View on GitHub', link: 'https://github.com/geek-fun/dockit', theme: 'alt' as const, external: true },
+    { text: zh.value ? '下载 DocKit' : 'Download DocKit', link: base.value + '/download#dockit', theme: 'brand' as const },
+    { text: zh.value ? '试用旗舰版' : 'Try Ultimate', link: 'https://console.geekfun.club/subscribe?intent=trial', theme: 'alt' as const },
   ],
 }))
 </script>
@@ -147,51 +147,12 @@ nav {
     :deep(.hero-brand-text) { display: block; margin-bottom: 4px; }
     :deep(.hero-tagline) { font-size: 1rem; }
     :deep(.gf-btn) { min-height: 48px; }
-    :deep(.hero-actions) { gap: 12px; }
+    :deep(.hero-actions) { flex-direction: row; gap: 10px; }
     :deep(.hero-container) { gap: 20px; }
   }
   nav { gap: 0 16px; }
   .vp-doc {
     :deep(h2) { margin-top: 36px; font-size: 1.5rem; }
-  }
-}
-@media (max-width: 640px) {
-  .vp-doc {
-    :deep(table), :deep(thead), :deep(tbody) { display: block; }
-    :deep(table) { overflow: visible; font-size: 0.875rem; }
-    :deep(tr) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      background: var(--vp-c-bg);
-      border: 0;
-    }
-    :deep(th), :deep(td) {
-      min-width: 0;
-      padding: 10px;
-      border: 0;
-      hyphens: auto;
-      text-align: left;
-    }
-    :deep(th:first-child) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      clip-path: inset(50%);
-      overflow: hidden;
-    }
-    :deep(th:not(:first-child)) {
-      background: var(--vp-c-bg);
-      color: var(--client-link);
-      font-size: 1rem;
-      align-self: end;
-    }
-    :deep(td:first-child) {
-      grid-column: 1 / -1;
-      background: var(--vp-c-bg-soft);
-      font-weight: 600;
-    }
-    :deep(td:last-child) { border-left: 1px solid var(--vp-c-divider); }
   }
 }
 </style>
