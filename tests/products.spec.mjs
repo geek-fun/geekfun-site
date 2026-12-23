@@ -203,6 +203,57 @@ for (const prefix of ['', '/zh']) {
   }
 }
 
+for (const prefix of ['', '/zh']) {
+  for (const competitor of ['dynobase', 'mongodb-compass']) {
+    test(`${prefix || '/en'} ${competitor} comparison pairs each screenshot with its full-size image`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 820 })
+      await page.goto(`${prefix}/products/dockit/dockit-vs-${competitor}`)
+      const figures = page.locator('main .comparison-shots')
+      await expect(figures).toHaveCount(5)
+      const files = figures.locator('img')
+      await expect(files).toHaveCount(competitor === 'dynobase' ? 10 : 9)
+      for (const figure of await figures.all()) {
+        const controls = figure.getByRole('button')
+        const image = figure.getByRole('img')
+        await figure.scrollIntoViewIfNeeded()
+        for (const control of await controls.all()) {
+          await control.press('Enter')
+          await expect(control).toHaveAttribute('aria-pressed', 'true')
+          await expect(figure.locator('[aria-pressed="true"]')).toHaveCount(1)
+          await expect(image).toHaveAttribute('alt', await figure.locator('figcaption').innerText())
+          await expect(figure.getByRole('link')).toHaveAttribute('href', await image.getAttribute('src'))
+          await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0)
+        }
+        await expect(image).toBeVisible()
+        await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0)
+        expect(await figure.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      }
+    })
+
+    test(`${prefix || '/en'} DocKit comparison with ${competitor} fits mobile and links to the right installer`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 })
+      await page.goto(`${prefix}/products/dockit/dockit-vs-${competitor}`)
+      const main = page.locator('main')
+      await expect(main.locator('h1')).toHaveCount(1)
+      const rows = main.locator('table').first()
+      await expect(rows).toBeVisible()
+      expect(await rows.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      const download = main.locator('.gf-btn-primary')
+      const target = prefix + '/download#dockit'
+      await expect(download).toHaveAttribute('href', target)
+      const trial = main.locator('.gf-btn-secondary')
+      await expect(trial).toHaveAttribute('href', 'https://console.geekfun.club/subscribe?intent=trial')
+      await expect(trial).toHaveText(prefix ? '试用旗舰版' : 'Try Ultimate')
+      const app = await page.locator('script[type="application/ld+json"]').evaluateAll(
+        scripts => scripts.map(s => JSON.parse(s.textContent)).find(s => s['@type'] === 'SoftwareApplication'))
+      expect(app.downloadUrl).toBe('https://www.geekfun.club' + target)
+      await download.click()
+      await expect(page).toHaveURL(target)
+      await expect(page.locator('#dockit')).toBeInViewport()
+    })
+  }
+}
+
 test('DocKit demos wait for playback and the Portuguese guide is reachable', async ({ page }) => {
   const requests = []
   page.on('request', request => {

@@ -1,12 +1,10 @@
 ---
-title: "DocKit vs Dynobase for DynamoDB"
-description: "Compare DocKit and Dynobase for DynamoDB Local, PartiQL queries and table management. Check the features and pricing that matter to your workflow."
+title: "DocKit vs Dynobase: DynamoDB Queries, AI and Pricing"
+description: "Comparing DynamoDB GUIs? See DocKit results and Dynobase web queries on 2,400 orders, plus AWS SSO, AI permissions, pricing and a stale Elasticsearch record."
 sidebar: false
-reviewed: '2026-11-21'
+pageClass: dockit-comparison
+reviewed: '2026-12-22'
 head:
-  - - meta
-    - name: keywords
-      content: dockit vs dynobase, dynobase alternative, free dynobase alternative, dynamodb gui client, open source dynamodb client, dynobase open source, dynamodb desktop client, nosql workbench alternative, dynamodb partiql editor
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/dockit-vs-dynobase
@@ -29,152 +27,132 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": ["Dynobase alternative", "free Dynobase alternative", "DynamoDB GUI client"],
-        "description": "Open-source desktop DynamoDB GUI client with PartiQL editor, visual query builder, and multi-DB support. Free alternative to Dynobase for Mac, Windows, and Linux; the Agentic Data Studio and other advanced AI features are part of the paid Ultimate subscription.",
+        "description": "Comparing DynamoDB GUIs? See DocKit results and Dynobase web queries on 2,400 orders, plus AWS SSO, AI permissions, pricing and a stale Elasticsearch record.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "downloadUrl": "https://www.geekfun.club/download",
+        "downloadUrl": "https://www.geekfun.club/download#dockit",
         "author": { "@type": "Organization", "name": "GEEKFUN", "url": "https://www.geekfun.club" },
         "license": "https://github.com/geek-fun/dockit/blob/master/LICENSE",
         "sameAs": ["https://github.com/geek-fun/dockit"]
       }
 ---
 
+<script setup>
+import ComparisonShots from '../../.vitepress/theme/components/product/ComparisonShots.vue'
+</script>
+
 # DocKit vs Dynobase
 
-::: tip TL;DR
-Use DocKit if you want an open-source (Apache 2.0), local desktop client for DynamoDB with a PartiQL editor, visual query builder, DynamoDB Local support, and MongoDB, Elasticsearch, and OpenSearch in the same app. Community is free, and Ultimate (USD 9.90/mo) adds the AI agent and MCP. Pick Dynobase if you need built-in cloud team sync, managed S3 export, or commercial SLAs.
-:::
+**DocKit is a good fit if your DynamoDB data also lives in a search index.** When a customer sees the wrong order status, you can keep the DynamoDB record and its Elasticsearch or OpenSearch copy open in adjacent tabs. With Ultimate, you can give a coding agent access to both connections and use the same subscription for [SqlKit](/products/sqlkit/).
 
-Dynobase is a commercial desktop client for DynamoDB. Its [official changelog](https://dynobase.dev/changelog/) lists version 3.0.9, released October 28, 2026. **DocKit** offers an Apache 2.0 Community edition and supports multiple databases in one app. Its built-in Agentic Data Studio and MCP support are included with Ultimate.
+**Dynobase has the edge for DynamoDB-only teams** that design single-table models, inspect Streams or run the same lookup for dozens of customers. A saved favorite can ask for a new customer ID each time you run it.
 
-*Last reviewed {{ $frontmatter.reviewed }}.*
-
-<div style="display:flex;gap:12px;margin:1.5rem 0">
-  <a href="/download" style="padding:10px 20px;background:var(--gf-c-btn-fill,var(--vp-c-brand-1));color:var(--gf-c-text-on-brand,#241505);border-radius:6px;font-weight:600;text-decoration:none">Download DocKit</a>
-  <a href="https://github.com/geek-fun/dockit" style="padding:10px 20px;border:1px solid var(--vp-c-border);border-radius:6px;font-weight:600;text-decoration:none" target="_blank" rel="noopener">View on GitHub</a>
+<div class="comparison-actions">
+  <a class="gf-btn gf-btn-primary" href="/download#dockit">Download DocKit</a>
+  <a class="gf-btn gf-btn-secondary" href="https://console.geekfun.club/subscribe?intent=trial">Try Ultimate</a>
 </div>
 
-## Why developers look for Dynobase alternatives
+We make DocKit. We tested DocKit 2.1.0 on macOS with 2,400 synthetic orders and 7,200 events. Our Dynobase 3.0.9 desktop trial had expired. We used [Dynobase’s web query builder](https://dynobase.dev/dynamodb-query-builder/) and ran its parameters through the AWS CLI against the same DynamoDB Local instance. The Dynobase screenshots show that web tool. Desktop features below come from Dynobase’s documentation.
 
-Dynobase is a solid tool, but there are a few reasons developers look for alternatives:
+## Price and features {#feature-comparison}
 
-- **Data privacy**: Many organizations need tools that stay on-premise without cloud sync or telemetry.
-- **Open source**: Having the source code makes auditing and customization easier while avoiding vendor lock-in.
-- **Multi-database**: Dynobase is DynamoDB-only. If you use Elasticsearch or OpenSearch, you usually need a second tool.
+| What matters | DocKit | Dynobase |
+| --- | --- | --- |
+| One seat in USD | [Ultimate](/pricing) costs $99 a year or $9.90 monthly, including SqlKit. | [Solo](https://dynobase.dev/#pricing) costs $108 a year or $199 for a lifetime license. |
+| Repeated lookups | Save PartiQL files and revisit visual queries in History. | Save [parameterized favorites](https://dynobase.dev/dynamodb-query-workspace/) and supply values at run time. |
+| AWS access | Community supports local endpoints and access keys. Ultimate adds profiles, SSO and Assume Role. | [Find tables](https://dynobase.dev/dynamodb-table-search/) across included profiles and loaded regions. |
+| Table design and operation | Inspect secondary indexes and manage existing tables in [Manage](/docs/dockit/dynamodb-manage-metrics) with Ultimate. | [Model a single table](https://dynobase.dev/), review item changes and inspect Streams. |
+| AI tools | Ultimate includes multi-source conversations and per-connection MCP permissions. | Dynobase AI drafts code. Its MCP server starts in read-only mode. |
 
-## Feature comparison
+Prices checked {{ $frontmatter.reviewed }}. Both apps run on macOS, Windows and Linux. On our Apple Silicon Mac, the DocKit universal app used **148.2 MiB** on disk and the Dynobase arm64 app used **550.9 MiB**. We measured the two `.app` bundles with `du -sk`. These figures cover installed files only.
 
-| Feature | DocKit | Dynobase |
-|---|---|---|
-| **License** | Apache 2.0 (open source) | Proprietary |
-| **Pricing** | Community: free · Ultimate USD 9.90/mo | [See pricing](https://dynobase.dev/#pricing) |
-| **Platform** | Mac, Windows, Linux | Mac, Windows, Linux |
-| **PartiQL editor** | ✅ Monaco-based | ✅ |
-| **Visual query builder** | ✅ | ✅ |
-| **Inline data editing** | ✅ | ✅ |
-| **Table browsing** | ✅ | ✅ |
-| **DynamoDB Local** | ✅ | ✅ |
-| **Export JSON / CSV** | ✅ | ✅ |
-| **AI workflows** | Built-in Agentic Data Studio and MCP (Ultimate) | [Dynobase AI](https://dynobase.dev/) and [MCP server](https://dynobase.dev/dynamodb-mcp-server/) |
-| **Query persistence** | ✅ Local files (Git-friendly) | ✅ Cloud sync |
-| **Multi-tab queries** | ✅ | ✅ |
-| **Elasticsearch support** | ✅ | ❌ |
-| **OpenSearch support** | ✅ | ❌ |
-| **Team collaboration** | Via Git | ✅ Built-in |
-| **Commercial support** | Community (GitHub + Discord) | ✅ Paid tiers |
-| **Source code access** | ✅ Full | ❌ Closed |
+## Visual queries and reusable PartiQL {#query-builder}
 
-## What DocKit does better
+Support teams often run the same query with a different merchant ID. In [Dynobase’s desktop workspace](https://dynobase.dev/dynamodb-query-workspace/), a teammate can open a favorite and enter a merchant ID. In the [DocKit editor](/docs/dockit/dynamodb-query-editor), we used **Query UI** to find held orders, then wrote a shorter view in PartiQL so the amount and update time fit side by side. The statement lives in a `.partiql` file you can review with the rest of your team.
 
-### Agentic Data Studio
+```sql
+SELECT "orderId", "status", "warehouse", "totalCents", "updatedAt"
+FROM "FulfillmentOrders"
+WHERE "merchantId" = 'shop-042'
+  AND "status" = 'HOLD'
+```
 
-Tell the agent what you need and it writes PartiQL queries, reads table schemas, creates items, updates records, and deletes entries in one conversation. Permission modes (Ask/Auto) control which actions need confirmation. Supported providers include OpenAI, Anthropic, DeepSeek, Ollama, and LM Studio.
+<ComparisonShots label="Merchant lookup in DocKit and the Dynobase web builder" :shots="[
+  { name: 'DocKit UI', src: '/dockit/dynobase/dockit-query.webp', caption: 'DocKit Query UI uses merchantId as the partition key and status as a filter. Four orders match.' },
+  { name: 'PartiQL', src: '/dockit/dynobase/dockit-holds.webp', caption: 'DocKit returns the same four orders with five columns selected in PartiQL.' },
+  { name: 'Dynobase web', src: '/dockit/dynobase/dynobase-builder.webp', caption: 'The Dynobase web builder places merchantId in the key condition and status in the filter of an AWS CLI query.' }
+]" />
 
-### Multi-database support
-Dynobase is limited to DynamoDB. DocKit handles MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch in one app. If your stack uses a mix of these, DocKit can replace several separate tools.
+Both paths returned the same four orders, totaling **$871.38**. The CLI reported 20 items evaluated. The merchant key narrowed the read to 20 orders, then DynamoDB [applied the status filter](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html). On a large partition, four rows on screen can still mean a lot of reads.
 
-### No subscription needed for the Community edition
-The DocKit Community edition is free to download and use.
+## Finding the right secondary index {#secondary-index}
 
-### Local-first and private
-There is no telemetry. Your queries, credentials, and history stay on your local filesystem and never sync to external servers. This makes it a better fit for air-gapped or strict data residency environments.
+Dynobase’s visual builder can [select a matching index](https://dynobase.dev/dynamodb-query-workspace/). In DocKit Ultimate, **Manage** shows the index keys and which attributes the index projects. We checked that `ByDispatch` used `dispatchQueue` and `updatedAt` and projected every attribute. That let us include the order total in the query.
 
-## What Dynobase does better
+<ComparisonShots label="DocKit table and index details" :shots="[
+  { name: 'Manage', src: '/dockit/dynobase/dockit-schema.webp', caption: 'DocKit shows 2,400 orders and an active ByDispatch index with ALL projection. DynamoDB Local has no CloudWatch metrics.' }
+]" />
 
-### Built-in team collaboration
-Dynobase includes shared query libraries and team workspaces. DocKit's approach is to use Git. You save queries as files and share them through your repo. This works well for developers but requires more manual effort.
+The Seattle warehouse wanted orders still on hold across all merchants, last updated between 16:00 and 17:00 UTC on November 27. We queried the `SEA#HOLD` partition on the index. In DocKit we used a PartiQL range. In Dynobase’s web builder we chose **Begins With** and entered `2026-11-27T16:`. The two conditions agree here because every timestamp uses UTC and whole seconds.
 
-### Commercial support and SLAs
-Dynobase sells priority support with guaranteed response times. DocKit is community-driven via GitHub and Discord.
+<ComparisonShots label="One hour of warehouse orders" :shots="[
+  { name: 'DocKit', src: '/dockit/dynobase/dockit-index.webp', caption: 'DocKit runs PartiQL against ByDispatch and returns 11 orders for the Seattle queue.' },
+  { name: 'Dynobase web', src: '/dockit/dynobase/dynobase-index.webp', caption: 'The Dynobase web builder generates a Query with an index name and a timestamp prefix on the sort key.' }
+]" />
 
-### More export options
-Dynobase offers managed S3 export for tables with PITR enabled. DocKit supports local JSON and CSV export.
+We compared order IDs, timestamps and amounts row by row. Both queries found **11 orders totaling $1,352.75**. Once an order leaves the hold queue, it drops out of this partition. To find out whether it was ever on hold, you need a record of past changes.
 
-### On-demand backup and restore
-Dynobase 3.0 can manage [on-demand backups](https://dynobase.dev/new-in-3.0/) from the table menu. DocKit offers file import and export and controls for DynamoDB point-in-time recovery (PITR).
+## When DynamoDB and search disagree {#cross-database}
 
-## When to choose DocKit
+Dynobase’s [Streams viewer and item history](https://dynobase.dev/dynobase-vs-dynotable/) are useful when the question is what changed in DynamoDB. To see what a customer can still find in search, you need to read the indexed document too. This is where DocKit saves a trip to a second client.
 
-- ✅ Want a **free, open-source** solution
-- ✅ Need to manage **multiple database types** (DynamoDB + Elasticsearch/OpenSearch)
-- ✅ Prefer **local-only tools** with no cloud dependencies
-- ✅ Value **data privacy** and on-premise software
-- ✅ Solo developer or small team (cost-sensitive)
-- ✅ Want to **customize or extend** the tool
-- ✅ Use **DynamoDB Local** heavily in development
-- ✅ Need an **Agentic Data Studio** for natural language database interaction
+Order `ORD-10829` went on hold at 16:24 and was packed at 17:24. We deliberately left the earlier version in Elasticsearch. In DocKit we opened the current order, checked the application’s `OrderEvents` table, then switched to the search tab and ran `GET /dispatch_search/_doc/ORD-10829`.
 
-## When to choose Dynobase
+<ComparisonShots label="Order status in DynamoDB and Elasticsearch" :shots="[
+  { name: 'DynamoDB', src: '/dockit/dynobase/dockit-current.webp', caption: 'The DynamoDB order is PACKED at 17:24:20 UTC. Its total is 7,831 cents.' },
+  { name: 'Events', src: '/dockit/dynobase/dockit-timeline.webp', caption: 'OrderEvents records the hold at 16:24:20 and the packing event an hour later.' },
+  { name: 'Elasticsearch', src: '/dockit/dynobase/dockit-replica.webp', caption: 'Elasticsearch still has the 16:24:20 HOLD copy for the same order and amount.' }
+]" />
 
-- ✅ Need **built-in team collaboration** features
-- ✅ Require **commercial support and SLAs**
-- ✅ Want cloud sync across devices
-- ✅ Have budget for subscriptions
-- ✅ Prefer a more mature, polished product
+The amount matched down to the cent. The search timestamp matched the earlier hold exactly. We’d check whether the indexing job processed the packing event before touching the order. The two records alone can’t tell us why the update went missing.
 
-## Migration from Dynobase to DocKit
+## AI assistance and MCP access {#ai-and-mcp}
 
-1. **[Download DocKit](/download)** for macOS, Windows, or Linux.
-2. Open DocKit, go to **New Connection**, and select **DynamoDB**.
-3. Choose your authentication method:
-   - **AWS Profile**: reads from `~/.aws/credentials` (recommended).
-   - **Access Keys**: use `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
-   - **IAM Role**: for EC2 or ECS environments.
-4. Select your region and click **Connect**.
+[Dynobase AI](https://dynobase.dev/dynobase-vs-dynotable/) turns a description into DynamoDB code. Its [local MCP server](https://dynobase.dev/dynamodb-mcp-server/) lets coding agents query tables through loaded AWS profiles. Writes require an explicit switch.
 
-Your data stays in DynamoDB. You're only changing the GUI layer.
+With DocKit Ultimate, [Agentic Data Studio](/docs/dockit/agentic-datastudio) can use both connections in a single conversation. Choose a hosted model or run one locally with Ollama or LM Studio. We selected **Read-only for this conversation** for both sources and drafted this request.
 
-### Migrating saved queries
-Export your Dynobase queries as text, then save them as `.json` or `.partiql` files in DocKit's query folder. It’s plain text, so there is no proprietary format to worry about.
+> Check order ORD-10829 for shop-042. Compare its latest DynamoDB event with the Elasticsearch document. Show the status and UTC timestamp from each source. Leave both records unchanged.
 
-## Pricing breakdown
+<ComparisonShots label="DocKit Data Studio access settings" :shots="[
+  { name: 'DocKit', src: '/dockit/dynobase/dockit-ai.webp', caption: 'Data Studio shows the DynamoDB source with read access only. The example prompt is an unsent draft.' }
+]" />
 
-### Dynobase
-See [Dynobase pricing](https://dynobase.dev/#pricing) for current plans.
+We separately used Codex through [DocKit’s MCP bridge](/docs/dockit/mcp-bridge). A PartiQL read returned `PACKED` and an Elasticsearch document read returned `HOLD`. For external agents, check [AI permissions on each connection](/docs/dockit/ai-permissions). The read-only setting in a Data Studio conversation applies only to that conversation.
 
-### DocKit
-- Community: free. Unlimited seats and core local features.
-- Ultimate: USD 9.90/month or USD 99.00/year (7-day free trial). Includes AI agent, MCP, cluster management, and other advanced features.
+## Is it worth switching from Dynobase? {#migration-from-dynobase-to-dockit}
+
+If you already own Dynobase and rely on its modeling tools, keep it for that work. You can open the same tables in DocKit Community to try a cross-database lookup. DocKit Ultimate costs **$9 less per person per year** on the individual annual plans. If you work with PostgreSQL or MySQL too, [SqlKit](/products/sqlkit/) comes with that subscription at no extra charge.
+
+If staging and production both have an `Orders` table, Dynobase can find it across AWS profiles. In DocKit Ultimate, [sign in with AWS SSO and select the account, role and region](/docs/dockit/connect-to-server#connect-to-dynamodb). Give the connection a distinctive name like `prod-readonly · us-east-1`. The role enforces access. The name helps you spot the wrong tab. Check a known partition and sort key before bringing over your saved PartiQL.
+
+::: details Reproduce the two queries on DynamoDB Local
+[Download the synthetic orders and query files (ZIP)](/examples/dynamodb-dispatch.zip). The README covers Docker, Python and boto3. The seed script creates both tables and the index on a fresh loopback instance. We used DynamoDB Local 3.3.2 with `-sharedDb`. Local results don’t predict AWS latency or read costs.
+
+Run `orders.partiql` one statement at a time. The two CLI input files are `shop.json` and `queue.json`. You can compare the last event with `search-copy.json` even without running Elasticsearch.
+:::
 
 ## Frequently asked questions
 
-**Is DocKit production-ready?**
-Yes. DocKit uses the official AWS SDK and is used by development teams working with production DynamoDB clusters.
+### Can I use DocKit with DynamoDB Local without an AWS account?
 
-**Does it support DynamoDB Local?**
-Yes. Point DocKit at `http://localhost:8000` with any dummy credentials.
+Yes. Choose **New Connection → DynamoDB → Local** and enter the local endpoint. If your CLI sees tables that DocKit doesn’t, check [how DynamoDB Local chooses its database file](/products/dockit/dynamodb-gui-client#local-tables).
 
-**Does DocKit collect any data?**
-No. DocKit has zero telemetry. No queries, credentials, or usage data are sent anywhere.
+### Do I need Ultimate to run PartiQL or query a secondary index?
 
-**Can I use DocKit and Dynobase at the same time?**
-Yes. They are independent desktop apps.
+Community includes the visual query builder and PartiQL, including index queries. Ultimate adds the Manage workspace for inspecting and changing index definitions, AWS profiles and SSO, and the AI tools.
 
-**How do I report bugs or request features?**
-Open an issue on [GitHub](https://github.com/geek-fun/dockit/issues).
+### Does switching clients move my DynamoDB data?
 
----
-
-→ **[DocKit full feature overview](/products/dockit/)** · [DynamoDB GUI client page](/products/dockit/dynamodb-gui-client) · [DynamoDB GUI deep-dive](/products/dockit/dynamodb-gui-client)
+No. Your tables stay where they are. DocKit doesn’t import Dynobase favorites automatically. Save the queries you want to keep as local files and verify them against a known item.
