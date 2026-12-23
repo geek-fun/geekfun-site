@@ -1,6 +1,6 @@
 ---
 title: How to Install DynamoDB Local with Docker, Docker Compose or Java
-description: Connect DocKit to an empty DynamoDB Local instance. Create a table in DocKit Ultimate or with the AWS CLI, test a write and keep data across Docker restarts.
+description: Run DynamoDB Local with Docker or Java. Create a table, query orders in DocKit, update a record with PartiQL and verify that Docker Compose keeps your data.
 date: 2026-04-23
 tags: ["DynamoDB", "Tutorial"]
 cover:
@@ -11,7 +11,7 @@ cover:
 head:
   - - meta
     - name: keywords
-      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit
+      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit, PartiQL
   - - link
     - rel: canonical
       href: https://www.geekfun.club/blog/setup-dynamodb-local
@@ -34,7 +34,7 @@ head:
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "How to Install DynamoDB Local with Docker, Docker Compose or Java",
-        "description": "Connect DocKit to an empty DynamoDB Local instance. Create a table in DocKit Ultimate or with the AWS CLI, test a write and keep data across Docker restarts.",
+        "description": "Run DynamoDB Local with Docker or Java. Create a table, query orders in DocKit, update a record with PartiQL and verify that Docker Compose keeps your data.",
         "image": "https://www.geekfun.club/blog/covers/setup-dynamodb-local.webp",
         "author": {
           "@type": "Organization",
@@ -50,13 +50,13 @@ head:
           }
         },
         "datePublished": "2026-04-23",
-        "dateModified": "2026-12-22",
+        "dateModified": "2026-12-23",
         "inLanguage": "en",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://www.geekfun.club/blog/setup-dynamodb-local"
         },
-        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit"],
+        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit", "PartiQL"],
         "articleSection": "Database Development"
       }
 ---
@@ -68,6 +68,10 @@ import BlogScreenshot from '../.vitepress/theme/components/blog/BlogScreenshot.v
 # How to Install DynamoDB Local with Docker, Docker Compose or Java
 
 For a quick test, run DynamoDB Local in memory with Docker. To keep your tables between runs, use [Docker Compose](#compose). If you don’t use Docker, [run the JAR with Java](#java). All three setups use port `8000`, so run one at a time.
+
+If DynamoDB Local is already running, [connect DocKit](#dockit) to your local endpoint. If you’ve loaded the sample orders, [query them by partition key](#lookup) or [check the delivery list with PartiQL](#partiql).
+
+<div id="quick-start-dynamodb-local-setup"></div>
 
 ## Run DynamoDB Local with Docker {#docker}
 
@@ -99,6 +103,8 @@ DocKit can connect to an empty database as soon as DynamoDB Local starts, even i
   />
   <figcaption>This instance already has a Users table. On a fresh instance, a successful test can show an empty table list.</figcaption>
 </figure>
+
+<div id="creating-your-first-local-table"></div>
 
 ### Create the Users table in DocKit Ultimate {#dockit-create-table}
 
@@ -189,7 +195,9 @@ Maya Chen    SO-10482    Seattle
 
 This confirms the read and write. To check that the order survives a restart with Compose, [recreate the container](#recreate) before looking up Maya’s delivery window in DocKit.
 
-## Look up the delivery window in DocKit {#lookup}
+<div id="querying-dynamodb-local-with-dockit"></div>
+
+## Query DynamoDB Local by partition key in DocKit {#lookup}
 
 Open the [local connection](#dockit) under **Connect** and select **Users**. In **Query UI**, set **Select Index** to **Table - Users**.
 
@@ -203,6 +211,8 @@ Enter `demo-1` without quotes in the `userId` field. Click **Run** and open **JS
   </div>
   <figcaption>For order SO-10482, delivery.slot shows 09:00 to 12:00. <a href="/blog/dynamodb-local/lookup-en.gif" target="_blank" rel="noopener">View as GIF</a></figcaption>
 </figure>
+
+<div id="partiql-editor"></div>
 
 ### Use PartiQL to find out who still needs a call {#partiql}
 
@@ -252,13 +262,53 @@ The second query returns only three of the four IDs on the call list. To see why
 
 The third query finds four morning orders across the three cities. Eli Martin’s order **SO-10478** in Tacoma is missing from the call list.
 
-Run the last query only on the sample table. Without a partition key condition, it scans all 12 records.
+The second query checks four partition keys. The third returns just four orders but scans all 12 records because neither city nor delivery time is a key on this table. Try it only on the sample data. In the [visual query builder](/docs/dockit/dynamodb-query-editor), leaving the partition key blank triggers a scan warning.
 
 In DocKit Ultimate, paste the four rows from the last query into [AI Assistant](/docs/dockit/agentic-datastudio#sidebar-assistant) on the right and ask, “We’ve called demo-1, demo-6 and demo-9. Who still needs a call?”
 
-For more ways to filter the same records, see [Query DynamoDB Local with DocKit](/blog/query-dynamodb-locally).
+### Record the call without changing a newer order {#update-order}
 
-Local queries can’t verify AWS role permissions. To check whether a role can run this query, [connect to an AWS test account](/products/dockit/dynamodb-gui-client#features) and try it there.
+Eli’s customer ID stays the same when he places a new order. After you call him, check both `userId` and `lastOrder` in the update so you only mark `SO-10478` as notified.
+
+Run the `UPDATE` and the `SELECT` separately in DocKit’s PartiQL editor.
+
+```sql
+UPDATE "Users"
+SET "notifiedOrder" = 'SO-10478'
+WHERE "userId" = 'demo-3'
+  AND "lastOrder" = 'SO-10478'
+  AND attribute_not_exists(
+    "notifiedOrder"
+  );
+```
+
+```sql
+SELECT "name", "lastOrder",
+       "notifiedOrder"
+FROM "Users"
+WHERE "userId" = 'demo-3';
+```
+
+The result should show `Eli Martin` with `SO-10478` in both order fields. If the order has changed or the customer already has a `notifiedOrder` field, DynamoDB rejects the update with `ConditionalCheckFailedException`. Run the `SELECT` to see which condition failed.
+
+To repeat the exercise, remove just the field you added. The customer record stays in place.
+
+```sql
+UPDATE "Users"
+REMOVE "notifiedOrder"
+WHERE "userId" = 'demo-3'
+  AND "notifiedOrder" = 'SO-10478';
+```
+
+<div id="best-practices"></div>
+
+### Test the query locally and on AWS {#aws-checks}
+
+For a repeatable integration test, start with a fresh in-memory instance and load the same 12 records. Check the order IDs, not just the count. A list of four orders can still leave out Eli’s delivery.
+
+On a table with a sort key, include both key values in the `WHERE` clause of an update. In this example, `userId` alone identifies the record.
+
+DynamoDB Local can’t verify AWS role permissions. [Connect DocKit to an AWS test account](/products/dockit/dynamodb-gui-client#features), choose the role you want to check and run a read by partition key on a test table.
 
 ### Stop the in-memory Docker container {#stop}
 
@@ -345,6 +395,8 @@ java -Djava.library.path=./DynamoDBLocal_lib \
 Keep this terminal open while you [connect with DocKit](#dockit) or [use the AWS CLI](#verify) in a second terminal.
 
 When you’re done, press **Ctrl+C** in the first terminal. Next time, start the JAR from the same directory to reopen the database.
+
+<div id="debugging-local-queries"></div>
 
 ## Troubleshooting DynamoDB Local {#troubleshooting}
 

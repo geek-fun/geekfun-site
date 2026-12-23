@@ -83,7 +83,7 @@ SSL 验证在 `https://` 连接下默认开启。点击主机字段旁的锁图�
 
 使用 **Access Key** 时，填写 AWS 区域、Access Key ID 和 Secret Access Key。对于还需要会话令牌的临时凭据，请使用对应的 AWS Profile、SSO 或 Assume Role 流程。
 
-**DynamoDB Local** — 选择**本地**，输入端点，例如 `http://127.0.0.1:8000`。DocKit 会自动使用占位凭据。如果 CLI 里有表而这里看不到，检查[本地数据库文件和区域](/zh/products/dockit/dynamodb-gui-client#local-tables)。
+**DynamoDB Local** — 选择**本地**，输入端点，例如 `http://127.0.0.1:8000`。DocKit 会自动使用占位凭据。你可以[先连接空库，再建表](/zh/blog/setup-dynamodb-local#dockit)。如果 CLI 里有表而这里看不到，检查[本地数据库文件和区域](/zh/products/dockit/dynamodb-gui-client#local-tables)。
 
 **SSO** — 使用 AWS IAM Identity Center。点击 **Start SSO Login** 在浏览器中完成认证，然后从已填充的列表中选择账户和角色。SSO 会话会被缓存，无需每次重新认证。
 

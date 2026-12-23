@@ -1,6 +1,6 @@
 ---
 title: DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）
-description: 启动 DynamoDB Local 后就能连接空库。用 DocKit 旗舰版或 AWS CLI 创建表，读写一笔订单，再验证重建 Docker 容器后数据是否保留。
+description: 用 Docker、Docker Compose 或 Java 启动 DynamoDB Local。在 DocKit 中连接空库、建表，按分区键查订单，用 PartiQL 更新通知记录，再验证容器重建后数据是否保留。
 date: 2026-04-23
 tags: ["DynamoDB", "教程"]
 cover:
@@ -11,7 +11,7 @@ cover:
 head:
   - - meta
     - name: keywords
-      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit
+      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit, PartiQL
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/blog/setup-dynamodb-local
@@ -34,7 +34,7 @@ head:
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）",
-        "description": "启动 DynamoDB Local 后就能连接空库。用 DocKit 旗舰版或 AWS CLI 创建表，读写一笔订单，再验证重建 Docker 容器后数据是否保留。",
+        "description": "用 Docker、Docker Compose 或 Java 启动 DynamoDB Local。在 DocKit 中连接空库、建表，按分区键查订单，用 PartiQL 更新通知记录，再验证容器重建后数据是否保留。",
         "image": "https://www.geekfun.club/blog/covers/setup-dynamodb-local.webp",
         "author": {
           "@type": "Organization",
@@ -50,13 +50,13 @@ head:
           }
         },
         "datePublished": "2026-04-23",
-        "dateModified": "2026-12-22",
+        "dateModified": "2026-12-23",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://www.geekfun.club/zh/blog/setup-dynamodb-local"
         },
-        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit"],
+        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit", "PartiQL"],
         "articleSection": "Database Development"
       }
 ---
@@ -68,6 +68,10 @@ import BlogScreenshot from '../../.vitepress/theme/components/blog/BlogScreensho
 # DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）
 
 临时跑几条查询，用 Docker 启动 DynamoDB Local 就够了。下次启动还想用这批数据，可以选 [Docker Compose](#compose)。没装 Docker 也可以[直接用 Java 运行](#java)。三种方式都用 `8000` 端口，选一种即可。
+
+本地服务已经启动的话，直接[用 DocKit 连接](#dockit)即可。如果已经导入示例订单，可以跳到[按分区键查询](#lookup)或[用 PartiQL 核对配送名单](#partiql)。
+
+<div id="快速开始-dynamodb-local-设置"></div>
 
 ## 用 Docker 启动 DynamoDB Local {#docker}
 
@@ -99,6 +103,8 @@ DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或�
   />
   <figcaption>图中的实例已经有了 Users 表。连接空库时，看到「测试连接成功」就可以保存，表列表为空也正常。</figcaption>
 </figure>
+
+<div id="创建您的第一个本地表"></div>
 
 ### 在 DocKit 旗舰版中创建 Users 表 {#dockit-create-table}
 
@@ -189,7 +195,9 @@ Maya Chen    SO-10482    Seattle
 
 查到这一行就说明读写成功了。如果用的是 Compose，可以先[重建容器](#recreate)，看看订单还在不在，再到 DocKit 里查配送时段。
 
-## 在 DocKit 里按分区键查配送时段 {#lookup}
+<div id="使用-dockit-查询-dynamodb-local"></div>
+
+## 在 DocKit 里按分区键查询 DynamoDB Local {#lookup}
 
 从「连接」打开[本地连接](#dockit)，选中 **Users**，切到 **查询 UI**。在「选择索引」里选 **Table - Users**。
 
@@ -203,6 +211,8 @@ Maya Chen    SO-10482    Seattle
   </div>
   <figcaption>订单 SO-10482 的配送时段在 delivery.slot 字段里，上午 9 点到 12 点。<a href="/blog/dynamodb-local/lookup-zh.gif" target="_blank" rel="noopener">查看 GIF 动图</a></figcaption>
 </figure>
+
+<div id="partiql-编辑器"></div>
 
 ### 用 PartiQL 查出还有谁没接到通知 {#partiql}
 
@@ -252,13 +262,53 @@ WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
 
 第三条查询按城市和时段筛选，查到四笔订单。对照两次结果，名单里漏的是 Tacoma 的 Eli Martin，订单号 **SO-10478**。
 
-最后一条查询没指定分区键，会扫描示例表里的全部 12 条记录。只在这张小表上试，别直接拿去查生产环境的大表。
+第二条查询只查了四个分区键。第三条虽然只返回四笔订单，却要扫描全部 12 条记录，因为城市和配送时段都不是这张表的键。只在示例表上试这条语句。在[可视化查询界面](/zh/docs/dockit/dynamodb-query-editor)里留空分区键，DocKit 会提示本次查询需要扫描。
 
 用 DocKit 旗舰版时，可以把第三条查询返回的四行模拟数据贴到右侧的 [AI 助手](/zh/docs/dockit/agentic-datastudio#侧边栏助手)里，问它「已经通知了 demo-1、demo-6 和 demo-9，还要联系谁？」
 
-更多筛选方法见[如何用 DocKit 查询本地 DynamoDB](/zh/blog/query-dynamodb-locally)。
+### 记录通知结果，避免改错订单 {#update-order}
 
-本地实例无法验证 AWS 角色权限。要确认某个角色能否执行这条查询，请[连接 AWS 测试账号](/zh/products/dockit/dynamodb-gui-client#features)，用该角色再试一次。
+如果 Eli 在通话时又下了一单，客户 ID 还是 `demo-3`，但 `lastOrder` 已经变了。更新时同时核对客户 ID 和订单号，就只会给 `SO-10478` 标上「已通知」。
+
+在 DocKit 的 PartiQL 编辑器里，先执行 `UPDATE`，再单独执行 `SELECT`。
+
+```sql
+UPDATE "Users"
+SET "notifiedOrder" = 'SO-10478'
+WHERE "userId" = 'demo-3'
+  AND "lastOrder" = 'SO-10478'
+  AND attribute_not_exists(
+    "notifiedOrder"
+  );
+```
+
+```sql
+SELECT "name", "lastOrder",
+       "notifiedOrder"
+FROM "Users"
+WHERE "userId" = 'demo-3';
+```
+
+查到的姓名应该是 `Eli Martin`，`lastOrder` 和 `notifiedOrder` 都应该是 `SO-10478`。如果订单号已经变了，或记录里已有 `notifiedOrder` 字段，DynamoDB 会拒绝更新，返回 `ConditionalCheckFailedException`。再跑一次 `SELECT`，就能看出是哪个条件没满足。
+
+想再试一次，可以只删掉刚加的字段，保留客户记录。
+
+```sql
+UPDATE "Users"
+REMOVE "notifiedOrder"
+WHERE "userId" = 'demo-3'
+  AND "notifiedOrder" = 'SO-10478';
+```
+
+<div id="最佳实践"></div>
+
+### 在本地和 AWS 上验证查询 {#aws-checks}
+
+做集成测试时，每次都用新的内存实例，导入相同的 12 条记录。除了核对返回的条数，还要比对订单号。即便查到了四笔订单，也可能漏掉 Eli 那一单。
+
+示例表用 `userId` 就能定位一条记录。如果你的表还有排序键，更新时要在 `WHERE` 里同时指定分区键和排序键的值。
+
+本地实例无法验证 AWS 角色权限。用 DocKit [连接 AWS 测试账号](/zh/products/dockit/dynamodb-gui-client#features)，选好要验证的角色，再按分区键读取测试表中的一条记录。
 
 ### 停止临时容器 {#stop}
 
@@ -345,6 +395,8 @@ java -Djava.library.path=./DynamoDBLocal_lib \
 让服务在这个终端里继续运行。你可以[用 DocKit 连接](#dockit)，也可以另开一个终端[用 AWS CLI 验证连接](#verify)。
 
 用完后，回到第一个终端按 **Ctrl+C** 停止服务。下次从同一目录启动 JAR，就能继续使用原来的数据库文件。
+
+<div id="调试本地查询"></div>
 
 ## DynamoDB Local 常见问题 {#troubleshooting}
 

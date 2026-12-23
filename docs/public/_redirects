@@ -26,6 +26,14 @@
 /docs/dockit/ai-assistant      /docs/dockit/agentic-datastudio      301
 /zh/docs/dockit/ai-assistant   /zh/docs/dockit/agentic-datastudio   301
 
+# DynamoDB Local setup and queries now share a guide
+/blog/query-dynamodb-locally           /blog/setup-dynamodb-local  301
+/blog/query-dynamodb-locally/          /blog/setup-dynamodb-local  301
+/blog/query-dynamodb-locally.html      /blog/setup-dynamodb-local  301
+/zh/blog/query-dynamodb-locally        /zh/blog/setup-dynamodb-local  301
+/zh/blog/query-dynamodb-locally/       /zh/blog/setup-dynamodb-local  301
+/zh/blog/query-dynamodb-locally.html   /zh/blog/setup-dynamodb-local  301
+
 # Moved comparison articles
 /blog/best-dynamodb-gui-client     /blog/best-dynamodb-gui-client-2026     301
 /zh/blog/best-dynamodb-gui-client  /zh/blog/best-dynamodb-gui-client-2026  301
