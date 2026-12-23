@@ -67,15 +67,15 @@ import BlogScreenshot from '../../.vitepress/theme/components/blog/BlogScreensho
 
 # DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）
 
-临时跑几条查询，用 Docker 启动 DynamoDB Local 就够了。下次启动还想用这批数据，可以选 [Docker Compose](#compose)。没装 Docker 也可以[直接用 Java 运行](#java)。三种方式都用 `8000` 端口，选一种即可。
+临时跑几条查询，用 Docker 在内存里运行 DynamoDB Local 就够了。下次启动还要用这批数据，可以选 [Docker Compose](#compose)。没装 Docker 也可以[用 Java 运行 JAR](#java)。三种方式都用 `8000` 端口，一次只启动一个实例。
 
-本地服务已经启动的话，直接[用 DocKit 连接](#dockit)即可。如果已经导入示例订单，可以跳到[按分区键查询](#lookup)或[用 PartiQL 核对配送名单](#partiql)。
+本地服务已经启动的话，可以直接[用 DocKit 连接](#dockit)。如果已经导入了示例订单，可以跳到[按分区键查配送时段](#lookup)，或[用 PartiQL 核对通知名单](#partiql)。
 
 <div id="快速开始-dynamodb-local-设置"></div>
 
 ## 用 Docker 启动 DynamoDB Local {#docker}
 
-启动 Docker 后，打开一个新的 Bash 或 Zsh 终端，用 [Amazon 提供的 DynamoDB Local 镜像](https://hub.docker.com/r/amazon/dynamodb-local)启动容器。
+启动 Docker，另开一个 Bash 或 Zsh 终端，用 [Amazon 提供的 DynamoDB Local 镜像](https://hub.docker.com/r/amazon/dynamodb-local)启动容器。
 
 ```bash
 docker run -d --rm --name dynamodb-local \
@@ -84,7 +84,7 @@ docker run -d --rm --name dynamodb-local \
   -jar DynamoDBLocal.jar -inMemory -sharedDb
 ```
 
-服务地址是 `http://127.0.0.1:8000`。有了 `-sharedDb`，AWS CLI 和 DocKit 就能读写同一个数据库。`-inMemory` 把数据存在内存里，**容器一停，所有表和记录都会清空**。
+DynamoDB Local 的地址是 `http://127.0.0.1:8000`。加上 `-sharedDb`，AWS CLI 和 DocKit 就能读写同一个数据库。这里用了 `-inMemory`，数据只存在内存里，**容器一停，所有表和记录都会清空**。
 
 ## 从 DocKit 连接 DynamoDB Local {#dockit}
 
@@ -108,7 +108,7 @@ DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或�
 
 ### 在 DocKit 旗舰版中创建 Users 表 {#dockit-create-table}
 
-示例用 `Users` 表记录每位客户最近的一笔订单。如果你用的是社区版，可以[用 AWS CLI 建表](#verify)。
+`Users` 表只保存每位客户最近的一笔订单。如果你用的是 DocKit 社区版，请[用 AWS CLI 建表](#verify)。
 
 1. 打开 **管理**，选中刚才的本地连接，点击 **创建新表**。
 2. 表名填 `Users`，分区键填 `userId`，类型选 **String**。排序键留空。
@@ -126,9 +126,9 @@ DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或�
 
 ## 用 AWS CLI 验证本地连接 {#verify}
 
-写入示例订单前，先用 [AWS CLI v2](https://aws.amazon.com/cli/) 查一下本地有哪些表。CLI 给请求签名时需要密钥和区域。本地测试用下面这组临时值就行，无需 AWS 账号。
+写入示例订单前，先用 [AWS CLI v2](https://aws.amazon.com/cli/) 列出本地有哪些表。CLI 给请求签名时需要密钥和区域。本地测试用下面这组临时值就行，无需 AWS 账号。
 
-每条 AWS CLI 命令都要保留 `--endpoint-url`，这样请求才会发往本机。
+每条 AWS CLI 命令都要保留 `--endpoint-url`，让请求发往本机。
 
 ```bash
 export AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy
@@ -138,17 +138,17 @@ export DDB_LOCAL=http://127.0.0.1:8000
 aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-空库会返回 `{"TableNames": []}`。如果列表里有刚用 DocKit 建好的 `Users` 表，可以[跳过建表，直接写入订单](#test-item)。
+空库会返回 `{"TableNames": []}`。如果列表里已经有刚才在 DocKit 中创建的 `Users` 表，就[直接写入订单](#test-item)。
 
-如果同名表里已经有你自己的数据，请另开一个本地实例跑示例。
+如果同名表里存着你自己的数据，请另开一个本地实例跑示例。
 
-服务刚启动时，CLI 可能还连不上，等几秒再试。即使服务正常，用浏览器打开同一地址也可能收到 HTTP 400。
+刚启动时 CLI 可能连不上，等几秒再试。浏览器访问同一地址时，即使服务正常也可能返回 HTTP 400。
 
-后面的 AWS 命令都在同一个终端里运行。用完后关闭这个终端，以免临时凭据影响其他 AWS 操作。
+后面的 AWS 命令都在这个终端里执行。用完后关掉终端，以免临时凭据影响其他 AWS 操作。
 
 ### 用 AWS CLI 创建 Users 表 {#create-your-first-local-table}
 
-列表里还没有 `Users` 时，运行下面的命令建表。分区键是字符串类型的 `userId`。
+列表里没有 `Users` 时，再执行下面的建表命令。分区键是字符串类型的 `userId`。
 
 ```bash
 aws dynamodb create-table --endpoint-url "$DDB_LOCAL" \
@@ -162,11 +162,11 @@ aws dynamodb wait table-exists --table-name Users --endpoint-url "$DDB_LOCAL"
 aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-CLI 会等到表可用后再列出表名。确认列表里有 `Users` 就可以写入了。
+CLI 会等表建好再列出表名。看到 `Users` 就可以写入了。
 
 ## 写入并读回一条客户记录 {#test-item}
 
-Maya Chen 想知道订单 `SO-10482` 几点能送到。先把订单号、配送城市和时段写进她的客户记录。如果表里已有 `demo-1`，这条命令会拒绝写入，避免覆盖原记录。
+Maya Chen 想知道订单 `SO-10482` 几点能送到。把订单号、配送城市和时段写进她的客户记录。写入时会先检查 `demo-1` 是否已存在，以免覆盖原记录。
 
 ```bash
 aws dynamodb put-item --endpoint-url "$DDB_LOCAL" --table-name Users \
@@ -181,7 +181,7 @@ aws dynamodb put-item --endpoint-url "$DDB_LOCAL" --table-name Users \
   }'
 ```
 
-写入成功时，终端不会显示任何内容。按分区键读回这条记录，核对姓名、订单号和城市。
+写入成功时，终端没有输出。按分区键读回这条记录，核对姓名、订单号和城市。
 
 ```bash
 aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
@@ -193,13 +193,13 @@ aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
 Maya Chen    SO-10482    Seattle
 ```
 
-查到这一行就说明读写成功了。如果用的是 Compose，可以先[重建容器](#recreate)，看看订单还在不在，再到 DocKit 里查配送时段。
+如果用的是 Compose，可以先[重建容器](#recreate)，确认订单还在，再到 DocKit 里查 Maya 的配送时段。
 
 <div id="使用-dockit-查询-dynamodb-local"></div>
 
 ## 在 DocKit 里按分区键查询 DynamoDB Local {#lookup}
 
-从「连接」打开[本地连接](#dockit)，选中 **Users**，切到 **查询 UI**。在「选择索引」里选 **Table - Users**。
+在「连接」里打开[本地连接](#dockit)，选中 **Users**，切到 **查询 UI**。在「选择索引」里选 **Table - Users**。
 
 在 `userId` 一栏填入 `demo-1`，不用加引号。点 **执行**，再切到 **JSON 视图**。
 
@@ -216,7 +216,7 @@ Maya Chen    SO-10482    Seattle
 
 ### 用 PartiQL 查出还有谁没接到通知 {#partiql}
 
-西雅图、塔科马和雷德蒙德原定上午 9 点到 12 点送达的订单都要延误。调度员的通知名单上有四个客户 ID。这个时段该联系的客户都在名单上吗？
+西雅图、塔科马和雷德蒙德有四笔订单原定上午 9 点到 12 点送达，现在都要延误，Maya 的订单也在其中。调度员的通知名单上正好有四个客户 ID，和这四笔订单对得上吗？
 
 <figure class="report-figure">
   <BlogScreenshot
@@ -228,16 +228,16 @@ Maya Chen    SO-10482    Seattle
   <figcaption>左侧查到四笔上午配送的订单。调度员已经联系了三位客户，右侧的 AI 助手帮忙核对还有谁没接到通知。</figcaption>
 </figure>
 
-第一条查询只用到 Maya 的记录。要跑后两条，先<a href="/examples/dynamodb-local-users.json" download="dynamodb-local-users.json">下载另外 11 条模拟记录</a>，把 `dynamodb-local-users.json` 放到终端当前目录。下面的导入命令只需执行一次。
+有了 Maya 的记录，就能跑第一条查询。要跑后两条，先<a href="/examples/dynamodb-local-users.json" download="dynamodb-local-users.json">下载另外 11 条模拟记录</a>，把 `dynamodb-local-users.json` 放到终端当前目录，再执行一次下面的导入命令。
 
 ```bash
 aws dynamodb transact-write-items --endpoint-url "$DDB_LOCAL" \
   --transact-items file://dynamodb-local-users.json
 ```
 
-只要 `demo-2` 到 `demo-12` 中有一个键已经存在，DynamoDB 就会取消整笔事务，表里的数据保持不变。
+只要 `demo-2` 到 `demo-12` 中有一个键已经存在，DynamoDB 就会取消整笔事务，表里的记录都不会变。
 
-切到 **PartiQL 查询**，粘贴这三条语句。点每个 `SELECT` 左边的三角按钮，逐条执行。第一条查 Maya 的订单，后两条分别按通知名单和配送路线查。
+把三条语句粘贴到 **PartiQL 查询** 里，点每个 `SELECT` 左边的三角按钮，逐条执行。先查 Maya 的订单，再按名单上的客户 ID 查上午的订单，最后按配送城市和时段查。
 
 ```sql
 SELECT "name", "lastOrder",
@@ -258,19 +258,19 @@ WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
   AND "delivery".slot = '09:00-12:00';
 ```
 
-名单上有四个客户 ID，第二条查询却只返回三笔上午配送的订单。少的是 `demo-4`。把第一条查询里的 `demo-1` 换成 `demo-4` 再跑一次，就能看到这单送往 Bellevue，配送时段是中午 12 点到下午 3 点。
+名单上有四位客户，第二条查询却只返回三笔订单。少的是 `demo-4`。把第一条查询里的 `demo-1` 换成 `demo-4` 再跑一次，就能看到这单送往 Bellevue，配送时段是中午 12 点到下午 3 点。
 
-第三条查询按城市和时段筛选，查到四笔订单。对照两次结果，名单里漏的是 Tacoma 的 Eli Martin，订单号 **SO-10478**。
+第三条查询找到了上午要送的四笔订单。对照后两条查询返回的客户 ID，就能看出通知名单里漏了 Eli Martin。他的订单 **SO-10478** 要送到 Tacoma。
 
-第二条查询只查了四个分区键。第三条虽然只返回四笔订单，却要扫描全部 12 条记录，因为城市和配送时段都不是这张表的键。只在示例表上试这条语句。在[可视化查询界面](/zh/docs/dockit/dynamodb-query-editor)里留空分区键，DocKit 会提示本次查询需要扫描。
+按客户 ID 查，只需读取四个分区键对应的记录。城市和配送时段都不是这张表的键，按这两个字段筛选，得扫描全部 12 条记录才能找出这四单。最后一条语句只在示例表上试。在[可视化查询界面](/zh/docs/dockit/dynamodb-query-editor)里留空分区键，DocKit 会提示这次查询需要扫描。
 
-用 DocKit 旗舰版时，可以把第三条查询返回的四行模拟数据贴到右侧的 [AI 助手](/zh/docs/dockit/agentic-datastudio#侧边栏助手)里，问它「已经通知了 demo-1、demo-6 和 demo-9，还要联系谁？」
+如果用的是 DocKit 旗舰版，可以把最后一次查到的四行模拟数据贴到右侧的 [AI 助手](/zh/docs/dockit/agentic-datastudio#侧边栏助手)里，问它「已经通知了 demo-1、demo-6 和 demo-9，还要联系谁？」
 
 ### 记录通知结果，避免改错订单 {#update-order}
 
-如果 Eli 在通话时又下了一单，客户 ID 还是 `demo-3`，但 `lastOrder` 已经变了。更新时同时核对客户 ID 和订单号，就只会给 `SO-10478` 标上「已通知」。
+如果 Eli 在通话时又下了一单，客户 ID 还是 `demo-3`，但 `lastOrder` 已经变了。把订单号也写进更新条件，就不会把新订单误标为「已通知」。这次要标记的是 `SO-10478`。
 
-在 DocKit 的 PartiQL 编辑器里，先执行 `UPDATE`，再单独执行 `SELECT`。
+打完电话后，在 DocKit 的 PartiQL 编辑器里先执行 `UPDATE`，再单独执行 `SELECT` 核对结果。
 
 ```sql
 UPDATE "Users"
@@ -289,9 +289,11 @@ FROM "Users"
 WHERE "userId" = 'demo-3';
 ```
 
-查到的姓名应该是 `Eli Martin`，`lastOrder` 和 `notifiedOrder` 都应该是 `SO-10478`。如果订单号已经变了，或记录里已有 `notifiedOrder` 字段，DynamoDB 会拒绝更新，返回 `ConditionalCheckFailedException`。再跑一次 `SELECT`，就能看出是哪个条件没满足。
+更新成功后，查到的姓名是 `Eli Martin`，`lastOrder` 和 `notifiedOrder` 都是 `SO-10478`。
 
-想再试一次，可以只删掉刚加的字段，保留客户记录。
+如果订单号变了，或者记录里已有 `notifiedOrder` 字段，DynamoDB 就会拒绝更新。看到 `ConditionalCheckFailedException` 时，执行 `SELECT` 看看哪项条件没满足。
+
+想再试一次，删掉刚加的字段就行。客户记录还在。
 
 ```sql
 UPDATE "Users"
@@ -304,15 +306,15 @@ WHERE "userId" = 'demo-3'
 
 ### 在本地和 AWS 上验证查询 {#aws-checks}
 
-做集成测试时，每次都用新的内存实例，导入相同的 12 条记录。除了核对返回的条数，还要比对订单号。即便查到了四笔订单，也可能漏掉 Eli 那一单。
+做集成测试时，每次都用新的内存实例，导入相同的 12 条记录，再核对返回的订单号。刚才的通知名单和配送路线各有四位客户，光看数量就会漏掉 Eli 那一单。
 
-示例表用 `userId` 就能定位一条记录。如果你的表还有排序键，更新时要在 `WHERE` 里同时指定分区键和排序键的值。
+示例表只凭 `userId` 就能定位到一位客户。如果你的表还有排序键，更新时要在 `WHERE` 里同时指定分区键和排序键的值。
 
-本地实例无法验证 AWS 角色权限。用 DocKit [连接 AWS 测试账号](/zh/products/dockit/dynamodb-gui-client#features)，选好要验证的角色，再按分区键读取测试表中的一条记录。
+本地实例无法验证 AWS 角色的读取权限。用 DocKit [连接 AWS 测试账号](/zh/products/dockit/dynamodb-gui-client#features)，选好角色，再按分区键读取测试表中的一条记录。
 
 ### 停止临时容器 {#stop}
 
-等数据用完再停止[开头的临时容器](#docker)。Docker 会自动移除容器，**内存里的数据也会全部清空**。
+等示例数据用完再停掉[开头的临时容器](#docker)。Docker 会移除容器，**内存里的数据也会全部清空**。
 
 ```bash
 docker stop dynamodb-local
@@ -320,7 +322,7 @@ docker stop dynamodb-local
 
 ## 用 Docker Compose 持久化 DynamoDB Local 数据 {#compose}
 
-先确认 `8000` 端口空闲。这份 Compose 配置会在本机磁盘上创建一个独立的数据库，内存里的记录不会自动复制过来。
+启动 Compose 前先腾出 `8000` 端口。下面的配置会在本机磁盘上新建一个独立的数据库，内存里的记录不会自动复制过来。
 
 新建一个目录，把下面的配置保存为 `compose.yaml`。
 
@@ -336,7 +338,7 @@ services:
       - ./data:/home/dynamodblocal/data
 ```
 
-启动 Compose 前，先在同一目录下建好 `data` 文件夹，确保容器里的数据库进程能往里面写文件。
+启动 Compose 前，在同一目录下建好 `data` 文件夹，确认容器里的数据库进程有写入权限。
 
 ```bash
 mkdir -p data
@@ -347,7 +349,7 @@ docker compose up -d
 
 ### 重建容器后再查一次 {#recreate}
 
-在同一目录下执行这两条命令。旧容器会被移除，新容器继续用原来的数据目录。
+在同一目录里执行这两条命令。Compose 会移除旧容器，让新容器继续用原来的数据目录。
 
 ```bash
 docker compose down
@@ -362,7 +364,7 @@ aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
   --query 'Item.[name.S, lastOrder.S, delivery.M.city.S]' --output text
 ```
 
-如果还能查到 `Maya Chen`、`SO-10482` 和 `Seattle`，订单就保留下来了。你可以[在 DocKit 里查看这条记录](#dockit)。用下面的命令停止服务后，数据库文件仍会留在本机。
+再次查到 `Maya Chen`、`SO-10482` 和 `Seattle`，说明重建容器后订单还在。你可以[在 DocKit 里查看这条记录](#dockit)，也可以用下面的命令停止服务。数据库文件会留在本机。
 
 ```bash
 docker compose down
@@ -383,16 +385,16 @@ curl -fsSLO "$base/$file" &&
   tar -xzf "$file"
 ```
 
-校验成功时，终端会显示 `dynamodb_local_latest.tar.gz: OK`。虽然 AWS 下载路径里写着 `v2.x`，我们实测时拿到的是 DynamoDB Local 3.3.2。
+校验通过时，终端会显示 `dynamodb_local_latest.tar.gz: OK`。下载路径里写的是 `v2.x`，我们实测时解压出来的版本是 DynamoDB Local 3.3.2。
 
-留在解压目录里启动服务。
+在解压目录里启动服务。
 
 ```bash
 java -Djava.library.path=./DynamoDBLocal_lib \
   -jar DynamoDBLocal.jar -sharedDb -port 8000
 ```
 
-让服务在这个终端里继续运行。你可以[用 DocKit 连接](#dockit)，也可以另开一个终端[用 AWS CLI 验证连接](#verify)。
+保持这个终端打开。你可以[用 DocKit 连接](#dockit)，也可以另开一个终端[用 AWS CLI 验证连接](#verify)。
 
 用完后，回到第一个终端按 **Ctrl+C** 停止服务。下次从同一目录启动 JAR，就能继续使用原来的数据库文件。
 
@@ -402,9 +404,9 @@ java -Djava.library.path=./DynamoDBLocal_lib \
 
 ### 为什么 AWS CLI 能查到表，DocKit 却看不到？
 
-先确认 AWS CLI 和 DocKit 连的是同一个端点，再看「表过滤」有没有排除这张表。我们在 DocKit 2.1.0 上测试时，切换端口后偶尔还能在过滤器预览里看到旧端口的表名。遇到这种情况，重新打开保存的连接，核对实际的表名。
+先核对 AWS CLI 和 DocKit 的端点，再检查「表过滤」有没有排除这张表。我们测试 DocKit 2.1.0 时发现，切换端口后，过滤器预览偶尔还会显示旧端口的表名。重新打开保存的连接，就能核对当前的表名。
 
-如果启动时没加 `-sharedDb`，DynamoDB Local 会[根据访问密钥 ID 和区域选择数据库文件](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)。我们用 `dummy` 和 `us-east-1` 建好表，在同一个端点上试了两次。一次只换密钥 ID，另一次只换区域，两次查到的都是空列表。
+不加 `-sharedDb` 时，DynamoDB Local 会[根据访问密钥 ID 和区域选择数据库文件](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)。我们用 `dummy` 和 `us-east-1` 建好表，在同一个端点上试了两次。一次只换密钥 ID，另一次只换区域，两次返回的都是空列表。
 
 | 本地数据库文件 | 查到的表 |
 | --- | --- |
@@ -414,7 +416,7 @@ java -Djava.library.path=./DynamoDBLocal_lib \
 
 换回 `dummy` 和 `us-east-1` 后，原来的订单又能查到了。DocKit 2.1.0 的本地模式也用这组值。
 
-要找回旧表，请用建表时的访问密钥 ID、区域和数据目录。后来再加 `-sharedDb`，服务会打开另一个共享文件，已有的数据库文件不会自动合并。
+要找回旧表，请用建表时的访问密钥 ID、区域和数据目录。事后加上 `-sharedDb` 只会打开另一个共享文件，不会合并已有的数据库文件。
 
 ### 端口 8000 被占用怎么办？
 
@@ -422,11 +424,11 @@ java -Djava.library.path=./DynamoDBLocal_lib \
 
 ### 容器已经启动，为什么第一个请求就报错？
 
-如果日志提示 SQLite 无法打开数据库文件，检查容器用户能否往挂载到 `/home/dynamodblocal/data` 的目录里写文件。我们在 Mac 上遇到的就是权限问题。先在本机建好目录，再[用 Compose 挂载](#compose)，读写就恢复了。
+如果 SQLite 报错说打不开数据库文件，先检查容器用户能不能写入挂载到 `/home/dynamodblocal/data` 的目录。我们在 Mac 上遇到过这个问题。先在本机建好目录，再[用 Compose 挂载](#compose)，就能正常读写了。
 
 ### 为什么第二次写入失败？
 
-在这个例子里，`ConditionalCheckFailedException` 表示 `demo-1` 已经存在，可以直接[读回原来的记录](#test-item)。
+如果再次写入 Maya 的订单时遇到 `ConditionalCheckFailedException`，说明 `demo-1` 已经存在。可以[读回原来的记录](#test-item)核对订单。
 
 如果 CLI 提示缺少凭据或区域，在当前终端重新执行 [CLI 配置命令](#verify)。
 
