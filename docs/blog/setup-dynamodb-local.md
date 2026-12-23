@@ -1,16 +1,17 @@
 ---
-title: Set Up DynamoDB Local with Docker or a JAR
-description: Learn how to set up DynamoDB Local with Docker or the downloadable JAR, configure AWS CLI access, create your first table, and connect local DynamoDB to DocKit.
+title: How to Install DynamoDB Local with Docker, Docker Compose or Java
+description: Connect DocKit to an empty DynamoDB Local instance. Create a table in DocKit Ultimate or with the AWS CLI, test a write and keep data across Docker restarts.
 date: 2026-04-23
 tags: ["DynamoDB", "Tutorial"]
 cover:
   src: /blog/covers/setup-dynamodb-local.webp
   thumbnail: /blog/covers/setup-dynamodb-local-thumb.webp
-  alt: "DocKit connection settings for a local DynamoDB endpoint."
+  preview: /blog/dynamodb-local/partiql-en.webp
+  alt: "DocKit shows four DynamoDB Local orders in the PartiQL editor. AI Assistant flags SO-10478 in Tacoma for a call."
 head:
   - - meta
     - name: keywords
-      content: DynamoDB Local setup, run DynamoDB locally, DynamoDB Local Docker, DynamoDB Local JAR, AWS CLI DynamoDB Local, DocKit DynamoDB Local
+      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit
   - - link
     - rel: canonical
       href: https://www.geekfun.club/blog/setup-dynamodb-local
@@ -32,8 +33,8 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "Set Up DynamoDB Local with Docker or a JAR",
-        "description": "Learn how to set up DynamoDB Local with Docker or the downloadable JAR, configure AWS CLI access, create your first table, and connect local DynamoDB to DocKit.",
+        "headline": "How to Install DynamoDB Local with Docker, Docker Compose or Java",
+        "description": "Connect DocKit to an empty DynamoDB Local instance. Create a table in DocKit Ultimate or with the AWS CLI, test a write and keep data across Docker restarts.",
         "image": "https://www.geekfun.club/blog/covers/setup-dynamodb-local.webp",
         "author": {
           "@type": "Organization",
@@ -49,203 +50,332 @@ head:
           }
         },
         "datePublished": "2026-04-23",
-        "dateModified": "2026-04-23",
+        "dateModified": "2026-12-22",
+        "inLanguage": "en",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://www.geekfun.club/blog/setup-dynamodb-local"
         },
-        "keywords": ["DynamoDB Local", "Docker", "AWS CLI", "DocKit"],
+        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit"],
         "articleSection": "Database Development"
       }
 ---
 
-# Set Up DynamoDB Local with Docker or a JAR
+<script setup>
+import BlogScreenshot from '../.vitepress/theme/components/blog/BlogScreenshot.vue'
+</script>
 
-It's common to spin up a local development stack that mirrors your cloud environment — developers can verify changes instantly with minimal impact. For stacks that use DynamoDB, **DynamoDB Local** is the fastest way to get started. It gives you a local endpoint that behaves like DynamoDB for everyday development tasks such as table creation, item writes, PartiQL experiments, and integration tests.
+# How to Install DynamoDB Local with Docker, Docker Compose or Java
 
-This guide focuses only on **setup**. If you want to query and manage local tables with a GUI afterward, see **[Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally)**.
+For a quick test, run DynamoDB Local in memory with Docker. To keep your tables between runs, use [Docker Compose](#compose). If you don’t use Docker, [run the JAR with Java](#java). All three setups use port `8000`, so run one at a time.
 
-![DocKit DynamoDB Local connection screen](/dockit-dynamodb-connection.png)
+## Run DynamoDB Local with Docker {#docker}
 
-## What You Need Before Starting
-
-Pick one setup path:
-
-- **[Docker with dynamodb-local image](https://hub.docker.com/r/amazon/dynamodb-local)** — easiest for most developers
-- **[Downloadable JAR](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)** — useful if you do not want Docker
-
-You may also want:
-
-- **[AWS CLI](https://aws.amazon.com/cli/)** for creating and listing tables from the terminal
-- **[DocKit](/products/dockit/)** if you want a desktop GUI for local DynamoDB
-
-> AWS currently recommends **DynamoDB Local v3.x** for local development, and the downloadable versions require **Java 17 or newer** for recent releases.
-
-
-## Option 1: Run DynamoDB Local with Docker
-
-This is the simplest setup for most teams.
-
-### Start the container
+Start Docker, then open a new Bash or Zsh terminal and run [Amazon’s DynamoDB Local image](https://hub.docker.com/r/amazon/dynamodb-local).
 
 ```bash
-docker run -d \
-  --name dynamodb-local \
+docker run -d --rm --name dynamodb-local \
   -p 127.0.0.1:8000:8000 \
-  amazon/dynamodb-local:latest
+  amazon/dynamodb-local:latest \
+  -jar DynamoDBLocal.jar -inMemory -sharedDb
 ```
 
-This starts DynamoDB Local on:
+DynamoDB Local listens at `http://127.0.0.1:8000`. The `-sharedDb` flag lets DocKit and the AWS CLI read and write to the same database. With `-inMemory`, **stopping the container erases all its tables and records**.
 
-```text
-http://127.0.0.1:8000
-```
+## Connect DocKit to DynamoDB Local {#dockit}
 
-### Check that it is running
+DocKit can connect to an empty database as soon as DynamoDB Local starts, even if you haven’t set up the AWS CLI.
+
+1. In [DocKit](/download#dockit), open **Connect**. Click **+** in the lower right and select **DynamoDB**.
+2. Choose **Local**, name the connection and enter `http://127.0.0.1:8000` in **Endpoint URL**.
+3. Leave **Table Filter** set to **All tables** and click **Test connection**. When the test succeeds, click **Confirm** and open the saved connection.
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/connection-en.webp"
+    :width="2448"
+    :height="1520"
+    alt="The New connection dialog over DocKit’s saved connections. The test at http://127.0.0.1:8000 found the Users table."
+  />
+  <figcaption>This instance already has a Users table. On a fresh instance, a successful test can show an empty table list.</figcaption>
+</figure>
+
+### Create the Users table in DocKit Ultimate {#dockit-create-table}
+
+The example stores each customer’s latest order in `Users`. If you’re using DocKit Community, [create the table with the AWS CLI](#verify).
+
+1. Open **Manage**, select your local connection and click **Create New Table**.
+2. Enter `Users` for **Table Name** and `userId` for **Partition Key**. Keep the type **String** and leave **Sort Key** blank.
+3. Leave capacity at **On-Demand** and skip secondary indexes. On the **Review** screen, check that the partition key reads `userId (S)` before you click **Create Table**.
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/table-en.webp"
+    :width="2448"
+    :height="1520"
+    alt="DocKit Manage shows the new Users table as ACTIVE, with zero items and On-Demand billing."
+  />
+  <figcaption>With the status at ACTIVE and the item count at zero, the table is ready for its first order.</figcaption>
+</figure>
+
+## Check the local endpoint with the AWS CLI {#verify}
+
+Use [AWS CLI v2](https://aws.amazon.com/cli/) to list the tables and write a sample order. The CLI needs credentials and a region to sign requests, but the temporary values below work locally without an AWS account.
+
+Keep `--endpoint-url` on every AWS CLI command so requests go to your local server.
 
 ```bash
-AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local AWS_DEFAULT_REGION=us-east-1 \
-  aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000 --output json
+export AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy
+export AWS_REGION=us-east-1 AWS_PAGER=""
+export DDB_LOCAL=http://127.0.0.1:8000
+
+aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-A fresh instance returns `{"TableNames": []}`. The placeholder credentials apply to this command only.
+An empty database returns `{"TableNames": []}`. If you see the `Users` table you just created in DocKit, [skip ahead to writing the order](#test-item).
 
-### Persist data with Docker Compose
+If your own data is in a table named `Users`, run the example on a separate local instance.
 
-If you want your local tables to survive container restarts, mount a local directory and use `-sharedDb -dbPath ./data`.
+If the CLI can’t connect right after startup, wait a few seconds and try again. A browser may return HTTP 400 for the same URL even when DynamoDB Local is ready.
 
-```yaml
-services:
-  dynamodb-local:
-    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
-    image: "amazon/dynamodb-local:latest"
-    container_name: dynamodb-local
-    ports:
-      - "127.0.0.1:8000:8000"
-    volumes:
-      - "./docker/dynamodb:/home/dynamodblocal/data"
-    working_dir: /home/dynamodblocal
-```
+Use the same terminal for the rest of the AWS commands. Close it when you’re done to clear the temporary credentials.
 
-Then start it with:
+### Create Users with the AWS CLI {#create-your-first-local-table}
+
+Run these commands only if `Users` is missing from the list. They create a table with `userId` as its string partition key.
 
 ```bash
-docker compose up -d
-```
-
----
-
-## Option 2: Run DynamoDB Local with the Downloadable JAR
-
-If you prefer not to use Docker, you can download the JAR and run the server on your machine.
-
-### Download and extract
-
-```bash
-mkdir -p ~/dynamodb-local
-cd ~/dynamodb-local
-
-curl -L -o dynamodb_local_latest.tar.gz \
-  https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_latest.tar.gz
-
-tar -xzf dynamodb_local_latest.tar.gz
-```
-
-### Start DynamoDB Local
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb
-```
-
-By default, DynamoDB Local listens on port `8000`. If you need another port:
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb \
-  -port 8001
-```
-
-If you want to see all runtime options:
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -help
-```
-
-
-## Configure AWS CLI for DynamoDB Local
-
-After a DynamoDB server runs on your local machine, you will need some tools to access it. You can use either the AWS CLI or DocKit. Even though DynamoDB Local does **not** require real AWS credentials, the AWS CLI still expects credentials and a region to be configured.
-
-In a dedicated shell for this local test, set temporary values so your default AWS profile stays intact. Close the shell when finished.
-
-```bash
-export AWS_ACCESS_KEY_ID=local
-export AWS_SECRET_ACCESS_KEY=local
-export AWS_DEFAULT_REGION=us-east-1
-```
-
-For every local command, remember to pass:
-
-```bash
---endpoint-url http://127.0.0.1:8000
-```
-
-## Create Your First Local Table
-
-Once the local server is running, create a simple table.
-
-```bash
-aws dynamodb create-table \
+aws dynamodb create-table --endpoint-url "$DDB_LOCAL" \
   --table-name Users \
   --attribute-definitions AttributeName=userId,AttributeType=S \
   --key-schema AttributeName=userId,KeyType=HASH \
   --billing-mode PAY_PER_REQUEST \
-  --endpoint-url http://127.0.0.1:8000
+  --query 'TableDescription.TableStatus' --output text
+
+aws dynamodb wait table-exists --table-name Users --endpoint-url "$DDB_LOCAL"
+aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-Then confirm it exists:
+Once the table is ready, the CLI prints the list. Check that `TableNames` includes `Users`.
+
+## Write a customer record and read it back {#test-item}
+
+Maya Chen wants to know when order `SO-10482` will arrive. Save the order number and delivery details in her customer record. If `demo-1` already exists, the write condition prevents DynamoDB from overwriting it.
 
 ```bash
-# list tables
-aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000
-# Describe specified table
-aws dynamodb describe-table \
-  --table-name Users \
-  --endpoint-url http://127.0.0.1:8000
-
+aws dynamodb put-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --condition-expression 'attribute_not_exists(userId)' \
+  --item '{
+    "userId":    {"S":"demo-1"},
+    "name":      {"S":"Maya Chen"},
+    "tier":      {"S":"Gold"},
+    "orders":    {"N":"12"},
+    "lastOrder": {"S":"SO-10482"},
+    "delivery":  {"M":{"city":{"S":"Seattle"},"slot":{"S":"09:00-12:00"}}}
+  }'
 ```
 
-## Connect DynamoDB Local from DocKit
-The AWS CLI needs `--endpoint-url` on each command. In DocKit, set the endpoint to `http://127.0.0.1:8000` when you connect. You can then browse tables, run PartiQL and inspect items as described in [Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally).
+The CLI prints nothing when the write succeeds. Read the item back by partition key to check the name, order number and city.
 
-
-
-## Tips & Troubleshooting
-
-**Always use `--endpoint-url`** — without it, CLI commands hit real AWS instead of your local instance.
-
-**Fake credentials are fine** — DynamoDB Local accepts any value. Run `aws configure` with placeholders if the CLI complains.
-
-**Port 8000 already in use?** Start on a different port:
 ```bash
-docker run -d --name dynamodb-local -p 8001:8000 amazon/dynamodb-local:latest
+aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --key '{"userId":{"S":"demo-1"}}' --consistent-read \
+  --query 'Item.[name.S, lastOrder.S, delivery.M.city.S]' --output text
 ```
 
-**Use `-sharedDb`** to store everything in a single database file instead of separate files per credential/region.
+```text
+Maya Chen    SO-10482    Seattle
+```
 
-**Data doesn't survive a restart by default** — mount a volume and pass `-dbPath ./data` to persist across sessions.
+This confirms the read and write. To check that the order survives a restart with Compose, [recreate the container](#recreate) before looking up Maya’s delivery window in DocKit.
 
-**Set a region** — even locally, most SDKs and the CLI expect something. `us-east-1` works fine.
+## Look up the delivery window in DocKit {#lookup}
 
-If [DocKit](/products/dockit/) can't see your tables, check that it uses the same endpoint as the CLI (`http://127.0.0.1:8000`).
+Open the [local connection](#dockit) under **Connect** and select **Users**. In **Query UI**, set **Select Index** to **Table - Users**.
 
-## Learn More
+Enter `demo-1` without quotes in the `userId` field. Click **Run** and open **JSON view**.
 
-- **[Access and Manage Local DynamoDB with DocKit](/blog/query-dynamodb-locally)**
-- **[Managing your DynamoDB tables with DocKit make life easier](/products/dockit/dynamodb-gui-client)**
-- **[Download DocKit](/download#dockit)**
+<figure class="report-figure">
+  <div class="blog-frame">
+    <video controls muted loop playsinline preload="none" width="1836" height="1140" style="width: 100%; height: auto" poster="/blog/dynamodb-local/lookup-en.webp" src="/blog/dynamodb-local/lookup-en.mp4" aria-label="Query demo-1 by partition key and inspect the delivery map in DocKit">
+      <a href="/blog/dynamodb-local/lookup-en.mp4">Play the query demo</a>
+    </video>
+  </div>
+  <figcaption>For order SO-10482, delivery.slot shows 09:00 to 12:00. <a href="/blog/dynamodb-local/lookup-en.gif" target="_blank" rel="noopener">View as GIF</a></figcaption>
+</figure>
 
-*Last updated: April 2026*
+### Use PartiQL to find out who still needs a call {#partiql}
+
+Deliveries scheduled for 09:00 to 12:00 in Seattle, Tacoma and Redmond are running late. The dispatcher’s call list has four customer IDs. Does it cover everyone on the morning route?
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/partiql-en.webp"
+    :width="2448"
+    :height="1520"
+    alt="Three PartiQL statements and four morning orders on the left. On the right, DocKit’s AI Assistant marks Eli Martin’s SO-10478 as the only order without a call."
+  />
+  <figcaption>The query on the left found four morning orders. On the right, AI Assistant checks those orders against the three customers dispatch has called.</figcaption>
+</figure>
+
+The first query needs only Maya’s record. For the next two, <a href="/examples/dynamodb-local-users.json" download="dynamodb-local-users.json">download the remaining 11 sample records</a> and save `dynamodb-local-users.json` in your current directory. Run the import once.
+
+```bash
+aws dynamodb transact-write-items --endpoint-url "$DDB_LOCAL" \
+  --transact-items file://dynamodb-local-users.json
+```
+
+If any key from `demo-2` through `demo-12` already exists, DynamoDB cancels the entire transaction without changing any records.
+
+Paste the three queries into **PartiQL Editor**. Click the triangle beside each `SELECT` to run it separately. The first looks up Maya’s order. The next two let you compare the call list with the morning route.
+
+```sql
+SELECT "name", "lastOrder",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "userId" = 'demo-1';
+
+SELECT "userId", "name", "lastOrder",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "userId" IN ['demo-1', 'demo-4', 'demo-6', 'demo-9']
+  AND "delivery".slot = '09:00-12:00';
+
+SELECT "lastOrder", "name", "userId", "tier",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
+  AND "delivery".slot = '09:00-12:00';
+```
+
+The second query returns only three of the four IDs on the call list. To see why, put `demo-4` in place of `demo-1` in the first query. That order goes to Bellevue between noon and 3 pm.
+
+The third query finds four morning orders across the three cities. Eli Martin’s order **SO-10478** in Tacoma is missing from the call list.
+
+Run the last query only on the sample table. Without a partition key condition, it scans all 12 records.
+
+In DocKit Ultimate, paste the four rows from the last query into [AI Assistant](/docs/dockit/agentic-datastudio#sidebar-assistant) on the right and ask, “We’ve called demo-1, demo-6 and demo-9. Who still needs a call?”
+
+For more ways to filter the same records, see [Query DynamoDB Local with DocKit](/blog/query-dynamodb-locally).
+
+Local queries can’t verify AWS role permissions. To check whether a role can run this query, [connect to an AWS test account](/products/dockit/dynamodb-gui-client#features) and try it there.
+
+### Stop the in-memory Docker container {#stop}
+
+Stop the [in-memory container](#docker) only when you’re finished with the data. Docker removes the container when it stops, and **you lose all its records**.
+
+```bash
+docker stop dynamodb-local
+```
+
+## Persist DynamoDB Local data with Docker Compose {#compose}
+
+Free up port `8000` before starting Compose. This setup creates a separate database on disk. It won’t copy any records from the in-memory container.
+
+In a new directory, save the following configuration as `compose.yaml`.
+
+```yaml
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    working_dir: /home/dynamodblocal
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/home/dynamodblocal/data
+```
+
+Create the data folder in the same directory before starting Compose. The database process needs permission to write to it.
+
+```bash
+mkdir -p data
+docker compose up -d
+```
+
+Connect [with DocKit](#dockit) or [with the AWS CLI](#verify), create `Users` and [write the sample order](#test-item). Look for `data/shared-local-instance.db` in the directory containing your Compose file.
+
+### Read the order after recreating the container {#recreate}
+
+Run both commands from the same directory so the new container uses the original data folder.
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+Once [`list-tables`](#verify) shows `Users`, read the order without writing it again.
+
+```bash
+aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --key '{"userId":{"S":"demo-1"}}' --consistent-read \
+  --query 'Item.[name.S, lastOrder.S, delivery.M.city.S]' --output text
+```
+
+If you get `Maya Chen`, `SO-10482` and `Seattle` back, the order survived. You can [open the record in DocKit](#dockit) or stop Compose with the command below. The database file stays on disk.
+
+```bash
+docker compose down
+```
+
+## Run DynamoDB Local with Java (no Docker) {#java}
+
+Run `java -version` to check that you have Java 17 or later. If macOS can’t find the runtime, check `JAVA_HOME` in the same terminal.
+
+From an empty directory, download the archive and checksum from [AWS](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html). These commands unpack the archive only if the SHA-256 checksum matches.
+
+```bash
+base=https://d1ni2b6xgvw0s0.cloudfront.net/v2.x
+file=dynamodb_local_latest.tar.gz
+curl -fsSLO "$base/$file" &&
+  curl -fsSLO "$base/$file.sha256" &&
+  shasum -a 256 -c "$file.sha256" &&
+  tar -xzf "$file"
+```
+
+Look for `dynamodb_local_latest.tar.gz: OK`. The download path says `v2.x`, but the archive we tested contained DynamoDB Local 3.3.2.
+
+Start the server in the directory where you unpacked the archive.
+
+```bash
+java -Djava.library.path=./DynamoDBLocal_lib \
+  -jar DynamoDBLocal.jar -sharedDb -port 8000
+```
+
+Keep this terminal open while you [connect with DocKit](#dockit) or [use the AWS CLI](#verify) in a second terminal.
+
+When you’re done, press **Ctrl+C** in the first terminal. Next time, start the JAR from the same directory to reopen the database.
+
+## Troubleshooting DynamoDB Local {#troubleshooting}
+
+### Why does the CLI see a table that DocKit can’t find?
+
+Check that the CLI and DocKit point to the same endpoint and that the table filter includes your table. If you changed ports, reopen the saved connection to check the list. In our tests with DocKit 2.1.0, the filter preview sometimes showed tables from the previous port.
+
+Without `-sharedDb`, DynamoDB Local [chooses a database file by access key ID and region](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html). We created `Users` with the key ID `dummy` in `us-east-1`. Changing just the key ID or just the region gave us an empty table list at the same endpoint.
+
+| Local database file | Tables |
+| --- | --- |
+| `dummy_us-east-1.db` | `Users` |
+| `another_us-east-1.db` | None |
+| `dummy_us-west-2.db` | None |
+
+When we switched back to `dummy` and `us-east-1`, we could read the order again. DocKit 2.1.0 uses that pair in Local mode.
+
+To reopen an older table, use the original key ID, region and data directory. Adding `-sharedDb` later opens a separate file. It doesn’t merge the existing databases.
+
+### What if port 8000 is taken?
+
+In Docker or Compose, change the port mapping to `127.0.0.1:8001:8000`. Point both `DDB_LOCAL` and DocKit’s **Endpoint URL** to `http://127.0.0.1:8001`. The container still listens on port `8000`.
+
+### Why is the container running but the first request fails?
+
+If SQLite reports that it can’t open the database file, check who can write to the directory mounted at `/home/dynamodblocal/data`. On our Mac, the container user lacked write access. We fixed it by creating the directory on the host first and [mounting it with Compose](#compose).
+
+### Why did the second write fail?
+
+In this example, `ConditionalCheckFailedException` means `demo-1` already exists. [Read the original record](#test-item) to see what’s there.
+
+If the CLI reports missing credentials or a missing region, repeat the [CLI setup](#verify) in your current terminal.
+
+*Tested on December 22, 2026, on macOS with Docker 29.8.2, Compose 5.6.0, AWS CLI 2.34.0, Java 21 and DocKit 2.1.0.*

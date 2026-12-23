@@ -1,0 +1,365 @@
+[
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-2"
+        },
+        "name": {
+          "S": "Noah Williams"
+        },
+        "tier": {
+          "S": "Bronze"
+        },
+        "orders": {
+          "N": "2"
+        },
+        "lastOrder": {
+          "S": "SO-10481"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Spokane"
+            },
+            "slot": {
+              "S": "15:00-18:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-3"
+        },
+        "name": {
+          "S": "Eli Martin"
+        },
+        "tier": {
+          "S": "Silver"
+        },
+        "orders": {
+          "N": "6"
+        },
+        "lastOrder": {
+          "S": "SO-10478"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Tacoma"
+            },
+            "slot": {
+              "S": "09:00-12:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-4"
+        },
+        "name": {
+          "S": "Hana Kim"
+        },
+        "tier": {
+          "S": "Gold"
+        },
+        "orders": {
+          "N": "18"
+        },
+        "lastOrder": {
+          "S": "SO-10475"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Bellevue"
+            },
+            "slot": {
+              "S": "12:00-15:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-5"
+        },
+        "name": {
+          "S": "Priya Shah"
+        },
+        "tier": {
+          "S": "Silver"
+        },
+        "orders": {
+          "N": "9"
+        },
+        "lastOrder": {
+          "S": "SO-10472"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Portland"
+            },
+            "slot": {
+              "S": "15:00-18:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-6"
+        },
+        "name": {
+          "S": "Theo Wilson"
+        },
+        "tier": {
+          "S": "Bronze"
+        },
+        "orders": {
+          "N": "3"
+        },
+        "lastOrder": {
+          "S": "SO-10469"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Seattle"
+            },
+            "slot": {
+              "S": "09:00-12:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-7"
+        },
+        "name": {
+          "S": "Eva Garcia"
+        },
+        "tier": {
+          "S": "Silver"
+        },
+        "orders": {
+          "N": "7"
+        },
+        "lastOrder": {
+          "S": "SO-10466"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Eugene"
+            },
+            "slot": {
+              "S": "12:00-15:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-8"
+        },
+        "name": {
+          "S": "Leo Fischer"
+        },
+        "tier": {
+          "S": "Gold"
+        },
+        "orders": {
+          "N": "21"
+        },
+        "lastOrder": {
+          "S": "SO-10463"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Portland"
+            },
+            "slot": {
+              "S": "15:00-18:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-9"
+        },
+        "name": {
+          "S": "Ada Evans"
+        },
+        "tier": {
+          "S": "Bronze"
+        },
+        "orders": {
+          "N": "2"
+        },
+        "lastOrder": {
+          "S": "SO-10460"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Redmond"
+            },
+            "slot": {
+              "S": "09:00-12:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-10"
+        },
+        "name": {
+          "S": "Arjun Patel"
+        },
+        "tier": {
+          "S": "Silver"
+        },
+        "orders": {
+          "N": "8"
+        },
+        "lastOrder": {
+          "S": "SO-10457"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Tacoma"
+            },
+            "slot": {
+              "S": "12:00-15:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-11"
+        },
+        "name": {
+          "S": "Emma Jones"
+        },
+        "tier": {
+          "S": "Gold"
+        },
+        "orders": {
+          "N": "14"
+        },
+        "lastOrder": {
+          "S": "SO-10454"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Salem"
+            },
+            "slot": {
+              "S": "15:00-18:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Put": {
+      "TableName": "Users",
+      "ConditionExpression": "attribute_not_exists(userId)",
+      "Item": {
+        "userId": {
+          "S": "demo-12"
+        },
+        "name": {
+          "S": "Luca Rossi"
+        },
+        "tier": {
+          "S": "Gold"
+        },
+        "orders": {
+          "N": "15"
+        },
+        "lastOrder": {
+          "S": "SO-10451"
+        },
+        "delivery": {
+          "M": {
+            "city": {
+              "S": "Portland"
+            },
+            "slot": {
+              "S": "09:00-12:00"
+            }
+          }
+        }
+      }
+    }
+  }
+]
