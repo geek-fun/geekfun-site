@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { blogCover, type BlogCover } from '../../../blog'
+
+const BlogScreenshot = defineAsyncComponent(() => import('./BlogScreenshot.vue'))
 
 const props = defineProps<{
   cover?: BlogCover
@@ -16,7 +18,16 @@ const thumbnail = computed(() => props.variant === 'thumbnail' ? image.value.thu
 
 <template>
   <div class="blog-cover" :class="'blog-cover--' + variant">
+    <BlogScreenshot
+      v-if="variant === 'article' && image.preview"
+      :src="image.preview"
+      :cover="image.src"
+      :alt="image.alt"
+      :width="1200"
+      :height="675"
+    />
     <img
+      v-else
       :src="withBase(thumbnail ?? image.src)"
       :alt="variant === 'article' ? image.alt : ''"
       :width="thumbnail ? 320 : 1200"

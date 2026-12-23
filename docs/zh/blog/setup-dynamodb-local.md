@@ -1,16 +1,17 @@
 ---
-title: 用 Docker 或 JAR 搭建 DynamoDB Local 并验证连接
-description: 学习如何通过 Docker 或可下载的 JAR 包搭建 DynamoDB Local，配置 AWS CLI，创建第一张表，并从 DocKit 连接本地 DynamoDB。
+title: DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）
+description: 启动 DynamoDB Local 后就能连接空库。用 DocKit 旗舰版或 AWS CLI 创建表，读写一笔订单，再验证重建 Docker 容器后数据是否保留。
 date: 2026-04-23
 tags: ["DynamoDB", "教程"]
 cover:
   src: /blog/covers/setup-dynamodb-local.webp
   thumbnail: /blog/covers/setup-dynamodb-local-thumb.webp
-  alt: "DocKit 中的 DynamoDB 本地连接设置。"
+  preview: /blog/dynamodb-local/partiql-zh.webp
+  alt: "DocKit 用 PartiQL 从 DynamoDB Local 查到四笔订单，右侧 AI 助手标出尚未通知的 Tacoma 订单 SO-10478。"
 head:
   - - meta
     - name: keywords
-      content: DynamoDB Local 搭建, 本地运行 DynamoDB, DynamoDB Local Docker, DynamoDB Local JAR, AWS CLI DynamoDB Local, DocKit DynamoDB Local
+      content: DynamoDB Local, Docker, Docker Compose, AWS CLI, Java, DocKit
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/blog/setup-dynamodb-local
@@ -32,8 +33,8 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "用 Docker 或 JAR 搭建 DynamoDB Local 并验证连接",
-        "description": "学习如何通过 Docker 或可下载的 JAR 包搭建 DynamoDB Local，配置 AWS CLI，创建第一张表，并从 DocKit 连接本地 DynamoDB。",
+        "headline": "DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）",
+        "description": "启动 DynamoDB Local 后就能连接空库。用 DocKit 旗舰版或 AWS CLI 创建表，读写一笔订单，再验证重建 Docker 容器后数据是否保留。",
         "image": "https://www.geekfun.club/blog/covers/setup-dynamodb-local.webp",
         "author": {
           "@type": "Organization",
@@ -49,212 +50,332 @@ head:
           }
         },
         "datePublished": "2026-04-23",
-        "dateModified": "2026-04-23",
+        "dateModified": "2026-12-22",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://www.geekfun.club/zh/blog/setup-dynamodb-local"
         },
-        "keywords": ["DynamoDB Local", "Docker", "AWS CLI", "DocKit"],
+        "keywords": ["DynamoDB Local", "Docker", "Docker Compose", "AWS CLI", "Java", "DocKit"],
         "articleSection": "Database Development"
       }
 ---
 
-# 用 Docker 或 JAR 搭建 DynamoDB Local 并验证连接
+<script setup>
+import BlogScreenshot from '../../.vitepress/theme/components/blog/BlogScreenshot.vue'
+</script>
 
-在本地运行一套与云环境一致的可验证开发栈，是快速迭代的常见做法。对于使用 DynamoDB 的应用来说，**DynamoDB Local** 是最快的起点。它提供了一个本地端点，行为与真实 DynamoDB 一致，足以覆盖日常开发任务——建表、写入数据、调试 PartiQL、集成测试等。
+# DynamoDB Local 安装指南（Docker、Docker Compose 和 Java）
 
-本文仅聚焦 **搭建**。如需通过图形界面查询和管理本地表，请参阅 **[使用 DocKit 访问和管理本地 DynamoDB](/zh/blog/query-dynamodb-locally)**。
+临时跑几条查询，用 Docker 启动 DynamoDB Local 就够了。下次启动还想用这批数据，可以选 [Docker Compose](#compose)。没装 Docker 也可以[直接用 Java 运行](#java)。三种方式都用 `8000` 端口，选一种即可。
 
-![DocKit DynamoDB Local 连接界面](/dockit-dynamodb-connection.png)
+## 用 Docker 启动 DynamoDB Local {#docker}
 
-## 开始前需要准备
-
-选择一种方式：
-
-- **Docker** — 对大多数开发者来说最简单 — [amazon/dynamodb-local](https://hub.docker.com/r/amazon/dynamodb-local)
-- **可下载 JAR** — 不想用 Docker 时的替代方案 — [aws.amazon.com/dynamodb/local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)
-
-你可能还需要：
-
-- **AWS CLI**，用于从终端创建和查看表 — [aws.amazon.com/cli](https://aws.amazon.com/cli/)
-- **[DocKit](/zh/products/dockit/)**，如果你想要桌面 GUI 管理本地 DynamoDB
-
-> AWS 当前推荐使用 **DynamoDB Local v3.x**，可下载版本需要 **Java 17 或更高版本**。
-
----
-
-## 方式一：使用 Docker 运行 DynamoDB Local
-
-这是最简单、最推荐的方式。
-
-### 启动容器
+启动 Docker 后，打开一个新的 Bash 或 Zsh 终端，用 [Amazon 提供的 DynamoDB Local 镜像](https://hub.docker.com/r/amazon/dynamodb-local)启动容器。
 
 ```bash
-docker run -d \
-  --name dynamodb-local \
+docker run -d --rm --name dynamodb-local \
   -p 127.0.0.1:8000:8000 \
-  amazon/dynamodb-local:latest
+  amazon/dynamodb-local:latest \
+  -jar DynamoDBLocal.jar -inMemory -sharedDb
 ```
 
-启动后，本地端点为：
+服务地址是 `http://127.0.0.1:8000`。有了 `-sharedDb`，AWS CLI 和 DocKit 就能读写同一个数据库。`-inMemory` 把数据存在内存里，**容器一停，所有表和记录都会清空**。
 
-```text
-http://127.0.0.1:8000
-```
+## 从 DocKit 连接 DynamoDB Local {#dockit}
 
-### 验证服务是否正常运行
+DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或配置 AWS CLI。
+
+1. 打开 [DocKit](/zh/download#dockit) 的「连接」页面，点右下角的 **+**，选择 **DynamoDB**。
+2. 连接方式选 **本地**，给连接起个名字，在 **端点 URL** 里填入 `http://127.0.0.1:8000`。
+3. 「表过滤」保留默认的 **全部表**，点 **测试连接**。测试成功后，点 **确认** 并打开刚保存的连接。
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/connection-zh.webp"
+    :width="2448"
+    :height="1520"
+    alt="DocKit 连接列表上方打开了「新建连接」窗口。测试 http://127.0.0.1:8000 成功，匹配到 Users 表。"
+  />
+  <figcaption>图中的实例已经有了 Users 表。连接空库时，看到「测试连接成功」就可以保存，表列表为空也正常。</figcaption>
+</figure>
+
+### 在 DocKit 旗舰版中创建 Users 表 {#dockit-create-table}
+
+示例用 `Users` 表记录每位客户最近的一笔订单。如果你用的是社区版，可以[用 AWS CLI 建表](#verify)。
+
+1. 打开 **管理**，选中刚才的本地连接，点击 **创建新表**。
+2. 表名填 `Users`，分区键填 `userId`，类型选 **String**。排序键留空。
+3. 容量选 **按需**，跳过二级索引。到「确认」页检查分区键，看到 `userId (S)` 后点 **创建表**。
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/table-zh.webp"
+    :width="2448"
+    :height="1520"
+    alt="DocKit 管理页显示 Users 表状态为 ACTIVE，项目数量为 0，计费模式为按需。"
+  />
+  <figcaption>表的状态变成 ACTIVE，就可以写入第一条记录了。图中的「项目数量」还是 0。</figcaption>
+</figure>
+
+## 用 AWS CLI 验证本地连接 {#verify}
+
+写入示例订单前，先用 [AWS CLI v2](https://aws.amazon.com/cli/) 查一下本地有哪些表。CLI 给请求签名时需要密钥和区域。本地测试用下面这组临时值就行，无需 AWS 账号。
+
+每条 AWS CLI 命令都要保留 `--endpoint-url`，这样请求才会发往本机。
 
 ```bash
-AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local AWS_DEFAULT_REGION=us-east-1 \
-  aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000 --output json
+export AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy
+export AWS_REGION=us-east-1 AWS_PAGER=""
+export DDB_LOCAL=http://127.0.0.1:8000
+
+aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-全新实例会返回 `{"TableNames": []}`。这里的占位凭证只对本条命令生效。
+空库会返回 `{"TableNames": []}`。如果列表里有刚用 DocKit 建好的 `Users` 表，可以[跳过建表，直接写入订单](#test-item)。
 
-### 用 Docker Compose 持久化数据
+如果同名表里已经有你自己的数据，请另开一个本地实例跑示例。
 
-如果您希望容器重启之后表和数据仍然保留，可以挂载本地目录，并搭配 `-sharedDb -dbPath ./data`。
+服务刚启动时，CLI 可能还连不上，等几秒再试。即使服务正常，用浏览器打开同一地址也可能收到 HTTP 400。
 
-```yaml
-services:
-  dynamodb-local:
-    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
-    image: "amazon/dynamodb-local:latest"
-    container_name: dynamodb-local
-    ports:
-      - "127.0.0.1:8000:8000"
-    volumes:
-      - "./docker/dynamodb:/home/dynamodblocal/data"
-    working_dir: /home/dynamodblocal
-```
+后面的 AWS 命令都在同一个终端里运行。用完后关闭这个终端，以免临时凭据影响其他 AWS 操作。
 
-然后执行：
+### 用 AWS CLI 创建 Users 表 {#create-your-first-local-table}
+
+列表里还没有 `Users` 时，运行下面的命令建表。分区键是字符串类型的 `userId`。
 
 ```bash
-docker compose up -d
-```
-
----
-
-## 方式二：使用可下载的 JAR 包运行
-
-如果您不想使用 Docker，也可以直接在本机运行 DynamoDB Local。
-
-### 下载并解压
-
-```bash
-mkdir -p ~/dynamodb-local
-cd ~/dynamodb-local
-
-curl -L -o dynamodb_local_latest.tar.gz \
-  https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_latest.tar.gz
-
-tar -xzf dynamodb_local_latest.tar.gz
-```
-
-### 启动 DynamoDB Local
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb
-```
-
-默认监听端口是 `8000`。
-
-如果要换端口，例如改成 `8001`：
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb \
-  -port 8001
-```
-
-如果想查看所有运行参数：
-
-```bash
-java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -help
-```
-
----
-
-## 配置 AWS CLI 访问本地 DynamoDB
-
-本地 DynamoDB 启动后，你需要工具来访问它。可以使用 AWS CLI 或 DocKit。虽然 DynamoDB Local **不需要真实 AWS 凭证**，但 AWS CLI 仍然要求配置凭证和区域。
-
-在专门用于本地测试的终端里设置临时变量，保留现有 AWS 默认配置。测试结束后关闭这个终端。
-
-```bash
-export AWS_ACCESS_KEY_ID=local
-export AWS_SECRET_ACCESS_KEY=local
-export AWS_DEFAULT_REGION=us-east-1
-```
-
-后续所有本地命令都要记得带上：
-
-```bash
---endpoint-url http://127.0.0.1:8000
-```
-
----
-
-## 创建第一张本地表
-
-本地服务启动后，先创建一张简单的表。
-
-```bash
-aws dynamodb create-table \
+aws dynamodb create-table --endpoint-url "$DDB_LOCAL" \
   --table-name Users \
   --attribute-definitions AttributeName=userId,AttributeType=S \
   --key-schema AttributeName=userId,KeyType=HASH \
   --billing-mode PAY_PER_REQUEST \
-  --endpoint-url http://127.0.0.1:8000
+  --query 'TableDescription.TableStatus' --output text
+
+aws dynamodb wait table-exists --table-name Users --endpoint-url "$DDB_LOCAL"
+aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-然后确认表已创建：
+CLI 会等到表可用后再列出表名。确认列表里有 `Users` 就可以写入了。
+
+## 写入并读回一条客户记录 {#test-item}
+
+Maya Chen 想知道订单 `SO-10482` 几点能送到。先把订单号、配送城市和时段写进她的客户记录。如果表里已有 `demo-1`，这条命令会拒绝写入，避免覆盖原记录。
 
 ```bash
-# 列出所有表
-aws dynamodb list-tables --endpoint-url http://127.0.0.1:8000
-# 查看指定表的详情
-aws dynamodb describe-table \
-  --table-name Users \
-  --endpoint-url http://127.0.0.1:8000
+aws dynamodb put-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --condition-expression 'attribute_not_exists(userId)' \
+  --item '{
+    "userId":    {"S":"demo-1"},
+    "name":      {"S":"Maya Chen"},
+    "tier":      {"S":"Gold"},
+    "orders":    {"N":"12"},
+    "lastOrder": {"S":"SO-10482"},
+    "delivery":  {"M":{"city":{"S":"Seattle"},"slot":{"S":"09:00-12:00"}}}
+  }'
 ```
 
----
+写入成功时，终端不会显示任何内容。按分区键读回这条记录，核对姓名、订单号和城市。
 
-## 从 DocKit 连接 DynamoDB Local
-
-用 AWS CLI 时，每条命令都要带上 `--endpoint-url`。在 DocKit 里，只需在连接时填入 `http://127.0.0.1:8000`，就能浏览表、执行 PartiQL 和查看数据。具体操作见[使用 DocKit 访问和管理本地 DynamoDB](/zh/blog/query-dynamodb-locally)。
-
----
-
-## 技巧与排查
-
-**始终使用 `--endpoint-url`** — 缺少此参数时 CLI 会发往真实 AWS，而非本地实例。
-
-**假凭证完全可用** — DynamoDB Local 接受任意值。若 CLI 提示缺少凭证，执行 `aws configure` 填入占位值即可。
-
-**8000 端口被占用？** 换一个端口启动：
 ```bash
-docker run -d --name dynamodb-local -p 8001:8000 amazon/dynamodb-local:latest
+aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --key '{"userId":{"S":"demo-1"}}' --consistent-read \
+  --query 'Item.[name.S, lastOrder.S, delivery.M.city.S]' --output text
 ```
 
-**使用 `-sharedDb`** 让所有表共用一个数据库文件，而不是按凭证/区域拆分成多个文件。
+```text
+Maya Chen    SO-10482    Seattle
+```
 
-**容器重启后数据默认不保留** — 挂载 volume 并传 `-dbPath ./data` 可在重启后持久化。
+查到这一行就说明读写成功了。如果用的是 Compose，可以先[重建容器](#recreate)，看看订单还在不在，再到 DocKit 里查配送时段。
 
-**必须设置 region** — 即使连接本地，大多数 SDK 和 CLI 仍要求配置。`us-east-1` 即可。
+## 在 DocKit 里按分区键查配送时段 {#lookup}
 
-如果 [DocKit](/zh/products/dockit/) 里看不到表，检查连接端点是否和 CLI 一致（`http://127.0.0.1:8000`）。
+从「连接」打开[本地连接](#dockit)，选中 **Users**，切到 **查询 UI**。在「选择索引」里选 **Table - Users**。
 
-## Learn More
+在 `userId` 一栏填入 `demo-1`，不用加引号。点 **执行**，再切到 **JSON 视图**。
 
-- **[使用 DocKit 访问和管理本地 DynamoDB](/zh/blog/query-dynamodb-locally)**
-- **[DocKit - 让 DynamoDB 管理变得轻而易举](/zh/products/dockit/dynamodb-gui-client)**
-- **[下载 DocKit](/zh/download#dockit)**
+<figure class="report-figure">
+  <div class="blog-frame">
+    <video controls muted loop playsinline preload="none" width="1836" height="1140" style="width: 100%; height: auto" poster="/blog/dynamodb-local/lookup-zh.webp" src="/blog/dynamodb-local/lookup-zh.mp4" aria-label="在 DocKit 中按分区键 demo-1 查询并查看 JSON 配送信息">
+      <a href="/blog/dynamodb-local/lookup-zh.mp4">播放查询演示</a>
+    </video>
+  </div>
+  <figcaption>订单 SO-10482 的配送时段在 delivery.slot 字段里，上午 9 点到 12 点。<a href="/blog/dynamodb-local/lookup-zh.gif" target="_blank" rel="noopener">查看 GIF 动图</a></figcaption>
+</figure>
 
-*最后更新：2026 年 4 月*
+### 用 PartiQL 查出还有谁没接到通知 {#partiql}
+
+西雅图、塔科马和雷德蒙德原定上午 9 点到 12 点送达的订单都要延误。调度员的通知名单上有四个客户 ID。这个时段该联系的客户都在名单上吗？
+
+<figure class="report-figure">
+  <BlogScreenshot
+    src="/blog/dynamodb-local/partiql-zh.webp"
+    :width="2448"
+    :height="1520"
+    alt="左边是三条 PartiQL 和四笔早班订单，右侧 DocKit AI 助手标出了唯一还没通知的客户 Eli Martin，订单号 SO-10478。"
+  />
+  <figcaption>左侧查到四笔上午配送的订单。调度员已经联系了三位客户，右侧的 AI 助手帮忙核对还有谁没接到通知。</figcaption>
+</figure>
+
+第一条查询只用到 Maya 的记录。要跑后两条，先<a href="/examples/dynamodb-local-users.json" download="dynamodb-local-users.json">下载另外 11 条模拟记录</a>，把 `dynamodb-local-users.json` 放到终端当前目录。下面的导入命令只需执行一次。
+
+```bash
+aws dynamodb transact-write-items --endpoint-url "$DDB_LOCAL" \
+  --transact-items file://dynamodb-local-users.json
+```
+
+只要 `demo-2` 到 `demo-12` 中有一个键已经存在，DynamoDB 就会取消整笔事务，表里的数据保持不变。
+
+切到 **PartiQL 查询**，粘贴这三条语句。点每个 `SELECT` 左边的三角按钮，逐条执行。第一条查 Maya 的订单，后两条分别按通知名单和配送路线查。
+
+```sql
+SELECT "name", "lastOrder",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "userId" = 'demo-1';
+
+SELECT "userId", "name", "lastOrder",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "userId" IN ['demo-1', 'demo-4', 'demo-6', 'demo-9']
+  AND "delivery".slot = '09:00-12:00';
+
+SELECT "lastOrder", "name", "userId", "tier",
+       "delivery".city, "delivery".slot
+FROM "Users"
+WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
+  AND "delivery".slot = '09:00-12:00';
+```
+
+名单上有四个客户 ID，第二条查询却只返回三笔上午配送的订单。少的是 `demo-4`。把第一条查询里的 `demo-1` 换成 `demo-4` 再跑一次，就能看到这单送往 Bellevue，配送时段是中午 12 点到下午 3 点。
+
+第三条查询按城市和时段筛选，查到四笔订单。对照两次结果，名单里漏的是 Tacoma 的 Eli Martin，订单号 **SO-10478**。
+
+最后一条查询没指定分区键，会扫描示例表里的全部 12 条记录。只在这张小表上试，别直接拿去查生产环境的大表。
+
+用 DocKit 旗舰版时，可以把第三条查询返回的四行模拟数据贴到右侧的 [AI 助手](/zh/docs/dockit/agentic-datastudio#侧边栏助手)里，问它「已经通知了 demo-1、demo-6 和 demo-9，还要联系谁？」
+
+更多筛选方法见[如何用 DocKit 查询本地 DynamoDB](/zh/blog/query-dynamodb-locally)。
+
+本地实例无法验证 AWS 角色权限。要确认某个角色能否执行这条查询，请[连接 AWS 测试账号](/zh/products/dockit/dynamodb-gui-client#features)，用该角色再试一次。
+
+### 停止临时容器 {#stop}
+
+等数据用完再停止[开头的临时容器](#docker)。Docker 会自动移除容器，**内存里的数据也会全部清空**。
+
+```bash
+docker stop dynamodb-local
+```
+
+## 用 Docker Compose 持久化 DynamoDB Local 数据 {#compose}
+
+先确认 `8000` 端口空闲。这份 Compose 配置会在本机磁盘上创建一个独立的数据库，内存里的记录不会自动复制过来。
+
+新建一个目录，把下面的配置保存为 `compose.yaml`。
+
+```yaml
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    working_dir: /home/dynamodblocal
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/home/dynamodblocal/data
+```
+
+启动 Compose 前，先在同一目录下建好 `data` 文件夹，确保容器里的数据库进程能往里面写文件。
+
+```bash
+mkdir -p data
+docker compose up -d
+```
+
+用 [DocKit](#dockit) 或 [AWS CLI](#verify) 连接并建表，再[写入示例订单](#test-item)。在 `compose.yaml` 旁边的 `data` 目录下，应该能找到 `shared-local-instance.db`。
+
+### 重建容器后再查一次 {#recreate}
+
+在同一目录下执行这两条命令。旧容器会被移除，新容器继续用原来的数据目录。
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+等 [`list-tables`](#verify) 列出 `Users`，直接读原来的记录，不要重新写入。
+
+```bash
+aws dynamodb get-item --endpoint-url "$DDB_LOCAL" --table-name Users \
+  --key '{"userId":{"S":"demo-1"}}' --consistent-read \
+  --query 'Item.[name.S, lastOrder.S, delivery.M.city.S]' --output text
+```
+
+如果还能查到 `Maya Chen`、`SO-10482` 和 `Seattle`，订单就保留下来了。你可以[在 DocKit 里查看这条记录](#dockit)。用下面的命令停止服务后，数据库文件仍会留在本机。
+
+```bash
+docker compose down
+```
+
+## 用 Java 运行 DynamoDB Local（无需 Docker） {#java}
+
+用 `java -version` 确认当前终端的 Java 版本至少是 17。如果 macOS 提示找不到 Java 运行时，检查 `JAVA_HOME`。
+
+在空目录里运行下面的命令，从 [AWS](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html) 下载压缩包和校验文件。只有 SHA-256 校验通过，命令才会解压文件。
+
+```bash
+base=https://d1ni2b6xgvw0s0.cloudfront.net/v2.x
+file=dynamodb_local_latest.tar.gz
+curl -fsSLO "$base/$file" &&
+  curl -fsSLO "$base/$file.sha256" &&
+  shasum -a 256 -c "$file.sha256" &&
+  tar -xzf "$file"
+```
+
+校验成功时，终端会显示 `dynamodb_local_latest.tar.gz: OK`。虽然 AWS 下载路径里写着 `v2.x`，我们实测时拿到的是 DynamoDB Local 3.3.2。
+
+留在解压目录里启动服务。
+
+```bash
+java -Djava.library.path=./DynamoDBLocal_lib \
+  -jar DynamoDBLocal.jar -sharedDb -port 8000
+```
+
+让服务在这个终端里继续运行。你可以[用 DocKit 连接](#dockit)，也可以另开一个终端[用 AWS CLI 验证连接](#verify)。
+
+用完后，回到第一个终端按 **Ctrl+C** 停止服务。下次从同一目录启动 JAR，就能继续使用原来的数据库文件。
+
+## DynamoDB Local 常见问题 {#troubleshooting}
+
+### 为什么 AWS CLI 能查到表，DocKit 却看不到？
+
+先确认 AWS CLI 和 DocKit 连的是同一个端点，再看「表过滤」有没有排除这张表。我们在 DocKit 2.1.0 上测试时，切换端口后偶尔还能在过滤器预览里看到旧端口的表名。遇到这种情况，重新打开保存的连接，核对实际的表名。
+
+如果启动时没加 `-sharedDb`，DynamoDB Local 会[根据访问密钥 ID 和区域选择数据库文件](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)。我们用 `dummy` 和 `us-east-1` 建好表，在同一个端点上试了两次。一次只换密钥 ID，另一次只换区域，两次查到的都是空列表。
+
+| 本地数据库文件 | 查到的表 |
+| --- | --- |
+| `dummy_us-east-1.db` | `Users` |
+| `another_us-east-1.db` | 无 |
+| `dummy_us-west-2.db` | 无 |
+
+换回 `dummy` 和 `us-east-1` 后，原来的订单又能查到了。DocKit 2.1.0 的本地模式也用这组值。
+
+要找回旧表，请用建表时的访问密钥 ID、区域和数据目录。后来再加 `-sharedDb`，服务会打开另一个共享文件，已有的数据库文件不会自动合并。
+
+### 端口 8000 被占用怎么办？
+
+把 Docker 或 Compose 的端口映射改成 `127.0.0.1:8001:8000`。终端里的 `DDB_LOCAL` 和 DocKit 的 **端点 URL** 都要改成 `http://127.0.0.1:8001`。容器内的端口仍是 `8000`。
+
+### 容器已经启动，为什么第一个请求就报错？
+
+如果日志提示 SQLite 无法打开数据库文件，检查容器用户能否往挂载到 `/home/dynamodblocal/data` 的目录里写文件。我们在 Mac 上遇到的就是权限问题。先在本机建好目录，再[用 Compose 挂载](#compose)，读写就恢复了。
+
+### 为什么第二次写入失败？
+
+在这个例子里，`ConditionalCheckFailedException` 表示 `demo-1` 已经存在，可以直接[读回原来的记录](#test-item)。
+
+如果 CLI 提示缺少凭据或区域，在当前终端重新执行 [CLI 配置命令](#verify)。
+
+*2026 年 12 月 22 日在 macOS 上实测，使用 Docker 29.8.2、Compose 5.6.0、AWS CLI 2.34.0、Java 21 和 DocKit 2.1.0。*
