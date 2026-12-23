@@ -91,7 +91,7 @@ For **Access Key**, enter your AWS region, access key ID, and secret access key.
 
 For **Assume Role**, select a source profile and enter the IAM role ARN from your administrator. Use the additional fields if your role requires an external ID or MFA. Assume the role before testing the connection.
 
-**DynamoDB Local** — for offline development. Point DocKit at `http://localhost:8000` with any region and dummy credentials. See the [DynamoDB Local guide](/blog/query-dynamodb-locally) for setup.
+**DynamoDB Local** — Choose **Local** and enter the endpoint, for example `http://127.0.0.1:8000`. DocKit supplies placeholder credentials. If a table appears only in the CLI, check [the local database file and region](/products/dockit/dynamodb-gui-client#local-tables).
 
 Use the filter in the connection form to choose which tables appear in the workspace. After connecting, use the [DynamoDB query guide](/docs/dockit/dynamodb-query-editor) to read and edit items.
 

@@ -49,7 +49,7 @@ head:
           }
         },
         "datePublished": "2026-04-08",
-        "dateModified": "2026-04-08",
+        "dateModified": "2026-12-22",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
           "@type": "WebPage",
@@ -62,82 +62,21 @@ head:
 
 # 使用 DocKit 访问和管理本地 DynamoDB
 
-**DynamoDB Local** 让您能够离线开发、快速迭代并避免 AWS 成本——但要高效管理它需要合适的工具。本指南将向您展示如何设置 DynamoDB Local，并使用 DocKit 访问、查询和管理本地表。
+先用 **DynamoDB Local** 复现查询，再到团队的 AWS 测试账号验证权限和实际表现。本篇会用 DocKit 连接本地端点、查询测试记录，并把同一套数据用到自动化测试里。
 
 ## 为什么要本地查询 DynamoDB？
 
-### 💰 零 AWS 成本
+例如，订单列表漏了一条记录。可以在本地表里写入几条分区键相同、排序键不同的测试数据，逐步调整查询范围。每次修改后都用同一组订单号核对结果，避免碰到线上数据。
 
-**云端 DynamoDB 成本：**
-- 读/写容量单位：每百万请求 $0.25-1.25
-- 存储：每 GB-月 $0.25
-- 数据传输：每 GB $0.09
-
-**开发团队影响：**
-```
-5 名开发者 × 每天 1,000 次查询 × 30 天 = 每月 150,000 次请求
-成本：~$20-50/月（仅用于开发！）
-```
-
-**DynamoDB Local：**
-- **$0** - 完全免费
-
-### ⚡ 更快的开发周期
-
-| 操作 | AWS DynamoDB | DynamoDB Local |
-|-----------|--------------|----------------|
-| **查询延迟** | 10-50ms | < 5ms |
-| **表创建** | ~30秒 | < 1秒 |
-| **架构更改** | 慢（生产风险） | 即时 |
-| **重置数据** | 手动删除 | Docker 重启 |
-
-### 🔒 无需 AWS 凭证
-
-- 本地开发无需 IAM 设置
-- 无凭证轮换
-- 无意外的生产访问
-- 初级开发者可以安全测试
-
-### ✈️ 离线开发
-
-随处工作：
-- 飞行和旅行
-- 远程位置
-- 网络中断
-- 受限环境
-
----
+本地实例无法验证团队的 IAM 权限和真实吞吐量。准备切到 AWS 时，先在 DocKit 旗舰版中[通过 AWS SSO 连接测试账号](/zh/products/dockit/dynamodb-gui-client#features)，核对区域、角色和表名，再运行同一条只读查询。
 
 ## 快速开始：DynamoDB Local 设置
 
 ### 选项 1：Docker（推荐）
 
-**步骤 1：运行 DynamoDB Local**
-```bash
-docker run -d \
-  --name dynamodb-local \
-  -p 8000:8000 \
-  amazon/dynamodb-local
-```
+按照[搭建指南](/zh/blog/setup-dynamodb-local#docker)启动容器。空库也能连接。在 DocKit 中选择**新建连接 → DynamoDB → 本地**，输入 `http://127.0.0.1:8000`，测试并保存连接。也可以用 AWS CLI 的 [`list-tables` 命令](/zh/blog/setup-dynamodb-local#verify)检查端点。
 
-**步骤 2：验证它正在运行**
-```bash
-curl http://localhost:8000
-# 应该返回："healthy"
-```
-
-**步骤 3：使用 DocKit 连接**
-1. 打开 DocKit
-2. 添加连接 → DynamoDB
-3. 选择"DynamoDB Local"
-4. 端点：`http://localhost:8000`
-5. 区域：`us-east-1`（本地任何区域都可以）
-6. 访问密钥：`fakekey`（任何值都可以）
-7. 密钥：`fakesecret`（任何值都可以）
-
-✅ **您已准备好查询！**
-
----
+如果已经按指南建好了 `Users` 表，直接从下面的可视化查询构建器开始。CLI 能列出表，DocKit 却看不到时，先检查[本地实例配置](/zh/products/dockit/dynamodb-gui-client#local-tables)。
 
 ### 选项 2：JAR 文件（无 Docker）
 
@@ -147,7 +86,6 @@ curl http://localhost:8000
 mkdir ~/dynamodb-local
 cd ~/dynamodb-local
 
-# 下载（截至 2026 年为 1.21.0）
 wget https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_latest.tar.gz
 
 # 解压
@@ -194,21 +132,13 @@ npm run dynamodb
 
 ### 使用 DocKit GUI
 
-1. **连接到 DynamoDB Local**（见上面的快速开始）
-2. **创建表：**
-   - 单击"创建表"按钮
-   - 表名：`Users`
-   - 分区键：`userId`（字符串）
-   - （可选）排序键：`email`（字符串）
-   - 读/写容量：任何值（本地忽略）
-3. **单击"创建"**
-
-表在 < 1 秒内创建！
+在旗舰版中打开**管理**，创建 `Users` 表。分区键填 `userId`，类型选字符串，排序键留空。以下更新和删除操作只用 `userId` 定位记录。社区版用户可以用下面的 CLI 命令建表。
 
 ### 使用 AWS CLI
 
 ```bash
-aws dynamodb create-table \
+AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy AWS_DEFAULT_REGION=us-east-1 \
+  aws dynamodb create-table \
   --endpoint-url http://localhost:8000 \
   --table-name Users \
   --attribute-definitions \
@@ -296,27 +226,9 @@ DELETE FROM Users WHERE userId = 'user-002'
 
 ### 1. 在测试之间重置数据
 
-**Docker：**
-```bash
-# 停止并删除容器（删除所有数据）
-docker stop dynamodb-local
-docker rm dynamodb-local
+如果测试用的是[内存模式的临时容器](/zh/blog/setup-dynamodb-local#docker)，停止容器就会清空数据。重新运行启动命令，再建表并导入测试数据。
 
-# 启动新实例
-docker run -d --name dynamodb-local -p 8000:8000 amazon/dynamodb-local
-```
-
-**带持久化的 JAR：**
-```bash
-# 使用数据目录运行
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb \
-  -dbPath ./data
-
-# 重置数据
-rm -rf ./data
-```
+使用持久化存储时，为下一次测试另建空目录，保留原来的数据库文件。
 
 ### 2. 种子数据脚本
 
@@ -330,8 +242,8 @@ const client = new DynamoDBClient({
   endpoint: 'http://localhost:8000',
   region: 'us-east-1',
   credentials: {
-    accessKeyId: 'fakekey',
-    secretAccessKey: 'fakesecret'
+    accessKeyId: 'dummy',
+    secretAccessKey: 'dummy'
   }
 });
 
@@ -364,32 +276,7 @@ node seed-local-dynamodb.js
 
 ### 3. Docker Compose 实现团队一致性
 
-**docker-compose.yml：**
-```yaml
-version: '3.8'
-services:
-  dynamodb-local:
-    image: amazon/dynamodb-local
-    container_name: dynamodb
-    ports:
-      - "8000:8000"
-    command: "-jar DynamoDBLocal.jar -sharedDb"
-    volumes:
-      - ./dynamodb-data:/home/dynamodblocal/data
-```
-
-**使用：**
-```bash
-# 启动
-docker-compose up -d
-
-# 停止（保留数据）
-docker-compose down
-
-# 重置数据
-rm -rf ./dynamodb-data
-docker-compose up -d
-```
+使用[搭建指南中的 Compose 配置](/zh/blog/setup-dynamodb-local#compose)，让数据库把文件写入挂载目录。每位开发者在自己的目录中启动服务，再[重建容器并读回订单](/zh/blog/setup-dynamodb-local#recreate)，检查数据是否保留。
 
 ---
 
@@ -438,20 +325,11 @@ jobs:
 
 ### 本地不可用的功能
 
-❌ **DynamoDB Streams**：无流处理
-❌ **全局表**：多区域复制
-❌ **时间点恢复**：备份
-❌ **自动扩展**：容量管理
-❌ **CloudWatch 指标**：监控
-❌ **IAM 身份验证**：始终使用假凭证
+请在 AWS 测试账号中验证 IAM 权限、跨区域复制、时间点恢复、自动扩缩容和 CloudWatch 指标。
 
 ### 行为差异
 
-⚠️ **最终一致性**：本地始终是强一致性
-⚠️ **容量单位**：被忽略（无限制）
-⚠️ **数据持久化**：取决于配置（内存 vs. 文件）
-
-**建议：** 99% 的开发使用本地，在暂存环境中测试生产行为。
+本地查询通常很快就能读到刚写入的数据，但默认读取仍是最终一致的。本地实例会忽略预置吞吐量设置，DynamoDB Streams 创建分片的频率也可能与线上不同。详见 [AWS 的 DynamoDB Local 使用说明](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)。
 
 ---
 
@@ -480,23 +358,9 @@ DYNAMODB_ENDPOINT=http://localhost:8000
 # DYNAMODB_ENDPOINT 未设置 = 使用 AWS
 ```
 
-### 2. 共享数据库 vs. 每表文件
+### 2. 让 DocKit 和 CLI 读写同一个数据库 {#_2-共享数据库-vs-每表文件}
 
-**共享数据库**（推荐）：
-```bash
-java -jar DynamoDBLocal.jar -sharedDb
-```
-- 所有表一个文件
-- 更快
-- 更简单
-
-**每表文件：**
-```bash
-java -jar DynamoDBLocal.jar
-```
-- 每个表单独文件
-- 更好的隔离
-- 更容易调试
+用 `-sharedDb` 启动磁盘模式时，所有客户端共用 `shared-local-instance.db`。省略这个参数后，DynamoDB Local 根据访问密钥 ID 和区域选择文件。只在一个客户端里能看到表时，先[核对建表时的配置](/zh/blog/setup-dynamodb-local#troubleshooting)。
 
 ### 3. 版本固定
 
@@ -556,35 +420,13 @@ docker ps | grep dynamodb
 docker start dynamodb-local
 ```
 
-**问题：InvalidSignatureException**
-```
-InvalidSignatureException：我们计算的请求签名不匹配
-```
+**签名错误或找不到表**
 
-**解决方案：**
-使用任何凭证（本地不验证）：
-```javascript
-credentials: {
-  accessKeyId: 'test',
-  secretAccessKey: 'test'
-}
-```
+先核对本地端点、区域和临时凭据。可以按[本地 CLI 配置](/zh/blog/setup-dynamodb-local#verify)列出表名，再与 DocKit 中保存的连接对照。
 
-**问题：表已存在**
-```
-ResourceInUseException：表已存在
-```
+**表已存在**
 
-**解决方案：**
-```bash
-# 首先删除表
-aws dynamodb delete-table \
-  --endpoint-url http://localhost:8000 \
-  --table-name Users
-
-# 或重置整个数据库（Docker）
-docker restart dynamodb-local
-```
+遇到 `ResourceInUseException` 时，先检查现有表的键结构。如果已经创建了示例表，直接运行查询。要从头测试，请另开一个空实例，保留原表。
 
 ---
 
@@ -691,47 +533,15 @@ const getDynamoDBClient = () => {
 
 ## 了解更多
 
-- **[DynamoDB GUI 客户端](/zh/products/dockit/dynamodb-gui-client)** - DocKit DynamoDB 功能
-- **[DynamoDB GUI 客户端](/zh/products/dockit/dynamodb-gui-client)** - DynamoDB 功能与 PartiQL
+- [在 DocKit 中用 AWS SSO 或 Assume Role 连接 DynamoDB](/zh/products/dockit/dynamodb-gui-client#features)
+- [对比 DocKit 和 Dynobase 的 AWS 登录方式、AI 权限和价格](/zh/products/dockit/dockit-vs-dynobase)
 - **[最佳 DynamoDB GUI 客户端](/zh/blog/best-dynamodb-gui-client-2026)** - 工具对比
-- **[下载 DocKit](/zh/download)** - 免费开始
+- [下载 DocKit](/zh/download#dockit) · [查看旗舰版功能和价格](/zh/pricing)
 
 ---
 
 ## 快速参考命令
 
-**Docker：**
-```bash
-# 启动
-docker run -d -p 8000:8000 --name dynamodb-local amazon/dynamodb-local
-
-# 停止
-docker stop dynamodb-local
-
-# 重启（清除数据）
-docker rm dynamodb-local && docker run -d -p 8000:8000 --name dynamodb-local amazon/dynamodb-local
-```
-
-**AWS CLI：**
-```bash
-# 列出表
-aws dynamodb list-tables --endpoint-url http://localhost:8000
-
-# 描述表
-aws dynamodb describe-table --table-name Users --endpoint-url http://localhost:8000
-
-# 删除表
-aws dynamodb delete-table --table-name Users --endpoint-url http://localhost:8000
-```
-
-**DocKit 连接：**
-```
-端点：http://localhost:8000
-区域：us-east-1
-访问密钥：（任何值）
-密钥：（任何值）
-```
-
----
-
-*最后更新：2026 年 1 月*
+- [启动 DynamoDB Local 临时容器](/zh/blog/setup-dynamodb-local#docker)
+- [配置 AWS CLI 并列出本地表](/zh/blog/setup-dynamodb-local#verify)
+- [在 DocKit 中连接空库并建表](/zh/blog/setup-dynamodb-local#dockit)

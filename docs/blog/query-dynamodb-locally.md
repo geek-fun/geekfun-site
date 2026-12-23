@@ -49,7 +49,7 @@ head:
           }
         },
         "datePublished": "2026-04-08",
-        "dateModified": "2026-04-08",
+        "dateModified": "2026-12-22",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://www.geekfun.club/blog/query-dynamodb-locally"
@@ -61,82 +61,21 @@ head:
 
 # Access and Manage Local DynamoDB with DocKit
 
-**DynamoDB Local** lets you develop offline, iterate faster, and avoid AWS costs—but managing it efficiently requires the right tool. This guide shows how to set up DynamoDB Local and access, query, and manage your local tables with DocKit.
+Use **DynamoDB Local** to reproduce a query, then verify permissions and performance in your team’s AWS test account. This guide covers connecting DocKit to a local endpoint, querying test items and reusing fixtures in automated tests.
 
 ## Why Query DynamoDB Locally?
 
-### 💰 Zero AWS Costs
+Suppose one order is missing from a customer’s order history. Add a few test items with the same partition key and different sort keys to a local table. Adjust the range condition and check the returned order IDs against the same sample each time.
 
-**Cloud DynamoDB Costs:**
-- Read/Write Capacity Units: $0.25-1.25 per million requests
-- Storage: $0.25 per GB-month
-- Data Transfer: $0.09 per GB
-
-**Development Team Impact:**
-```
-5 developers × 1,000 queries/day × 30 days = 150,000 requests/month
-Cost: ~$20-50/month (just for development!)
-```
-
-**DynamoDB Local:**
-- **$0** - Completely free
-
-### ⚡ Faster Development Cycle
-
-| Operation | AWS DynamoDB | DynamoDB Local |
-|-----------|--------------|----------------|
-| **Query Latency** | 10-50ms | < 5ms |
-| **Table Creation** | ~30s | < 1s |
-| **Schema Changes** | Slow (production risk) | Instant |
-| **Reset Data** | Manual deletion | Docker restart |
-
-### 🔒 No AWS Credentials Required
-
-- No IAM setup needed for local development
-- No credential rotation
-- No accidental production access
-- Junior developers can test safely
-
-### ✈️ Offline Development
-
-Work anywhere:
-- Flights and travel
-- Remote locations
-- Network outages
-- Restricted environments
-
----
+A local test won’t tell you whether your AWS role can read the table or how much throughput your workload needs. In DocKit Ultimate, [connect to a test account with AWS SSO](/products/dockit/dynamodb-gui-client#features), verify the region, role and table name, then run the same read query.
 
 ## Quick Start: DynamoDB Local Setup
 
 ### Option 1: Docker (Recommended)
 
-**Step 1: Run DynamoDB Local**
-```bash
-docker run -d \
-  --name dynamodb-local \
-  -p 8000:8000 \
-  amazon/dynamodb-local
-```
+Start the container with the [Docker command in the setup guide](/blog/setup-dynamodb-local#docker). You can connect to an empty database. In DocKit, choose **New Connection → DynamoDB → Local**, enter `http://127.0.0.1:8000`, then test and save the connection. You can also [check the endpoint with `list-tables`](/blog/setup-dynamodb-local#verify) in the AWS CLI.
 
-**Step 2: Verify it's running**
-```bash
-curl http://localhost:8000
-# Should return: "healthy"
-```
-
-**Step 3: Connect with DocKit**
-1. Open DocKit
-2. Add Connection → DynamoDB
-3. Select "DynamoDB Local"
-4. Endpoint: `http://localhost:8000`
-5. Region: `us-east-1` (any region works locally)
-6. Access Key: `fakekey` (any value works)
-7. Secret Key: `fakesecret` (any value works)
-
-✅ **You're ready to query!**
-
----
+If the guide’s `Users` table is already in place, skip to the visual query builder below. If only the CLI sees the table, check [the local database settings](/products/dockit/dynamodb-gui-client#local-tables).
 
 ### Option 2: JAR File (No Docker)
 
@@ -146,7 +85,6 @@ curl http://localhost:8000
 mkdir ~/dynamodb-local
 cd ~/dynamodb-local
 
-# Download (1.21.0 as of 2026)
 wget https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_latest.tar.gz
 
 # Extract
@@ -193,21 +131,13 @@ npm run dynamodb
 
 ### Using DocKit GUI
 
-1. **Connect to DynamoDB Local** (see Quick Start above)
-2. **Create Table:**
-   - Click "Create Table" button
-   - Table Name: `Users`
-   - Partition Key: `userId` (String)
-   - (Optional) Sort Key: `email` (String)
-   - Read/Write Capacity: Any values (ignored locally)
-3. **Click "Create"**
-
-Table created in < 1 second!
+In Ultimate, open **Manage** and create a table named `Users`. Set the string partition key to `userId` and leave the sort key blank. The update and delete examples below identify each item by `userId` alone. With Community, create the table using the CLI instead.
 
 ### Using AWS CLI
 
 ```bash
-aws dynamodb create-table \
+AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy AWS_DEFAULT_REGION=us-east-1 \
+  aws dynamodb create-table \
   --endpoint-url http://localhost:8000 \
   --table-name Users \
   --attribute-definitions \
@@ -295,27 +225,9 @@ DELETE FROM Users WHERE userId = 'user-002'
 
 ### 1. Reset Data Between Tests
 
-**Docker:**
-```bash
-# Stop and remove container (deletes all data)
-docker stop dynamodb-local
-docker rm dynamodb-local
+Stopping the [in-memory container](/blog/setup-dynamodb-local#docker) clears its data. Run the startup command again, recreate the table and reload your fixtures.
 
-# Start fresh instance
-docker run -d --name dynamodb-local -p 8000:8000 amazon/dynamodb-local
-```
-
-**JAR with Persistence:**
-```bash
-# Run with data directory
-java -Djava.library.path=./DynamoDBLocal_lib \
-  -jar DynamoDBLocal.jar \
-  -sharedDb \
-  -dbPath ./data
-
-# Reset data
-rm -rf ./data
-```
+For a file-backed instance, start the next test in a new, empty data directory to keep the original database intact.
 
 ### 2. Seed Data Script
 
@@ -329,8 +241,8 @@ const client = new DynamoDBClient({
   endpoint: 'http://localhost:8000',
   region: 'us-east-1',
   credentials: {
-    accessKeyId: 'fakekey',
-    secretAccessKey: 'fakesecret'
+    accessKeyId: 'dummy',
+    secretAccessKey: 'dummy'
   }
 });
 
@@ -363,32 +275,7 @@ node seed-local-dynamodb.js
 
 ### 3. Docker Compose for Team Consistency
 
-**docker-compose.yml:**
-```yaml
-version: '3.8'
-services:
-  dynamodb-local:
-    image: amazon/dynamodb-local
-    container_name: dynamodb
-    ports:
-      - "8000:8000"
-    command: "-jar DynamoDBLocal.jar -sharedDb"
-    volumes:
-      - ./dynamodb-data:/home/dynamodblocal/data
-```
-
-**Usage:**
-```bash
-# Start
-docker-compose up -d
-
-# Stop (preserve data)
-docker-compose down
-
-# Reset data
-rm -rf ./dynamodb-data
-docker-compose up -d
-```
+Use the [Compose configuration in the setup guide](/blog/setup-dynamodb-local#compose) so DynamoDB writes to the mounted directory. Each developer can start the service in a separate working directory, then [recreate the container and read the order back](/blog/setup-dynamodb-local#recreate) to check persistence.
 
 ---
 
@@ -469,20 +356,11 @@ beforeAll(async () => {
 
 ### Features NOT Available Locally
 
-❌ **DynamoDB Streams**: No stream processing
-❌ **Global Tables**: Multi-region replication
-❌ **Point-in-Time Recovery**: Backups
-❌ **Auto Scaling**: Capacity management
-❌ **CloudWatch Metrics**: Monitoring
-❌ **IAM Authentication**: Always uses fake credentials
+Use an AWS test account to verify IAM permissions, multi-region replication, point-in-time recovery, auto scaling and CloudWatch metrics.
 
 ### Behavior Differences
 
-⚠️ **Eventual Consistency**: Local is always strongly consistent
-⚠️ **Capacity Units**: Ignored (no throttling)
-⚠️ **Data Persistence**: Depends on configuration (in-memory vs. file)
-
-**Recommendation:** Use local for 99% of development, test production behavior in staging.
+Local reads often return a new value immediately, even though the default read is eventually consistent. DynamoDB Local ignores provisioned throughput settings. DynamoDB Streams can also create shards at a different rate locally. See the [AWS usage notes for DynamoDB Local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html).
 
 ---
 
@@ -511,23 +389,9 @@ DYNAMODB_ENDPOINT=http://localhost:8000
 # DYNAMODB_ENDPOINT not set = use AWS
 ```
 
-### 2. Shared Database vs. Per-Table Files
+### 2. Share a database between DocKit and the CLI {#_2-shared-database-vs-per-table-files}
 
-**Shared Database** (recommended):
-```bash
-java -jar DynamoDBLocal.jar -sharedDb
-```
-- One file for all tables
-- Faster
-- Simpler
-
-**Per-Table Files:**
-```bash
-java -jar DynamoDBLocal.jar
-```
-- Separate file per table
-- Better isolation
-- Easier to debug
+With file storage and `-sharedDb`, all clients use `shared-local-instance.db`. Without that flag, DynamoDB Local chooses a file by access key ID and region. If a table appears in only one client, [check the settings used to create it](/blog/setup-dynamodb-local#troubleshooting).
 
 ### 3. Version Pin
 
@@ -587,35 +451,13 @@ docker ps | grep dynamodb
 docker start dynamodb-local
 ```
 
-**Problem: InvalidSignatureException**
-```
-InvalidSignatureException: The request signature we calculated does not match
-```
+**Signature errors or missing tables**
 
-**Solution:**
-Use any credentials (they're not validated locally):
-```javascript
-credentials: {
-  accessKeyId: 'test',
-  secretAccessKey: 'test'
-}
-```
+Check the endpoint, region and temporary credentials. Use the [local CLI setup](/blog/setup-dynamodb-local#verify) to list the tables and compare them with the saved connection in DocKit.
 
-**Problem: Table Already Exists**
-```
-ResourceInUseException: Table already exists
-```
+**Table already exists**
 
-**Solution:**
-```bash
-# Delete table first
-aws dynamodb delete-table \
-  --endpoint-url http://localhost:8000 \
-  --table-name Users
-
-# Or reset entire database (Docker)
-docker restart dynamodb-local
-```
+If you get `ResourceInUseException`, check the existing table’s key schema. If you already created the sample table, go straight to the queries. To start over, use a separate empty instance and keep the original table intact.
 
 ---
 
@@ -722,47 +564,15 @@ const getDynamoDBClient = () => {
 
 ## Learn More
 
-- **[DynamoDB GUI Client](/products/dockit/dynamodb-gui-client)** - DocKit DynamoDB features
-- **[DynamoDB GUI Client](/products/dockit/dynamodb-gui-client)** - DynamoDB features and PartiQL
+- [Connect to DynamoDB with AWS SSO or Assume Role](/products/dockit/dynamodb-gui-client#features)
+- [Compare AWS access, AI permissions and pricing in DocKit and Dynobase](/products/dockit/dockit-vs-dynobase)
 - **[Best DynamoDB GUI Clients](/blog/best-dynamodb-gui-client-2026)** - Tool comparison
-- **[Download DocKit](/download)** - Get started free
+- [Download DocKit](/download#dockit) · [See Ultimate features and pricing](/pricing)
 
 ---
 
 ## Quick Reference Commands
 
-**Docker:**
-```bash
-# Start
-docker run -d -p 8000:8000 --name dynamodb-local amazon/dynamodb-local
-
-# Stop
-docker stop dynamodb-local
-
-# Restart (clear data)
-docker rm dynamodb-local && docker run -d -p 8000:8000 --name dynamodb-local amazon/dynamodb-local
-```
-
-**AWS CLI:**
-```bash
-# List tables
-aws dynamodb list-tables --endpoint-url http://localhost:8000
-
-# Describe table
-aws dynamodb describe-table --table-name Users --endpoint-url http://localhost:8000
-
-# Delete table
-aws dynamodb delete-table --table-name Users --endpoint-url http://localhost:8000
-```
-
-**DocKit Connection:**
-```
-Endpoint: http://localhost:8000
-Region: us-east-1
-Access Key: (any value)
-Secret Key: (any value)
-```
-
----
-
-*Last updated: January 2026*
+- [Start a disposable DynamoDB Local container](/blog/setup-dynamodb-local#docker)
+- [Configure the AWS CLI and list local tables](/blog/setup-dynamodb-local#verify)
+- [Connect to an empty database and create a table in DocKit](/blog/setup-dynamodb-local#dockit)
