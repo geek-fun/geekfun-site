@@ -47,13 +47,13 @@ For LLM context settings, you can write both a global system prompt and per-conn
 
 Inside Queries, the AI Assistant sidebar opens as a resizable right drawer across any connected engine. It already sees your active connection, current schema, and open SQL editor, so you can ask it to explain a query, track down an error, or rewrite a slow statement without leaving your tab.
 
-You can ask in plain English:
+We tried this with a sample of 8,360 simulated shipments across six warehouses.
 
-> "Find the top 10 customers by revenue this quarter."
+> Check November shipments. Which warehouse had the most late deliveries? Use the promised date on each shipment.
 
-The agent reads live metadata, finds the right tables and joins, writes SQL in your database's dialect, and runs the read query. Give it a slow query and it checks the indexes and execution plan, suggests a rewrite, and explains where the time goes.
+Oakland had 225 late deliveries. We asked Data Studio to break them down by carrier. Northline handled 154 of those 225, or 68.4%. Its own late rate was 42.9% because 154 of the 359 packages it carried arrived late.
 
-![SqlKit Agentic Data Studio answering a plain-English revenue question by running parallel read-only SQLite queries, returning a formatted summary table, and showing the generated SQL](/blog/introducing-sqlkit/sqlkit-data-studio-query.png)
+![SqlKit Data Studio breaks down Oakland’s 225 late deliveries by carrier. Northline accounts for 154.](/sqlkit/studio.webp)
 
 ### Five layers of safety
 
@@ -101,7 +101,7 @@ Press `Cmd+Enter` on macOS or `Ctrl+Enter` on Windows and Linux to run selected 
 
 Hit `F6` (or right-click a statement) to run `EXPLAIN` or `EXPLAIN ANALYZE` at the cursor without highlighting anything first. You get three tabs: an interactive Tree View that shows total estimated cost and flags the most expensive operator, a flat Summary Table, and the engine's Raw Output.
 
-![SqlKit Queries workspace showing a PostgreSQL join query and its visual EXPLAIN Tree view highlighting estimated cost and the most expensive Sort node](/sqlkit-explain-tree.png)
+![PostgreSQL execution plan for the November shipment query, with a Sort above the aggregate and joins.](/sqlkit/plan.webp)
 
 ## Browsing tables, schemas, and ER diagrams
 
@@ -109,11 +109,13 @@ Double-click any table in the object tree to look at rows, columns, indexes, for
 
 The grid uses virtual scrolling so large result sets stay snappy. You can search across columns, drop a raw SQL `WHERE` clause into the filter bar, apply column operators (`=`, `!=`, `LIKE`, `>=`, `<=`, `BETWEEN`), open nested JSON cells in a dedicated viewer, and edit, duplicate, or batch-delete rows with primary-key checks. For single-table `SELECT` queries, SqlKit checks editability automatically so you can fix a row right inside a query tab, or export the results as CSV, JSON, or SQL.
 
-![SqlKit table browser with virtual-scrolled data grid, SQL WHERE filtering, column types, and inline row actions](/sqlkit-data-view-table-ui.webp)
+To check those 154 shipments, filter `shipments` by warehouse, carrier and ship date, then add `delivered_at > due_date`. A package shipped in November still counts if it arrived in December.
+
+![SqlKit filters shipments to 154 late Northline deliveries from Oakland. The AI Assistant shows the date filter.](/sqlkit/grid.webp)
 
 For schema visualization and bulk data movement, SqlKit includes two dedicated tools. Interactive ER diagrams lay out live foreign-key links with Dagre, complete with a schema picker, table search, expandable column lists, drag-to-arrange table cards, canvas pan and trackpad pinch zoom, Fit to Screen and Reset Layout controls, connected-table highlighting, and double-click to open any table. Bulk Transfer includes guided Export (2-step) and Import (3-step) wizards for CSV, JSONL, SQL, and Excel (`.xlsx`) at table, database, or server scope, with automatic format detection, 10-row import preview, column mapping, conflict modes (`Skip`, `Replace`, `Upsert`, `Abort`), Dry Run checks, and a background Task Manager.
 
-![SqlKit interactive ER diagram showing tables, column types, primary keys, and foreign-key relationships](/sqlkit-er-diagram-ui.webp)
+![SqlKit ER diagram linking shipments to warehouses, carriers and orders through foreign keys.](/sqlkit/diagram.webp)
 
 ## Security, SSL, and SSH tunnels
 
@@ -121,7 +123,7 @@ Connection configs, credentials, and API keys stay stored locally on your machin
 
 For private networks, you can save reusable SSH tunnel profiles, drag to reorder multi-hop bastion chains with a live path preview, pull host aliases from `~/.ssh/config`, route the first hop through the OS HTTP CONNECT proxy, and authenticate with passwords, private keys with passphrases, Unix SSH agent, or Windows Pageant, with automatic tunnel keepalive and reconnect.
 
-![SqlKit Edit Connection dialog showing SSL/TLS modes, SSH tunnel hop settings, and per-connection AI permission controls](/sqlkit-ssh-tunnel-ui.png)
+![SqlKit’s West Coast Bastion profile with SSH Agent selected and a Test Connection button.](/sqlkit/ssh.webp)
 
 ## How SqlKit compares
 

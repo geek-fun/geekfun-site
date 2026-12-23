@@ -62,7 +62,7 @@ Visual dialogs cover creating databases, schemas, and new tables plus read-only 
 
 Choose **Show ER Diagram** from any database, schema, or table context menu to plot live table columns and foreign-key relationships on an interactive canvas.
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="SqlKit interactive ER diagram displaying table cards, column types, and orthogonal foreign-key connectors" caption="ER diagrams compute an automatic dagre layout from live database foreign keys and let you drag cards to adjust positions." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="SqlKit interactive ER diagram displaying table cards, column types, and orthogonal foreign-key connectors" caption="ER diagrams compute an automatic dagre layout from live database foreign keys and let you drag cards to adjust positions." :width="2944" :height="1952" />
 
 ### Canvas navigation & exploration
 

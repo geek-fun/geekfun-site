@@ -65,7 +65,9 @@ SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区�
 
 在 Data Studio 里，你可以为每次会话选择助手能用的数据源。如果已经在查询页写好了 SQL，可以直接在侧边栏问某个筛选条件是什么意思。助手会结合当前连接、表结构和编辑器里的 SQL 来解释。
 
-![SqlKit Agentic Data Studio](/sqlkit-data-studio-ui.webp)
+再看一个[模拟物流案例](/zh/blog/introducing-sqlkit)。我们先问 11 月哪个仓库延误最多，再追问这些包裹由谁承运。奥克兰仓的 225 单延误中，Northline 占了 154 单。
+
+![SqlKit 数据工作室按承运商拆分奥克兰仓的 225 单延迟配送，其中 154 单由 Northline 承运。](/sqlkit/studio-zh.webp)
 
 ### 自然语言转 SQL
 
@@ -87,7 +89,9 @@ SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区�
 
 编辑器就是 Monaco——VS Code 用的那个引擎。语法高亮、schema 自动补全、多标签、可配置格式化（`Shift+Alt+F`）。
 
-![SqlKit SQL 编辑器](/sqlkit-sql-editor-ui.webp)
+为什么查询结果里 Northline 的延误率是 42.9%，对话里却出现了 68.4%？侧边栏里的 AI 助手看得到当前 SQL，可以解释这两个数字的分母。前者按 Northline 承运的 359 单计算，后者按奥克兰仓延误的 225 单计算。
+
+![SqlKit 在多个数据库标签页中打开 PostgreSQL 编辑器，右侧 AI 助手解释延迟率的计算方式。](/sqlkit/assistant-zh.webp)
 
 按 `⌘ + Enter` 或 `Ctrl + Enter` 运行选中的 SQL 或光标所在语句。支持执行计划的数据库可使用**解释**功能。更多操作见 [SQL 编辑器快捷键](/zh/docs/sqlkit/keyboard-shortcuts)。
 
@@ -109,7 +113,7 @@ SqlKit 是支持 macOS、Windows 和 Linux 的桌面 SQL 客户端。用社区�
 
 在旗舰版的 ER 图中，可以沿着外键查看表之间的关系，放大画布后点选节点检查相关表和索引。
 
-![SqlKit ER 图](/sqlkit-er-diagram-ui.webp)
+![SqlKit ER 图展示发货表通过外键关联仓库、承运商和订单表。](/sqlkit/diagram.webp)
 
 ## 社区版和旗舰版怎么选？ {#对比}
 

@@ -71,7 +71,7 @@ Check the drafted SQL, then copy or open it in **Queries** to run, inspect with 
 
 </DocsSteps>
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SqlKit Data Studio with attached database schema context, model selector, and drafted SQL" caption="Agentic Data Studio uses live schema inspection tools to draft SQL while keeping tool calls visible." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="SqlKit Data Studio breaks down Oakland’s 225 late deliveries by carrier. Northline accounts for 154." caption="Ask which warehouse had the most late deliveries, then break down the results by carrier in the same conversation." :width="2944" :height="1952" />
 
 ## Use the AI Assistant beside a query {#assistant}
 

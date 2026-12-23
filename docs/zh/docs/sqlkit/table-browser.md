@@ -8,7 +8,7 @@ outline: [2, 3]
 
 在**查询**侧栏的对象树中双击任意表，即可在独立标签页中打开。每个表标签页底部有五个视图：**Data（数据）**、**Schema（结构）**、**Indexes（索引）**、**Foreign Keys（外键）** 和 **Triggers（触发器）**，并显示各自的数量。
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="SqlKit 数据表格视图，包含搜索框、SQL 过滤器、列选择器与行操作菜单" caption="虚拟滚动表格将全表搜索、SQL 过滤、列显隐与行操作集中在同一工具栏。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid-zh.webp" alt="SqlKit 数据表格视图，包含搜索框、SQL 过滤器、列选择器与行操作菜单" caption="虚拟滚动表格将全表搜索、SQL 过滤、列显隐与行操作集中在同一工具栏。" :width="2944" :height="1952" />
 
 ## 虚拟滚动与网格布局
 

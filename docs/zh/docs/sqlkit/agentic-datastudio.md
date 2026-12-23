@@ -71,7 +71,7 @@ Data Studio 支持 41+ 种 SQL 引擎，覆盖 PostgreSQL 及 PG 兼容引擎、
 
 </DocsSteps>
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SqlKit Data Studio 展示挂载的数据源、模型选择器与生成的 SQL" caption="Agentic Data Studio 通过元数据工具读取真实表结构，并展示每次工具调用和生成的 SQL。" :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio-zh.webp" alt="SqlKit 数据工作室按承运商拆分奥克兰仓的 225 单延迟配送，其中 154 单由 Northline 承运。" caption="先问哪个仓库延误最多，再在同一段对话里追问各家承运商分别延误了多少单。" :width="2944" :height="1952" />
 
 ## 在查询页使用 AI 助手侧边栏 {#assistant}
 

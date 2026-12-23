@@ -17,7 +17,7 @@ SqlKit 是开源的桌面 SQL 客户端，基于 Rust、Tauri v2 和 Vue 3 开�
 
 </div>
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit 桌面工作区：左侧数据库对象树、右侧多标签页 Monaco SQL 编辑器与虚拟滚动结果表格" caption="查询工作区将对象树、多标签页 Monaco SQL 编辑器和结果表格并排显示。" :width="3424" :height="2224" eager />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit 桌面工作区：左侧数据库对象树、右侧多标签页 Monaco SQL 编辑器与虚拟滚动结果表格" caption="查询工作区将对象树、多标签页 Monaco SQL 编辑器和结果表格并排显示。" :width="2944" :height="1952" eager />
 
 ## 主要能力
 

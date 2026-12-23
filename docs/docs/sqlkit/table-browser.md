@@ -8,7 +8,7 @@ outline: [2, 3]
 
 Double-click any table in the **Queries** object tree to open it in a tab. Five sub-tabs sit at the bottom (**Data**, **Schema**, **Indexes**, **Foreign Keys**, and **Triggers**), each with a live item count.
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="SqlKit table data grid showing filter controls, column headers, and row actions" caption="The table grid puts search, SQL WHERE filtering, column toggles, and row actions in one toolbar." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid.webp" alt="SqlKit table data grid showing filter controls, column headers, and row actions" caption="The table grid puts search, SQL WHERE filtering, column toggles, and row actions in one toolbar." :width="2944" :height="1952" />
 
 ## Virtual-scrolled grid & layout
 

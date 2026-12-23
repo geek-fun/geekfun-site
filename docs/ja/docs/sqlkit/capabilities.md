@@ -21,7 +21,7 @@ SqlKit ではデータベースへの接続、テーブルの閲覧、SQL の実
 
 [接続の追加とテスト](/ja/docs/sqlkit/connect-to-database) · [SSH トンネル（英語）](/docs/sqlkit/ssh-tunnel)
 
-<DocsFigure src="/sqlkit-client-ui.png" alt="SqlKit の接続管理画面に表示された保存済み接続" caption="接続カードから接続を開いたり、設定を編集したりできます。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/connections.webp" alt="SqlKit の接続管理画面に表示された保存済み接続" caption="接続カードから接続を開いたり、設定を編集したりできます。" :width="2944" :height="1952" />
 
 ## SQL を実行して実行計画を調べる {#query}
 
@@ -29,7 +29,7 @@ SqlKit ではデータベースへの接続、テーブルの閲覧、SQL の実
 
 [SQL エディターと結果](/ja/docs/sqlkit/query-editor) · [キーボードショートカット](/ja/docs/sqlkit/keyboard-shortcuts)
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit のオブジェクトツリー、SQL エディター、結果グリッド" caption="クエリを実行すると、結果がエディターの下に表示されます。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit のオブジェクトツリー、SQL エディター、結果グリッド" caption="クエリを実行すると、結果がエディターの下に表示されます。" :width="2944" :height="1952" />
 
 ## スキーマとテーブルの関係を調べる {#schema}
 
@@ -37,7 +37,7 @@ SqlKit ではデータベースへの接続、テーブルの閲覧、SQL の実
 
 [テーブルの構造とデータ（英語）](/docs/sqlkit/table-browser)
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="SqlKit の ER 図に表示されたテーブルと外部キー" caption="ER 図でテーブル間の関係をたどれます。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="SqlKit の ER 図に表示されたテーブルと外部キー" caption="ER 図でテーブル間の関係をたどれます。" :width="2944" :height="1952" />
 
 ## データを表示・編集・転送する {#data}
 
@@ -45,7 +45,7 @@ SqlKit ではデータベースへの接続、テーブルの閲覧、SQL の実
 
 [行の表示と編集（英語）](/docs/sqlkit/table-browser) · [インポートとエクスポート（英語）](/docs/sqlkit/import-export)
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="フィルターと行操作を備えた SqlKit のテーブルグリッド" caption="行を確認しながらフィルターを適用できます。" :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid.webp" alt="フィルターと行操作を備えた SqlKit のテーブルグリッド" caption="行を確認しながらフィルターを適用できます。" :width="2944" :height="1952" />
 
 ## SqlKit 内で AI を使う {#ai}
 
@@ -53,7 +53,7 @@ Ultimate の Agentic Data Studio に、利用するモデルのサービスま�
 
 [Agentic Data Studio の設定](/ja/docs/sqlkit/agentic-datastudio)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SqlKit の AI アシスタントが表示するスキーマ情報と生成した SQL" caption="アシスタントの下書きは SQL エディターで確認できます。" :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="Data Studio でオークランド倉庫の配送遅延を配送業者別に集計した画面" caption="配送が遅れた225件のうち、154件を Northline が担当していました。" :width="2944" :height="1952" />
 
 ## MCP でコーディングエージェントに接続する {#mcp}
 

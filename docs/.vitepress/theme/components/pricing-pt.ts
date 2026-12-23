@@ -23,6 +23,7 @@ export const pricingPt = {
     },
     sqlkit: {
       title: 'SqlKit',
+      screenshotAlt: 'Editor SQL do SqlKit com resultados do PostgreSQL e o assistente de IA',
       description: 'Cliente SQL gráfico para gerenciar bancos de dados relacionais.',
       features: [
         'Compatível com PostgreSQL, MySQL, SQL Server e outros bancos',

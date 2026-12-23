@@ -23,7 +23,7 @@ Por exemplo, peça que identifique a tabela de pedidos e a coluna de data e prep
 
 [Conectar um banco de dados](/pt-BR/docs/sqlkit/connect-to-database) · [Permissões da IA](/pt-BR/docs/sqlkit/ai-permissions)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="Data Studio no SqlKit com um SQL gerado" caption="O Data Studio usa o esquema da conexão adicionada para preparar SQL." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="O Data Studio mostra os atrasos do armazém de Oakland por transportadora." caption="Das 225 entregas atrasadas, 154 ficaram a cargo da Northline." :width="2944" :height="1952" />
 
 ## Usar o assistente ao lado da consulta {#assistant}
 

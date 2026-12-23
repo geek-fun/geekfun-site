@@ -23,7 +23,7 @@ Agentic Data Studio는 SqlKit에 내장된 AI 작업 공간입니다. 저장된 
 
 [데이터베이스에 연결](/ko/docs/sqlkit/connect-to-database) · [AI 권한](/ko/docs/sqlkit/ai-permissions)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="SQL 초안을 보여 주는 SqlKit Data Studio" caption="Data Studio는 연결한 데이터베이스의 스키마를 바탕으로 SQL을 작성할 수 있습니다." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="Data Studio에서 오클랜드 창고의 배송 지연 건수를 운송사별로 집계한 화면" caption="배송이 지연된 225건 중 154건은 Northline이 운송했습니다." :width="2944" :height="1952" />
 
 ## 쿼리 옆에서 AI 도우미 사용 {#assistant}
 

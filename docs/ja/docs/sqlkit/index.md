@@ -15,7 +15,7 @@ SqlKit は macOS、Windows、Linux 向けのオープンソースのデータベ
 
 </div>
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="SqlKit のオブジェクトツリー、SQL エディター、クエリ結果" caption="クエリの作業画面にデータベース構造、エディター、実行結果が並びます。" :width="3424" :height="2224" eager />
+<DocsFigure src="/sqlkit/editor.webp" alt="SqlKit のオブジェクトツリー、SQL エディター、クエリ結果" caption="クエリの作業画面にデータベース構造、エディター、実行結果が並びます。" :width="2944" :height="1952" eager />
 
 [インストール](/ja/docs/sqlkit/installation)後、[データベースに接続](/ja/docs/sqlkit/connect-to-database)します。[読み取り専用のクエリを実行](/ja/docs/sqlkit/query-editor)し、結果が返ることを確認しましょう。エディターの操作には[キーボードショートカット](/ja/docs/sqlkit/keyboard-shortcuts)を使えます。
 

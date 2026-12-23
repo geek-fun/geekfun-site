@@ -1,3 +1,14 @@
+# Retired SqlKit screenshots
+/blog/introducing-sqlkit/sqlkit-data-studio-query.png  /sqlkit/studio.webp  301
+/hero-slice-image/sqlkit-image.png                     /sqlkit-client-ui.webp  301
+/hero-slice-image/sqlkit-image.webp                    /sqlkit-client-ui.webp  301
+/pricing/sqlkit-screenshot.png                         /sqlkit-client-ui.webp  301
+/sqlkit-data-studio-ui.webp                            /sqlkit/studio.webp  301
+/sqlkit-data-view-table-ui.webp                        /sqlkit/grid.webp  301
+/sqlkit-er-diagram-ui.webp                             /sqlkit/diagram.webp  301
+/sqlkit-mcp-bridge-settings.png                        /sqlkit/mcp.webp  301
+/sqlkit-sql-editor-ui.webp                             /sqlkit/editor.webp  301
+
 # Dynobase comparison moved from blog to product pages
 /blog/dynobase-alternative      /products/dockit/dockit-vs-dynobase      301
 /zh/blog/dynobase-alternative   /zh/products/dockit/dockit-vs-dynobase   301

@@ -42,6 +42,8 @@ Built-in runtime defaults apply automatically to every SSH hop: a `10s` connect 
 
 Before attaching a profile to a database, click **Test Connection** in the SSH profile dialog. This checks whether SqlKit can reach that bastion and sign in.
 
+<DocsFigure src="/sqlkit/ssh.webp" alt="SqlKit’s West Coast Bastion profile with SSH Agent selected and a Test Connection button." caption="With SSH Agent selected, SqlKit uses the socket in SSH_AUTH_SOCK by default." :width="2944" :height="1952" />
+
 ## Verify the SSH host key {#host-key}
 
 The first time you connect to a bastion, SqlKit saves its host key fingerprint. Each time you reconnect, SqlKit checks the key before signing in. The **SSH host key** section in the profile shows the saved fingerprint or a note that SqlKit will save it on first connection.

@@ -42,6 +42,8 @@ outline: [2, 3]
 
 把 SSH 配置添加到数据库连接之前，先在 SSH 配置窗口点**测试连接**，检查能否连上这台堡垒机并登录。
 
+<DocsFigure src="/sqlkit/ssh.webp" alt="SqlKit 的 West Coast Bastion 跳板机配置，已选 SSH Agent 认证，可在保存前测试连接。" caption="选择 SSH Agent 时，SqlKit 默认使用 SSH_AUTH_SOCK 指向的套接字。" :width="2944" :height="1952" />
+
 ## 校验 SSH 主机密钥 {#host-key}
 
 SqlKit 会在登录堡垒机之前校验主机密钥。第一次连接时保存指纹，之后每次连接都会核对。打开 SSH 配置窗口，在 **SSH 主机密钥**下就能看到已保存的指纹。首次连接前，这里会显示自动保存指纹的提示。

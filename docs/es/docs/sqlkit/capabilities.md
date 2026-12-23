@@ -21,7 +21,7 @@ En **Conexiones → Agregar nueva conexión**, selecciona el tipo de base de dat
 
 [Añadir y probar una conexión](/es/docs/sqlkit/connect-to-database) · [Configurar un túnel SSH (en inglés)](/docs/sqlkit/ssh-tunnel)
 
-<DocsFigure src="/sqlkit-client-ui.png" alt="Panel de SqlKit con varias conexiones guardadas" caption="Desde cada tarjeta se puede abrir la conexión o editar su configuración." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/connections.webp" alt="Panel de SqlKit con varias conexiones guardadas" caption="Desde cada tarjeta se puede abrir la conexión o editar su configuración." :width="2944" :height="1952" />
 
 ## Ejecutar SQL e inspeccionar planes {#query}
 
@@ -29,7 +29,7 @@ En **Consultas**, comprueba la conexión y la base de datos antes de abrir una p
 
 [Editor SQL y resultados](/es/docs/sqlkit/query-editor) · [Atajos del editor](/es/docs/sqlkit/keyboard-shortcuts)
 
-<DocsFigure src="/sqlkit-sql-editor-ui.png" alt="Árbol de objetos, editor SQL y cuadrícula de resultados de SqlKit" caption="Los resultados aparecen debajo del editor al ejecutar una consulta." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/editor.webp" alt="Árbol de objetos, editor SQL y cuadrícula de resultados de SqlKit" caption="Los resultados aparecen debajo del editor al ejecutar una consulta." :width="2944" :height="1952" />
 
 ## Explorar esquemas y relaciones {#schema}
 
@@ -37,7 +37,7 @@ Abre **Ver estructura** desde el árbol de objetos para revisar columnas, claves
 
 [Estructuras y tablas (en inglés)](/docs/sqlkit/table-browser)
 
-<DocsFigure src="/sqlkit-er-diagram-ui.png" alt="Diagrama ER de SqlKit con tablas, columnas y claves foráneas" caption="El diagrama permite seguir relaciones y abrir las tablas correspondientes." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/diagram.webp" alt="Diagrama ER de SqlKit con tablas, columnas y claves foráneas" caption="El diagrama permite seguir relaciones y abrir las tablas correspondientes." :width="2944" :height="1952" />
 
 ## Consultar, editar y transferir datos {#data}
 
@@ -45,7 +45,7 @@ Abre una tabla con doble clic y usa filtros y ordenación si el controlador los 
 
 [Consultar y editar filas (en inglés)](/docs/sqlkit/table-browser) · [Importar y exportar archivos (en inglés)](/docs/sqlkit/import-export)
 
-<DocsFigure src="/sqlkit-data-view-table-ui.png" alt="Cuadrícula de SqlKit con filtros y acciones por fila" caption="La cuadrícula reúne los datos, los filtros y las acciones por fila." :width="3424" :height="2224" />
+<DocsFigure src="/sqlkit/grid.webp" alt="Cuadrícula de SqlKit con filtros y acciones por fila" caption="La cuadrícula reúne los datos, los filtros y las acciones por fila." :width="2944" :height="1952" />
 
 ## Usar la IA dentro de SqlKit {#ai}
 
@@ -53,7 +53,7 @@ Configura un proveedor de modelos o un servicio local en Agentic Data Studio, di
 
 [Configurar Agentic Data Studio](/es/docs/sqlkit/agentic-datastudio)
 
-<DocsFigure src="/sqlkit-data-studio-ui.png" alt="Asistente de SqlKit con contexto del esquema y SQL generado" caption="Puedes revisar el SQL generado antes de ejecutarlo." :width="1440" :height="935" />
+<DocsFigure src="/sqlkit/studio.webp" alt="Data Studio muestra las entregas tardías del almacén de Oakland por transportista." caption="De las 225 entregas que llegaron tarde, 154 corresponden a Northline." :width="2944" :height="1952" />
 
 ## Conectar un agente de código mediante MCP {#mcp}
 
