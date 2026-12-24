@@ -40,7 +40,9 @@ head:
 
 ## Find a MongoDB order by postal code {#features}
 
-Why did one order ship in two parcels? To follow along, import `orders.json` from the [sample data](/examples/mongodb-compass-orders.zip) into an empty `fulfillment_lab.orders` collection on a test server. In the [MongoDB query editor](/docs/dockit/mongodb-workspace), select `fulfillment_lab` and search the nested `destination.postcode` field. Keep the quotes around `"02205"` so the leading zero stays in the query.
+One of the sample orders shipped in two parcels. The order document tells you which warehouse sent each one.
+
+On a test server, import `orders.json` from the [sample data](/examples/mongodb-compass-orders.zip) into an empty `fulfillment_lab.orders` collection. Select `fulfillment_lab` in the [MongoDB query editor](/docs/dockit/mongodb-workspace) and use the nested `destination.postcode` field to find paid orders. Keep the quotes around `"02205"` to preserve the leading zero.
 
 ```javascript
 db.orders.find({
@@ -49,7 +51,7 @@ db.orders.find({
 }).limit(20)
 ```
 
-Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Of the 2,400 sample orders, one matches. Select `ORD-10106` in **Table**, switch to **Tree** and expand `shipments`. The two parcels ship from different warehouses, SEA and PDX. Switch to **JSON** to read the full document.
+Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Only one of the 2,400 sample orders matches. Select `ORD-10106` in **Table**, switch to **Tree** and expand `shipments`. One parcel shipped from SEA and the other from PDX. Open **JSON** to see the full document.
 
 To find paid orders with a missing postal code in your own collection, replace `"02205"` with `{ $exists: false }`. A field set to `null` or an empty string still exists.
 
@@ -73,7 +75,7 @@ Save the statement in a local file or reopen it from [Query History](/docs/docki
 
 > Which paid orders shipped from more than one warehouse? Count distinct warehouses per order and show the order IDs. Show me the pipeline before running it.
 
-Two parcels can come from the same warehouse. Check that the pipeline counts distinct warehouse codes. Review [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive schema information and results returned by tools.
+A single warehouse can ship two parcels, so check that the pipeline counts distinct warehouse codes. Before you send the prompt, review [connection permissions](/docs/dockit/ai-permissions). Your model provider may receive schema information and results from tools.
 
 ## DocKit vs MongoDB Compass {#comparison}
 
@@ -92,8 +94,8 @@ If the storefront shows only one parcel for `ORD-10106`, open Elasticsearch in a
 
 [Download DocKit](/download#dockit). Choose EXE or MSI for Windows x64, the universal DMG for Mac, or DEB, RPM or AppImage for Linux x86-64. Open **New Connection** and choose **MongoDB**.
 
-- **Atlas** — Choose **URI Auth** and paste the `mongodb+srv://` connection string from Atlas. Use a database user’s credentials and check the project’s [IP access list](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/).
-- **Local MongoDB** — The default address is usually `127.0.0.1:27017`. For password authentication, choose **SCRAM** and check the authentication database. Use **No Auth** only for a local development server with authentication disabled.
+- For Atlas, choose **URI Auth** and paste the `mongodb+srv://` connection string from Atlas. Use a database user’s credentials and check the project’s [IP access list](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/).
+- For a local MongoDB server, try the default address `127.0.0.1:27017`. If you use a password, choose **SCRAM** and check the authentication database. Use **No Auth** only on a local development server with authentication disabled.
 
 Test and save the connection, then open a collection. See the [connection guide](/docs/dockit/connect-to-server#connect-to-mongodb) for TLS and replica set settings.
 
@@ -113,8 +115,8 @@ Your Atlas sign-in gives you access to the web console. A database connection us
 
 ### Can I replace Robo 3T or Studio 3T?
 
-Try your regular queries and document edits in DocKit first. If you rely on a visual pipeline builder or a data modeler, check those workflows separately before switching.
+Try the queries and document edits you use every day in DocKit. If you rely on a visual pipeline builder or a data modeler, test those workflows separately before switching.
 
 ### What works offline?
 
-Saved files and local query history remain available. You can run queries against a running local MongoDB server. Atlas and remote model providers require a network connection.
+You can still open saved files, browse your query history and query a local MongoDB server while it’s running. Atlas and remote model providers require a network connection.

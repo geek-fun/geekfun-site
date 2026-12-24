@@ -44,16 +44,18 @@ import ComparisonShots from '../../.vitepress/theme/components/product/Compariso
 
 # DocKit vs Dynobase
 
-**DocKit is a good fit if your DynamoDB data also lives in a search index.** When a customer sees the wrong order status, you can keep the DynamoDB record and its Elasticsearch or OpenSearch copy open in adjacent tabs. With Ultimate, you can give a coding agent access to both connections and use the same subscription for [SqlKit](/products/sqlkit/).
+When a customer sees the wrong order status, DocKit lets you open the DynamoDB record and its Elasticsearch or OpenSearch copy in adjacent tabs. With Ultimate, your coding agent can check both connections. The same subscription includes [SqlKit](/products/sqlkit/).
 
-**Dynobase has the edge for DynamoDB-only teams** that design single-table models, inspect Streams or run the same lookup for dozens of customers. A saved favorite can ask for a new customer ID each time you run it.
+For teams that work exclusively in DynamoDB, Dynobase is a good choice for single-table modeling, inspecting Streams and repeating the same lookup for dozens of customers. Save the query as a favorite and it can prompt you for a customer ID each time.
 
 <div class="comparison-actions">
   <a class="gf-btn gf-btn-primary" href="/download#dockit">Download DocKit</a>
   <a class="gf-btn gf-btn-secondary" href="https://console.geekfun.club/subscribe?intent=trial">Try Ultimate</a>
 </div>
 
-We make DocKit. We tested DocKit 2.1.0 on macOS with 2,400 synthetic orders and 7,200 events. Our Dynobase 3.0.9 desktop trial had expired. We used [Dynobase’s web query builder](https://dynobase.dev/dynamodb-query-builder/) and ran its parameters through the AWS CLI against the same DynamoDB Local instance. The Dynobase screenshots show that web tool. Desktop features below come from Dynobase’s documentation.
+We’re the developers of DocKit. We tested DocKit 2.1.0 on macOS with 2,400 synthetic orders and 7,200 events.
+
+Our Dynobase 3.0.9 desktop trial had expired, so we ran the parameters from [Dynobase’s web query builder](https://dynobase.dev/dynamodb-query-builder/) through the AWS CLI against the same DynamoDB Local instance. The Dynobase screenshots show the web builder. We relied on Dynobase’s documentation for desktop features.
 
 ## Price and features {#feature-comparison}
 
@@ -65,11 +67,13 @@ We make DocKit. We tested DocKit 2.1.0 on macOS with 2,400 synthetic orders and 
 | Table design and operation | Inspect secondary indexes and manage existing tables in [Manage](/docs/dockit/dynamodb-manage-metrics) with Ultimate. | [Model a single table](https://dynobase.dev/), review item changes and inspect Streams. |
 | AI tools | Ultimate includes multi-source conversations and per-connection MCP permissions. | Dynobase AI drafts code. Its MCP server starts in read-only mode. |
 
-Prices checked {{ $frontmatter.reviewed }}. Both apps run on macOS, Windows and Linux. On our Apple Silicon Mac, the DocKit universal app used **148.2 MiB** on disk and the Dynobase arm64 app used **550.9 MiB**. We measured the two `.app` bundles with `du -sk`. These figures cover installed files only.
+We checked prices on {{ $frontmatter.reviewed }}. Both apps run on macOS, Windows and Linux. On our Apple Silicon Mac, we measured the installed `.app` bundles with `du -sk`. DocKit (universal) took up **148.2 MiB** on disk and Dynobase (arm64) took up **550.9 MiB**.
 
 ## Visual queries and reusable PartiQL {#query-builder}
 
-Support teams often run the same query with a different merchant ID. In [Dynobase’s desktop workspace](https://dynobase.dev/dynamodb-query-workspace/), a teammate can open a favorite and enter a merchant ID. In the [DocKit editor](/docs/dockit/dynamodb-query-editor), we used **Query UI** to find held orders, then wrote a shorter view in PartiQL so the amount and update time fit side by side. The statement lives in a `.partiql` file you can review with the rest of your team.
+When support needs a list of orders on hold, the merchant ID is often the only thing that changes. In [Dynobase’s desktop workspace](https://dynobase.dev/dynamodb-query-workspace/), you can save a favorite that asks for that ID.
+
+In the [DocKit editor](/docs/dockit/dynamodb-query-editor), we found the orders with **Query UI**, then used PartiQL to select just five columns so we could see the amount and update time side by side. You can save the statement in a `.partiql` file for the team to review.
 
 ```sql
 SELECT "orderId", "status", "warehouse", "totalCents", "updatedAt"
@@ -84,28 +88,28 @@ WHERE "merchantId" = 'shop-042'
   { name: 'Dynobase web', src: '/dockit/dynobase/dynobase-builder.webp', caption: 'The Dynobase web builder places merchantId in the key condition and status in the filter of an AWS CLI query.' }
 ]" />
 
-Both paths returned the same four orders, totaling **$871.38**. The CLI reported 20 items evaluated. The merchant key narrowed the read to 20 orders, then DynamoDB [applied the status filter](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html). On a large partition, four rows on screen can still mean a lot of reads.
+DocKit and the AWS CLI returned the same four orders, totaling **$871.38**. The CLI reported 20 items evaluated because DynamoDB read all 20 orders for that merchant before it [applied the status filter](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html). On a large partition, the number of rows you see can be much smaller than the number you read.
 
 ## Finding the right secondary index {#secondary-index}
 
-Dynobase’s visual builder can [select a matching index](https://dynobase.dev/dynamodb-query-workspace/). In DocKit Ultimate, **Manage** shows the index keys and which attributes the index projects. We checked that `ByDispatch` used `dispatchQueue` and `updatedAt` and projected every attribute. That let us include the order total in the query.
+Dynobase’s visual builder can [select a matching index](https://dynobase.dev/dynamodb-query-workspace/). In DocKit Ultimate, we opened **Manage** to check the keys and projected attributes of `ByDispatch`. Its partition key was `dispatchQueue` and its sort key was `updatedAt`. The index projected every attribute, so we could include the order total in the query.
 
 <ComparisonShots label="DocKit table and index details" :shots="[
   { name: 'Manage', src: '/dockit/dynobase/dockit-schema.webp', caption: 'DocKit shows 2,400 orders and an active ByDispatch index with ALL projection. DynamoDB Local has no CloudWatch metrics.' }
 ]" />
 
-The Seattle warehouse wanted orders still on hold across all merchants, last updated between 16:00 and 17:00 UTC on November 27. We queried the `SEA#HOLD` partition on the index. In DocKit we used a PartiQL range. In Dynobase’s web builder we chose **Begins With** and entered `2026-11-27T16:`. The two conditions agree here because every timestamp uses UTC and whole seconds.
+The Seattle warehouse needed a list of orders still on hold across all merchants. We limited the list to orders last updated between 16:00 and 17:00 UTC on November 27. We queried the `SEA#HOLD` partition using a PartiQL time range in DocKit. In the Dynobase web builder, we chose **Begins With** and entered `2026-11-27T16:`. Both conditions cover the same hour because the timestamps use UTC and whole seconds.
 
 <ComparisonShots label="One hour of warehouse orders" :shots="[
   { name: 'DocKit', src: '/dockit/dynobase/dockit-index.webp', caption: 'DocKit runs PartiQL against ByDispatch and returns 11 orders for the Seattle queue.' },
   { name: 'Dynobase web', src: '/dockit/dynobase/dynobase-index.webp', caption: 'The Dynobase web builder generates a Query with an index name and a timestamp prefix on the sort key.' }
 ]" />
 
-We compared order IDs, timestamps and amounts row by row. Both queries found **11 orders totaling $1,352.75**. Once an order leaves the hold queue, it drops out of this partition. To find out whether it was ever on hold, you need a record of past changes.
+DocKit and the CLI both returned **11 orders totaling $1,352.75**. We checked each order ID, timestamp and amount. An order leaves this partition as soon as the hold ends, so you need its history to tell whether it was ever on hold.
 
 ## When DynamoDB and search disagree {#cross-database}
 
-Dynobase’s [Streams viewer and item history](https://dynobase.dev/dynobase-vs-dynotable/) are useful when the question is what changed in DynamoDB. To see what a customer can still find in search, you need to read the indexed document too. This is where DocKit saves a trip to a second client.
+Dynobase’s [Streams viewer and item history](https://dynobase.dev/dynobase-vs-dynotable/) show what changed in DynamoDB. To check what customers see in search, you also need the indexed document. DocKit lets you open both in the same window.
 
 Order `ORD-10829` went on hold at 16:24 and was packed at 17:24. We deliberately left the earlier version in Elasticsearch. In DocKit we opened the current order, checked the application’s `OrderEvents` table, then switched to the search tab and ran `GET /dispatch_search/_doc/ORD-10829`.
 
@@ -115,7 +119,7 @@ Order `ORD-10829` went on hold at 16:24 and was packed at 17:24. We deliberately
   { name: 'Elasticsearch', src: '/dockit/dynobase/dockit-replica.webp', caption: 'Elasticsearch still has the 16:24:20 HOLD copy for the same order and amount.' }
 ]" />
 
-The amount matched down to the cent. The search timestamp matched the earlier hold exactly. We’d check whether the indexing job processed the packing event before touching the order. The two records alone can’t tell us why the update went missing.
+The amounts matched down to the cent, but the search timestamp matched the earlier hold. Before changing the order, we’d check whether the indexing job processed the packing event. The records alone don’t tell us why the update went missing.
 
 ## AI assistance and MCP access {#ai-and-mcp}
 
@@ -129,13 +133,13 @@ With DocKit Ultimate, [Agentic Data Studio](/docs/dockit/agentic-datastudio) can
   { name: 'DocKit', src: '/dockit/dynobase/dockit-ai.webp', caption: 'Data Studio shows the DynamoDB source with read access only. The example prompt is an unsent draft.' }
 ]" />
 
-We separately used Codex through [DocKit’s MCP bridge](/docs/dockit/mcp-bridge). A PartiQL read returned `PACKED` and an Elasticsearch document read returned `HOLD`. For external agents, check [AI permissions on each connection](/docs/dockit/ai-permissions). The read-only setting in a Data Studio conversation applies only to that conversation.
+We ran the check separately with Codex through [DocKit’s MCP bridge](/docs/dockit/mcp-bridge). The PartiQL query returned `PACKED` and Elasticsearch returned `HOLD`. Data Studio’s read-only setting covers just that conversation, so check [AI permissions on each connection](/docs/dockit/ai-permissions) before using an external agent.
 
 ## Is it worth switching from Dynobase? {#migration-from-dynobase-to-dockit}
 
-If you already own Dynobase and rely on its modeling tools, keep it for that work. You can open the same tables in DocKit Community to try a cross-database lookup. DocKit Ultimate costs **$9 less per person per year** on the individual annual plans. If you work with PostgreSQL or MySQL too, [SqlKit](/products/sqlkit/) comes with that subscription at no extra charge.
+If you own Dynobase and rely on its modeling tools, keep it for that work. You can try the same tables in DocKit Community when you need to check a search index too. On individual annual plans, DocKit Ultimate costs **$9 less per person per year**. The subscription also covers [SqlKit](/products/sqlkit/) for PostgreSQL or MySQL.
 
-If staging and production both have an `Orders` table, Dynobase can find it across AWS profiles. In DocKit Ultimate, [sign in with AWS SSO and select the account, role and region](/docs/dockit/connect-to-server#connect-to-dynamodb). Give the connection a distinctive name like `prod-readonly · us-east-1`. The role enforces access. The name helps you spot the wrong tab. Check a known partition and sort key before bringing over your saved PartiQL.
+If staging and production both have an `Orders` table, Dynobase can find it across AWS profiles. In DocKit Ultimate, [sign in with AWS SSO and select the account, role and region](/docs/dockit/connect-to-server#connect-to-dynamodb). A name like `prod-readonly · us-east-1` makes the production tab easier to spot. Your AWS role determines what you can do. Check a known partition and sort key before moving your saved PartiQL queries over.
 
 ::: details Reproduce the two queries on DynamoDB Local
 [Download the synthetic orders and query files (ZIP)](/examples/dynamodb-dispatch.zip). The README covers Docker, Python and boto3. The seed script creates both tables and the index on a fresh loopback instance. We used DynamoDB Local 3.3.2 with `-sharedDb`. Local results don’t predict AWS latency or read costs.
@@ -151,7 +155,7 @@ Yes. Choose **New Connection → DynamoDB → Local** and enter the local endpoi
 
 ### Do I need Ultimate to run PartiQL or query a secondary index?
 
-Community includes the visual query builder and PartiQL, including index queries. Ultimate adds the Manage workspace for inspecting and changing index definitions, AWS profiles and SSO, and the AI tools.
+You can query a secondary index in Community with either the visual builder or PartiQL. You’ll need Ultimate to inspect or change index definitions in Manage, sign in with AWS profiles or SSO, or use the AI tools.
 
 ### Does switching clients move my DynamoDB data?
 

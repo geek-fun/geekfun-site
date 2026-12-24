@@ -40,11 +40,11 @@ head:
 
 ## Search OpenSearch logs from your desktop {#features}
 
-Save a request as a local `.search` file. Run it on your development cluster, switch to staging and rerun it. You can edit the file offline. Each search needs a connection to the selected cluster.
+To compare logs across clusters, save the request in a local `.search` file. Run it on your development cluster, then switch to staging and run the same file again. You can edit the file offline, but you need a connection to run the search.
 
 ### Find errors from the last hour {#log-analysis}
 
-In the [search editor](/docs/dockit/search-editor), choose the connection you want to investigate. This example assumes `level` is a `keyword` field and `timestamp` is a date. Use autocomplete to check the names against your mapping.
+Choose the cluster in the [search editor](/docs/dockit/search-editor). This query assumes that `level` is a `keyword` field and `timestamp` is a date. Use autocomplete to check the field names against your mapping.
 
 ```http
 GET /app-logs-*/_search
@@ -64,7 +64,9 @@ GET /app-logs-*/_search
 }
 ```
 
-Press **⌘ + Enter** on Mac or **Ctrl + Enter** on Windows and Linux. The newest errors appear first. The editor also accepts JSON5 comments, so you can annotate a saved query. Each run recalculates `now`. To compare the same incident across clusters, replace both time bounds with fixed UTC timestamps.
+Press **⌘ + Enter** on Mac or **Ctrl + Enter** on Windows and Linux. The newest errors appear first.
+
+Each run recalculates `now`. To compare the same incident across clusters, use fixed UTC timestamps for both ends of the time range. The editor supports JSON5 comments, so you can save notes alongside the query.
 
 [![DocKit lists ten errors from the last hour in the OpenSearch index app-logs-001.](/dockit/opensearch-logs.webp)](/dockit/opensearch-logs.webp)
 
@@ -74,7 +76,7 @@ To inspect a mapping in Community, run `GET /orders/_mapping` with the name of a
 
 ### Reuse requests and export results
 
-Reopen a request from [Query History](/docs/dockit/query-history) or keep a sanitized query file under version control. The result toolbar exports returned documents. For a whole index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate.
+Reopen a request from [Query History](/docs/dockit/query-history), or remove sensitive values and check the file into version control. Use the results toolbar to export the documents your query returned. To export the entire index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate.
 
 ### Use an index mapping with AI
 
@@ -98,7 +100,7 @@ Review [connection permissions](/docs/dockit/ai-permissions) before sharing a ma
 
 1. [Download DocKit](/download#dockit). On Mac, the universal DMG supports Apple Silicon and Intel. Use EXE or MSI on Windows x64, or DEB, RPM or AppImage on Linux x86-64.
 2. Choose **New Connection → OpenSearch**. Enter your cluster endpoint and port, then choose the authentication method your server accepts. For Amazon OpenSearch Service, check the signing requirements below.
-3. Test and save the connection. Run `GET /orders/_mapping` in the search editor, replacing `orders` with an index whose mapping you can read. Check the field types in the response.
+3. Test and save the connection. In the search editor, replace `orders` in `GET /orders/_mapping` with an index whose mapping you can read. Run the request and check the field types in the response.
 
 ### Amazon OpenSearch Service {#aws-opensearch-workflow}
 

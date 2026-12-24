@@ -40,7 +40,7 @@ head:
 
 ## Query DynamoDB Local and AWS tables {#features}
 
-Use the visual builder when you know the partition key. Use the PartiQL editor to save a lookup you can run again. Both work with DynamoDB Local and AWS tables.
+For a quick lookup, enter the partition key in the visual builder. If you’ll run the query again, save it in the PartiQL editor. Both work with DynamoDB Local and AWS tables.
 
 ### Test a query with DynamoDB Local
 
@@ -54,9 +54,9 @@ FROM "Users"
 WHERE "userId" = 'demo-1'
 ```
 
-You should see Maya Chen, order `SO-10482` and Seattle. If the table opens but the result is empty, check the value of `userId`. If only the CLI can see the table, check the [local database settings](#local-tables).
+The query returns one row for Maya Chen’s Seattle order, `SO-10482`. If the table opens but the query returns nothing, check `userId`. If the table appears only in the CLI, check the [local database settings](#local-tables).
 
-Which of four customers still needs a call? In the [delivery example](/blog/setup-dynamodb-local#partiql), a PartiQL query finds the morning orders. The AI assistant in Ultimate checks those four rows against the three customers already called.
+In the [delivery example](/blog/setup-dynamodb-local#partiql), four customers have morning orders and the dispatcher has called three of them. The AI assistant in Ultimate compares the four rows from PartiQL with the call list to find the customer who still needs a call.
 
 [![DocKit shows four DynamoDB orders beside the AI assistant’s call list. Eli Martin is the remaining customer.](/blog/dynamodb-local/partiql-en.webp)](/blog/dynamodb-local/partiql-en.webp)
 
@@ -68,7 +68,7 @@ Choose **Profile** to reuse a named AWS CLI profile. For cross-account access, [
 
 ### Look up an item by key
 
-In the [visual query builder](/docs/dockit/dynamodb-query-editor), choose a table or index and enter a partition key. Add a sort key condition to narrow the results. If you leave the partition key blank, the builder warns you about a scan. An attribute filter applies after the read.
+Choose a table or index in the [visual query builder](/docs/dockit/dynamodb-query-editor) and enter the partition key value. A sort key condition narrows the read. DynamoDB applies attribute filters after reading the items. Leave the partition key blank and the builder warns you about a scan.
 
 [![Setting a partition key and inspecting matching items in the DynamoDB query builder](/dockit-dynamodb-query-ui.webp)](/dockit-dynamodb-query-ui.webp)
 
@@ -84,7 +84,7 @@ Press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. The edi
 
 ### Export rows or move a table
 
-Use the result toolbar for the rows you just read. For a table transfer, the [Import & Export wizard](/docs/dockit/import-export) in Ultimate supports JSON and CSV. Check type mappings for numbers, lists and maps before importing.
+Use the results toolbar to export the rows your query returned. To move a whole table, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate with JSON or CSV. Before importing, check how the wizard maps numbers, lists and maps.
 
 [![DynamoDB source and destination fields in the import wizard](/dockit-dynamodb-import-export.webp)](/dockit-dynamodb-import-export.webp)
 
@@ -115,12 +115,12 @@ Use [AWS NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/deve
 
 [Download DocKit](/download#dockit). Choose the universal DMG for Mac, EXE or MSI for Windows x64, or DEB, RPM or AppImage for Linux x86-64. Open **New Connection** and choose **DynamoDB**.
 
-- **Local development** — Select **Local** and enter the DynamoDB Local endpoint. Test and save the connection, open a table and look up a known partition key.
-- **AWS** — Choose the table’s region. Community supports access keys. [AWS profiles, SSO and Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) require Ultimate.
+- For local development, choose **Local** and enter the DynamoDB Local endpoint. Test and save the connection, then open a table and look up a known partition key.
+- On AWS, choose the region that hosts the table. Community supports access keys. [AWS profiles, SSO and Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) require Ultimate.
 
 ### Why can the CLI see a local table that DocKit can’t? {#local-tables}
 
-Check the endpoint first. Without [`-sharedDb`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html), DynamoDB Local selects a database file by access key ID and region. DocKit 2.1.0 uses `dummy` and `us-east-1` in Local mode. For a fresh test, start the instance with `-sharedDb` before creating the table so both clients use the same file. Existing tables don’t move automatically.
+First check that DocKit and the CLI use the same endpoint. Without [`-sharedDb`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html), DynamoDB Local selects a database file by access key ID and region. DocKit 2.1.0 uses `dummy` and `us-east-1` in Local mode. For a fresh test, start the instance with `-sharedDb` before creating a table so both clients use the same file. Existing tables stay in their original files.
 
 <video controls playsinline preload="none" width="1382" height="864" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="Connect DocKit to DynamoDB"></video>
 

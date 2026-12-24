@@ -40,11 +40,11 @@ head:
 
 ## 在桌面上查询 OpenSearch 日志 {#features}
 
-把请求保存为本地 `.search` 文件，先在开发集群里运行一次，再切换到预发布集群，复用同一份请求。断网时可以继续编辑文件，执行时需要连上选定的集群。
+要对比两个集群的日志，可以把请求存为本地 `.search` 文件，在开发集群上跑一次，再切到预发布集群运行同一份文件。断网时可以继续编辑，执行查询时需要连上集群。
 
 ### 查找最近一小时的错误日志 {#log-analysis}
 
-在[查询编辑器](/zh/docs/dockit/search-editor)中选中要排查的连接。这里假设 `level` 是 `keyword` 字段，`timestamp` 是日期字段。可以通过自动补全核对字段名，再按实际映射调整查询。
+在[查询编辑器](/zh/docs/dockit/search-editor)里选好集群。下面这条查询假设 `level` 是 `keyword` 字段，`timestamp` 是日期字段。输入时可以对照自动补全的提示，按实际映射调整字段名。
 
 ```http
 GET /app-logs-*/_search
@@ -64,7 +64,9 @@ GET /app-logs-*/_search
 }
 ```
 
-在 Mac 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter**。最新的错误会排在前面。编辑器支持 JSON5 注释，可以把排查时的发现写在查询旁边。每次运行时 `now` 都会变化。要对比两个集群在同一次故障期间的日志，把起止时间都换成固定的 UTC 时间。
+在 Mac 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter**。最新的错误排在最前面。
+
+每次运行时，`now` 都会变化。要对比两个集群在同一次故障期间的日志，把起止时间都换成固定的 UTC 时间。编辑器支持 JSON5 注释，排查时的发现可以直接写在查询旁边。
 
 [![DocKit 在 OpenSearch 的 app-logs-001 索引里查到最近一小时的 10 条错误日志](/dockit/opensearch-logs.webp)](/dockit/opensearch-logs.webp)
 
@@ -74,7 +76,7 @@ GET /app-logs-*/_search
 
 ### 复用请求，导出结果
 
-从[查询历史](/zh/docs/dockit/query-history)重新打开请求，或移除敏感信息后把查询文件纳入版本控制。结果工具栏可以导出本次查询返回的文档。要处理整个索引，请使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
+可以从[查询历史](/zh/docs/dockit/query-history)里重新打开请求，也可以把查询文件里的敏感信息删掉，再纳入版本控制。只导出本次查到的文档，用结果工具栏就行。要导出整个索引，请用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
 
 ### 用索引映射辅助生成查询
 
@@ -98,7 +100,7 @@ GET /app-logs-*/_search
 
 1. [下载 DocKit](/zh/download#dockit)。Mac 上使用通用 DMG，兼容 Apple 芯片和 Intel。Windows x64 可选 EXE 或 MSI，Linux x86-64 可选 DEB、RPM 或 AppImage。
 2. 在**新建连接**中选 **OpenSearch**，填写集群端点和端口，按服务端配置选择认证方式。使用 Amazon OpenSearch Service 时，先核对下方的签名要求。
-3. 测试并保存连接。在查询编辑器中运行 `GET /orders/_mapping`，把 `orders` 换成你有权读取映射的索引名，核对响应里的字段类型。
+3. 测试并保存连接。在查询编辑器里输入 `GET /orders/_mapping`，把 `orders` 换成你有权读取映射的索引名，再执行请求，核对返回的字段类型。
 
 ### 连接 Amazon OpenSearch Service {#aws-opensearch-workflow}
 

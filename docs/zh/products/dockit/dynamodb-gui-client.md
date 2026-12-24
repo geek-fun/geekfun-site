@@ -40,7 +40,7 @@ head:
 
 ## 查询 DynamoDB Local 和 AWS 上的表 {#features}
 
-知道分区键的值，可以直接在可视化界面里查。要反复核对同一批订单，可以在 PartiQL 编辑器里保存查询。两种方式都能用于本地和 AWS 上的表。
+临时查一笔订单，直接在可视化界面里填分区键的值就行。要反复查同一批订单，可以在 PartiQL 编辑器里保存查询。两种方式都适用于本地和 AWS 上的表。
 
 ### 用 DynamoDB Local 验证查询
 
@@ -54,9 +54,9 @@ FROM "Users"
 WHERE "userId" = 'demo-1'
 ```
 
-结果应当只有一行，客户是 Maya Chen，订单号是 `SO-10482`，收货城市是 Seattle。能打开表却查不到记录，先核对 `userId`。如果只有 CLI 能看到表，检查[本地数据库配置](#local-tables)。
+查询只返回一行。客户是 Maya Chen，订单号是 `SO-10482`，收货城市是 Seattle。能打开表却查不到这笔订单，先核对 `userId`。如果只有 CLI 能看到表，检查[本地数据库配置](#local-tables)。
 
-配送员要给四位客户打电话，已经联系了三位。还差谁？在[完整配送示例](/zh/blog/setup-dynamodb-local#partiql)中，用 PartiQL 查出上午的订单，再让旗舰版 AI 助手对照已联系的客户名单。
+在[完整配送示例](/zh/blog/setup-dynamodb-local#partiql)里，上午有四笔订单要送，调度员已经联系了三位客户。用 PartiQL 查出这四笔订单后，让旗舰版 AI 助手对照通话名单，就能找出还没接到通知的那位客户。
 
 [![DocKit 的 PartiQL 查询返回四笔订单，右侧 AI 助手找出尚未联系的 Eli Martin](/blog/dynamodb-local/partiql-zh.webp)](/blog/dynamodb-local/partiql-zh.webp)
 
@@ -64,11 +64,11 @@ WHERE "userId" = 'demo-1'
 
 两个账号里都有一张 `Orders` 表时，可以给测试和生产环境各存一个连接。在 DocKit 旗舰版选择 **SSO**，通过 AWS IAM Identity Center 登录，再选账号、角色和区域。可以把生产环境的只读连接命名为 `prod-readonly · us-east-1`，实际权限由 AWS 角色决定。
 
-已有 AWS CLI 命名配置文件时，选择 **Profile** 即可复用。需要跨账号访问时，[通过 Assume Role 连接](/zh/docs/dockit/connect-to-server#连接到-dynamodb)，指定源配置文件和目标角色的 ARN。
+要沿用 AWS CLI 的命名配置文件，选 **Profile**。跨账号访问时，[通过 Assume Role 连接](/zh/docs/dockit/connect-to-server#连接到-dynamodb)，指定源配置文件和目标角色的 ARN。
 
 ### 按键查找记录
 
-在[可视化查询构建器](/zh/docs/dockit/dynamodb-query-editor)里选择表或索引，填写分区键，再通过排序键缩小范围。留空分区键时，构建器会提示需要扫描。属性筛选发生在读取之后，无法代替键条件。
+在[可视化查询构建器](/zh/docs/dockit/dynamodb-query-editor)里选好表或索引，填入分区键的值。要缩小读取范围，可以加上排序键条件。DynamoDB 读完数据才按属性筛选。分区键留空时，DocKit 会提醒你这次查询需要扫描。
 
 [![在 DynamoDB 查询构建器中填写分区键并查看匹配的记录](/dockit-dynamodb-query-ui.webp)](/dockit-dynamodb-query-ui.webp)
 
@@ -84,7 +84,7 @@ SELECT * FROM "Orders" WHERE "OrderId" = 'ORD#10001';
 
 ### 导出查询结果或迁移整张表
 
-导出本次查询返回的记录，用结果工具栏即可。要迁移整张表，可以使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)，选择 JSON 或 CSV。导入前先核对数字、列表和映射等属性类型。
+当前查询结果可以直接从结果工具栏导出。要迁移整张表，打开旗舰版的[导入导出向导](/zh/docs/dockit/import-export)，选择 JSON 或 CSV。导入前先核对数字、列表和映射等属性类型。
 
 [![在 DynamoDB 导入向导中核对来源字段和目标字段](/dockit-dynamodb-import-export.webp)](/dockit-dynamodb-import-export.webp)
 
@@ -115,12 +115,12 @@ SELECT * FROM "Orders" WHERE "OrderId" = 'ORD#10001';
 
 [下载 DocKit](/zh/download#dockit)。Mac 用通用 DMG，Windows x64 用 EXE 或 MSI，Linux x86-64 可选 DEB、RPM 或 AppImage。打开**新建连接**，选择 **DynamoDB**。
 
-- **本地开发**：选**本地**，填写 DynamoDB Local 的端点。测试连接后保存，打开表，先按一个已知的分区键查询。
-- **AWS**：选表所在的区域。社区版支持访问密钥。使用 AWS 配置文件、SSO 或 Assume Role 需要旗舰版，详见[连接指南](/zh/docs/dockit/connect-to-server#连接到-dynamodb)。
+- 连接 DynamoDB Local 时，选**本地**，填入端点。测试并保存连接后，打开表，用已知的分区键值查一条记录。
+- 连接 AWS 时，选表所在的区域。社区版支持访问密钥。使用 AWS 配置文件、SSO 或 Assume Role 需要旗舰版，详见[连接指南](/zh/docs/dockit/connect-to-server#连接到-dynamodb)。
 
 ### 为什么 CLI 能看到本地表，DocKit 却看不到？ {#local-tables}
 
-两边先核对端点。未启用 [`-sharedDb`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html) 时，DynamoDB Local 会根据访问密钥 ID 和区域选择数据库文件。DocKit 2.1.0 本地模式用的是 `dummy` 和 `us-east-1`。在新测试环境里启用 `-sharedDb` 后再建表，各客户端就能访问同一个文件。已有表不会自动迁移。
+先确认 DocKit 和 CLI 连的是同一个端点。未启用 [`-sharedDb`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html) 时，DynamoDB Local 会按访问密钥 ID 和区域选择数据库文件。DocKit 2.1.0 的本地模式用的是 `dummy` 和 `us-east-1`。在新测试环境里，先启用 `-sharedDb` 再建表，两边就能读写同一个文件。已有的表仍保存在原来的文件里。
 
 <video controls playsinline preload="none" width="1382" height="864" poster="/dockit-dynamodb-connection-demo.webp" src="/dockit-dynamodb-connection-demo.mp4" aria-label="在 DocKit 中连接 DynamoDB"></video>
 

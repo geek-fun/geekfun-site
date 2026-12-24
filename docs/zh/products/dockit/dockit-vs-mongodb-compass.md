@@ -43,11 +43,11 @@ import ComparisonShots from '../../../.vitepress/theme/components/product/Compar
 
 # DocKit vs MongoDB Compass
 
-经常要核对 MongoDB 和 Elasticsearch 或 OpenSearch 里的数据，**用 DocKit 更顺手**。两边的查询可以开在同一个窗口里。用旗舰版时，Codex 等编程助手还能通过 MCP 复用这些连接，帮你查数据。
+经常要核对 MongoDB 里的订单和 Elasticsearch 或 OpenSearch 里的副本，DocKit 会更顺手。两个查询可以开在同一个窗口里。用旗舰版时，Codex 等编程助手也能通过 MCP 复用这两个连接。
 
-如果日常工作主要是调聚合管道、分析慢查询，**建议保留 [MongoDB Compass](https://www.mongodb.com/products/tools/compass)**。哪一步改变了记录数，MongoDB 最后选了哪个索引，Compass 都有专门的视图。
+如果平时主要调试聚合管道、分析慢查询，建议保留 [MongoDB Compass](https://www.mongodb.com/products/tools/compass)。在阶段预览里可以看出记录数从哪一步开始变化，打开 Explain 就能看到 MongoDB 用了哪个索引。
 
-我们是 DocKit 的开发团队。这次在同一台 Mac 上，用 DocKit 2.1.0 和 Compass 1.54.1 连接同一个 MongoDB 8.0.38 实例，查了同一批 [2,400 笔合成订单](#test-data)。下文截图来自这两个桌面客户端。
+我们是 DocKit 的开发团队。测试时，我们在同一台 Mac 上用 DocKit 2.1.0 和 Compass 1.54.1 连接同一个 MongoDB 8.0.38 实例，查询了同一批 [2,400 笔合成订单](#test-data)。截图来自两个桌面客户端。
 
 <div class="comparison-actions">
   <a class="gf-btn gf-btn-primary" href="/zh/download#dockit">下载 DocKit</a>
@@ -70,16 +70,16 @@ import ComparisonShots from '../../../.vitepress/theme/components/product/Compar
 
 ## 查文档，复用已有查询 {#documents}
 
-同事发来一段筛选条件，在 Compass 里可以直接粘贴到 **Documents**。例如输入 `{ _id: "ORD-10106" }`，展开 `shipments`，就能看到这笔订单分了两个仓库发货。如果刚接手这个库，想知道有多少文档缺少这个字段，可以先去 Schema 看样本。
+同事发来筛选条件，直接粘贴到 Compass 的 **Documents** 里就能查。比如输入 `{ _id: "ORD-10106" }`，展开 `shipments`，就能看到两个发货仓库的代码。刚接手这个库，想知道有多少文档缺少这个字段，可以先在 Schema 里看抽样结果。
 
-在 [DocKit 的 MongoDB 编辑器](/zh/docs/dockit/mongodb-workspace)里，我们把查订单和查包裹的两条语句放在一起，点行首的运行按钮就能单独执行。客服经常问到拆单发货的情况，把这两条查询存进同一个本地文件，下次改一下订单号就能再查。
+在 [DocKit 的 MongoDB 编辑器](/zh/docs/dockit/mongodb-workspace)里，我们把查订单和查包裹的两条语句存进同一个本地文件。点行首的运行按钮就能单独执行其中一条。下次客服再问起拆单发货的情况，改一下订单号就能查。
 
 <ComparisonShots label="两款客户端中的同一份订单文档" :shots="[
   { name: 'DocKit', src: '/dockit/compass/dockit-document.webp', caption: '在 DocKit 树形视图里展开 shipments，可以看到 SEA 和 PDX 两个仓库发出的包裹。' },
   { name: 'Compass', src: '/dockit/compass/compass-document.webp', caption: 'Compass 的 Documents 视图展开了两个包裹，邮编 02205 也保留了开头的零。' }
 ]" />
 
-把 Compass 里保存的筛选条件放进 `db.orders.find(...)` 的第一个参数，要显示哪些字段写在第二个参数里，排序和数量限制接在后面。下面这条查询按下单时间倒序，取网站上最近的 25 笔已付款订单。下单时间相同时，再按订单号排序。
+要复用 Compass 里保存的筛选条件，把它放进 `db.orders.find(...)` 的第一个参数，第二个参数指定要返回的字段。排序和条数限制写在后面。下面这条查询取最近 25 笔已付款的网站订单，按下单时间倒序排列。下单时间相同时，再按订单号排序。
 
 ```javascript
 db.orders.find(
@@ -92,14 +92,14 @@ db.orders.find(
 
 聚合结果和预期对不上时，Compass 的[可视化管道编辑器](https://www.mongodb.com/docs/compass/aggregation-pipeline-builder/)更方便。把管道数组粘到 **Text**，切到 **Stages**，选中某个阶段，就能对照这一步前后的数据。
 
-比如，网站上已付款的订单里，有多少笔还有包裹在途？第一步匹配到 727 笔订单。经过 `$unwind`，每行代表一个包裹。此时筛选 `in_transit` 再计数，得到的是 **249 个在途包裹**。先按订单号分组再计数，结果是 **229 笔订单**。两者相差 20，正好有 20 笔订单各有两个包裹在途。
+网站上有多少笔已付款订单还有包裹在途？第一步筛出 727 笔已付款订单。执行 `$unwind` 后，每行代表一个包裹。这时按 `in_transit` 筛选再计数，会得到 **249 个在途包裹**。先按订单号分组再计数，就只剩 **229 笔订单**，因为其中有 20 笔各有两个包裹在途。
 
 <ComparisonShots label="同一条六阶段聚合管道" :shots="[
   { name: 'Compass', src: '/dockit/compass/compass-aggregation.webp', caption: 'Compass 在第二次 $group 左侧显示输入样本，右侧显示汇总后的订单数和包裹数。' },
   { name: 'DocKit', src: '/dockit/compass/dockit-aggregation.webp', caption: 'DocKit 在同一页显示完整管道和 JSON 结果，分别是 229 笔订单和 249 个包裹。' }
 ]" />
 
-阶段预览可能只显示样本。我们在 Compass 里点 **Run** 跑完全部数据，又在 DocKit 里执行了相同的六个阶段，两边的结果一致。管道调好以后，日常复查用 DocKit 就很顺手，汇总数字有疑问，直接在旁边补一条查询看原始订单。
+阶段预览可能只显示样本。我们在 Compass 里点 **Run** 查了全部数据，又在 DocKit 里跑了同样的六个阶段，两边结果一致。在 DocKit 里，可以把聚合管道和查单笔订单的语句存在一起，汇总数字有疑问时就能随手调出原始订单。
 
 ## 这次查询到底用了哪个索引？ {#explain}
 
@@ -114,14 +114,14 @@ db.orders.find(
 
 ## 在一个窗口里核对 MongoDB 和 Elasticsearch {#cross-database}
 
-如果业务数据写入 MongoDB，搜索结果来自独立的 Elasticsearch 集群，用 Compass 查完原文后，还要切到另一个工具查索引。在 DocKit 社区版里，我们保留了 MongoDB 的查询，切到隔壁标签页执行 `GET /orders_search/_doc/ORD-10106`。
+用 Compass 查完 MongoDB 里的订单，还得另开工具核对 Elasticsearch 索引。在 DocKit 社区版里，我们保留了 MongoDB 查询，切到另一个标签页执行 `GET /orders_search/_doc/ORD-10106`。
 
 <ComparisonShots label="在 DocKit 的两个标签页核对同一笔订单" :shots="[
   { name: 'MongoDB', src: '/dockit/compass/dockit-mongodb.webp', caption: 'MongoDB 原文有两个包裹，更新时间是 UTC 10:45。' },
   { name: 'Elasticsearch', src: '/dockit/compass/dockit-elasticsearch.webp', caption: 'Elasticsearch 副本里只有 PKG-105-0，更新时间是 UTC 09:45。' }
 ]" />
 
-两边的订单状态都是 `paid`，只看状态就会漏掉这次差异。我们在测试副本里刻意少放了包裹 `PKG-105-1`，并把更新时间设早了一小时。线上遇到这种情况，可以拿订单号和这段时间去查索引任务的日志。至于是任务失败，还是转换数据时丢了第二个包裹，单靠这两条记录还无法判断。
+两边的订单状态都是 `paid`，差别在包裹明细里。我们特意从搜索副本里去掉了包裹 `PKG-105-1`，把更新时间往前调了一小时。线上遇到这种情况，可以按订单号和这段时间查索引任务日志。单看两条记录，还无法判断是任务失败了，还是转换数据时漏掉了第二个包裹。
 
 ## AI 辅助查询、本地模型和 MCP {#ai}
 
@@ -135,15 +135,15 @@ db.orders.find(
   { name: 'DocKit', src: '/dockit/compass/dockit-permissions.webp', caption: 'MongoDB 数据源只允许读取，写入和管理操作均被禁用。输入框里是尚未发送的提问。' }
 ]" />
 
-我们实际用 Codex 通过 [DocKit 的 MCP 桥接服务](/zh/docs/dockit/mcp-bridge) 读取了两个数据源，核对出同一个缺失的包裹。单独跑计数查询，也确认了有 229 笔订单还有包裹在途，其中 20 笔各有两件。
+我们还让 Codex 通过 [DocKit 的 MCP 桥接服务](/zh/docs/dockit/mcp-bridge) 读取两份记录。它也找出了搜索副本里漏掉的那个包裹。单独运行计数查询后，我们确认有 229 笔订单还有包裹在途，其中 20 笔各有两个。
 
 接入外部编程助手时，还要检查[每个连接的 AI 权限](/zh/docs/dockit/ai-permissions)。Data Studio 里的「本次对话只读」只对当前对话生效。外部工具执行前是否弹窗确认，由 MCP 客户端控制。
 
 ## 价格和切换成本 {#pricing}
 
-Compass 无需单独购买许可。用 DocKit 社区版就可以打开两个标签页核对数据、导出查询结果。[旗舰版](/zh/pricing)按美元计价为每月 9.90 美元或每年 99 美元，同一份订阅也能用 SqlKit。云端模型的费用由服务商另计。
+Compass 无需单独购买许可。用 DocKit 社区版就能在两个标签页核对数据、导出查询结果。[旗舰版](/zh/pricing)每月 9.90 美元或每年 99 美元，同一份订阅也包含 SqlKit。云端模型的费用由服务商另计。
 
-如果团队已经在用 Compass，可以挑一张以前处理过的工单，在[七天试用期](https://console.geekfun.club/subscribe?intent=trial)里用平时写代码的助手再查一遍。比如你正在看索引同步逻辑，能否让助手直接读两个库，列出同一笔订单缺失的字段？如果这类排查每周都要做，省下的就是来回切换工具、复制查询和结果的时间。
+如果团队已经在用 Compass，可以在[七天试用期](https://console.geekfun.club/subscribe?intent=trial)里挑一张处理过的工单再查一遍。比如，查看索引同步代码时，让编程助手对比两边的包裹编号，列出缺失的字段和对应的原始记录。每周都要做这类排查的话，复用已有连接就省去了来回切换工具、复制查询和结果的麻烦。
 
 在这台 Mac 上，用 `du -sk` 测得 DocKit 安装后占用约 **148 MiB** 磁盘空间，Compass 约 **406 MiB**。这里只统计应用包实际占用的磁盘空间，下载大小、运行内存和启动速度需要单独测量。
 
@@ -154,7 +154,7 @@ Compass 无需单独购买许可。用 DocKit 社区版就可以打开两个标�
 
 在 Compass 的 **Aggregations → Text** 里粘贴 `pipeline.json` 中的数组。在 DocKit 里选中 `fulfillment_lab`，把数组放进 `db.orders.aggregate(...)` 执行。两边都应得到 `{ "orders": 229, "parcels": 249 }`。如果不想启动搜索集群，可以直接打开 `orders-search.json` 核对旧副本。
 
-上面的聚合结果来自两个桌面编辑器。本次 Codex 通过 MCP 查文档、列索引和计数都成功了，但调用聚合时没能解析管道参数。
+两个桌面编辑器都能执行这条管道。用 Codex 通过 MCP 调用聚合时，管道参数解析失败了。通过 MCP 查文档、列索引和单独计数都成功了。
 :::
 
 ## 常见问题

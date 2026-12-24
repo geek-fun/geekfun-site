@@ -69,13 +69,13 @@ import BlogScreenshot from '../../.vitepress/theme/components/blog/BlogScreensho
 
 临时跑几条查询，用 Docker 在内存里运行 DynamoDB Local 就够了。下次启动还要用这批数据，可以选 [Docker Compose](#compose)。没装 Docker 也可以[用 Java 运行 JAR](#java)。三种方式都用 `8000` 端口，一次只启动一个实例。
 
-本地服务已经启动的话，可以直接[用 DocKit 连接](#dockit)。如果已经导入了示例订单，可以跳到[按分区键查配送时段](#lookup)，或[用 PartiQL 核对通知名单](#partiql)。
+本地服务已经启动的话，直接[用 DocKit 连接](#dockit)。导入示例订单后，就能[按分区键查配送时段](#lookup)，或[用 PartiQL 核对通知名单](#partiql)。
 
 <div id="快速开始-dynamodb-local-设置"></div>
 
 ## 用 Docker 启动 DynamoDB Local {#docker}
 
-启动 Docker，另开一个 Bash 或 Zsh 终端，用 [Amazon 提供的 DynamoDB Local 镜像](https://hub.docker.com/r/amazon/dynamodb-local)启动容器。
+启动 Docker 后，打开一个新的 Bash 或 Zsh 终端，运行 [Amazon 提供的 DynamoDB Local 镜像](https://hub.docker.com/r/amazon/dynamodb-local)。
 
 ```bash
 docker run -d --rm --name dynamodb-local \
@@ -216,7 +216,7 @@ Maya Chen    SO-10482    Seattle
 
 ### 用 PartiQL 查出还有谁没接到通知 {#partiql}
 
-西雅图、塔科马和雷德蒙德有四笔订单原定上午 9 点到 12 点送达，现在都要延误，Maya 的订单也在其中。调度员的通知名单上正好有四个客户 ID，和这四笔订单对得上吗？
+西雅图、塔科马和雷德蒙德这条线路上，原定上午 9 点到 12 点送达的四笔订单都要延误，Maya 的订单也在其中。调度员的通知名单上正好有四个客户 ID。把名单和配送记录对照一下，看看有没有漏掉谁。
 
 <figure class="report-figure">
   <BlogScreenshot
@@ -237,7 +237,7 @@ aws dynamodb transact-write-items --endpoint-url "$DDB_LOCAL" \
 
 只要 `demo-2` 到 `demo-12` 中有一个键已经存在，DynamoDB 就会取消整笔事务，表里的记录都不会变。
 
-把三条语句粘贴到 **PartiQL 查询** 里，点每个 `SELECT` 左边的三角按钮，逐条执行。先查 Maya 的订单，再按名单上的客户 ID 查上午的订单，最后按配送城市和时段查。
+把三条语句粘贴到 **PartiQL 查询** 里，点每个 `SELECT` 左边的三角按钮，逐条执行。第一条查 Maya 的订单，第二条按通知名单里的客户 ID 查上午的订单，第三条按城市和时段查整条线路的订单。
 
 ```sql
 SELECT "name", "lastOrder",
@@ -260,15 +260,15 @@ WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
 
 名单上有四位客户，第二条查询却只返回三笔订单。少的是 `demo-4`。把第一条查询里的 `demo-1` 换成 `demo-4` 再跑一次，就能看到这单送往 Bellevue，配送时段是中午 12 点到下午 3 点。
 
-第三条查询找到了上午要送的四笔订单。对照后两条查询返回的客户 ID，就能看出通知名单里漏了 Eli Martin。他的订单 **SO-10478** 要送到 Tacoma。
+第三条查询返回了上午要送的四笔订单。对照第二条查询的结果，名单里漏掉的是 Eli Martin。他的订单 **SO-10478** 要送到 Tacoma。
 
-按客户 ID 查，只需读取四个分区键对应的记录。城市和配送时段都不是这张表的键，按这两个字段筛选，得扫描全部 12 条记录才能找出这四单。最后一条语句只在示例表上试。在[可视化查询界面](/zh/docs/dockit/dynamodb-query-editor)里留空分区键，DocKit 会提示这次查询需要扫描。
+按客户 ID 查，只需读取四个分区键对应的记录。按线路查就得扫描全部 12 条记录，因为城市和配送时段都不是这张表的键。最后一条语句只在示例表上运行。在[可视化查询界面](/zh/docs/dockit/dynamodb-query-editor)里留空分区键，DocKit 会提示这次查询需要扫描。
 
 如果用的是 DocKit 旗舰版，可以把最后一次查到的四行模拟数据贴到右侧的 [AI 助手](/zh/docs/dockit/agentic-datastudio#侧边栏助手)里，问它「已经通知了 demo-1、demo-6 和 demo-9，还要联系谁？」
 
 ### 记录通知结果，避免改错订单 {#update-order}
 
-如果 Eli 在通话时又下了一单，客户 ID 还是 `demo-3`，但 `lastOrder` 已经变了。把订单号也写进更新条件，就不会把新订单误标为「已通知」。这次要标记的是 `SO-10478`。
+如果 Eli 在通话时又下了一单，客户 ID 还是 `demo-3`，`lastOrder` 却已经变了。更新时同时核对客户 ID 和订单号，可以避免把新订单误标为「已通知」。这次要标记的是 `SO-10478`。
 
 打完电话后，在 DocKit 的 PartiQL 编辑器里先执行 `UPDATE`，再单独执行 `SELECT` 核对结果。
 
@@ -293,7 +293,7 @@ WHERE "userId" = 'demo-3';
 
 如果订单号变了，或者记录里已有 `notifiedOrder` 字段，DynamoDB 就会拒绝更新。看到 `ConditionalCheckFailedException` 时，执行 `SELECT` 看看哪项条件没满足。
 
-想再试一次，删掉刚加的字段就行。客户记录还在。
+想再试一次，只删掉刚加的字段就行，客户记录会保留下来。
 
 ```sql
 UPDATE "Users"

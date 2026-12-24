@@ -40,7 +40,7 @@ head:
 
 ## 不装 Kibana，怎么查 Elasticsearch 里的订单？ {#features}
 
-发布后，数据库里有订单，搜索却找不到。先检查应用实际读取的索引。假设应用使用的别名是 `orders`，在[查询编辑器](/zh/docs/dockit/search-editor)中分别执行下面两个请求。
+发布后，订单还在数据库里，搜索却找不到了。改查询前，先确认应用读的是哪个索引。如果它通过别名 `orders` 读取订单，在[查询编辑器](/zh/docs/dockit/search-editor)里分别执行这两个请求。
 
 ```http
 GET /_alias/orders
@@ -48,11 +48,11 @@ GET /_alias/orders
 GET /orders/_mapping
 ```
 
-第一个响应的顶层键就是别名指向的索引名。新版本应该读取 `orders-v2`，但响应里只有 `orders-v1`，就先检查发布时是否切换了别名。第二个响应列出各索引的字段映射。两个请求都需要索引元数据读取权限。
+第一个响应的顶层键就是别名指向的索引名。如果新版本应该读 `orders-v2`，响应里却只有 `orders-v1`，先查发布时有没有切换别名。第二个响应列出各个索引的字段映射。两个请求都需要读取索引元数据的权限。
 
 ### 根据索引映射编写查询
 
-如果 `orderId` 的类型是 `keyword`，可以用 `term` 精确匹配订单号。把示例中的订单号换成索引里已有的值。编辑器会根据映射补全字段名。需要把请求发给同事时，可以在行号旁的菜单中复制为 cURL，先移除敏感信息再分享。
+如果 `orderId` 是 `keyword` 类型，就能用 `term` 精确匹配订单号。把示例中的订单号换成索引里已有的值。输入字段名时，编辑器会根据映射自动补全。要把请求发给同事，可以在行号旁的菜单里复制为 cURL，去掉敏感信息后再发。
 
 ```http
 GET /orders/_search
@@ -62,7 +62,9 @@ GET /orders/_search
 }
 ```
 
-在 Windows 或 Linux 上按 **Ctrl + Enter**，在 Mac 上按 **⌘ + Enter**。展开 `hits.hits`，查看每条结果的 `_index`。如果 `_source.updatedAt` 早于原订单的更新时间，检查同步进度。如果映射把 `keyword` 定义在 `orderId.keyword` 子字段上，查询时就用这个完整字段名。
+在 Windows 或 Linux 上按 **Ctrl + Enter**，在 Mac 上按 **⌘ + Enter**。展开 `hits.hits`，查看每条结果的 `_index`。如果 `_source.updatedAt` 早于原订单的更新时间，检查一下同步进度。
+
+如果映射里只有子字段是 `keyword` 类型，查询时要写完整的字段名，比如 `orderId.keyword`。
 
 [![DocKit 左侧是别名和映射查询，右侧的 Elasticsearch 响应显示订单 ORD-10106 来自 orders-v2](/dockit/elasticsearch-order.webp)](/dockit/elasticsearch-order.webp)
 
@@ -74,7 +76,7 @@ GET /orders/_search
 
 ### 在另一个集群复查请求
 
-把请求保存为本地 `.search` 文件。先在开发集群执行，再切换到预发布集群，运行同一份文件。每次切换后核对当前连接和索引名。[查询历史](/zh/docs/dockit/query-history)按连接保存在本机，方便找回上次运行的请求。
+把请求存为本地 `.search` 文件，在开发集群上运行一次。切到预发布集群后，先核对当前连接和索引名，再运行同一份文件。之前的请求都保存在本机，可以按连接从[查询历史](/zh/docs/dockit/query-history)里找回。
 
 [![从 DocKit 查询历史中找回 Elasticsearch 聚合请求](/dockit-query-history.webp)](/dockit-query-history.webp)
 

@@ -88,7 +88,7 @@ DynamoDB Local listens at `http://127.0.0.1:8000`. The `-sharedDb` flag lets Doc
 
 ## Connect DocKit to DynamoDB Local {#dockit}
 
-You can connect DocKit as soon as DynamoDB Local starts. The database can be empty, and you don’t need the AWS CLI for this step.
+DocKit can connect as soon as DynamoDB Local starts, even if you haven’t created a table or set up the AWS CLI.
 
 1. In [DocKit](/download#dockit), open **Connect**. Click **+** in the lower right and select **DynamoDB**.
 2. Choose **Local**, name the connection and enter `http://127.0.0.1:8000` in **Endpoint URL**.
@@ -138,7 +138,7 @@ export DDB_LOCAL=http://127.0.0.1:8000
 aws dynamodb list-tables --endpoint-url "$DDB_LOCAL" --output json
 ```
 
-An empty database returns `{"TableNames": []}`. If you just created `Users` in DocKit and it appears in the list, [skip to the first write](#test-item).
+An empty database returns `{"TableNames": []}`. If the list includes the `Users` table you just created in DocKit, [skip to the first write](#test-item).
 
 If `Users` contains your own data, run the example on a separate local instance.
 
@@ -216,7 +216,7 @@ Enter `demo-1` without quotes in the `userId` field. Click **Run** and open **JS
 
 ### Use PartiQL to find out who still needs a call {#partiql}
 
-Four deliveries are running late on the 09:00 to 12:00 route through Seattle, Tacoma and Redmond. Maya’s order is one of them. The dispatcher has four customer IDs on the call list. Are they the right four?
+Four deliveries on the 09:00 to 12:00 route through Seattle, Tacoma and Redmond are running late, including Maya’s. The dispatcher’s call list has four customer IDs. Compare them with the delivery records to see who’s missing.
 
 <figure class="report-figure">
   <BlogScreenshot
@@ -237,7 +237,7 @@ aws dynamodb transact-write-items --endpoint-url "$DDB_LOCAL" \
 
 If any key from `demo-2` through `demo-12` already exists, DynamoDB cancels the entire transaction and leaves the table unchanged.
 
-Paste the queries into **PartiQL Editor**. Click the triangle beside each `SELECT` to run it separately. Start with Maya’s order, then compare the call list with the morning route.
+Paste the queries into **PartiQL Editor** and click the triangle beside each `SELECT` to run it separately. The first looks up Maya’s order. The second checks the IDs on the call list, and the third finds every morning delivery on the route.
 
 ```sql
 SELECT "name", "lastOrder",
@@ -258,11 +258,11 @@ WHERE "delivery".city IN ['Seattle', 'Tacoma', 'Redmond']
   AND "delivery".slot = '09:00-12:00';
 ```
 
-Only three customers on the call list have morning deliveries. To check the fourth, use `demo-4` in place of `demo-1` in the first query. That order goes to Bellevue between noon and 3 pm.
+The second query returns three orders for the four IDs on the call list. To check the fourth customer, replace `demo-1` with `demo-4` in the first query. That order goes to Bellevue between noon and 3 pm.
 
-The route query returns all four morning orders. Compare the customer IDs in the two results. The call list is missing Eli Martin in Tacoma, whose order number is **SO-10478**.
+The third query returns four morning deliveries. Compare those customer IDs with the second result. The dispatcher still needs to call Eli Martin in Tacoma about order **SO-10478**.
 
-The ID lookup checks four partition keys. The route query scans all 12 records to find four matches because neither city nor delivery time is a key. Run it only on the sample table. In the [visual query builder](/docs/dockit/dynamodb-query-editor), leaving the partition key blank triggers a scan warning.
+The lookup by ID reads the items for four partition keys. The route query scans all 12 records to find four matches because neither city nor delivery time is a key. Run the route query only on the sample table. The [visual query builder](/docs/dockit/dynamodb-query-editor) warns you about a scan if you leave the partition key blank.
 
 In DocKit Ultimate, paste the four rows from the last query into [AI Assistant](/docs/dockit/agentic-datastudio#sidebar-assistant) on the right and ask, “We’ve called demo-1, demo-6 and demo-9. Who still needs a call?”
 
@@ -270,7 +270,7 @@ In DocKit Ultimate, paste the four rows from the last query into [AI Assistant](
 
 If Eli places another order while you’re on the phone, his customer ID stays the same. Check both `userId` and `lastOrder` in the update so you mark only `SO-10478` as notified.
 
-After the call, run the `UPDATE` in DocKit’s PartiQL editor. Run the `SELECT` separately to check what changed.
+After the call, run the `UPDATE` in DocKit’s PartiQL editor, then run the `SELECT` separately to check what changed.
 
 ```sql
 UPDATE "Users"
@@ -293,7 +293,7 @@ For `Eli Martin`, both order fields should now read `SO-10478`.
 
 DynamoDB rejects the update if the latest order has changed or the record already has a `notifiedOrder` field. If you get `ConditionalCheckFailedException`, run the `SELECT` to see which condition failed.
 
-To try again, remove the field you added. This keeps Eli’s customer record intact.
+To repeat the test, remove just the field you added. Eli’s customer record stays intact.
 
 ```sql
 UPDATE "Users"
@@ -306,7 +306,7 @@ WHERE "userId" = 'demo-3'
 
 ### Test the query locally and on AWS {#aws-checks}
 
-For each integration test, load the same 12 records into a fresh in-memory instance. Compare the order IDs against the ones you expect. The call list and the morning route both have four entries, yet only one includes Eli.
+Start each integration test with the same 12 records in a fresh in-memory instance. Check the order IDs as well as the count. The call list and the morning route both have four entries, but only the route includes Eli.
 
 For a table with a sort key, include both key values in the `WHERE` clause of an update. On this table, `userId` alone identifies the record.
 

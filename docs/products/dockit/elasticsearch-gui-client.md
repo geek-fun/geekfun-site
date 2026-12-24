@@ -40,7 +40,7 @@ head:
 
 ## Debug an Elasticsearch query without Kibana {#features}
 
-An order is visible in the database but missing from search after a deployment. Before changing the query, check where the application reads from. If it uses an alias named `orders`, run these requests separately in the [search editor](/docs/dockit/search-editor).
+If an order disappears from search after a deployment but still exists in the database, check which index the application reads before changing the query. For an alias named `orders`, run these two requests separately in the [search editor](/docs/dockit/search-editor).
 
 ```http
 GET /_alias/orders
@@ -48,11 +48,11 @@ GET /_alias/orders
 GET /orders/_mapping
 ```
 
-The top-level keys in the first response name the indexes behind the alias. If you expected `orders-v2` but see only `orders-v1`, check the deployment. The second response shows how each index stores the fields. Both requests require permission to read index metadata.
+The top-level keys in the first response tell you which indexes the alias points to. If you expected `orders-v2` but see only `orders-v1`, check whether the deployment switched the alias. The second response shows each index’s field mappings. Both requests require permission to read index metadata.
 
 ### Write a query against your index mapping
 
-If `orderId` is a `keyword` field, use a `term` query to match the exact ID. Substitute a known order ID from your index. The editor suggests field names as you type. To share a request, copy it as cURL from the gutter menu and remove sensitive values.
+If the mapping lists `orderId` as a `keyword`, a `term` query will match the exact order ID. Try one from your own index. The editor suggests field names as you type. To send a request to a teammate, copy it as cURL from the menu beside the line number and remove any sensitive values.
 
 ```http
 GET /orders/_search
@@ -62,7 +62,9 @@ GET /orders/_search
 }
 ```
 
-Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. In `hits.hits`, check `_index` on each hit and compare `_source.updatedAt` with the original order. An older timestamp can help you spot a stale copy. If the mapping uses a `keyword` subfield such as `orderId.keyword`, use that name in the query.
+Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Expand `hits.hits` to see which `_index` returned each order. If `_source.updatedAt` predates the update in your database, the search copy may be stale.
+
+If your mapping puts the `keyword` type on a subfield such as `orderId.keyword`, use the full field name in the query.
 
 [![DocKit shows the alias and mapping requests alongside the Elasticsearch hit for ORD-10106 in orders-v2.](/dockit/elasticsearch-order.webp)](/dockit/elasticsearch-order.webp)
 
@@ -74,7 +76,7 @@ In [Ultimate](/pricing), the [Manage workspace](/docs/dockit/manage-elasticsearc
 
 ### Repeat a request on a second cluster
 
-Save the request as a local `.search` file. Open it against development, then switch to staging to rerun it. Check the active connection and index name each time you switch. [Query History](/docs/dockit/query-history) keeps earlier requests on your computer, grouped by connection.
+Save the request in a local `.search` file and run it on your development cluster. Switch to staging and check the connection and index name before running the same file again. [Query History](/docs/dockit/query-history) stores earlier requests locally and groups them by connection.
 
 [![A saved Elasticsearch aggregation in DocKit query history](/dockit-query-history.webp)](/dockit-query-history.webp)
 
@@ -117,7 +119,7 @@ DocKit supports Elasticsearch 1.x through 9.x. Use the request syntax and endpoi
 
 ### How can I check whether an alias points to the new index?
 
-Run `GET /_alias/orders` with your alias name. If the response lists both the old and new indexes, check `_index` on the actual search hits to see which one returned each order.
+Replace the alias in `GET /_alias/orders` with yours and run the request. If the response lists both the old and new indexes, check `_index` in each search hit to see which index returned the order.
 
 ### Can I export Elasticsearch results to a file?
 

@@ -40,7 +40,9 @@ head:
 
 ## 在 MongoDB 里按邮编查订单 {#features}
 
-一笔订单为什么有两个包裹？在测试实例中，把[示例数据](/examples/mongodb-compass-orders.zip)里的 `orders.json` 导入空集合 `fulfillment_lab.orders`，在 [MongoDB 查询编辑器](/zh/docs/dockit/mongodb-workspace)中选中 `fulfillment_lab`，按收货地址里的邮编查找已付款订单。邮编要写成字符串 `"02205"`，才能保留开头的零。
+示例里有一笔订单分成两个包裹发货。打开这笔订单的文档，就能查到每个包裹从哪个仓库发出。
+
+在测试实例上把[示例数据](/examples/mongodb-compass-orders.zip)里的 `orders.json` 导入空集合 `fulfillment_lab.orders`。在 [MongoDB 查询编辑器](/zh/docs/dockit/mongodb-workspace)里选中 `fulfillment_lab`，按收货邮编查找已付款订单。把邮编写成字符串 `"02205"`，才能保留开头的零。
 
 ```javascript
 db.orders.find({
@@ -49,7 +51,7 @@ db.orders.find({
 }).limit(20)
 ```
 
-在 Windows 或 Linux 上按 **Ctrl + Enter**，在 Mac 上按 **⌘ + Enter**。2,400 笔示例订单中只有一笔符合条件。在表格中选中 `ORD-10106`，切到**树形视图**，展开 `shipments`。两个包裹分别从 SEA 和 PDX 两个仓库发出。切到 **JSON** 可以查看整份文档。
+在 Windows 或 Linux 上按 **Ctrl + Enter**，在 Mac 上按 **⌘ + Enter**。2,400 笔示例订单中只有一笔符合条件。在表格中选中 `ORD-10106`，切到**树形视图**，展开 `shipments`。一个包裹从 SEA 仓库发出，另一个从 PDX 发出。切到 **JSON** 可以查看完整文档。
 
 要在自己的集合里找出缺少邮编的已付款订单，把 `"02205"` 换成 `{ $exists: false }`。字段值为 `null` 或空字符串时，字段依然存在。
 
@@ -73,7 +75,7 @@ db.orders.find({
 
 > 哪些已付款订单由多个仓库发货？按订单统计去重后的仓库数，列出订单号。先给我看管道，暂时别执行。
 
-同一个仓库也可以发出两个包裹。检查管道是否按仓库代码去重。使用前请核对[连接权限](/zh/docs/dockit/ai-permissions)，模型服务商可能收到集合结构和工具返回的数据。
+同一个仓库也可能发出两个包裹，所以要检查管道有没有按仓库代码去重。发送提问前，先核对[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到集合结构和工具返回的数据。
 
 ## DocKit 和 MongoDB Compass 怎么选？ {#comparison}
 
@@ -92,8 +94,8 @@ db.orders.find({
 
 [下载 DocKit](/zh/download#dockit)。Windows x64 可以选 EXE 或 MSI，Mac 用通用 DMG，Linux x86-64 可选 DEB、RPM 或 AppImage。打开**新建连接**，选择 **MongoDB**。
 
-- **Atlas**：选择 **URI 认证**，粘贴 Atlas 提供的 `mongodb+srv://` 连接字符串。使用数据库用户的凭据，确认当前 IP 在项目的访问列表中。
-- **本地 MongoDB**：默认地址通常是 `127.0.0.1:27017`。启用了账号密码就选 **SCRAM** 并核对认证数据库。只有明确关闭认证的本地开发实例才选**无认证**。
+- 连接 Atlas 时，选择 **URI 认证**，粘贴 Atlas 提供的 `mongodb+srv://` 连接字符串。使用数据库用户的凭据，并确认当前 IP 在项目的访问列表中。
+- 连接本地 MongoDB 时，可以先试默认地址 `127.0.0.1:27017`。用账号密码登录就选 **SCRAM**，并核对认证数据库。只有明确关闭认证的本地开发实例才选**无认证**。
 
 测试并保存连接，再打开集合。TLS 和副本集设置见[连接指南](/zh/docs/dockit/connect-to-server#连接到-mongodb)。
 
@@ -105,7 +107,7 @@ db.orders.find({
 
 ### 什么时候需要旗舰版？
 
-社区版可以连接 Atlas、查询文档并导出当前结果。要管理集合、批量导入导出，或让 Codex 或 Claude Code 通过[本地 MCP 桥接服务](/zh/docs/dockit/mcp-bridge)查询指定连接，可使用[旗舰版](/zh/pricing)。
+社区版可以连接 Atlas、查询文档和导出当前结果。要让 Codex 或 Claude Code 通过[本地 MCP 桥接服务](/zh/docs/dockit/mcp-bridge)查询指定连接，就需要[旗舰版](/zh/pricing)。旗舰版也支持集合管理和批量导入导出。
 
 ### 为什么能登录 Atlas 网页，却连不上集群？
 
@@ -113,7 +115,7 @@ Atlas 账号用于登录管理界面。连接数据库需要单独的数据库�
 
 ### 可以替代 Robo 3T 或 Studio 3T 吗？
 
-可以先在 DocKit 里试用常用查询和文档编辑操作。如果工作中依赖可视化聚合管道或数据建模工具，迁移前请单独核对这些需求。
+先在 DocKit 里跑几条常用查询，试着编辑文档。如果平时依赖可视化聚合管道或数据建模工具，迁移前也要单独试一遍这些操作。
 
 ### 断网后能做什么？
 
