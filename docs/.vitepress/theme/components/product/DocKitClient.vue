@@ -140,6 +140,7 @@ nav {
   :deep(summary) { cursor: pointer; font-weight: 600; padding-block: 12px; }
   :deep(details) { margin: 16px 0; border-block: 1px solid var(--vp-c-divider); }
   :deep(details[open]) { padding-bottom: 16px; }
+  :deep(a:has(> img)) { display: block; cursor: zoom-in; }
   :deep(img), :deep(video) { width: 100%; height: auto; }
 }
 @media (max-width: 768px) {

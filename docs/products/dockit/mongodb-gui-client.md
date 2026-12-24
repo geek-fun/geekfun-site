@@ -1,6 +1,6 @@
 ---
-title: "MongoDB GUI Client for Atlas and Local Databases | DocKit"
-description: "Query nested documents in MongoDB Atlas or a local database. With DocKit Ultimate, inspect collection indexes, import CSV files in bulk or ask AI to draft a query."
+title: "MongoDB GUI Client | DocKit"
+description: "Use DocKit on macOS, Windows or Linux to query MongoDB Atlas or a local server. Switch from table rows to a document tree without rerunning the query."
 layout: dockit-client
 database: MongoDB
 preview: "DocKit shows a MongoDB query next to its document tree. The AI assistant on the right requires Ultimate."
@@ -27,7 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "description": "Query nested documents in MongoDB Atlas or a local database. With DocKit Ultimate, inspect collection indexes, import CSV files in bulk or ask AI to draft a query.",
+        "description": "Use DocKit on macOS, Windows or Linux to query MongoDB Atlas or a local server. Switch from table rows to a document tree without rerunning the query.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -38,38 +38,46 @@ head:
       }
 ---
 
-## Find orders with a missing postal code {#features}
+## Find a MongoDB order by postal code {#features}
 
-Support has flagged a batch of orders that won't print shipping labels. In the [MongoDB query editor](/docs/dockit/mongodb-workspace), select the database that holds your orders. If you store the postal code in `shipping.address.postcode`, this query returns up to 20 open orders where that field is missing.
+Why did one order ship in two parcels? To follow along, import `orders.json` from the [sample data](/examples/mongodb-compass-orders.zip) into an empty `fulfillment_lab.orders` collection on a test server. In the [MongoDB query editor](/docs/dockit/mongodb-workspace), select `fulfillment_lab` and search the nested `destination.postcode` field. Keep the quotes around `"02205"` so the leading zero stays in the query.
 
 ```javascript
 db.orders.find({
-  status: "open",
-  "shipping.address.postcode": { $exists: false }
+  state: "paid",
+  "destination.postcode": "02205"
 }).limit(20)
 ```
 
-Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Find an order in **Table**, switch to **Tree** and expand `shipping` and `address`. Open **JSON** to see the whole document. All three views use the same results.
+Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. Of the 2,400 sample orders, one matches. Select `ORD-10106` in **Table**, switch to **Tree** and expand `shipments`. The two parcels ship from different warehouses, SEA and PDX. Switch to **JSON** to read the full document.
 
-A postal code set to `null` or an empty string still exists. To check for empty strings separately, change the condition to `"shipping.address.postcode": ""`. Check the document’s `_id` before editing.
+To find paid orders with a missing postal code in your own collection, replace `"02205"` with `{ $exists: false }`. A field set to `null` or an empty string still exists.
+
+[![The MongoDB query for 02205 returns ORD-10106. DocKit’s tree shows parcels from SEA and PDX.](/dockit/mongodb-postcode.webp)](/dockit/mongodb-postcode.webp)
 
 ### Manage collections and indexes
 
 Open **Manage** in [Ultimate](/pricing) to inspect indexes, document counts and storage by collection. Check the selected database before creating, renaming or dropping a collection. Your MongoDB account needs the corresponding permissions.
 
-![DocKit collection list with document counts, indexes and storage usage](/dockit-mongodb-manage.webp)
+[![DocKit collection list with document counts, indexes and storage usage](/dockit-mongodb-manage.webp)](/dockit-mongodb-manage.webp)
 
 ### Import a CSV file into MongoDB
 
 A postal code like `02139` loses its leading zero if it becomes a number. Check the field mappings in the Ultimate [Import & Export wizard](/docs/dockit/import-export#mongodb-support). Load a few rows into a test collection and confirm the postal codes are strings before importing the full file. The wizard also supports JSON and JSONL.
 
-![Mapping MongoDB fields in the import and export wizard](/dockit-mongodb-import-export.webp)
+[![Mapping MongoDB fields in the import and export wizard](/dockit-mongodb-import-export.webp)](/dockit-mongodb-import-export.webp)
 
 ### Reuse a query
 
-Save the statement in a local file or reopen it from [Query History](/docs/dockit/query-history). In Ultimate, the AI assistant can draft a query from a prompt. Check [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive schema information and results returned by tools.
+Save the statement in a local file or reopen it from [Query History](/docs/dockit/query-history). To check the rest of the batch, ask [Agentic Data Studio](/docs/dockit/agentic-datastudio) in Ultimate to draft an aggregation.
+
+> Which paid orders shipped from more than one warehouse? Count distinct warehouses per order and show the order IDs. Show me the pipeline before running it.
+
+Two parcels can come from the same warehouse. Check that the pipeline counts distinct warehouse codes. Review [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive schema information and results returned by tools.
 
 ## DocKit vs MongoDB Compass {#comparison}
+
+If the storefront shows only one parcel for `ORD-10106`, open Elasticsearch in another DocKit tab and [compare the indexed copy](/products/dockit/dockit-vs-mongodb-compass#cross-database).
 
 | Task | DocKit | MongoDB Compass |
 | --- | --- | --- |
@@ -97,7 +105,7 @@ Test and save the connection, then open a collection. See the [connection guide]
 
 ### When do I need Ultimate for MongoDB?
 
-Community covers Atlas connections, document queries and exports of the current results. Use [Ultimate](/pricing) to manage collections, transfer data in bulk or give tools such as Claude Code access to selected connections through MCP.
+Community covers Atlas connections, document queries and exports of the current results. Use [Ultimate](/pricing) to manage collections, transfer data in bulk or let Codex or Claude Code query selected connections through the [local MCP bridge](/docs/dockit/mcp-bridge).
 
 ### Why can I sign in to Atlas but not connect to my cluster?
 

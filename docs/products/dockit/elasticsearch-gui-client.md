@@ -1,6 +1,6 @@
 ---
-title: "Elasticsearch GUI Client for Query DSL and Indexes | DocKit"
-description: "Missing search results after a deployment? Run Elasticsearch Query DSL and check alias targets and mappings. Compare index health and document counts in DocKit Ultimate."
+title: "Elasticsearch GUI Client | DocKit"
+description: "Run Elasticsearch queries without Kibana on Windows, macOS or Linux. DocKit autocompletes field names and shows the JSON response beside your Query DSL."
 layout: dockit-client
 database: Elasticsearch
 preview: "An Elasticsearch request and its JSON response in DocKit. The AI assistant on the right requires Ultimate."
@@ -27,7 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "description": "Missing search results after a deployment? Run Elasticsearch Query DSL and check alias targets and mappings. Compare index health and document counts in DocKit Ultimate.",
+        "description": "Run Elasticsearch queries without Kibana on Windows, macOS or Linux. DocKit autocompletes field names and shows the JSON response beside your Query DSL.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -38,43 +38,53 @@ head:
       }
 ---
 
-## Why use DocKit for Elasticsearch? {#features}
+## Debug an Elasticsearch query without Kibana {#features}
 
-When a search returns fewer hits than expected, keep the request and the JSON response side by side. Change one filter, run it again and compare the results. Save the working request as a `.search` file alongside the application that uses it.
+An order is visible in the database but missing from search after a deployment. Before changing the query, check where the application reads from. If it uses an alias named `orders`, run these requests separately in the [search editor](/docs/dockit/search-editor).
+
+```http
+GET /_alias/orders
+
+GET /orders/_mapping
+```
+
+The top-level keys in the first response name the indexes behind the alias. If you expected `orders-v2` but see only `orders-v1`, check the deployment. The second response shows how each index stores the fields. Both requests require permission to read index metadata.
 
 ### Write a query against your index mapping
 
-The [Monaco search editor](/docs/dockit/search-editor) suggests index and field names from the connected cluster. Use JSON5 comments to explain a filter. Format the request or copy it as cURL from the gutter menu. Check for sensitive values before sharing.
-
-To check a sample, replace `orders` with an index you can read. Put the cursor inside the request and press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux.
+If `orderId` is a `keyword` field, use a `term` query to match the exact ID. Substitute a known order ID from your index. The editor suggests field names as you type. To share a request, copy it as cURL from the gutter menu and remove sensitive values.
 
 ```http
 GET /orders/_search
 {
-  "size": 5,
-  "query": { "match_all": {} }
+  "_source": ["orderId", "state", "updatedAt"],
+  "query": { "term": { "orderId": "ORD-10106" } }
 }
 ```
 
-Check `hits.hits` for the returned documents. Use the result toolbar to export those rows. For a whole index, use [Import & Export](/docs/dockit/import-export) in Ultimate.
+Press **Ctrl + Enter** on Windows or Linux, or **⌘ + Enter** on Mac. In `hits.hits`, check `_index` on each hit and compare `_source.updatedAt` with the original order. An older timestamp can help you spot a stale copy. If the mapping uses a `keyword` subfield such as `orderId.keyword`, use that name in the query.
 
-### Check an index alias after a deployment
+[![DocKit shows the alias and mapping requests alongside the Elasticsearch hit for ORD-10106 in orders-v2.](/dockit/elasticsearch-order.webp)](/dockit/elasticsearch-order.webp)
 
-If your application reads from an alias called `orders`, run `GET /_alias/orders` in Community. The top-level keys show which indexes the alias points to. Run `GET /orders/_mapping` to check the field names and types against your query. Both requests need permission to read index metadata.
+### Inspect a cluster
 
 In [Ultimate](/pricing), the [Manage workspace](/docs/dockit/manage-elasticsearch-cluster) shows index health, document counts and storage side by side. Open the node and shard views to check allocation.
 
-![DocKit cluster overview with node health and index statistics](/dockit-es-manage.webp)
+[![DocKit cluster overview with node health and index statistics](/dockit-es-manage.webp)](/dockit-es-manage.webp)
 
 ### Repeat a request on a second cluster
 
-Save separate connections for development and staging. Check the active connection and index name each time you switch. [Query History](/docs/dockit/query-history) keeps earlier requests on your computer, grouped by connection.
+Save the request as a local `.search` file. Open it against development, then switch to staging to rerun it. Check the active connection and index name each time you switch. [Query History](/docs/dockit/query-history) keeps earlier requests on your computer, grouped by connection.
 
-![A saved Elasticsearch aggregation in DocKit query history](/dockit-query-history.webp)
+[![A saved Elasticsearch aggregation in DocKit query history](/dockit-query-history.webp)](/dockit-query-history.webp)
 
 ### Draft Query DSL with AI
 
-The AI assistant and Agentic Data Studio in Ultimate can use mappings to suggest a query. Check the [connection permissions](/docs/dockit/ai-permissions) first. Your model provider may receive the prompt, mappings and results returned by tools.
+In Ultimate, ask [Agentic Data Studio](/docs/dockit/agentic-datastudio) to check the mapping before drafting the request.
+
+> Which field should I use for an exact order ID match in orders? Show the field type and write a query that returns only the order ID, state and update time.
+
+Check [connection permissions](/docs/dockit/ai-permissions) first. Your model provider may receive the prompt, mappings and results returned by tools.
 
 ## DocKit vs Kibana {#comparison}
 
@@ -89,7 +99,7 @@ The AI assistant and Agentic Data Studio in Ultimate can use mappings to suggest
 
 ## Connect to Elasticsearch {#getting-started}
 
-1. [Download DocKit](/download#dockit), open **New Connection** and select **Elasticsearch**.
+1. [Download DocKit](/download#dockit). On Windows x64, choose the EXE or MSI installer. Open **New Connection** and select **Elasticsearch**.
 2. Enter the server URL and port. Choose the [authentication method](/docs/dockit/connect-to-server#connect-to-elasticsearch) your cluster accepts, such as Basic or an Elasticsearch API key.
 3. Test and save the connection. Select an index, run the sample above and check a returned document against its mapping.
 
@@ -107,7 +117,11 @@ DocKit supports Elasticsearch 1.x through 9.x. Use the request syntax and endpoi
 
 ### How can I check whether an alias points to the new index?
 
-Run `GET /_alias/orders` in the Community editor, replacing `orders` with your alias. An alias can point to several indexes, so check each name in the response. In Ultimate, compare their document counts and health in Manage.
+Run `GET /_alias/orders` with your alias name. If the response lists both the old and new indexes, check `_index` on the actual search hits to see which one returned each order.
+
+### Can I export Elasticsearch results to a file?
+
+Yes. Use the results toolbar to export the documents your query returned. To export an entire index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate.
 
 ### Can I use OpenSearch too?
 

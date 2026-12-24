@@ -1,6 +1,6 @@
 ---
-title: "DynamoDB GUI Client for AWS SSO and PartiQL | DocKit"
-description: "Sign in with AWS SSO and choose an account and role with DocKit Ultimate. Run PartiQL, inspect secondary indexes and check table capacity. You can also connect to DynamoDB Local."
+title: "DynamoDB GUI Client | DocKit"
+description: "Query AWS tables and DynamoDB Local with PartiQL or the visual query builder in DocKit for macOS, Windows and Linux. Ultimate adds AWS SSO and named profiles."
 layout: dockit-client
 database: DynamoDB
 preview: "The PartiQL editor shows each item’s attributes below the statement. The AI assistant on the right requires Ultimate."
@@ -27,7 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "description": "Sign in with AWS SSO and choose an account and role with DocKit Ultimate. Run PartiQL, inspect secondary indexes and check table capacity. You can also connect to DynamoDB Local.",
+        "description": "Query AWS tables and DynamoDB Local with PartiQL or the visual query builder in DocKit for macOS, Windows and Linux. Ultimate adds AWS SSO and named profiles.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -38,33 +38,43 @@ head:
       }
 ---
 
-## Connect to DynamoDB with AWS SSO {#features}
+## Query DynamoDB Local and AWS tables {#features}
 
-Suppose your staging and production accounts both have an `Orders` table. In Ultimate, choose **SSO**, sign in through AWS IAM Identity Center and select the production account, a read-only role and the table’s region. Name the connection `prod-readonly · us-east-1` so you can check the environment before you run a query.
-
-Already have a named AWS CLI profile? Choose **Profile** to reuse it. For cross-account access, [connect with Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) and specify the source profile and target role ARN.
+Use the visual builder when you know the partition key. Use the PartiQL editor to save a lookup you can run again. Both work with DynamoDB Local and AWS tables.
 
 ### Test a query with DynamoDB Local
 
-[Start DynamoDB Local](/blog/setup-dynamodb-local), then choose **New Connection → DynamoDB → Local** in DocKit. Enter the endpoint, for example `http://127.0.0.1:8000`. Local mode supplies placeholder credentials, so you can work without an AWS account.
+[Start DynamoDB Local](/blog/setup-dynamodb-local), then choose **New Connection → DynamoDB → Local**. Enter the endpoint, typically `http://127.0.0.1:8000`. DocKit supplies placeholder credentials. You can connect before creating any tables, without an AWS account.
 
-If you created the `Users` table and added the sample item from the [setup guide](/blog/setup-dynamodb-local#test-item), run this read-only query in the PartiQL editor.
+Once you’ve [added the sample customer](/blog/setup-dynamodb-local#test-item) to `Users`, run this statement in the PartiQL editor.
 
 ```sql
-SELECT * FROM "Users" WHERE "userId" = 'demo-1'
+SELECT "name", "lastOrder", "delivery".city
+FROM "Users"
+WHERE "userId" = 'demo-1'
 ```
 
-Expect one item. If the table opens but the result is empty, check the value of `userId`. If the CLI lists a table that DocKit can’t see, check the [local database settings](#local-tables).
+You should see Maya Chen, order `SO-10482` and Seattle. If the table opens but the result is empty, check the value of `userId`. If only the CLI can see the table, check the [local database settings](#local-tables).
+
+Which of four customers still needs a call? In the [delivery example](/blog/setup-dynamodb-local#partiql), a PartiQL query finds the morning orders. The AI assistant in Ultimate checks those four rows against the three customers already called.
+
+[![DocKit shows four DynamoDB orders beside the AI assistant’s call list. Eli Martin is the remaining customer.](/blog/dynamodb-local/partiql-en.webp)](/blog/dynamodb-local/partiql-en.webp)
+
+### Connect to DynamoDB with AWS SSO
+
+When staging and production both have an `Orders` table, save a connection for each account. In DocKit Ultimate, choose **SSO**, sign in through AWS IAM Identity Center and select the account, role and region. Give a read-only connection a name like `prod-readonly · us-east-1`. The AWS role determines what you can do.
+
+Choose **Profile** to reuse a named AWS CLI profile. For cross-account access, [connect with Assume Role](/docs/dockit/connect-to-server#connect-to-dynamodb) and specify the source profile and target role ARN.
 
 ### Look up an item by key
 
 In the [visual query builder](/docs/dockit/dynamodb-query-editor), choose a table or index and enter a partition key. Add a sort key condition to narrow the results. If you leave the partition key blank, the builder warns you about a scan. An attribute filter applies after the read.
 
-![Setting a partition key and inspecting matching items in the DynamoDB query builder](/dockit-dynamodb-query-ui.webp)
+[![Setting a partition key and inspecting matching items in the DynamoDB query builder](/dockit-dynamodb-query-ui.webp)](/dockit-dynamodb-query-ui.webp)
 
 ### Reuse a PartiQL statement
 
-For a table called `Orders` with a string partition key called `OrderId`, run this read-only example. Replace the names and value with ones from your table.
+If `OrderId` is the string partition key of `Orders`, this statement reads just that partition. Filtering by a non-key attribute like `Status` alone would [scan the table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.select.html).
 
 ```sql
 SELECT * FROM "Orders" WHERE "OrderId" = 'ORD#10001';
@@ -76,11 +86,13 @@ Press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. The edi
 
 Use the result toolbar for the rows you just read. For a table transfer, the [Import & Export wizard](/docs/dockit/import-export) in Ultimate supports JSON and CSV. Check type mappings for numbers, lists and maps before importing.
 
-![DynamoDB source and destination fields in the import wizard](/dockit-dynamodb-import-export.webp)
+[![DynamoDB source and destination fields in the import wizard](/dockit-dynamodb-import-export.webp)](/dockit-dynamodb-import-export.webp)
 
 ### Inspect capacity and permissions
 
-In [Ultimate](/pricing), open **Manage** to check indexes, capacity and CloudWatch metrics. If you ask Agentic Data Studio to draft a query, review its [connection permissions](/docs/dockit/ai-permissions). The model provider may receive the table schema and results returned by tools.
+In [Ultimate](/pricing), open [Manage](/docs/dockit/dynamodb-manage-metrics) to check secondary indexes, capacity and CloudWatch metrics. If you often look up orders by customer, check whether an index uses `CustomerId` as its partition key.
+
+In [Agentic Data Studio](/docs/dockit/agentic-datastudio), ask “Which index on Orders lets me look up a customer without scanning the table? Show me the partition key and sort key.” Review the [connection permissions](/docs/dockit/ai-permissions) first. The model provider may receive table metadata and results returned by tools.
 
 ## DocKit vs Dynobase {#comparison}
 
@@ -240,7 +252,7 @@ Define local secondary indexes (LSIs) when you create the table. You can add or 
 
 ### Can I use DynamoDB Local without an AWS account?
 
-Yes. Choose Local and enter the endpoint of a running DynamoDB Local instance. Save a separate connection for tables on AWS.
+Yes. Choose Local in DocKit and enter the endpoint of a running DynamoDB Local instance. Open the PartiQL editor and query a local table. DocKit Community supports both PartiQL and the visual builder.
 
 ### Can I use my team’s AWS profiles and MFA?
 

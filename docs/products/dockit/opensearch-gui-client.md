@@ -1,6 +1,6 @@
 ---
-title: "OpenSearch GUI Client for Log Search and Shard Allocation | DocKit"
-description: "Search OpenSearch logs with Query DSL from your desktop. If an index turns yellow, inspect shard allocation and node health in DocKit Ultimate."
+title: "OpenSearch GUI Client | DocKit"
+description: "DocKit is an OpenSearch desktop client for macOS, Windows and Linux. Run Query DSL and inspect indexes without installing OpenSearch Dashboards."
 layout: dockit-client
 database: OpenSearch
 preview: "DocKit’s shared index manager shows index health and aliases. This workspace requires Ultimate."
@@ -27,7 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "description": "Search OpenSearch logs with Query DSL from your desktop. If an index turns yellow, inspect shard allocation and node health in DocKit Ultimate.",
+        "description": "DocKit is an OpenSearch desktop client for macOS, Windows and Linux. Run Query DSL and inspect indexes without installing OpenSearch Dashboards.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -38,29 +38,35 @@ head:
       }
 ---
 
-## Why use DocKit for OpenSearch? {#features}
+## Search OpenSearch logs from your desktop {#features}
 
-Save a request on your Mac, Windows PC or Linux workstation and run it against two clusters in turn. The editor keeps the request in a local `.search` file. Check the current connection and index before each run. You can edit the file offline, but running it requires access to the cluster.
+Save a request as a local `.search` file. Run it on your development cluster, switch to staging and rerun it. You can edit the file offline. Each search needs a connection to the selected cluster.
 
 ### Find errors from the last hour {#log-analysis}
 
-This example searches `app-logs-*` for errors. Replace the index pattern, log level and timestamp field with names from your mapping. Use autocomplete in the [search editor](/docs/dockit/search-editor) to check field names.
+In the [search editor](/docs/dockit/search-editor), choose the connection you want to investigate. This example assumes `level` is a `keyword` field and `timestamp` is a date. Use autocomplete to check the names against your mapping.
 
-```javascript
+```http
 GET /app-logs-*/_search
 {
-  query: {
-    bool: {
-      must: [
-        {match: {level: 'ERROR'}},
-        {range: {timestamp: {gte: 'now-1h'}}}
+  "size": 20,
+  "sort": [{ "timestamp": "desc" }],
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "level": "ERROR" } },
+        { "range": {
+          "timestamp": { "gte": "now-1h", "lte": "now" }
+        } }
       ]
     }
   }
 }
 ```
 
-Press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. Review the matching documents beside the request. The editor accepts JSON5 comments and can format the request or copy it as cURL.
+Press **⌘ + Enter** on Mac or **Ctrl + Enter** on Windows and Linux. The newest errors appear first. The editor also accepts JSON5 comments, so you can annotate a saved query. Each run recalculates `now`. To compare the same incident across clusters, replace both time bounds with fixed UTC timestamps.
+
+[![DocKit lists ten errors from the last hour in the OpenSearch index app-logs-001.](/dockit/opensearch-logs.webp)](/dockit/opensearch-logs.webp)
 
 ### Check an index and its aliases
 
@@ -72,7 +78,11 @@ Reopen a request from [Query History](/docs/dockit/query-history) or keep a sani
 
 ### Use an index mapping with AI
 
-The AI assistant and Agentic Data Studio in Ultimate can draft Query DSL. Review [connection permissions](/docs/dockit/ai-permissions) before sharing a mapping. The provider may receive your prompt, the mapping and data returned by tools.
+If the two clusters use different log formats, ask [Agentic Data Studio](/docs/dockit/agentic-datastudio) in Ultimate to adapt the query.
+
+> Check the mapping for `app-logs-*`. Which fields store the timestamp and severity? Rewrite the last-hour query for this cluster and keep the newest errors first.
+
+Review [connection permissions](/docs/dockit/ai-permissions) before sharing a mapping. The provider may receive your prompt, the mapping and data returned by tools.
 
 ## DocKit vs OpenSearch Dashboards {#comparison}
 
@@ -100,7 +110,7 @@ Use the domain’s HTTPS endpoint. If access requires signed IAM requests, DocKi
 
 ### Can I replace OpenSearch Dashboards with DocKit?
 
-You can query indexes directly from DocKit. Keep Dashboards for shared visualizations and security settings.
+For direct queries and index inspection, yes. Connect DocKit to the cluster and run `GET /_cat/indices?v` to list the indexes your account can see. You need permission to read cluster and index metadata. Keep OpenSearch Dashboards for shared visualizations and security settings.
 
 ### Does DocKit work with Amazon OpenSearch Service?
 
