@@ -97,8 +97,8 @@ DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或�
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/connection-zh.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="DocKit 连接列表上方打开了「新建连接」窗口。测试 http://127.0.0.1:8000 成功，匹配到 Users 表。"
   />
   <figcaption>图中的实例已经有了 Users 表。连接空库时，看到「测试连接成功」就可以保存，表列表为空也正常。</figcaption>
@@ -117,8 +117,8 @@ DynamoDB Local 启动后，DocKit 就能直接连接空库，不用先建表或�
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/table-zh.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="DocKit 管理页显示 Users 表状态为 ACTIVE，项目数量为 0，计费模式为按需。"
   />
   <figcaption>表的状态变成 ACTIVE，就可以写入第一条记录了。图中的「项目数量」还是 0。</figcaption>
@@ -221,8 +221,8 @@ Maya Chen    SO-10482    Seattle
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/partiql-zh.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="左边是三条 PartiQL 和四笔早班订单，右侧 DocKit AI 助手标出了唯一还没通知的客户 Eli Martin，订单号 SO-10478。"
   />
   <figcaption>左侧查到四笔上午配送的订单。调度员已经联系了三位客户，右侧的 AI 助手帮忙核对还有谁没接到通知。</figcaption>

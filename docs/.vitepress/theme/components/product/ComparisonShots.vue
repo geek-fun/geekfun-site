@@ -82,15 +82,14 @@ button[aria-pressed="true"] {
 .comparison-shots a {
   display: grid;
   place-items: center;
-  aspect-ratio: 1.6;
-  padding: 0 1.5%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.5;
   cursor: zoom-in;
 }
 img {
   width: 100%;
-  height: auto;
-  border-radius: clamp(4px, 1vw, 10px);
-  box-shadow: 0 2px 5px #0002, 0 8px 20px -6px #0004;
+  height: 100%;
+  object-fit: contain;
 }
 figcaption {
   margin-top: 10px;

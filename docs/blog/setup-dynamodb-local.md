@@ -97,8 +97,8 @@ You can connect DocKit as soon as DynamoDB Local starts. The database can be emp
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/connection-en.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="The New connection dialog over DocKit’s saved connections. The test at http://127.0.0.1:8000 found the Users table."
   />
   <figcaption>This instance already has a Users table. On a fresh instance, a successful test can show an empty table list.</figcaption>
@@ -117,8 +117,8 @@ Each record in `Users` holds a customer’s latest order. If you use DocKit Comm
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/table-en.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="DocKit Manage shows the new Users table as ACTIVE, with zero items and On-Demand billing."
   />
   <figcaption>With the status at ACTIVE and the item count at zero, the table is ready for its first order.</figcaption>
@@ -221,8 +221,8 @@ Four deliveries are running late on the 09:00 to 12:00 route through Seattle, Ta
 <figure class="report-figure">
   <BlogScreenshot
     src="/blog/dynamodb-local/partiql-en.webp"
-    :width="2448"
-    :height="1520"
+    :width="2784"
+    :height="1824"
     alt="Three PartiQL statements and four morning orders on the left. On the right, DocKit’s AI Assistant marks Eli Martin’s SO-10478 as the only order without a call."
   />
   <figcaption>The query on the left found four morning orders. On the right, AI Assistant checks those orders against the three customers dispatch has called.</figcaption>

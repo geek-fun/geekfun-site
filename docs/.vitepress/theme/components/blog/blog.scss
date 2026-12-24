@@ -294,7 +294,9 @@
     border-radius: 14px;
     background: #192e68 url('/blog/dusk.webp') center bottom / cover;
 
-    > :is(img, video) {
+    &.screenshot { padding: 1.5% 1% max(2%, 28px); }
+
+    > video {
       border-radius: clamp(5px, 1vw, 10px);
       box-shadow: 0 0 0 1px #ffffff40, 0 4px 8px #04092242, 0 14px 30px #00082470;
     }
