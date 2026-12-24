@@ -1,13 +1,10 @@
 ---
 title: "OpenSearch GUI 客户端 | DocKit"
-description: "无需安装 Dashboards，就可以在 DocKit 中检查 OpenSearch 索引、编写 Query DSL 并运行请求。开源桌面版支持 macOS、Windows 和 Linux。"
+description: "DocKit 是支持 macOS、Windows 和 Linux 的 OpenSearch 桌面客户端。无需安装 OpenSearch Dashboards，就能用 Query DSL 查询日志、查看索引和字段映射。"
 layout: dockit-client
 database: OpenSearch
 preview: "DocKit 共用的索引管理面板可以查看索引健康状态和别名。此面板需要旗舰版。"
 head:
-  - - meta
-    - name: keywords
-      content: opensearch gui客户端, opensearch桌面客户端, opensearch dashboards替代方案, aws opensearch客户端, opensearch查询工具, opensearch集群管理, 开源opensearch客户端, opensearch mac客户端
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/products/dockit/opensearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "OpenSearch GUI 客户端",
-        "description": "无需安装 Dashboards，就可以在 DocKit 中检查 OpenSearch 索引、编写 Query DSL 并运行请求。开源桌面版支持 macOS、Windows 和 Linux。",
+        "description": "DocKit 是支持 macOS、Windows 和 Linux 的 OpenSearch 桌面客户端。无需安装 OpenSearch Dashboards，就能用 Query DSL 查询日志、查看索引和字段映射。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,29 +38,37 @@ head:
       }
 ---
 
-## 为什么用 DocKit 查询 OpenSearch？ {#features}
+## 在桌面上查询 OpenSearch 日志 {#features}
 
-在开发环境和预发布环境排查同一个问题时，可以把请求保存为本地 `.search` 文件，切换连接后依次执行。每次运行前先核对当前连接和索引名。断网时仍能编辑文件，执行请求时需要连上集群。
+要对比两个集群的日志，可以把请求存为本地 `.search` 文件，在开发集群上跑一次，再切到预发布集群运行同一份文件。断网时可以继续编辑，执行查询时需要连上集群。
 
 ### 查找最近一小时的错误日志 {#log-analysis}
 
-下面的请求在 `app-logs-*` 索引中查找错误日志。请根据实际映射替换索引模式、日志级别和时间戳字段，也可以用[查询编辑器](/zh/docs/dockit/search-editor)的自动补全核对字段名。
+在[查询编辑器](/zh/docs/dockit/search-editor)里选好集群。下面这条查询假设 `level` 是 `keyword` 字段，`timestamp` 是日期字段。输入时可以对照自动补全的提示，按实际映射调整字段名。
 
-```javascript
+```http
 GET /app-logs-*/_search
 {
-  query: {
-    bool: {
-      must: [
-        {match: {level: 'ERROR'}},
-        {range: {timestamp: {gte: 'now-1h'}}}
+  "size": 20,
+  "sort": [{ "timestamp": "desc" }],
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "level": "ERROR" } },
+        { "range": {
+          "timestamp": { "gte": "now-1h", "lte": "now" }
+        } }
       ]
     }
   }
 }
 ```
 
-在 macOS 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter** 执行，对照请求检查返回的文档。编辑器支持 JSON5 注释，可以格式化请求，也能复制为 cURL。
+在 Mac 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter**。最新的错误排在最前面。
+
+每次运行时，`now` 都会变化。要对比两个集群在同一次故障期间的日志，把起止时间都换成固定的 UTC 时间。编辑器支持 JSON5 注释，排查时的发现可以直接写在查询旁边。
+
+[![DocKit 在 OpenSearch 的 app-logs-001 索引里查到最近一小时的 10 条错误日志](/dockit/opensearch-logs.webp)](/dockit/opensearch-logs.webp)
 
 ### 核对索引和别名
 
@@ -72,11 +76,15 @@ GET /app-logs-*/_search
 
 ### 复用请求，导出结果
 
-从[查询历史](/zh/docs/dockit/query-history)重新打开请求，或移除敏感信息后把查询文件纳入版本控制。结果工具栏可以导出本次查询返回的文档。要处理整个索引，请使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
+可以从[查询历史](/zh/docs/dockit/query-history)里重新打开请求，也可以把查询文件里的敏感信息删掉，再纳入版本控制。只导出本次查到的文档，用结果工具栏就行。要导出整个索引，请用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
 
 ### 用索引映射辅助生成查询
 
-旗舰版的 AI 助手和 Agentic Data Studio 可以起草 Query DSL。请先检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、索引映射和工具返回的数据。
+如果两个集群的日志格式不同，可以让旗舰版的 [Agentic Data Studio](/zh/docs/dockit/agentic-datastudio) 根据当前集群的映射修改查询。
+
+> 检查 `app-logs-*` 的映射，找出记录时间和日志级别的字段。按这个集群的字段名改写最近一小时的错误查询，最新的排在前面。
+
+请先检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、索引映射和工具返回的数据。
 
 ## DocKit 和 OpenSearch Dashboards 怎么选？ {#comparison}
 
@@ -90,9 +98,9 @@ GET /app-logs-*/_search
 
 ## 连接 OpenSearch {#getting-started}
 
-1. [下载 DocKit](/zh/download#dockit)，打开**新建连接**，选择 OpenSearch。
-2. 填写集群端点和端口，按服务端配置选择认证方式。使用 Amazon OpenSearch Service 时，请先核对下方的域访问要求。
-3. 测试并保存连接。选择索引，打开查询编辑器，先执行一条只读请求确认权限。
+1. [下载 DocKit](/zh/download#dockit)。Mac 上使用通用 DMG，兼容 Apple 芯片和 Intel。Windows x64 可选 EXE 或 MSI，Linux x86-64 可选 DEB、RPM 或 AppImage。
+2. 在**新建连接**中选 **OpenSearch**，填写集群端点和端口，按服务端配置选择认证方式。使用 Amazon OpenSearch Service 时，先核对下方的签名要求。
+3. 测试并保存连接。在查询编辑器里输入 `GET /orders/_mapping`，把 `orders` 换成你有权读取映射的索引名，再执行请求，核对返回的字段类型。
 
 ### 连接 Amazon OpenSearch Service {#aws-opensearch-workflow}
 
@@ -104,7 +112,7 @@ GET /app-logs-*/_search
 
 ### DocKit 能替代 OpenSearch Dashboards 吗？
 
-可以用 DocKit 直接查询索引。需要共享可视化图表或管理安全设置时，继续使用 Dashboards。
+如果只需要执行查询和检查索引，可以直接用 DocKit 连接集群。运行 `GET /_cat/indices?v` 查看账号可见的索引，需要读取集群和索引元数据的权限。需要共享图表或管理安全设置时，继续使用 OpenSearch Dashboards。
 
 ### 可以连接 Amazon OpenSearch Service 吗？
 
@@ -118,6 +126,6 @@ DocKit 通过 REST API 支持 OpenSearch 1.x 至 3.x，也可以单独保存 Ela
 
 DocKit 将凭据保存在本机，向服务器发送请求时用于认证。分享查询或提交问题前，请先移除敏感信息。
 
-### 哪些功能可以免费使用？
+### OpenSearch 索引变黄时，先查哪里？
 
-社区版包含查询编辑器、连接配置、查询历史和结果导出。集群管理、批量传输、AI 工具和 MCP 桥接需要旗舰版。
+黄色表示主分片都已分配，但仍有副本分片未分配。在旗舰版的管理面板查看分片分配和节点状态。也可以在社区版编辑器中运行 `GET /_cat/shards?v`，查找 `UNASSIGNED`。这两种方式都需要集群授予相应的读取权限。

@@ -1,13 +1,10 @@
 ---
 title: "OpenSearch GUI Client | DocKit"
-description: "Inspect OpenSearch indexes and run Query DSL without installing Dashboards. DocKit is an open-source desktop client for macOS, Windows and Linux."
+description: "DocKit is an OpenSearch desktop client for macOS, Windows and Linux. Run Query DSL and inspect indexes without installing OpenSearch Dashboards."
 layout: dockit-client
 database: OpenSearch
 preview: "DocKit’s shared index manager shows index health and aliases. This workspace requires Ultimate."
 head:
-  - - meta
-    - name: keywords
-      content: opensearch gui client, opensearch desktop client, opensearch dashboards alternative, aws opensearch client, opensearch query builder, opensearch cluster management, open source opensearch client, opensearch mac client, opensearch windows client
   - - link
     - rel: canonical
       href: https://www.geekfun.club/products/dockit/opensearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "OpenSearch GUI Client",
-        "description": "Inspect OpenSearch indexes and run Query DSL without installing Dashboards. DocKit is an open-source desktop client for macOS, Windows and Linux.",
+        "description": "DocKit is an OpenSearch desktop client for macOS, Windows and Linux. Run Query DSL and inspect indexes without installing OpenSearch Dashboards.",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,29 +38,37 @@ head:
       }
 ---
 
-## Why use DocKit for OpenSearch? {#features}
+## Search OpenSearch logs from your desktop {#features}
 
-Save a request on your Mac, Windows PC or Linux workstation and run it against two clusters in turn. The editor keeps the request in a local `.search` file. Check the current connection and index before each run. You can edit the file offline, but running it requires access to the cluster.
+To compare logs across clusters, save the request in a local `.search` file. Run it on your development cluster, then switch to staging and run the same file again. You can edit the file offline, but you need a connection to run the search.
 
 ### Find errors from the last hour {#log-analysis}
 
-This example searches `app-logs-*` for errors. Replace the index pattern, log level and timestamp field with names from your mapping. Use autocomplete in the [search editor](/docs/dockit/search-editor) to check field names.
+Choose the cluster in the [search editor](/docs/dockit/search-editor). This query assumes that `level` is a `keyword` field and `timestamp` is a date. Use autocomplete to check the field names against your mapping.
 
-```javascript
+```http
 GET /app-logs-*/_search
 {
-  query: {
-    bool: {
-      must: [
-        {match: {level: 'ERROR'}},
-        {range: {timestamp: {gte: 'now-1h'}}}
+  "size": 20,
+  "sort": [{ "timestamp": "desc" }],
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "level": "ERROR" } },
+        { "range": {
+          "timestamp": { "gte": "now-1h", "lte": "now" }
+        } }
       ]
     }
   }
 }
 ```
 
-Press **⌘ + Enter** on macOS or **Ctrl + Enter** on Windows and Linux. Review the matching documents beside the request. The editor accepts JSON5 comments and can format the request or copy it as cURL.
+Press **⌘ + Enter** on Mac or **Ctrl + Enter** on Windows and Linux. The newest errors appear first.
+
+Each run recalculates `now`. To compare the same incident across clusters, use fixed UTC timestamps for both ends of the time range. The editor supports JSON5 comments, so you can save notes alongside the query.
+
+[![DocKit lists ten errors from the last hour in the OpenSearch index app-logs-001.](/dockit/opensearch-logs.webp)](/dockit/opensearch-logs.webp)
 
 ### Check an index and its aliases
 
@@ -72,11 +76,15 @@ To inspect a mapping in Community, run `GET /orders/_mapping` with the name of a
 
 ### Reuse requests and export results
 
-Reopen a request from [Query History](/docs/dockit/query-history) or keep a sanitized query file under version control. The result toolbar exports returned documents. For a whole index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate.
+Reopen a request from [Query History](/docs/dockit/query-history), or remove sensitive values and check the file into version control. Use the results toolbar to export the documents your query returned. To export the entire index, use the [Import & Export wizard](/docs/dockit/import-export) in Ultimate.
 
 ### Use an index mapping with AI
 
-The AI assistant and Agentic Data Studio in Ultimate can draft Query DSL. Review [connection permissions](/docs/dockit/ai-permissions) before sharing a mapping. The provider may receive your prompt, the mapping and data returned by tools.
+If the two clusters use different log formats, ask [Agentic Data Studio](/docs/dockit/agentic-datastudio) in Ultimate to adapt the query.
+
+> Check the mapping for `app-logs-*`. Which fields store the timestamp and severity? Rewrite the last-hour query for this cluster and keep the newest errors first.
+
+Review [connection permissions](/docs/dockit/ai-permissions) before sharing a mapping. The provider may receive your prompt, the mapping and data returned by tools.
 
 ## DocKit vs OpenSearch Dashboards {#comparison}
 
@@ -90,9 +98,9 @@ The AI assistant and Agentic Data Studio in Ultimate can draft Query DSL. Review
 
 ## Connect to OpenSearch {#getting-started}
 
-1. [Download DocKit](/download#dockit), open **New Connection** and choose **OpenSearch**.
-2. Enter the cluster endpoint and port. Use the authentication method configured on the server. For Amazon OpenSearch Service, check the domain requirements below.
-3. Test and save the connection. Choose an index and open the search editor. Start with a read-only request to check your permissions.
+1. [Download DocKit](/download#dockit). On Mac, the universal DMG supports Apple Silicon and Intel. Use EXE or MSI on Windows x64, or DEB, RPM or AppImage on Linux x86-64.
+2. Choose **New Connection → OpenSearch**. Enter your cluster endpoint and port, then choose the authentication method your server accepts. For Amazon OpenSearch Service, check the signing requirements below.
+3. Test and save the connection. In the search editor, replace `orders` in `GET /orders/_mapping` with an index whose mapping you can read. Run the request and check the field types in the response.
 
 ### Amazon OpenSearch Service {#aws-opensearch-workflow}
 
@@ -104,7 +112,7 @@ Use the domain’s HTTPS endpoint. If access requires signed IAM requests, DocKi
 
 ### Can I replace OpenSearch Dashboards with DocKit?
 
-You can query indexes directly from DocKit. Keep Dashboards for shared visualizations and security settings.
+For direct queries and index inspection, yes. Connect DocKit to the cluster and run `GET /_cat/indices?v` to list the indexes your account can see. You need permission to read cluster and index metadata. Keep OpenSearch Dashboards for shared visualizations and security settings.
 
 ### Does DocKit work with Amazon OpenSearch Service?
 
@@ -118,6 +126,6 @@ DocKit supports OpenSearch 1.x through 3.x over the REST API. You can also save 
 
 DocKit stores credentials locally and uses them to authenticate to the server. Remove sensitive values before sharing a query or support request.
 
-### What can I use for free?
+### What should I check when an OpenSearch index turns yellow?
 
-Community includes the search editor, saved connections, query history and result export. Cluster management, bulk transfers, AI tools and the MCP Bridge require Ultimate.
+Yellow means the primary shards are assigned but at least one replica is unassigned. Check shard allocation and node health in Ultimate’s Manage view. You can also run `GET /_cat/shards?v` in the Community editor and look for `UNASSIGNED`. Both methods require the appropriate cluster permissions.

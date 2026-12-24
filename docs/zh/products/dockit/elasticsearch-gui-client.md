@@ -1,13 +1,10 @@
 ---
 title: "Elasticsearch GUI 客户端 | DocKit"
-description: "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。"
+description: "在 Windows、macOS 和 Linux 上用 DocKit 直连 Elasticsearch，无需安装 Kibana。编辑器会补全字段名，写 Query DSL 时可以在右侧对照 JSON 响应。"
 layout: dockit-client
 database: Elasticsearch
 preview: "在 DocKit 中对照 Elasticsearch 请求和 JSON 响应。右侧的 AI 助手需要旗舰版。"
 head:
-  - - meta
-    - name: keywords
-      content: elasticsearch gui客户端, elasticsearch桌面客户端, kibana替代方案, elasticsearch查询工具, elasticsearch集群管理, 开源elasticsearch客户端, elasticsearch mac客户端, elasticsearch windows客户端
   - - link
     - rel: canonical
       href: https://www.geekfun.club/zh/products/dockit/elasticsearch-gui-client
@@ -30,8 +27,7 @@ head:
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "DocKit",
-        "alternateName": "Elasticsearch GUI 客户端",
-        "description": "在同一个窗口编写 Elasticsearch Query DSL、检查 JSON 响应，把常用请求保存为本地文件。DocKit 是支持 macOS、Windows 和 Linux 的开源桌面客户端。",
+        "description": "在 Windows、macOS 和 Linux 上用 DocKit 直连 Elasticsearch，无需安装 Kibana。编辑器会补全字段名，写 Query DSL 时可以在右侧对照 JSON 响应。",
         "applicationCategory": "DatabaseApplication",
         "operatingSystem": "Windows, macOS, Linux",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,41 +38,55 @@ head:
       }
 ---
 
-## 为什么用 DocKit 查询 Elasticsearch？ {#features}
+## 不装 Kibana，怎么查 Elasticsearch 里的订单？ {#features}
 
-搜索结果比预期少时，可以对照左侧的请求和右侧的 JSON 响应，每次只改一个筛选条件，再执行一次。找到原因后，把验证过的请求保存为 `.search` 文件，和应用代码一起维护。
+发布后，订单还在数据库里，搜索却找不到了。改查询前，先确认应用读的是哪个索引。如果它通过别名 `orders` 读取订单，在[查询编辑器](/zh/docs/dockit/search-editor)里分别执行这两个请求。
+
+```http
+GET /_alias/orders
+
+GET /orders/_mapping
+```
+
+第一个响应的顶层键就是别名指向的索引名。如果新版本应该读 `orders-v2`，响应里却只有 `orders-v1`，先查发布时有没有切换别名。第二个响应列出各个索引的字段映射。两个请求都需要读取索引元数据的权限。
 
 ### 根据索引映射编写查询
 
-[基于 Monaco 的查询编辑器](/zh/docs/dockit/search-editor)会根据当前集群的映射补全索引名和字段名。可以在 JSON5 中用注释解释筛选条件，也可以格式化请求，或在行号旁的菜单中复制为 cURL。分享前记得检查敏感信息。
-
-把下面的 `orders` 换成你有读取权限的索引。将光标放在请求内，在 macOS 上按 **⌘ + Enter**，在 Windows 或 Linux 上按 **Ctrl + Enter**。
+如果 `orderId` 是 `keyword` 类型，就能用 `term` 精确匹配订单号。把示例中的订单号换成索引里已有的值。输入字段名时，编辑器会根据映射自动补全。要把请求发给同事，可以在行号旁的菜单里复制为 cURL，去掉敏感信息后再发。
 
 ```http
 GET /orders/_search
 {
-  "size": 5,
-  "query": { "match_all": {} }
+  "_source": ["orderId", "state", "updatedAt"],
+  "query": { "term": { "orderId": "ORD-10106" } }
 }
 ```
 
-在 `hits.hits` 中查看返回的文档。结果工具栏可以导出本次查询的数据。需要导出整个索引时，使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
+在 Windows 或 Linux 上按 **Ctrl + Enter**，在 Mac 上按 **⌘ + Enter**。展开 `hits.hits`，查看每条结果的 `_index`。如果 `_source.updatedAt` 早于原订单的更新时间，检查一下同步进度。
+
+如果映射里只有子字段是 `keyword` 类型，查询时要写完整的字段名，比如 `orderId.keyword`。
+
+[![DocKit 左侧是别名和映射查询，右侧的 Elasticsearch 响应显示订单 ORD-10106 来自 orders-v2](/dockit/elasticsearch-order.webp)](/dockit/elasticsearch-order.webp)
 
 ### 查看集群状态
 
-上线后查询失败，先核对索引名、别名和字段映射。在[旗舰版](/zh/pricing)的[管理面板](/zh/docs/dockit/manage-elasticsearch-cluster)里，还可以查看索引健康状态、文档数、存储占用、节点和分片分配情况。
+在[旗舰版](/zh/pricing)的[管理面板](/zh/docs/dockit/manage-elasticsearch-cluster)中，可以并排核对索引健康状态、文档数和存储占用，再查看节点和分片分配。
 
-![DocKit 集群概览中的节点状态和索引统计信息](/dockit-es-manage.webp)
+[![DocKit 集群概览中的节点状态和索引统计信息](/dockit-es-manage.webp)](/dockit-es-manage.webp)
 
 ### 在另一个集群复查请求
 
-为开发和预发布集群分别保存连接。每次切换后核对当前连接和索引名。[查询历史](/zh/docs/dockit/query-history)按连接保存在本机，方便找回上次运行的请求。
+把请求存为本地 `.search` 文件，在开发集群上运行一次。切到预发布集群后，先核对当前连接和索引名，再运行同一份文件。之前的请求都保存在本机，可以按连接从[查询历史](/zh/docs/dockit/query-history)里找回。
 
-![从 DocKit 查询历史中找回 Elasticsearch 聚合请求](/dockit-query-history.webp)
+[![从 DocKit 查询历史中找回 Elasticsearch 聚合请求](/dockit-query-history.webp)](/dockit-query-history.webp)
 
 ### 用 AI 起草 Query DSL
 
-旗舰版的 AI 助手和 Agentic Data Studio 可以根据字段映射起草查询。请先检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、映射和工具返回的数据。
+可以让旗舰版的 [Agentic Data Studio](/zh/docs/dockit/agentic-datastudio) 先检查映射，再写查询。
+
+> 要在 orders 里精确匹配订单号，该用哪个字段？告诉我字段类型，再写一条只返回订单号、状态和更新时间的查询。
+
+使用前请检查[连接权限](/zh/docs/dockit/ai-permissions)。模型服务商可能收到提示词、映射和工具返回的数据。
 
 ## DocKit 和 Kibana 怎么选？ {#comparison}
 
@@ -91,8 +101,8 @@ GET /orders/_search
 
 ## 连接 Elasticsearch {#getting-started}
 
-1. [下载 DocKit](/zh/download#dockit)，打开**新建连接**，选择 Elasticsearch。
-2. 填写服务器地址和端口，按集群要求选择[认证方式](/zh/docs/dockit/connect-to-server)，例如 Basic 或 Elasticsearch API Key。
+1. [下载 DocKit](/zh/download#dockit)。Windows x64 可用 EXE 或 MSI 安装包。打开**新建连接**，选择 Elasticsearch。
+2. 填写服务器地址和端口，按集群要求选择[认证方式](/zh/docs/dockit/connect-to-server#连接到-elasticsearch)，例如 Basic 或 Elasticsearch API Key。
 3. 测试并保存连接。选择索引，运行上面的示例，对照字段映射检查一条返回的文档。
 
 [观看 DocKit 查询编辑器演示](https://www.youtube.com/watch?v=Y1GpcTnVQTk)
@@ -107,9 +117,13 @@ GET /orders/_search
 
 DocKit 支持 Elasticsearch 1.x 至 9.x。请求语法和可用接口取决于集群版本。
 
-### 哪些功能可以免费使用？
+### 怎么检查别名是否切到了新索引？
 
-社区版包含查询编辑器、本地文件、查询历史和结果导出。集群管理、批量传输、AI 工具和 MCP 桥接需要旗舰版。
+把 `GET /_alias/orders` 中的 `orders` 换成实际别名并执行。如果响应里同时列出了新旧索引，再看每条搜索结果的 `_index`，确认订单来自哪个索引。
+
+### 可以把 Elasticsearch 查询结果导出到文件吗？
+
+可以。通过结果工具栏导出本次查询返回的文档。要导出整个索引，使用旗舰版的[导入导出向导](/zh/docs/dockit/import-export)。
 
 ### 也可以连接 OpenSearch 吗？
 

@@ -279,6 +279,83 @@ p, .vp-doc p {
   transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.dockit-comparison .vp-doc {
+  --vp-c-brand-1: #924800;
+  overflow-wrap: anywhere;
+
+  .comparison-actions {
+    display: flex;
+    gap: 10px;
+    margin-block: 24px;
+  }
+
+  a.gf-btn {
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  a.gf-btn-primary { color: var(--gf-c-text-on-brand); }
+  a.gf-btn-secondary { color: var(--vp-c-text-1); }
+
+  th, td { vertical-align: top; }
+}
+
+.dark .dockit-comparison .vp-doc {
+  --vp-c-brand-1: var(--gf-c-brand-display);
+}
+
+@media (max-width: 480px) {
+  :is(.dockit-client .hero-actions, .dockit-comparison .comparison-actions) .gf-btn {
+    width: auto;
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :is(.dockit-client, .dockit-comparison) .vp-doc table:has(th:nth-child(3)) {
+    display: block;
+    overflow: visible;
+    font-size: 0.875rem;
+
+    thead, tbody { display: block; }
+    tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--vp-c-bg);
+      border: 0;
+    }
+    th, td {
+      min-width: 0;
+      padding: 10px;
+      border: 0;
+      hyphens: auto;
+      text-align: left;
+    }
+    th:first-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    th:not(:first-child) {
+      background: var(--vp-c-bg);
+      color: var(--client-link, var(--vp-c-brand-1));
+      font-size: 1rem;
+      align-self: end;
+    }
+    td:first-child {
+      grid-column: 1 / -1;
+      background: var(--vp-c-bg-soft);
+      font-weight: 600;
+    }
+    td:last-child { border-left: 1px solid var(--vp-c-divider); }
+  }
+}
+
 .VPHero {
   .name {
     font-weight: 800;
