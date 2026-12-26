@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme';
 import {inBrowser, useData} from "vitepress";
 import './style.scss';
 import './editorial.scss';
+import './navigation.scss';
+import { navSurface } from './navSurface';
 import './components/blog/blog.scss';
 import './components/docs/docs.scss';
 import './components/news/news.scss';
@@ -100,6 +102,7 @@ export default {
         })
     },
     enhanceApp({app}) {
+        app.directive('nav-surface', navSurface);
         app.component('SiteProductsMenu', defineComponent({
             props: {screenMenu: Boolean},
             setup: (props) => () => h(props.screenMenu ? ProductsMobileNav : ProductsMegaMenu),

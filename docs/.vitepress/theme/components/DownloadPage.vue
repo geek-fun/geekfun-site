@@ -35,6 +35,7 @@ const defaultPackages: Record<Platform, PackageType> = { macos: 'dmg', windows: 
 const selectedPackages = reactive<Record<DesktopApp['id'], Record<Platform, PackageType>>>({
   dockit: { ...defaultPackages },
   sqlkit: { ...defaultPackages },
+  anyterm: { ...defaultPackages },
 })
 const categories = [
   { key: 'desktop', id: 'database-clients' },
@@ -159,7 +160,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="download-page" :class="{ 'download-page--switched': hasSwitchedCategory }">
+  <main class="download-page" data-nav-frame="catalog" :class="{ 'download-page--switched': hasSwitchedCategory }">
     <div class="download-ambience" aria-hidden="true"></div>
 
     <header class="download-heading">
@@ -199,13 +200,16 @@ onUnmounted(() => {
               <h3>{{ app.name }}</h3>
               <p>{{ copy.appType[app.id] }}</p>
             </div>
-            <span class="download-version">v{{ app.version }}</span>
+            <span v-if="app.version" class="download-version">v{{ app.version }}</span>
           </header>
           <p class="download-description">
-            {{ app.id === 'dockit' ? 'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch' : copy.sqlKitDescription }}
+            {{ app.id === 'dockit' ? 'MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch' : app.id === 'anyterm' ? 'SSH, SFTP, RDP, VNC, MCP' : copy.sqlKitDescription }}
           </p>
 
-          <table class="download-platforms" :aria-label="app.name">
+          <a v-if="!installers" class="gf-btn gf-btn-primary" :href="repository + '/releases/latest'">
+            {{ copy.download }} · GitHub
+          </a>
+          <table v-else class="download-platforms" :aria-label="app.name">
             <colgroup>
               <col>
               <col class="download-package-column">
@@ -326,7 +330,7 @@ onUnmounted(() => {
   --download-line: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent);
   --download-hover: color-mix(in srgb, var(--vp-c-text-1) 8%, transparent);
   --download-logo-bg: #f3f1ee;
-  --download-gutter: clamp(16px, 4vw, 48px);
+  --download-gutter: var(--gf-frame-gutter);
   --download-motion-quick: 140ms;
   --download-motion-standard: 220ms;
   --download-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -797,6 +801,23 @@ onUnmounted(() => {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (min-width: 861px) {
+  .download-app:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    align-content: start;
+    align-items: start;
+    .download-platforms, > .gf-btn {
+      grid-area: 1 / 2 / 4 / 3;
+      align-self: center;
+    }
+    > .gf-btn { justify-self: start; }
+    .download-description { min-height: auto; }
+  }
 }
 
 @media (max-width: 860px) {

@@ -6,6 +6,7 @@ import { getLocalizedSitePath } from '../../../site-navigation'
 import { downloadCopy } from '../download-copy'
 import {
   appInstallers,
+  appRepository,
   desktopApps,
   installerPlatforms,
   packageLabels,
@@ -100,7 +101,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" class="download" :class="{ pill }" @keydown.esc.stop="close">
+  <a v-if="!packages" class="gf-btn gf-btn-primary release-link" :href="appRepository(app) + '/releases/latest'">
+    {{ copy.download }} · GitHub
+  </a>
+  <div v-else ref="root" class="download" :class="{ pill }" @keydown.esc.stop="close">
     <a
       class="get-app"
       :key="format"

@@ -1,6 +1,6 @@
 ---
-title: "GEEKFUN | Ferramentas de código aberto para bancos de dados"
-description: "Conheça DocKit, SqlKit e Data Studio Agent, ferramentas de código aberto para trabalhar com bancos SQL e NoSQL e fazer consultas em linguagem natural."
+title: "GEEKFUN | Ferramentas de código aberto para bancos de dados, SSH e MCP"
+description: "Trabalhe com SQL e NoSQL no SqlKit e no DocKit. Conecte-se a servidores com o AnyTerm e use o Data Studio Agent para dar acesso a bancos de dados via MCP."
 layout: page
 ---
 

@@ -3,6 +3,8 @@ export type DocsIconName =
   | 'database'
   | 'code'
   | 'table'
+  | 'folder'
+  | 'monitor'
   | 'layers'
   | 'sparkles'
   | 'terminal'
@@ -59,6 +61,13 @@ withDefaults(defineProps<{
       <path d="M3 9h18" />
       <path d="M3 15h18" />
       <path d="M9 3v18" />
+    </template>
+    <template v-else-if="name === 'folder'">
+      <path d="M2 7V5a1 1 0 0 1 1-1h5l3 3h10a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
+    </template>
+    <template v-else-if="name === 'monitor'">
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      <path d="M12 17v4M7 21h10" />
     </template>
     <template v-else-if="name === 'layers'">
       <polygon points="12 2 2 7 12 12 22 7 12 2" />

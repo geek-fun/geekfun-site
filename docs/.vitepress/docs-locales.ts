@@ -2,7 +2,7 @@ export const localizedDocs = {
   'pt-BR': {
     language: 'Português (BR)',
     title: 'Documentação',
-    intro: 'Instale o SqlKit ou o DocKit, conecte-se a um banco de dados e execute sua primeira consulta.',
+    intro: 'Use o SqlKit e o DocKit para gerenciar bancos de dados, conecte-se a servidores com o AnyTerm e configure clientes MCP.',
     overview: 'Visão geral',
     fallback: 'em inglês',
     breadcrumb: 'Caminho da página',
@@ -37,7 +37,7 @@ export const localizedDocs = {
   ja: {
     language: '日本語',
     title: 'ドキュメント',
-    intro: 'SqlKit または DocKit をインストールし、データベースに接続して最初のクエリを実行します。',
+    intro: 'SqlKit と DocKit でのデータベース操作、AnyTerm でのサーバー接続、MCP クライアントの設定方法を紹介します。',
     overview: '概要',
     fallback: '英語',
     breadcrumb: 'パンくずリスト',
@@ -72,7 +72,7 @@ export const localizedDocs = {
   ko: {
     language: '한국어',
     title: '문서',
-    intro: 'SqlKit 또는 DocKit을 설치하고 데이터베이스에 연결해 첫 쿼리를 실행하세요.',
+    intro: 'SqlKit과 DocKit으로 데이터베이스를 관리하고 AnyTerm으로 서버에 연결하는 방법과 MCP 클라이언트 설정 방법을 안내합니다.',
     overview: '개요',
     fallback: '영어',
     breadcrumb: '현재 위치',
@@ -107,7 +107,7 @@ export const localizedDocs = {
   es: {
     language: 'Español',
     title: 'Documentación',
-    intro: 'Instala SqlKit o DocKit, conéctate a una base de datos y ejecuta tu primera consulta.',
+    intro: 'Gestiona bases de datos con SqlKit y DocKit, conéctate a servidores con AnyTerm y configura clientes MCP.',
     overview: 'Descripción general',
     fallback: 'en inglés',
     breadcrumb: 'Ruta de navegación',

@@ -13,7 +13,7 @@
   --accent: var(--gf-c-brand-display);
 }
 .wrap {
-  width: min(89%, 1192px);
+  width: var(--gf-frame-width);
   margin-inline: auto;
 }
 section[id] {

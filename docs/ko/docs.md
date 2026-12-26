@@ -1,6 +1,6 @@
 ---
-title: "SqlKit 및 DocKit 문서"
-description: "SqlKit과 DocKit을 설치하고 데이터베이스에 연결한 뒤 첫 쿼리를 실행하는 방법을 알아봅니다."
+title: "GEEKFUN 문서 | SqlKit, DocKit, AnyTerm"
+description: "SqlKit과 DocKit으로 데이터베이스를 관리하고 AnyTerm으로 서버에 연결하는 방법과 MCP 클라이언트 설정 방법을 안내합니다."
 outline: false
 lastUpdated: false
 ---

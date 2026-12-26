@@ -88,6 +88,13 @@ export const getProductOffers = (lang: string): Record<string, unknown>[] => {
   ]
 }
 
+export const anyTermOffer = (lang: string) => ({
+  '@type': 'Offer',
+  price: '0',
+  priceCurrency: 'USD',
+  url: new URL(getLocalizedSitePath('/download', lang) + '#anyterm', siteUrl).href,
+})
+
 export const upgradeSoftwareApplicationSchema = (
   schema: Record<string, unknown>,
   lang: string,
@@ -124,6 +131,7 @@ export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string
   const suiteItems = [
     { id: 'sqlkit', name: 'SqlKit', path: '/products/sqlkit/' },
     { id: 'dockit', name: 'DocKit', path: '/products/dockit/' },
+    { id: 'anyterm', name: 'AnyTerm', path: '/products/anyterm/' },
     { id: 'agent', name: 'Data Studio Agent', path: '/products/data-studio-agent/' },
   ] as const
 
@@ -145,7 +153,7 @@ export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'GEEKFUN Data Studio',
+    name: 'GEEKFUN',
     inLanguage: lang,
     itemListElement: suiteItems.map((item, index) => ({
       '@type': 'ListItem',
@@ -157,7 +165,7 @@ export const getHomepageSchemas = (lang: string, pageUrl: string): Record<string
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'macOS, Windows, Linux',
         url: new URL(getLocalizedSitePath(item.path, lang), siteUrl).href,
-        offers: getProductOffers(lang),
+        offers: item.id === 'anyterm' ? [anyTermOffer(lang)] : getProductOffers(lang),
       },
     })),
   }

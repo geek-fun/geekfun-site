@@ -1,6 +1,6 @@
 ---
-title: GEEKFUN をダウンロード - DocKit NoSQL GUI & SqlKit SQL クライアント | Mac、Windows、Linux 対応
-description: オープンソースのデータベース GUI をダウンロード：DocKit は MongoDB、Elasticsearch、OpenSearch、DynamoDB に対応、SqlKit は PostgreSQL、MySQL、SQL Server、Oracle、SQLite などの SQL データベースに対応。Mac、Windows、Linux 向けネイティブデスクトップアプリ。AI 搭載、プライバシー第一。
+title: "AnyTerm、DocKit、SqlKit のダウンロード"
+description: "macOS、Windows、Linux 用のインストーラーと、Data Studio MCP などの開発ツールのインストールコマンドを掲載しています。"
 head:
   - - meta
     - name: keywords

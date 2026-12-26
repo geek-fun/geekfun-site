@@ -1,6 +1,6 @@
 ---
-title: "Documentação do SqlKit e do DocKit"
-description: "Instale o cliente, conecte seu banco SQL ou NoSQL e execute a primeira consulta no SqlKit ou no DocKit."
+title: "GEEKFUN Documentação | SqlKit, DocKit, AnyTerm"
+description: "Use o SqlKit e o DocKit para gerenciar bancos de dados, conecte-se a servidores com o AnyTerm e configure clientes MCP."
 outline: false
 lastUpdated: false
 ---

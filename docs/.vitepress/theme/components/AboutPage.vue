@@ -181,7 +181,7 @@ const content = computed(() => {
 </script>
 
 <template>
-  <div class="about-page">
+  <div class="about-page" data-nav-frame="page">
     <section class="hero-section">
       <div class="container hero-container">
         <div class="hero-copy">

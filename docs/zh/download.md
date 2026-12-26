@@ -1,6 +1,6 @@
 ---
-title: 下载极客范 - DocKit NoSQL GUI 与 SqlKit SQL 客户端 | Mac/Windows/Linux
-description: 免费下载开源数据库桌面客户端：DocKit 支持 MongoDB、Elasticsearch、OpenSearch、DynamoDB；SqlKit 支持 PostgreSQL、MySQL、SQL Server、Oracle、SQLite 等 SQL 数据库。AI 驱动、隐私优先、原生性能，支持 Mac、Windows 和 Linux。
+title: "下载 AnyTerm、DocKit 和 SqlKit"
+description: "选择适用于 macOS、Windows 或 Linux 的 SSH 和数据库客户端安装包，查看 Data Studio MCP 和开发工具的安装命令。"
 head:
   - - link
     - rel: canonical

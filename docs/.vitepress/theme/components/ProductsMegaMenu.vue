@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { useData, withBase } from 'vitepress';
+import { getUnprefixedDocsPath } from '../../docs-locales';
 import { getProductMenuGroups } from '../../product-menu';
 import { getNavigationCopy, getProductNavLink } from '../../site-navigation';
 
-const { lang } = useData();
+const { lang, page } = useData();
+const inProducts = computed(() => getUnprefixedDocsPath(page.value.relativePath).startsWith('products/'));
 const groups = computed(() => getProductMenuGroups(lang.value));
 
 const wrapperRef = ref<HTMLElement | null>(null);
@@ -18,6 +20,10 @@ const positionPanel = () => {
   if (!wrapper || !panel) return;
 
   const triggerRect = wrapper.getBoundingClientRect();
+  if (!triggerRect.width) {
+    closeMenuImmediate();
+    return;
+  }
   const viewportWidth = window.innerWidth;
   const padding = 16;
   const desiredWidth = 880;
@@ -63,23 +69,33 @@ const openMenuImmediate = () => {
   nextTick(() => positionPanel());
 };
 
-const clickOutsideHandler = (e: MouseEvent) => {
-  if (wrapperRef.value && !wrapperRef.value.contains(e.target as Node)) {
+const closeIfOutside = (e: Event) => {
+  if (e.target instanceof Node && !wrapperRef.value?.contains(e.target)) {
     closeMenuImmediate();
   }
 };
 
 const keydownHandler = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && isOpen.value) closeMenuImmediate();
+  if (e.key !== 'Escape' || !isOpen.value) return;
+  const wrapper = wrapperRef.value;
+  if (wrapper?.contains(document.activeElement)) {
+    wrapper.querySelector<HTMLButtonElement>('.mega-menu-trigger')?.focus();
+  }
+  closeMenuImmediate();
 };
 
 onMounted(() => {
-  document.addEventListener('click', clickOutsideHandler);
+  window.addEventListener('resize', positionPanel);
+  document.addEventListener('click', closeIfOutside);
+  document.addEventListener('focusin', closeIfOutside);
   document.addEventListener('keydown', keydownHandler);
 });
 
 onUnmounted(() => {
-  document.removeEventListener('click', clickOutsideHandler);
+  closeMenuImmediate();
+  window.removeEventListener('resize', positionPanel);
+  document.removeEventListener('click', closeIfOutside);
+  document.removeEventListener('focusin', closeIfOutside);
   document.removeEventListener('keydown', keydownHandler);
 });
 </script>
@@ -93,6 +109,7 @@ onUnmounted(() => {
   >
     <button
       class="mega-menu-trigger"
+      :class="{ active: inProducts }"
       :aria-expanded="isOpen"
       aria-haspopup="menu"
       aria-controls="products-mega-menu-panel"
@@ -182,7 +199,6 @@ onUnmounted(() => {
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: color 0.25s;
 
   &:hover {
     color: var(--vp-c-brand-1);
@@ -200,7 +216,7 @@ onUnmounted(() => {
 
 .mega-menu-panel {
   position: fixed;
-  top: 60px;
+  top: calc(var(--vp-nav-height) - 4px);
   background-color: var(--vp-c-bg);
   border: 1px solid var(--vp-c-border);
   border-radius: 12px;
@@ -209,12 +225,15 @@ onUnmounted(() => {
   z-index: 100;
   min-width: 720px;
   max-width: calc(100vw - 32px);
-  overflow: hidden;
+  max-height: calc(100dvh - var(--vp-nav-height) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: normal;
 }
 
 .mega-menu-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 32px;
 }
 
@@ -229,6 +248,12 @@ onUnmounted(() => {
   border-top: 1px solid var(--vp-c-border);
   padding-top: 24px;
   margin-top: -8px;
+}
+
+.mega-menu-group:nth-child(3) .mega-menu-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
 }
 
 .mega-menu-group-label {
@@ -254,7 +279,7 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 12px 8px;
+  padding: 9px 8px;
   border-radius: 8px;
   text-decoration: none;
   transition: background-color 0.15s ease;
@@ -273,6 +298,7 @@ onUnmounted(() => {
 }
 
 .mega-menu-item-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -288,15 +314,18 @@ onUnmounted(() => {
 }
 
 .mega-menu-external-icon {
-  opacity: 0.5;
+  opacity: 0.8;
   color: var(--vp-c-text-2);
 }
 
 .mega-menu-item-tagline {
+  // Keep the next row aligned when only one column wraps.
+  min-block-size: 2lh;
   font-size: 13px;
   line-height: 1.4;
   color: var(--vp-c-text-2);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .mega-menu-fade-enter-active,

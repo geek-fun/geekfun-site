@@ -17,7 +17,7 @@ This repository is the official website — a VitePress-powered marketing, docum
 | **[ServerlessInsight](https://serverlessinsight.com/)** | Vendor-neutral serverless infrastructure platform for Alibaba Cloud, Tencent Cloud, and Volcengine |
 | **[serverless-adapter](https://github.com/geek-fun/serverless-adapter)** | Serverless adapter for Express and Koa with automatic provider detection |
 | **[jest-search](https://github.com/geek-fun/jest-search)** | Jest preset for search integration testing — boots local Elasticsearch, OpenSearch, and ZincSearch |
-| **[AnyTerm](https://github.com/geek-fun/AnyTerm)** | Lightweight SSH client and terminal for Mac, Windows, and Linux |
+| **[AnyTerm](https://github.com/geek-fun/AnyTerm)** | SSH, SFTP, remote desktops and AI agent access on macOS, Windows and Linux |
 
 ## Local development
 
@@ -65,6 +65,14 @@ Place the English post in `docs/blog/` and its Chinese counterpart in `docs/zh/b
 GitHub Actions builds the VitePress site and publishes the generated `dist/` output to Cloudflare Pages.
 
 See [legacy URL redirects](CLOUDFLARE_CONFIG.md) for the previous product addresses and their destinations.
+
+### AnyTerm releases
+
+Publish the stable AnyTerm release before building the site. The build reads the latest release from GitHub and checks its version and six desktop installers. The product page and download center share the verified links. An incomplete release or an unavailable API leaves a link to GitHub Releases. Rebuild after publishing a new release to refresh the links.
+
+The AnyTerm product pages and guides cover all six site languages. Screenshots and silent demos use the app’s English and Simplified Chinese interfaces with example hosts and simulated sessions. The two demo files share four 5.4-second chapters. Keep the chapter timing and mobile crops in sync when replacing them. Keep them free of real account, network and credential data.
+
+The AnyTerm page, product menu and social image descriptions share the localized headlines in `docs/.vitepress/anyterm-slogans.json`. Each pair joins without a separator, so keep spaces at line breaks where the language requires them. To refresh the six 1200 × 630 previews, build the site, run `npm run docs:preview` and run `node scripts/anyterm-social.mjs` in a second terminal with Playwright Chromium installed. Pass the local preview URL as the first argument if the port differs from 4173. Check the CJK fonts and line breaks, then rebuild to include the new images.
 
 ## Measuring installer clicks
 

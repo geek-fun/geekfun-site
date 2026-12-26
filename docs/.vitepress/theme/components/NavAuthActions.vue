@@ -52,7 +52,7 @@ const label = computed(() => {
 <template>
   <div class="nav-auth" :class="props.variant">
     <span v-if="variant === 'bar'" class="nav-auth-divider" aria-hidden="true"></span>
-    <a class="gf-btn gf-btn-primary nav-auth-link" :href="linkHref">
+    <a class="gf-btn nav-auth-link" :class="{ 'gf-btn-primary': variant === 'screen' }" :href="linkHref">
       {{ label }}
     </a>
   </div>
@@ -64,8 +64,17 @@ const label = computed(() => {
   align-items: center;
   margin-left: 16px;
 
-  @media (max-width: 767px) {
-    display: none;
+  .nav-auth-link {
+    color: var(--vp-c-text-1);
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    border-color: color-mix(in srgb, currentColor 21%, transparent);
+    font-size: 14px;
+    font-weight: 600;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 9%, transparent);
+      border-color: currentColor;
+    }
   }
 }
 

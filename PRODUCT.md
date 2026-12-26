@@ -34,7 +34,7 @@ A sustainable, community-owned open-source studio building **AI-native data tool
 
 ## Capabilities and Constraints
 
-- **Products with site presence:** DocKit (AI-native NoSQL GUI — MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch; Agentic Data Studio for natural-language queries), SqlKit (AI-powered SQL client for 68 databases), Data Studio Agent (product page under `docs/products/data-studio-agent/`), ServerlessInsight (serverless infrastructure platform, separate domain serverlessinsight.com), serverless-adapter (Express/Koa serverless adapter), jest-search (Jest preset for search integration testing), AnyTerm (lightweight cross-platform SSH client).
+- **Products with site presence:** DocKit (AI-native NoSQL GUI — MongoDB, Elasticsearch, OpenSearch, DynamoDB, EasySearch; Agentic Data Studio for natural-language queries), SqlKit (AI-powered SQL client for 68 databases), Data Studio Agent (product page under `docs/products/data-studio-agent/`), ServerlessInsight (serverless infrastructure platform, separate domain serverlessinsight.com), serverless-adapter (Express/Koa serverless adapter), jest-search (Jest preset for search integration testing), AnyTerm (the remote workspace for developers and AI agents, combining an SSH client, SFTP, remote desktops, monitoring and scoped agent access).
 - Static site, no backend: downloads link to external release channels; content is markdown + VitePress components.
 - License: Apache-2.0. Community contact: support@geekfun.club.
 - **Homepage lineup priority (decided 2026-08-08):** Data Studio Agent is the featured lead product on the home surface, followed by the download products DocKit and SqlKit, then the remaining utilities. No longer undecided.

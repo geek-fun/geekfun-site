@@ -1,0 +1,154 @@
+// Shared frames let the bar follow a page's content column without a route or locale lookup.
+.Layout {
+  --gf-frame-width: min(89%, 1192px);
+  --gf-surface-ink: #06090f;
+  --gf-nav-fill: var(--vp-c-bg);
+  --gf-theme-accent: #924800;
+  --gf-nav-accent: var(--gf-theme-accent);
+  --gf-nav-glass: color-mix(in srgb, var(--gf-nav-fill) 89%, transparent);
+  --vp-nav-bg-color: var(--gf-nav-glass);
+  --vp-local-nav-bg-color: var(--gf-nav-glass);
+  --vp-nav-screen-bg-color: var(--vp-c-bg);
+
+  &:has([data-nav-frame="wide"]) {
+    --gf-frame-gutter: clamp(26px, 6.6vw, 112px);
+    --gf-frame-width: min(100% - var(--gf-frame-gutter) * 2, 1280px);
+
+    @media (max-width: 1180px) { --gf-frame-gutter: 5vw; }
+    @media (max-width: 740px) { --gf-frame-gutter: clamp(19px, 6vw, 40px); }
+    @media (max-width: 369px) { --gf-frame-gutter: 16px; }
+  }
+
+  &:has([data-nav-frame="page"]) {
+    --gf-frame-width: min(100% - 48px, 1104px);
+    @media (min-width: 1440px) { --gf-frame-width: 1224px; }
+    @media (min-width: 1920px) { --gf-frame-width: 1408px; }
+  }
+
+  &:has([data-nav-frame="catalog"]) {
+    --gf-frame-gutter: clamp(16px, 4vw, 48px);
+    --gf-frame-width: min(100% - 2 * var(--gf-frame-gutter), 1144px);
+  }
+
+  &.editorial-index-page {
+    --gf-frame-gutter: clamp(20px, 4vw, 48px);
+    --gf-frame-width: calc(min(100%, 1152px) - 2 * var(--gf-frame-gutter));
+  }
+
+  &:has([data-nav-surface="soft"]) { --gf-nav-fill: var(--vp-c-bg-soft); }
+  &:has([data-nav-surface="alt"]) { --gf-nav-fill: var(--vp-c-bg-alt); }
+}
+
+.dark .Layout { --gf-theme-accent: var(--gf-c-brand-display); }
+
+// Extend the existing hero paint under the bar without moving the first line of content.
+html:not(.hide-nav) .gf-nav-cover {
+  margin-top: calc(-1 * var(--vp-nav-height));
+  padding-top: calc(var(--vp-nav-height) + var(--gf-cover-padding, 0px));
+}
+
+// Preserve VitePress's independent sidebar column and overlay positioning.
+html .VPNavBar:not(.has-sidebar) {
+  > .wrapper { padding-inline: 0; }
+  > .wrapper > .container { width: var(--gf-frame-width); max-width: none; }
+
+  &.top:not(.screen-open) {
+    --vp-nav-bg-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    > .divider { opacity: 0; }
+  }
+}
+
+html .VPNavBar,
+html .VPLocalNav {
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+html .VPNav .VPNavBar {
+  // Swap the fill and its labels in the same frame. Interpolating opposite
+  // foregrounds and backgrounds passes through a gray-on-gray midpoint.
+  &, .content-body, .VPNavBarMenuLink, .nav-auth-link, .VPSocialLink,
+  .VPNavBarExtra > .button, .VPNavBarExtra > .button .icon {
+    transition: none;
+  }
+  .VPNavBarAppearance .VPSwitch { transition: none !important; }
+  .VPNavBarHamburger .container > span { transition-property: top, transform; }
+  :is(.VPMenu, .mega-menu-panel) { --gf-nav-accent: var(--gf-theme-accent); }
+
+  // Only one glass layer. The desktop sidebar retains its own content fill.
+  &:not(.has-sidebar) .content-body { background-color: transparent; }
+  > .divider { --vp-c-gutter: transparent; }
+  .divider .divider-line { background-color: var(--gf-c-border-subtle); }
+
+  // VitePress assumes social links end the row. Our language picker follows them.
+  .VPNavBarSocialLinks { margin-right: 0; }
+
+  :is(.VPNavBarMenuLink, .mega-menu-trigger, .language-trigger, .VPNavBarTitle, .nav-auth) {
+    --vp-c-brand-1: var(--gf-nav-accent);
+  }
+  .language-trigger:hover, .mega-menu-trigger:is(.active, [aria-expanded="true"]) {
+    color: var(--gf-nav-accent);
+  }
+  :is(a, button):focus-visible { outline: 2px solid var(--gf-nav-accent); outline-offset: -2px; }
+}
+
+html .VPLocalNav.empty .VPLocalNavOutlineDropdown button { transition: none; }
+
+// Keep the theme and popovers independent. Only controls resting on ink use light text.
+.Layout:has([data-nav-surface="ink"]) {
+  --gf-nav-fill: var(--gf-surface-ink);
+  .VPLocalNav.empty.fixed,
+  .VPNavBar:not(.screen-open) {
+    --gf-nav-accent: #ffb269;
+    --vp-c-divider: #ffffff29;
+    --gf-c-border-subtle: #ffffff1c;
+    border-bottom-color: var(--gf-c-border-subtle);
+    :is(.VPNavBarTitle, .VPNavBarMenuLink, .mega-menu-trigger, .VPNavBarAppearance,
+        .VPNavBarSocialLinks, .VPNavBarExtra > .button, .language-trigger, .nav-auth,
+        .VPNavBarHamburger, .DocSearch-Button, .VPLocalNavOutlineDropdown) {
+      --vp-c-text-1: #f9fbff;
+      --vp-c-text-2: #c7cfdd;
+      --vp-input-border-color: #ffffff45;
+      --vp-input-switch-bg-color: #ffffff14;
+      --vp-c-neutral-inverse: #293342;
+    }
+  }
+}
+
+html .VPNavBar.screen-open { --vp-nav-bg-color: var(--vp-c-bg); }
+
+// VitePress exposes its social links at 1280px. Leave room for translated labels
+// on both sides of that breakpoint, especially alongside a documentation sidebar.
+@media (1100px <= width < 1400px) {
+  html .VPNavBar {
+    :is(.VPNavBarMenuLink, .mega-menu-trigger, .language-trigger) { padding-inline: 8px; }
+    &.has-sidebar :is(.VPNavBarMenuLink, .mega-menu-trigger, .language-trigger) { padding-inline: 6px; }
+    .nav-auth.bar { margin-left: 4px; }
+    .nav-auth-link { padding-inline: 12px; }
+    .VPNavBarExtra { margin-right: 0; }
+    .VPNavBarSearch:empty { padding-left: 0; }
+  }
+}
+
+@media (width < 1100px) {
+  html .VPNavBar {
+    :is(.VPNavBarMenu, .VPNavBarExtra, .nav-auth.bar) { display: none; }
+    .VPNavBarHamburger { display: flex; }
+    &:not(.has-sidebar) .VPNavBarHamburger { margin-right: -16px; }
+  }
+
+  .VPNav .VPNavScreen { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html .VPNavBar > .divider { transition: opacity .18s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .VPNav .VPNavBar, html .VPNav .VPNavBar *, html .VPLocalNav,
+  html .VPNavScreen, html .VPNavScreen > .container {
+    transition: none !important;
+  }
+}

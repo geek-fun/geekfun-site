@@ -18,7 +18,7 @@ defineProps<{ hero: HeroData }>()
 </script>
 
 <template>
-  <section class="hero-section">
+  <section class="hero-section" data-nav-frame="page">
     <div class="container hero-container">
       <div class="hero-content">
         <div v-if="hero.eyebrow" class="hero-eyebrow">{{ hero.eyebrow }}</div>
