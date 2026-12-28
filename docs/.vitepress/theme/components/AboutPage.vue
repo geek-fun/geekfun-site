@@ -159,8 +159,8 @@ const content = computed(() => {
       {
         title: isZh ? '由沃泰森（WENTSEN）支持运营' : 'Backed by WENTSEN',
         details: isZh
-          ? 'GEEKFUN 由商业实体沃泰森（WENTSEN）运营和支撑，保障 DocKit、SqlKit、Data Studio Agent 与 ServerlessInsight 的长期迭代和维护。沃泰森同时面向企业提供 AI Agent 开发、企业上云迁移以及前线工程师（FDE）架构咨询服务。'
-          : 'GEEKFUN is operated and backed by WENTSEN (Wotisen (Kunming) Technology Co., Ltd.), supporting long-term maintenance for DocKit, SqlKit, Data Studio Agent, and ServerlessInsight. WENTSEN also provides enterprise AI agent development, cloud migration, and forward deployed engineering services.',
+          ? '沃泰森（昆明）科技有限公司运营 GEEKFUN，负责 DocKit、SqlKit、Data Studio Agent 与 ServerlessInsight 的长期开发和维护。公司还为企业提供 AI Agent 开发、企业上云迁移以及前线工程师（FDE）架构咨询服务。'
+          : 'WENTSEN (Kunming) Technology Co., Ltd. operates GEEKFUN and maintains DocKit, SqlKit, Data Studio Agent, and ServerlessInsight. WENTSEN also provides enterprise AI agent development, cloud migration, and forward deployed engineering services.',
         action: isZh ? '访问 WENTSEN 官网' : 'Visit WENTSEN',
         link: isZh ? 'https://www.wentsen.com/zh/' : 'https://www.wentsen.com/'
       },
