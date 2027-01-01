@@ -12,6 +12,7 @@ const products = [
   { id: 'dockit', name: 'DocKit', logo: '/dockit-icon.webp', preview: '/hero-slice-image/dockit-image.webp', url: '/products/dockit/' },
   { id: 'sqlkit', name: 'SqlKit', logo: '/sqlkit-icon.webp', preview: '/sqlkit-client-ui.webp', url: '/products/sqlkit/' },
   { id: 'agent', name: 'Data Studio Agent', logo: '/data-studio-agent.svg', preview: '/hero-slice-image/data-studio-agent-terminal.svg', url: '/products/data-studio-agent/' },
+  { id: 'anyterm', name: 'AnyTerm', logo: '/anyterm/icon.webp', preview: '/anyterm/files-en.webp', url: '/products/anyterm/' },
   { id: 'insight', name: 'ServerlessInsight', logo: '/serverlessinsight-icon.webp', preview: '/serverlessinsight-preview.webp', url: 'https://serverlessinsight.com/' },
   { id: 'adapter', name: 'serverless-adapter', logo: '/serverless-adapter.svg', preview: '/serverless-adapter-preview.svg', url: 'https://github.com/geek-fun/serverless-adapter' },
   { id: 'jest', name: 'jest-search', logo: '/jest-search-icon.webp', preview: '/jest-search-preview.webp', url: 'https://github.com/geek-fun/jest-search' },
@@ -40,7 +41,8 @@ const content = computed(() => {
     sections: { products: copy.productsLabel, values: copy.values, team: copy.team },
     products: products.map(({ id, url, ...product }) => ({
       ...product,
-      preview: id === 'sqlkit' && lang.value === 'zh' ? '/sqlkit/assistant-zh.webp' : product.preview,
+      preview: id === 'anyterm' && lang.value === 'zh' ? '/anyterm/files-zh.webp'
+        : id === 'sqlkit' && lang.value === 'zh' ? '/sqlkit/assistant-zh.webp' : product.preview,
       description: copy.products[id],
       url: url.startsWith('/') ? localLink(url) : url,
     })),
@@ -50,7 +52,7 @@ const content = computed(() => {
 </script>
 
 <template>
-  <main class="homepage">
+  <main class="homepage gf-nav-cover" data-nav-frame="page">
     <!-- Announcement Banner -->
     <div class="announcement-bar">
       <div class="container">
@@ -130,7 +132,7 @@ const content = computed(() => {
     top: 0;
     left: 0;
     right: 0;
-    height: 120px;
+    height: calc(120px + var(--vp-nav-height));
     background:
       radial-gradient(420px 180px at 18% 0%, var(--gf-glass-blob-amber-faint) 0%, transparent 70%),
       radial-gradient(460px 200px at 82% 0%, var(--gf-glass-blob-purple-faint) 0%, transparent 70%);
@@ -267,10 +269,10 @@ const content = computed(() => {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 
   @media (max-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   @media (max-width: 640px) {

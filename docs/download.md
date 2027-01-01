@@ -1,6 +1,6 @@
 ---
-title: "Download SqlKit and DocKit | GEEKFUN"
-description: "Choose a macOS, Windows or Linux installer for SqlKit or DocKit. Find installation commands for the Data Studio MCP server and other developer tools."
+title: "Download AnyTerm, DocKit and SqlKit"
+description: "Choose the macOS, Windows or Linux installer for your SSH or database client. Find the Data Studio MCP setup command and other developer tools."
 head:
   - - meta
     - name: keywords

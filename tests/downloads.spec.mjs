@@ -65,8 +65,17 @@ test('every installer matches a published release asset', async ({ page, request
   if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`
 
   await page.goto('/download')
-  for (const [app, version] of [['dockit', DOCKIT_VERSION], ['sqlkit', SQLKIT_VERSION]]) {
-    const url = `https://api.github.com/repos/geek-fun/${app}/releases/tags/v${version}`
+  const apps = [['dockit', DOCKIT_VERSION], ['sqlkit', SQLKIT_VERSION]]
+  const anyTerm = page.locator('#anyterm')
+  if (await anyTerm.locator('.download-version').count()) {
+    const tag = await anyTerm.locator('.download-version').textContent()
+    apps.push(['anyterm', tag.slice(1)])
+  } else {
+    await expect(anyTerm.locator('a.gf-btn')).toHaveAttribute('href', 'https://github.com/geek-fun/AnyTerm/releases/latest')
+  }
+  for (const [app, version] of apps) {
+    const repository = app === 'anyterm' ? 'AnyTerm' : app
+    const url = `https://api.github.com/repos/geek-fun/${repository}/releases/tags/v${version}`
     const response = await request.get(url, { headers, maxRetries: 2 })
     expect(response.ok(), `${url} returned HTTP ${response.status()}`).toBe(true)
     const { assets } = await response.json()

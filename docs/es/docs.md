@@ -1,6 +1,6 @@
 ---
-title: "Documentación de SqlKit y DocKit"
-description: "Aprende a instalar los clientes de escritorio SqlKit y DocKit, conectar tus bases de datos y ejecutar tus primeras consultas."
+title: "GEEKFUN Documentación | SqlKit, DocKit, AnyTerm"
+description: "Gestiona bases de datos con SqlKit y DocKit, conéctate a servidores con AnyTerm y configura clientes MCP."
 outline: false
 lastUpdated: false
 ---

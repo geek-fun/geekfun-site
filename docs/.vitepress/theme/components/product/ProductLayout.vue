@@ -12,13 +12,15 @@ import ProductEcosystem from './ProductEcosystem.vue'
 import ProductArchitecture from './ProductArchitecture.vue'
 import ProductTools from './ProductTools.vue'
 
+const AnyTermOverview = defineAsyncComponent(() => import('./anyterm/AnyTermOverview.vue'))
 const SqlKitOverview = defineAsyncComponent(() => import('./sqlkit/SqlKitOverview.vue'))
 const { frontmatter } = useData()
 </script>
 
 <template>
   <main id="main-content" class="product-layout" :class="{ 'sqlkit-page': frontmatter.showBody === 'sqlkit' }">
-    <SqlKitOverview v-if="frontmatter.showBody === 'sqlkit'" />
+    <AnyTermOverview v-if="frontmatter.showBody === 'anyterm'" />
+    <SqlKitOverview v-else-if="frontmatter.showBody === 'sqlkit'" />
     <ProductHero v-else-if="frontmatter.hero" :hero="frontmatter.hero" />
     <ProductShowcase v-if="frontmatter.showcase" :showcase="frontmatter.showcase" />
     <ProductInstall v-if="frontmatter.install" :install="frontmatter.install" />

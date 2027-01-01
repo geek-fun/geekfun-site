@@ -1,3 +1,4 @@
+import { anyTermDocs } from './anyterm-docs'
 import { getLocalizedDocs, getUnprefixedDocsPath } from './docs-locales'
 
 type Guide = [path: string, en: string, zh: string]
@@ -244,7 +245,7 @@ export const getDocsProducts = (lang: string) => {
     'ai-permissions': copy.guides.aiPermissions,
   }
 
-  return products.filter(({ id }) => !copy || id !== 'data-studio-agent').map(({ id, name, logo, badgeIcon, badge, ecosystemLogos, ecosystemExtraCount, summary, highlights, quickStartPath, quickStartLabel, groups }) => {
+  const localizedProducts = products.filter(({ id }) => !copy || id !== 'data-studio-agent').map(({ id, name, logo, badgeIcon, badge, ecosystemLogos, ecosystemExtraCount, summary, highlights, quickStartPath, quickStartLabel, groups }) => {
     const link = `${base}/${id}/`
     const groupTitles = id === 'sqlkit' ? copy?.sqlkitGroups : copy?.dockitGroups
     const mappedGroups = groups.map((group, index) => ({
@@ -271,6 +272,7 @@ export const getDocsProducts = (lang: string) => {
       groups: mappedGroups,
     }
   })
+  return [...localizedProducts, anyTermDocs(lang, base)]
 }
 
 export const getDocsSidebar = (lang: string) => Object.fromEntries(
@@ -285,5 +287,6 @@ export const getDocsSidebar = (lang: string) => Object.fromEntries(
 
 export const getDocsProductId = (pagePath: string): string | undefined => {
   const path = getUnprefixedDocsPath(pagePath)
+  if (path.startsWith('docs/anyterm/')) return 'anyterm'
   return products.find(({ id }) => path.startsWith(`docs/${id}/`))?.id
 }

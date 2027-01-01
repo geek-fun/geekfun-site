@@ -30,7 +30,7 @@ const isVectorLogo = (logo: string) => logo.endsWith('.svg')
 </script>
 
 <template>
-  <div class="docs-index-shell">
+  <div class="docs-index-shell gf-nav-cover">
     <div class="docs-index-ambience" aria-hidden="true"></div>
 
     <div class="editorial-index docs-index">
@@ -42,11 +42,11 @@ const isVectorLogo = (logo: string) => logo.endsWith('.svg')
           </span>
           <h1>{{ copy?.title ?? (isZh ? '文档' : 'Documentation') }}</h1>
           <p>{{ copy?.intro ?? (isZh
-            ? '查阅 SqlKit、DocKit 与 Data Studio Agent 的完整安装、连接、查询、数据管理与 AI / MCP 文档。'
-            : 'Complete guides for installing, connecting, querying, managing data, and configuring AI & MCP across SqlKit, DocKit, and Data Studio Agent.') }}</p>
+            ? '用 SqlKit 和 DocKit 管理数据库，用 AnyTerm 连接服务器，了解如何配置 MCP 客户端。'
+            : 'Install SqlKit or DocKit to work with databases, connect to servers with AnyTerm and configure MCP clients.') }}</p>
         </div>
 
-        <div class="docs-hub-cards" :class="{ 'docs-hub-cards--two': products.length === 2 }">
+        <div class="docs-hub-cards" :class="{ 'docs-hub-cards--two': products.length % 2 === 0 }">
           <a
             v-for="product in products"
             :key="`jump-${product.id}`"
@@ -60,7 +60,8 @@ const isVectorLogo = (logo: string) => logo.endsWith('.svg')
               </span>
               <div class="docs-hub-card__meta">
                 <span class="docs-hub-card__name">{{ product.name }}</span>
-                <DocsIconStack
+                <span v-if="product.id === 'anyterm'" class="anyterm-protocols">SSH · SFTP · RDP · VNC</span>
+                <DocsIconStack v-else
                   :items="product.ecosystemLogos"
                   :max="5"
                   :extra-count="product.ecosystemExtraCount"
@@ -102,7 +103,8 @@ const isVectorLogo = (logo: string) => logo.endsWith('.svg')
               </span>
               <div class="docs-product-title-row">
                 <h2 :id="product.id">{{ product.name }}</h2>
-                <DocsIconStack
+                <span v-if="product.id === 'anyterm'" class="anyterm-protocols">SSH · SFTP · RDP · VNC</span>
+                <DocsIconStack v-else
                   :items="product.ecosystemLogos"
                   :max="6"
                   :extra-count="product.ecosystemExtraCount"

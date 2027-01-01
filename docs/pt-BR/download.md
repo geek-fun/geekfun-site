@@ -1,6 +1,6 @@
 ---
-title: Baixe GEEKFUN - GUI NoSQL DocKit e cliente SQL SqlKit para Mac, Windows, Linux
-description: 'Baixe DocKit (GUI NoSQL para MongoDB, Elasticsearch, OpenSearch e DynamoDB) e SqlKit (cliente SQL para PostgreSQL, MySQL, SQL Server e Oracle) para Mac, Windows e Linux.'
+title: "Baixar AnyTerm, DocKit e SqlKit"
+description: "Escolha um instalador para macOS, Windows ou Linux e consulte os comandos de instalação do Data Studio MCP e de outras ferramentas."
 head:
   - - meta
     - name: keywords

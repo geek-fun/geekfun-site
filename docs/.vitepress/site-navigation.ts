@@ -21,13 +21,41 @@ const navigationCopy: Record<string, NavigationCopy> = {
 
 export const getNavigationCopy = (lang: string): NavigationCopy => navigationCopy[lang] ?? navigationCopy.en
 
+export const appearanceLabels = {
+  zh: {
+    darkModeSwitchLabel: '外观',
+    darkModeSwitchTitle: '切换到深色模式',
+    lightModeSwitchTitle: '切换到浅色模式',
+  },
+  'pt-BR': {
+    darkModeSwitchLabel: 'Aparência',
+    darkModeSwitchTitle: 'Ativar tema escuro',
+    lightModeSwitchTitle: 'Ativar tema claro',
+  },
+  ja: {
+    darkModeSwitchLabel: '外観',
+    darkModeSwitchTitle: 'ダークモードに切り替える',
+    lightModeSwitchTitle: 'ライトモードに切り替える',
+  },
+  ko: {
+    darkModeSwitchLabel: '화면 테마',
+    darkModeSwitchTitle: '다크 모드로 전환',
+    lightModeSwitchTitle: '라이트 모드로 전환',
+  },
+  es: {
+    darkModeSwitchLabel: 'Apariencia',
+    darkModeSwitchTitle: 'Cambiar al tema oscuro',
+    lightModeSwitchTitle: 'Cambiar al tema claro',
+  },
+}
+
 const localizedPages = new Set([
   '/', '/download', '/pricing', '/docs', '/blog', '/news', '/about',
-  '/products/dockit/', '/products/sqlkit/', '/products/data-studio-agent/',
+  '/products/dockit/', '/products/sqlkit/', '/products/anyterm/', '/products/data-studio-agent/',
 ])
 
 export const getLocalizedSitePath = (path: string, lang: string): string => {
-  const translated = lang === 'zh' || (getLocalizedDocs(lang) && localizedPages.has(path))
+  const translated = lang === 'zh' || (getLocalizedDocs(lang) && (localizedPages.has(path) || path.startsWith('/docs/anyterm/')))
     || (lang === 'pt-BR' && path === '/products/dockit/mongodb-gui-client')
   return translated ? `/${lang}${path}` : path
 }

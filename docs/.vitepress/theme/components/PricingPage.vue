@@ -1,7 +1,7 @@
 <template>
   <div class="geekfun-pricing-page">
     <!-- Hero -->
-    <section id="overview" class="hero">
+    <section id="overview" class="hero gf-nav-cover" v-nav-surface:soft.top>
       <div class="hero-inner animate-fade-in">
         <h1>{{ t.hero.title1 }}</h1>
         <p class="hero-subtitle">
@@ -1064,7 +1064,8 @@ const faqItems = computed(() =>
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  padding: 3.5rem 1.5rem 4rem;
+  --gf-cover-padding: 3.5rem;
+  padding: var(--gf-cover-padding) 1.5rem 4rem;
   text-align: center;
   background:
     radial-gradient(640px 260px at 50% 0%, color-mix(in srgb, var(--vp-c-brand-1) 9%, transparent), transparent 72%),

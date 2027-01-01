@@ -31,15 +31,15 @@ test('flipped product cards cover the homepage actions', async ({ page }) => {
 
   await expect.poll(actionTargets).toEqual(['Products', 'GitHub'])
   await flip(2)
-  await expect.poll(actionTargets).toEqual(['Data Studio Agent', 'GitHub'])
+  await expect.poll(actionTargets).toEqual(['Products', 'GitHub'])
   await flip(3)
-  await expect.poll(actionTargets).toEqual(['Data Studio Agent', 'ServerlessInsight'])
+  await expect.poll(actionTargets).toEqual(['AnyTerm', 'AnyTerm'])
 })
 
 test('home cards expose links before interaction and support keyboard activation', async ({ page }) => {
   await page.goto('/')
   const cards = page.locator('.blind-panel')
-  await expect(cards.locator('a[href]')).toHaveCount(6)
+  await expect(cards.locator('a[href]')).toHaveCount(7)
   const card = cards.first()
   await card.locator('button').press('Enter')
   await expect(card.locator('a')).toBeFocused()

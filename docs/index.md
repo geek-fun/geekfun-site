@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "GEEKFUN | Open-Source SQL, NoSQL and MCP Tools"
-description: "Use SqlKit for SQL, DocKit for NoSQL and Data Studio Agent for database access from AI coding tools. Download the desktop apps for Mac, Windows or Linux."
+title: "GEEKFUN | Open-Source SQL, NoSQL, SSH and MCP Tools"
+description: "Work with SQL in SqlKit, explore NoSQL in DocKit and connect to servers with AnyTerm. Give AI coding tools database access with Data Studio Agent."
 ogImage: https://www.geekfun.club/og/geekfun-home-en-developer-tools.png
 ogImageAlt: "GEEKFUN open-source developer tools, featuring SqlKit for SQL, DocKit for NoSQL, and Data Studio Agent for AI database access."
 head:

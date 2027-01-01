@@ -1,8 +1,8 @@
 ---
 outline: false
 lastUpdated: false
-title: "GEEKFUN Documentation | SqlKit, DocKit & Data Studio Agent"
-description: "Install SqlKit or DocKit, connect a database and run a query. Learn how to grant a coding agent read-only access through the Data Studio MCP Bridge."
+title: "GEEKFUN Documentation | SqlKit, DocKit, AnyTerm & Data Studio Agent"
+description: "Install SqlKit or DocKit to work with databases, connect to servers with AnyTerm and configure MCP clients."
 head:
   - - link
     - rel: canonical

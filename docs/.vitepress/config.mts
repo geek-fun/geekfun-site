@@ -4,10 +4,14 @@ import {isNewsArticle} from './news'
 import {getDocsSidebar} from './docs-navigation'
 import {getLocalizedDocs, localizedDocs} from './docs-locales'
 import {getPricingSchemas} from './pricing-schema'
-import {extractMarkdownFaqSchema, getDocKitSchema, getFaqSchema, getHomepageSchemas, upgradeSoftwareApplicationSchema} from './seo-schema'
-import {getSiteNavigation} from './site-navigation'
+import {anyTermOffer, extractMarkdownFaqSchema, getDocKitSchema, getFaqSchema, getHomepageSchemas, upgradeSoftwareApplicationSchema} from './seo-schema'
+import {appearanceLabels, getSiteNavigation} from './site-navigation'
 import {DATA_STUDIO_AGENT_VERSION, DOCKIT_VERSION, SQLKIT_VERSION} from './theme/version'
 
+import anyTermSlogans from './anyterm-slogans.json'
+import { latestAnyTermRelease } from './anyterm-release.mts'
+
+const anyTermRelease = await latestAnyTermRelease()
 const icon = '/favicon.ico';
 const logo = '/geekfun-icon.webp';
 const ogImageEn = 'https://www.geekfun.club/og/master-en.png';
@@ -59,6 +63,7 @@ const localizedTheme = (lang: keyof typeof localizedDocs) => {
     const copy = localizedDocs[lang];
     return {
         ...sharedThemeConfig,
+        ...appearanceLabels[lang],
         siteTitle: 'GEEKFUN',
         nav: getSiteNavigation(lang),
         sidebar: getDocsSidebar(lang),
@@ -195,8 +200,10 @@ export default defineConfig({
             ],
             themeConfig: {
                 ...sharedThemeConfig,
+                ...appearanceLabels.zh,
                 siteTitle: '极客范',
                 outline: {label: '本页内容'},
+                docFooter: {prev: '上一页', next: '下一页'},
                 returnToTopLabel: '返回顶部',
                 sidebar: getDocsSidebar('zh'),
                 sidebarMenuLabel: '文档目录',
@@ -310,6 +317,17 @@ export default defineConfig({
             frontmatter = nextFrontmatter;
         }
 
+        if (path === 'products/anyterm/index.md' || path.startsWith('docs/anyterm/')) {
+            const slogan = anyTermSlogans[lang as keyof typeof anyTermSlogans] ?? anyTermSlogans.en;
+            frontmatter = {
+                ...frontmatter,
+                ogImage: `${siteUrl}/anyterm/share-${lang}.png`,
+                ogImageAlt: `AnyTerm — ${slogan.join('')}`,
+            };
+            head.push(['meta', {name: 'twitter:image:alt', content: frontmatter.ogImageAlt}]);
+            titleTemplate = false;
+        }
+
         const product = relativePath.match(/(^|\/)products\/(dockit|sqlkit|data-studio-agent)\/index\.md$/)?.[2];
         const isProductPage = path.startsWith('products/');
         if (isProductPage) {
@@ -335,6 +353,20 @@ export default defineConfig({
                     : upgraded;
                 return [tag, attributes, JSON.stringify(withVersion)];
             });
+
+            if (path === 'products/anyterm/index.md') {
+                const application = {
+                    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'AnyTerm',
+                    description: frontmatter.description, inLanguage: lang, url: pageUrl,
+                    applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Windows, Linux',
+                    screenshot: `${siteUrl}/anyterm/files-${lang === 'zh' ? 'zh' : 'en'}.webp`,
+                    sameAs: 'https://github.com/geek-fun/AnyTerm',
+                    license: 'https://github.com/geek-fun/AnyTerm/blob/master/LICENSE',
+                    offers: anyTermOffer(lang), downloadUrl: anyTermOffer(lang).url,
+                    softwareVersion: anyTermRelease?.version,
+                };
+                head.push(['script', {type: 'application/ld+json'}, JSON.stringify(application)]);
+            }
 
             const hasFaqSchema = head.some(([tag, attributes, content]) => {
                 if (tag !== 'script' || attributes.type !== 'application/ld+json' || typeof content !== 'string') return false;
@@ -489,6 +521,7 @@ export default defineConfig({
         }
     },
     vite: {
+        define: { __ANYTERM_RELEASE__: JSON.stringify(anyTermRelease) },
         // VitePress generates vp-icons.css only during the production build.
         plugins: [{
             name: 'local-social-icons',

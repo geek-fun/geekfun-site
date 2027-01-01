@@ -1,12 +1,12 @@
 # GEEKFUN
 
-> SqlKit and DocKit are open-source (Apache 2.0) desktop database clients from GEEKFUN for macOS, Windows, and Linux. SqlKit offers 68 connection profiles including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. DocKit covers NoSQL engines including MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch. Data Studio Agent is an open-source MCP server (`npx -y @geek-fun/data-studio-mcp`) that lets AI coding agents such as Claude Code, Cursor, Codex, Windsurf, and OpenCode query databases through local DocKit and SqlKit connections. Enabling the desktop MCP Bridge requires GEEKFUN Data Studio Ultimate or its 7-day trial.
+> SqlKit, DocKit, and AnyTerm are open-source (Apache 2.0) native desktop apps from GEEKFUN for macOS, Windows, and Linux. SqlKit offers 68 SQL connection profiles including PostgreSQL, MySQL, SQL Server, Oracle, SQLite, DuckDB, and ClickHouse. DocKit covers NoSQL engines including MongoDB, DynamoDB, Elasticsearch, OpenSearch, and EasySearch. AnyTerm is a unified remote workspace combining SSH terminals, local shells (including WSL), SFTP file editing, RDP and VNC remote desktops, host monitoring, a local Stronghold credential vault, an optional BYO-model AI Assistant, and a local MCP bridge with per-command approval and instant operator takeover. Data Studio Agent is an open-source MCP server (`npx -y @geek-fun/data-studio-mcp`) that lets AI coding agents such as Claude Code, Cursor, Codex, Windsurf, and OpenCode query databases through local DocKit and SqlKit connections. Enabling the DocKit or SqlKit MCP Bridge requires GEEKFUN Data Studio Ultimate or its 7-day trial; AnyTerm requires no GEEKFUN account or subscription.
 
 ## Key facts
 
-- **License**: Apache 2.0 open source for SqlKit, DocKit, and Data Studio Agent.
-- **Pricing**: Community edition is free forever with unlimited connections, query editing, schema browsing, and CSV/JSON export. GEEKFUN Data Studio Ultimate (USD 9.90/month or USD 99.00/year, with a 7-day free trial) covers all three tools and adds Agentic Data Studio (BYO LLM: OpenAI, Anthropic, DeepSeek, Ollama, LM Studio), MCP Bridge, ER diagrams, bulk data transfer, and cluster management. Versions released during a paid subscription remain usable after cancellation.
-- Both native desktop apps use Rust and Tauri. Connection credentials stay in the OS keychain. The apps never send them to the model. The MCP bridge listens locally (`127.0.0.1`). You can set read and write permissions for each connection, and destructive actions require approval. The configured model or MCP client may receive schema information and authorized query results.
+- **License**: Apache 2.0 open source for SqlKit, DocKit, AnyTerm, and Data Studio Agent.
+- **Pricing**: SqlKit and DocKit Community editions are free forever with unlimited connections, query editing, schema browsing, and CSV/JSON export. GEEKFUN Data Studio Ultimate (USD 9.90/month or USD 99.00/year, with a 7-day free trial) covers SqlKit, DocKit, and Data Studio Agent and adds Agentic Data Studio (BYO LLM: OpenAI, Anthropic, DeepSeek, Ollama, LM Studio), MCP Bridge, ER diagrams, bulk data transfer, and cluster management. Versions released during a paid subscription remain usable after cancellation. AnyTerm is free and open source under Apache 2.0 with all shipped features available without a GEEKFUN account or subscription.
+- All three native desktop apps use Rust and Tauri. Database connection credentials stay in the OS keychain; AnyTerm stores SSH, RDP, VNC, OTP, and provider credentials in a local encrypted Stronghold vault (Standard keychain unlock or Hardened master-password mode with a Recovery Key). None of the apps send stored secrets to AI models. Local MCP bridges stay on the local machine (`127.0.0.1` or stdio), enforce per-connection or per-host permissions, and require explicit approval before running commands or destructive operations. The configured model or MCP client receives only the schema, terminal excerpt, or authorized output you approve.
 - **Platforms**: macOS (Apple Silicon & Intel), Windows, and Linux.
 - **Commercial backing**: [WENTSEN (Kunming) Technology Co., Ltd.](https://www.wentsen.com/) operates GEEKFUN and provides enterprise AI agent development, cloud migration, and forward deployed engineering services.
 - **Infrastructure**: GEEKFUN backend services and the WENTSEN website are deployed and operated with [ServerlessInsight](https://serverlessinsight.com/); this static documentation site is hosted on Cloudflare Pages.
@@ -16,6 +16,7 @@
 - [SqlKit desktop SQL client](https://www.geekfun.club/products/sqlkit/)
 - [What the model can see in SqlKit and which AI features require Ultimate](https://www.geekfun.club/products/sqlkit/agentic-sql-client)
 - [DocKit desktop NoSQL client](https://www.geekfun.club/products/dockit/)
+- [AnyTerm SSH client, SFTP, remote desktop, and agent workspace](https://www.geekfun.club/products/anyterm/)
 - [Data Studio Agent MCP server](https://www.geekfun.club/products/data-studio-agent/)
 - [Downloads for macOS, Windows, and Linux](https://www.geekfun.club/download)
 - [Community and Ultimate plans](https://www.geekfun.club/pricing)
@@ -72,6 +73,21 @@
 - [DocKit settings and LLM configuration](https://www.geekfun.club/docs/dockit/settings)
 - [DocKit keyboard shortcuts](https://www.geekfun.club/docs/dockit/shortcut)
 
+## AnyTerm guides
+
+- [AnyTerm documentation](https://www.geekfun.club/docs/anyterm/)
+- [Install AnyTerm on macOS, Windows, and Linux](https://www.geekfun.club/docs/anyterm/installation)
+- [Open your first SSH connection](https://www.geekfun.club/docs/anyterm/first-ssh-connection)
+- [Set up and recover the local credential vault](https://www.geekfun.club/docs/anyterm/credential-vault)
+- [Organize hosts, jump routes, and port forwarding](https://www.geekfun.club/docs/anyterm/hosts-and-routes)
+- [Terminal sessions, local shells, and tmux recovery](https://www.geekfun.club/docs/anyterm/terminal-and-tmux)
+- [Browse and edit remote files over SFTP](https://www.geekfun.club/docs/anyterm/sftp)
+- [Connect to RDP and VNC remote desktops](https://www.geekfun.club/docs/anyterm/remote-desktop)
+- [Monitor CPU, memory, disk, and network across SSH hosts](https://www.geekfun.club/docs/anyterm/monitoring)
+- [Use the built-in AI Assistant safely](https://www.geekfun.club/docs/anyterm/assistant)
+- [Control local MCP coding agents, approvals, and takeover](https://www.geekfun.club/docs/anyterm/mcp)
+- [Troubleshoot SSH, vault, desktop, and MCP issues](https://www.geekfun.club/docs/anyterm/troubleshooting)
+
 ## MCP setup and permissions
 
 - [Data Studio Agent documentation](https://www.geekfun.club/docs/data-studio-agent/)
@@ -86,6 +102,7 @@
 - [简体中文文档](https://www.geekfun.club/zh/docs)
 - [SqlKit 简体中文文档](https://www.geekfun.club/zh/docs/sqlkit/)
 - [DocKit 简体中文文档](https://www.geekfun.club/zh/docs/dockit/)
+- [AnyTerm 简体中文文档](https://www.geekfun.club/zh/docs/anyterm/)
 - [Data Studio Agent 简体中文文档](https://www.geekfun.club/zh/docs/data-studio-agent/)
 - [Documentação em português do Brasil](https://www.geekfun.club/pt-BR/docs)
 - [日本語ドキュメント](https://www.geekfun.club/ja/docs)

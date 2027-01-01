@@ -5,6 +5,7 @@ const dist = new URL('../dist/', import.meta.url)
 const locales = ['pt-BR', 'ja', 'ko', 'es']
 const localizedPaths = [
   '/', '/download', '/pricing', '/blog', '/news', '/about', '/docs',
+  '/products/anyterm/', '/docs/anyterm/', '/docs/anyterm/first-ssh-connection',
   '/products/dockit/', '/products/sqlkit/', '/products/data-studio-agent/',
   '/docs/sqlkit/', '/docs/sqlkit/capabilities', '/docs/sqlkit/installation', '/docs/sqlkit/connect-to-database',
   '/docs/sqlkit/agentic-datastudio', '/docs/sqlkit/mcp-bridge', '/docs/sqlkit/ai-permissions',
@@ -204,8 +205,9 @@ test.describe('language navigation', () => {
     await header.getByRole('button', { name: 'Produtos' }).hover()
     await expect(header.getByRole('menuitem', { name: /^DocKit/ })).toHaveAttribute('href', '/pt-BR/products/dockit/')
     await expect(header.getByRole('menuitem', { name: /^SqlKit/ })).toHaveAttribute('href', '/pt-BR/products/sqlkit/')
-    await expect(page.locator('#products-mega-menu-panel')).toContainText('Clientes de banco de dados')
-    await expect(page.locator('#products-mega-menu-panel')).not.toContainText('Database Clients')
+    await expect(header.getByRole('menuitem', { name: /^AnyTerm/ })).toHaveAttribute('href', '/pt-BR/products/anyterm/')
+    await expect(page.locator('#products-mega-menu-panel')).toContainText('Aplicativos para desktop')
+    await expect(page.locator('#products-mega-menu-panel')).not.toContainText('Desktop apps')
   })
 
   test('Korean navigation and product actions stay in Korean', async ({ page }) => {
@@ -219,11 +221,11 @@ test.describe('language navigation', () => {
     const header = page.locator('.VPNavBarMenu')
     await header.getByRole('button', { name: '제품' }).hover()
     const productsPanel = page.locator('#products-mega-menu-panel')
-    await expect(productsPanel).toContainText('데이터베이스 클라이언트')
+    await expect(productsPanel).toContainText('데스크톱 앱')
     await expect(productsPanel).toContainText('인프라')
     await expect(productsPanel).toContainText('개발자 도구')
     await expect(productsPanel).toContainText('MCP 서버')
-    await expect(productsPanel).not.toContainText('Database Clients')
+    await expect(productsPanel).not.toContainText('Desktop apps')
     await page.keyboard.press('Escape')
     await header.getByRole('link', { name: '가격' }).click()
     await expect(page).toHaveURL('/ko/pricing')

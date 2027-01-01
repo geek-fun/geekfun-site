@@ -258,13 +258,25 @@ Borders are always 1px hairlines, never side-stripes or heavy frames. Border col
 - **Focus:** 2px forge-amber outline, 2px offset — the same ring language as buttons.
 
 ### Navigation
-- **Style:** Default VitePress top bar with a mega menu (12px radius, Night surface, Shadow 3, 24–28px padding). Menu rows hover to `--vp-c-bg-soft` with 8px radius; category labels are 11px uppercase with wide tracking; item names 14px/500 and 13px/600.
+- **Shared frame.** The VitePress bar follows the content column. Choose `data-nav-frame="page"`, `wide` or `catalog` on the page root when its grid matches one of those frames. Editorial indexes and documentation sidebars retain their own columns.
+- **Surface.** Extend the opening background behind the transparent bar with `gf-nav-cover`. The bar uses translucent site colors on scroll. A full-width section can declare `v-nav-surface:ink`, `:soft` or `:alt`. Add `.top` on opening sections so server-rendered colors match the first paint. Switch labels and background together at the middle of the bar. Menus keep the reader’s theme.
+- **Controls.** Reserve the filled primary action for page content. Use a quiet outlined account link on desktop and a single account entry in the navigation menu below 1100px. The product menu uses a 12px radius, Shadow 3 and 24–28px padding. Rows use an 8px radius and `--vp-c-bg-soft` on hover.
 
 ### Carousel Indicators
 - **Style:** 8px circles, Text 3 at rest, forging to amber when active. The only dot-grid pattern in the system.
 
 ### Flow Diagram (architecture routing, product pages)
 - **Style:** Dark-first routing diagram showing the query path: AI agent → MCP server → split → DocKit/SqlKit bridges → databases. Connector routes rest in **Route Muted** (#565a63) and draw to forge amber on scroll-into-view; a forge-amber pulse travels the route once, nodes glow as the query lands, then the route stays traced ("the always-open path"). Fully static under `prefers-reduced-motion`; routes always visible in the default state.
+
+### AnyTerm Overview
+**The AnyTerm Palette Rule.** The hero, tour and closing download section keep a blue-black background (#06090f), cool white type (#f9fbff) and copper accents (#ffb269) in both themes. The guides and FAQ follow the site theme.
+
+**The AnyTerm Hero Rule.** Set the wordmark in Sora (650) above the localized slogan. Allow longer translations to wrap. The hero, social cards and product menu share one slogan per locale. In English it reads “The remote workspace for developers and AI agents.” Localize “SSH client” in the introduction, page description and search title.
+
+**The AnyTerm Globe Rule.** Place the globe of terminal characters to the right of the copy, moving it below the actions at 740px and narrower. Link SSH, SFTP, RDP / VNC and MCP directly to their guides. Highlight each copper route on hover and keyboard focus. With reduced motion, keep the highlights and skip the traveling pulses.
+
+### AnyTerm Tour and Guides
+**The AnyTerm Screenshot Rule.** Pair each tour tab with an app screenshot, a short caption and a link to the matching guide. Start playback only on request. On phones (≤560px), crop around the relevant pane and let readers open the full screenshot. In the guide, follow the steps with a figure whose caption points out what to check.
 
 ### Code / Install Frames
 - **Style:** Mono font, 8px radius, Night Alt fill, hairline border. The terminal voice for install commands.

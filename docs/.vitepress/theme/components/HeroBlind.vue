@@ -27,7 +27,7 @@ const props = defineProps<{
 // ── Blind cycle state ──────────────────────────────────────────────────
 // Panels open ONE AT A TIME, left→right, ~5s apart: the first panel flips
 // after the front hold, then each next panel follows roughly OPEN_GAP_MS
-// later. All six rest open (back phase), then close right→left in a quick
+// later. All panels rest open (back phase), then close right→left in a quick
 // sweep, and the cycle repeats. Hover/focus pauses the clock. While a panel
 // is closed (e.g. on the front face), clicking that column opens it right
 // away to show that product's image + description — the pointer is already
@@ -41,7 +41,7 @@ const reducedMotion = ref(false)
 
 const FRONT_MS = 6000 // studio content stays before the first panel opens
 const OPEN_GAP_MS = 5000 // wait between each successive panel opening
-const BACK_MS = 10000 // how long all six stay open before closing
+const BACK_MS = 10000 // how long all panels stay open before closing
 const CLOSE_GAP_MS = 70 // quick right→left cascade when closing
 
 let phaseTimer: ReturnType<typeof setTimeout> | null = null
@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- The 6 vertical panels — a venetian blind over the studio content.
+    <!-- The vertical panels — a venetian blind over the studio content.
          Each panel opens on its own clock, left→right ~5s apart. Front face:
          transparent (studio content shows through). Back face: the project
          image + title + description. -->
@@ -405,13 +405,13 @@ onBeforeUnmount(() => {
   z-index: 3;
 }
 
-/* ── The blind: 6 vertical flip panels ───────────────────────────────── */
+/* ── The blind: vertical flip panels ───────────────────────────────── */
 .blind-stage {
   position: absolute;
   inset: 0;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(v-bind('products.length'), minmax(0, 1fr));
   perspective: 1600px;
   pointer-events: none;
 }
@@ -479,7 +479,7 @@ onBeforeUnmount(() => {
 }
 
 /* Every panel's screenshot shares the same frame — a 12px reveal above,
-   ~2px sides, flush to the bottom — so the six content blocks stay aligned. */
+   ~2px sides, flush to the bottom — so the content blocks stay aligned. */
 
 .blind-panel:hover .blind-back-img {
   transform: scale(1.05);

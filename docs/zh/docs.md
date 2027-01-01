@@ -1,8 +1,8 @@
 ---
 outline: false
 lastUpdated: false
-title: 极客范文档中心 | SqlKit、DocKit 与 Data Studio Agent
-description: SqlKit（68 种连接配置、Monaco 编辑器、ER 图、批量传输、Agentic Data Studio、MCP）、DocKit（NoSQL 客户端）与 Data Studio Agent 中文文档中心。
+title: "GEEKFUN 使用文档 | SqlKit, DocKit, AnyTerm & Data Studio Agent"
+description: "用 SqlKit 和 DocKit 管理数据库，用 AnyTerm 连接服务器，了解如何配置 MCP 客户端。"
 head:
   - - link
     - rel: canonical

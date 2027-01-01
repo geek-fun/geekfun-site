@@ -157,7 +157,7 @@ async function enlarge(src: string, alt: string) {
       />
     </section>
 
-    <section id="agentic-data-studio" class="band">
+    <section id="agentic-data-studio" class="band" v-nav-surface:alt>
       <div class="wrap studio">
         <div class="studio-title gf-tagged" data-enter>
           <h2>Agentic Data Studio</h2>
@@ -237,7 +237,7 @@ async function enlarge(src: string, alt: string) {
       </ShowcaseTabs>
     </section>
 
-    <section class="band">
+    <section class="band" v-nav-surface:alt>
       <div class="wrap split block privacy">
         <div data-enter>
           <h2>{{ copy.privacy }}</h2>
@@ -292,7 +292,7 @@ async function enlarge(src: string, alt: string) {
       </div>
     </section>
 
-    <section class="band finish block">
+    <section class="band finish block" v-nav-surface:alt>
       <img width="62" height="62" loading="lazy" src="/dockit-icon.webp" alt="" />
       <h2 data-enter>{{ copy.final }}</h2>
       <div class="actions" data-enter>

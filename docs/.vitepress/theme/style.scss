@@ -169,49 +169,6 @@ html {
    the blur something to diffuse.
    ───────────────────────────────────────────────────────────────────────── */
 
-/* Nav bar — translucent glass at every scroll state. Overriding the VitePress
-   nav bg variable lets all scoped states (screen-open, not-home, scrolled)
-   pick up the glass fill without fighting their specificity. */
-:root {
-  --vp-nav-bg-color: var(--gf-glass-bg-strong);
-  --vp-nav-screen-bg-color: var(--gf-glass-bg-strong);
-  --vp-local-nav-bg-color: var(--gf-glass-bg-strong);
-}
-
-html:has(.dk) .VPLocalNav.fixed,
-html .VPNavBar,
-html .VPNavBar.screen-open,
-html .VPNavBar:not(.home),
-html .VPNavBar:not(.has-sidebar):not(.home.top) {
-  -webkit-backdrop-filter: blur(var(--gf-glass-blur-strong)) saturate(var(--gf-glass-saturate));
-  backdrop-filter: blur(var(--gf-glass-blur-strong)) saturate(var(--gf-glass-saturate));
-}
-
-/* Soften the 1px hairline under the glass nav */
-html .VPNavBar .divider-line {
-  background-color: var(--gf-c-border-subtle) !important;
-}
-
-/* Mobile full-screen nav menu — same glass surface */
-html .VPNavScreen {
-  -webkit-backdrop-filter: blur(var(--gf-glass-blur-strong)) saturate(var(--gf-glass-saturate));
-  backdrop-filter: blur(var(--gf-glass-blur-strong)) saturate(var(--gf-glass-saturate));
-}
-
-@media (768px <= width < 1100px) {
-  .VPNavBar :is(.VPNavBarMenu, .VPNavBarExtra, .nav-auth.bar) {
-    display: none;
-  }
-
-  .VPNavBar .VPNavBarHamburger {
-    display: flex;
-  }
-
-  .VPNav .VPNavScreen {
-    display: block;
-  }
-}
-
 /* Card containers — shared frosted-glass treatment.
    All cards already fill with var(--gf-c-bg-card); the backdrop blur is what
    turns that translucent fill into actual frosted glass. */

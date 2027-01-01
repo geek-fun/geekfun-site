@@ -1,3 +1,5 @@
+import anyTermSlogans from './anyterm-slogans.json'
+
 export type SiteLocale = 'en' | 'zh' | 'pt-BR' | 'ja' | 'ko' | 'es'
 
 type LocalizedText = Record<SiteLocale, string>
@@ -33,12 +35,12 @@ type ProductMenuGroupSource = {
 const productMenuSource: ProductMenuGroupSource[] = [
   {
     label: {
-      en: 'Database Clients',
-      zh: '数据库客户端',
-      'pt-BR': 'Clientes de banco de dados',
-      ja: 'データベースクライアント',
-      ko: '데이터베이스 클라이언트',
-      es: 'Clientes de bases de datos',
+      en: 'Desktop apps',
+      zh: '桌面应用',
+      'pt-BR': 'Aplicativos para desktop',
+      ja: 'デスクトップアプリ',
+      ko: '데스크톱 앱',
+      es: 'Aplicaciones de escritorio',
     },
     items: [
       {
@@ -69,6 +71,16 @@ const productMenuSource: ProductMenuGroupSource[] = [
         logo: '/sqlkit-icon.webp',
         linkEn: '/products/sqlkit/',
         linkZh: '/zh/products/sqlkit/',
+        external: false,
+      },
+      {
+        name: 'AnyTerm',
+        tagline: Object.fromEntries(
+          Object.entries(anyTermSlogans).map(([locale, phrases]) => [locale, phrases.join('')]),
+        ) as LocalizedText,
+        logo: '/anyterm/icon.webp',
+        linkEn: '/products/anyterm/',
+        linkZh: '/zh/products/anyterm/',
         external: false,
       },
     ],

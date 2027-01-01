@@ -1,6 +1,11 @@
 import { DOCKIT_VERSION, SQLKIT_VERSION } from '../version'
 import { getLocalizedSitePath } from '../../site-navigation'
 
+import type { selectAnyTermRelease } from '../../anyterm-release.mts'
+
+declare const __ANYTERM_RELEASE__: ReturnType<typeof selectAnyTermRelease>
+
+export const anyTermRepository = 'https://github.com/geek-fun/AnyTerm'
 export type DownloadLanguage = 'en' | 'zh' | 'pt-BR' | 'ja' | 'ko' | 'es'
 
 export const desktopApps = [
@@ -15,6 +20,12 @@ export const desktopApps = [
     name: 'SqlKit',
     logo: '/sqlkit-icon.webp',
     version: SQLKIT_VERSION,
+  },
+  {
+    id: 'anyterm',
+    name: 'AnyTerm',
+    logo: '/anyterm/icon.webp',
+    version: __ANYTERM_RELEASE__?.version ?? '',
   },
 ] as const
 
@@ -61,12 +72,14 @@ export const installTools = [
 
 export type InstallTool = typeof installTools[number]
 
-export const appRepository = (app: DesktopApp): string => `https://github.com/geek-fun/${app.id}`
+export const appRepository = (app: DesktopApp): string =>
+  app.id === 'anyterm' ? anyTermRepository : `https://github.com/geek-fun/${app.id}`
 
 export const appProductPage = (app: DesktopApp, language: DownloadLanguage): string =>
   getLocalizedSitePath(`/products/${app.id}/`, language)
 
 export const appInstallers = ({ id, name, version }: DesktopApp) => {
+  if (id === 'anyterm') return __ANYTERM_RELEASE__?.installers
   const root = `https://github.com/geek-fun/${id}/releases/download/v${version}`
   return {
     dmg: `${root}/${name}_${version}_universal.dmg`,
@@ -78,7 +91,7 @@ export const appInstallers = ({ id, name, version }: DesktopApp) => {
   }
 }
 
-export type PackageType = keyof ReturnType<typeof appInstallers>
+export type PackageType = keyof NonNullable<ReturnType<typeof appInstallers>>
 
 export const installerPlatforms = [
   { id: 'macos', name: 'macOS', architecture: '', packages: ['dmg'] },

@@ -1,6 +1,6 @@
 ---
-title: "SqlKit と DocKit のドキュメント"
-description: "SqlKit と DocKit のインストール、データベースへの接続、最初のクエリの実行方法を説明します。"
+title: "GEEKFUN ドキュメント | SqlKit, DocKit, AnyTerm"
+description: "SqlKit と DocKit でのデータベース操作、AnyTerm でのサーバー接続、MCP クライアントの設定方法を紹介します。"
 outline: false
 lastUpdated: false
 ---

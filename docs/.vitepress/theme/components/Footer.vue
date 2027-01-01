@@ -7,6 +7,7 @@
           <ul class="footer-links">
             <li><a :href="localePath('/products/dockit/')"><img src="/dockit-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />DocKit</a></li>
             <li><a :href="localePath('/products/sqlkit/')"><img src="/sqlkit-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />SqlKit</a></li>
+            <li><a :href="localePath('/products/anyterm/')"><img src="/anyterm/icon.webp" alt="" class="footer-icon" width="16" height="16">AnyTerm</a></li>
             <li><a :href="localePath('/products/data-studio-agent/')"><img src="/data-studio-agent.svg" alt="" class="footer-icon" width="16" height="16" loading="lazy" />Data Studio Agent</a></li>
             <li><a href="https://serverlessinsight.com/" target="_blank" rel="noopener"><img src="/serverlessinsight-icon.webp" alt="" class="footer-icon" width="16" height="16" loading="lazy" />ServerlessInsight</a></li>
             <li><a href="https://github.com/geek-fun/serverless-adapter" target="_blank" rel="noopener"><img src="/serverless-adapter.svg" alt="" class="footer-icon" width="16" height="16" loading="lazy" />serverless-adapter</a></li>

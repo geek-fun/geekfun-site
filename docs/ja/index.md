@@ -1,6 +1,6 @@
 ---
-title: "GEEKFUN | オープンソースのデータベースツール"
-description: "DocKit、SqlKit、Data Studio Agent は、SQL と NoSQL のデータベースの管理や自然言語での検索に使えるオープンソースツールです。"
+title: "GEEKFUN | オープンソースのデータベース、SSH、MCP ツール"
+description: "SqlKit と DocKit で SQL と NoSQL を管理し、AnyTerm でサーバーに接続。Data Studio Agent を通じて AI コーディングツールからデータベースにアクセスできます。"
 layout: page
 ---
 
