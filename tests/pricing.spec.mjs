@@ -38,7 +38,7 @@ test('pricing reuses the shared product icons in the hero and features', async (
   }
 })
 
-test('pricing formats the available currency for each site language', async ({ page, baseURL }) => {
+test('pricing shows available features and formats currency for each site language', async ({ page, baseURL }) => {
   await stubPaymentConfig(page, baseURL, { USD: 'creem' })
 
   for (const [prefix, yearly, monthly] of [
@@ -52,6 +52,11 @@ test('pricing formats the available currency for each site language', async ({ p
     await test.step(`${prefix}/pricing`, async () => {
       await page.goto(`${prefix}/pricing`)
       await expectBilling(page, { yearly, monthly, currency: 'USD' })
+      const comparison = page.locator('#compare table')
+      await expect(comparison).toBeVisible()
+      await expect(comparison).not.toContainText(
+        /Cloud Sync|云同步|クラウド同期|클라우드 동기화|Sincronização na nuvem|Sincronización en la nube|crossDeviceSync/i
+      )
     })
   }
 

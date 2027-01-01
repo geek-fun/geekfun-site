@@ -540,7 +540,6 @@ const translations = {
         ai: 'Data Studio Agent (AI Assistant + MCP)',
         advanced: 'Advanced Features',
         migration: 'Data Migration',
-        sync: 'Cloud Sync',
         collaboration: 'Collaboration & Security (Enterprise)',
         support: 'Support'
       },
@@ -566,7 +565,6 @@ const translations = {
         scheduledTasks: 'Scheduled tasks & automation',
         batchImportExport: 'Batch import/export (CSV/JSON/XLSX)',
         millionRow: 'Million-row data migration',
-        crossDeviceSync: 'Cross-device sync of history & saved queries',
         teamPermissions: 'Team members & permission management',
         sqlAudit: 'SQL audit',
         ssoSaml: 'SSO / SAML',
@@ -730,7 +728,6 @@ const translations = {
         ai: 'Data Studio Agent（AI 助手 · MCP）',
         advanced: '高级功能',
         migration: '数据迁移',
-        sync: '云同步',
         collaboration: '协作与安全（企业）',
         support: '支持'
       },
@@ -756,7 +753,6 @@ const translations = {
         scheduledTasks: '定时任务与自动化',
         batchImportExport: '批量导入/导出（CSV/JSON/XLSX）',
         millionRow: '百万行级数据迁移',
-        crossDeviceSync: '查询历史/已保存查询跨设备同步',
         teamPermissions: '团队成员与权限管理',
         sqlAudit: 'SQL 审计',
         ssoSaml: 'SSO / SAML',
@@ -903,10 +899,6 @@ const compareCategories: CompareCategory[] = [
       { key: 'batchImportExport', community: false, ultimate: true, enterprise: true },
       { key: 'millionRow', community: false, ultimate: true, enterprise: true }
     ]
-  },
-  {
-    key: 'sync',
-    rows: [{ key: 'crossDeviceSync', community: false, ultimate: true, enterprise: true }]
   },
   {
     key: 'collaboration',
