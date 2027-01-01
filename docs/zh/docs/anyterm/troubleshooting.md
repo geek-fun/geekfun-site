@@ -21,9 +21,9 @@ outline: [2, 3]
 
 ::: info 本地数据目录与 `known_hosts` 路径
 AnyTerm 将 `known_hosts`、`anyterm.db`、`vault.snap` 与 `vault.meta.json` 存放在以下目录：
-- **macOS**：`~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**：`%APPDATA%\club.geekfun.anyterm\`
-- **Linux**：`~/.local/share/club.geekfun.anyterm/`
+- macOS：`~/Library/Application Support/club.geekfun.anyterm/`
+- Windows：`%APPDATA%\club.geekfun.anyterm\`
+- Linux：`~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## 终端、SFTP 与远程桌面异常

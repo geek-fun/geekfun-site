@@ -28,9 +28,9 @@ When importing from a large configuration, filter the preview list and use **Sel
 
 Open any saved host by clicking its name and add additional connections for that machine:
 
-1. **Separate privilege levels**: Keep a read-only SSH account and a deployment account on the same host card, labeled clearly by purpose and environment (for example `production` vs `staging`).
-2. **Reuse named Keychains**: Store shared SSH keys, passwords or OTP seeds once in Keychains and point connections to them. Updating the secret in Keychains updates every referencing connection automatically.
-3. **Search by system and tags**: Search in **Hosts** matches host names, addresses, detected operating systems and tags, including tags collapsed behind a count badge.
+- Keep a read-only SSH account and a deployment account on the same host card, labeled by purpose and environment (for example `production` vs `staging`).
+- Store shared SSH keys, passwords or OTP seeds once in Keychains and point connections to them. Updating the secret in Keychains updates every referencing connection.
+- Search in **Hosts** matches host names, addresses, detected operating systems and tags, including tags collapsed behind a count badge.
 
 ## Chain SSH jump hosts
 

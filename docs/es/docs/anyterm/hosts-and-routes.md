@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Hosts y servidores de salto
 
-La mayoría de las máquinas de producción requieren más de una vía de entrada: un usuario de diagnóstico de solo lectura, una cuenta de despliegue, un canal SFTP o un escritorio VNC/RDP. En AnyTerm guardas cada máquina física o virtual una sola vez como **Host** y le asocias conexiones independientes de **SSH**, **RDP** y **VNC**.
+La mayoría de las máquinas de producción requieren más de una vía de entrada: un usuario de diagnóstico de solo lectura, una cuenta de despliegue, un canal SFTP o un escritorio VNC/RDP. En AnyTerm guardas cada máquina física o virtual una sola vez como host y le asocias conexiones independientes de **SSH**, **RDP** y **VNC**.
 
 Hacer clic en el nombre de una tarjeta de host abre sus detalles sin conectarse. Los botones de protocolo de la tarjeta permiten abrir SSH, RDP o VNC directamente, o elegir entre varias cuentas y sesiones ya abiertas cuando un protocolo tiene más de una entrada.
 
@@ -14,7 +14,7 @@ Hacer clic en el nombre de una tarjeta de host abre sus detalles sin conectarse.
 
 ## Importa hosts existentes con seguridad
 
-En lugar de volver a escribir todo tu inventario, abre **Hosts → + → Import hosts** para revisar una vista previa antes de añadir nada:
+Abre **Hosts → + → Import hosts** para importar un inventario existente y revisar una vista previa antes de añadir nada:
 
 | Origen | Qué importa AnyTerm | Qué permanece intacto |
 | --- | --- | --- |
@@ -28,9 +28,9 @@ Si importas una configuración grande, filtra la vista previa y usa **Select all
 
 Abre cualquier host guardado haciendo clic en su nombre y añade conexiones adicionales para esa máquina:
 
-1. **Separa niveles de privilegio**: Mantén una cuenta SSH de solo lectura y una cuenta de despliegue en la misma tarjeta de host, bien diferenciadas por propósito y entorno (por ejemplo `production` frente a `staging`).
-2. **Reutiliza Keychains con nombre**: Guarda una sola vez claves SSH, contraseñas o semillas OTP compartidas en **Keychains** y vincula las conexiones a ellos. Al actualizar el secreto en **Keychains**, todas las conexiones vinculadas se actualizan automáticamente.
-3. **Busca por sistema y etiquetas**: El buscador de **Hosts** filtra por nombres de host, direcciones, sistemas operativos detectados y etiquetas, incluidas las etiquetas agrupadas tras un contador.
+- Separa niveles de privilegio manteniendo una cuenta SSH de solo lectura y una cuenta de despliegue en la misma tarjeta de host, diferenciadas por propósito y entorno (por ejemplo `production` y `staging`).
+- Guarda una sola vez claves SSH, contraseñas o semillas OTP compartidas en **Keychains** y vincula tus conexiones a ellos. Al actualizar el secreto en **Keychains**, todas las conexiones vinculadas se actualizan automáticamente.
+- Filtra desde el buscador de **Hosts** por nombre de host, dirección, sistema operativo detectado o etiquetas, incluidas las agrupadas tras un contador.
 
 ## Encadena servidores de salto SSH
 

@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Primeira conexão SSH
 
-Com o AnyTerm instalado e o cofre local desbloqueado, você já pode abrir um shell PTY interativo real em qualquer servidor ao qual tenha autorização de acesso. Tenha em mãos o endereço do host, a porta SSH, o nome de usuário, as credenciais e a impressão digital esperada da chave do host, fornecidos pelo administrador ou pelo console da nuvem.
+Com o AnyTerm instalado e o cofre local desbloqueado, você já pode abrir um shell PTY interativo em qualquer servidor ao qual tenha autorização de acesso. Tenha em mãos o endereço do host, a porta SSH, o nome de usuário, as credenciais e a impressão digital esperada da chave do host, fornecidos pelo administrador ou pelo console da nuvem.
 
 ## Adicione um host e abra um shell
 

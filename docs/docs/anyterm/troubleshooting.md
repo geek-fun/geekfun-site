@@ -21,9 +21,9 @@ When a remote workflow fails, start from the last checkpoint that worked. Networ
 
 ::: info Data directory & `known_hosts` locations
 AnyTerm stores `known_hosts`, `anyterm.db`, `vault.snap` and `vault.meta.json` in:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Terminal, SFTP and remote desktop issues

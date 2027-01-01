@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Permisos de MCP
 
-AnyTerm incorpora un puente local de Model Context Protocol (MCP) para que agentes de programación externos como Claude Code, OpenAI Codex, Cursor, Windsurf u OpenCode puedan inspeccionar registros, revisar recursos o ejecutar comandos aprobados en hosts guardados sin recibir jamás tus contraseñas SSH, claves privadas ni semillas OTP.
+AnyTerm incorpora un puente local de Model Context Protocol (MCP) para que agentes de programación externos como Claude Code, OpenAI Codex, Cursor, Windsurf u OpenCode puedan inspeccionar registros, revisar recursos o ejecutar comandos aprobados en hosts guardados sin acceder a tus contraseñas SSH, claves privadas ni semillas OTP.
 
 El puente viene desactivado por defecto, se ejecuta únicamente en tu equipo local y no requiere cuenta ni suscripción de GEEKFUN.
 
@@ -85,10 +85,10 @@ AnyTerm vincula cada solicitud de un agente a su cliente local autenticado, al h
 
 Abre **Agents** para supervisar y controlar cada acción de los agentes en todos tus hosts abiertos:
 
-- **Needs attention**: Filtra directamente aprobaciones pendientes, solicitudes de entrada, revisiones caducadas, fallos y resultados inciertos. Busca por host, entorno, ruta, capacidad, solicitante o ID de solicitud, y despliega cualquier fila para revisar su cronología de eventos.
-- **Take over**: Pulsa **Take over** en una tarea para bloquear de inmediato nuevas acciones de ese solicitante en la terminal afectada, cancelar las decisiones pendientes y saltar directo al panel original para terminar el trabajo a mano.
-- **Revoke caller frente a Revoke all access**: **Revoke caller** bloquea esa conversación o sesión de cliente concreta durante el proceso actual de la aplicación. Para cortar también nuevas sesiones de clientes, retira los permisos de host en **Client access** o pulsa **Revoke all access** (la detención global persiste entre reinicios; pulsar **Resume agent access** después nunca vuelve a ejecutar comandos antiguos ni reabre pestañas compartidas).
-- **Tareas en segundo plano (Agent jobs)**: Los comandos aprobados en segundo plano devuelven un `job_id` que los clientes pueden consultar o cancelar mediante `anyterm__command_job` (`status` / `cancel`) mientras la sesión SSH siga abierta (hasta 6 tareas simultáneas y tope de 24 horas). Usa **Mute jobs 30 min** para silenciar avisos de finalización sin ocultar las solicitudes de aprobación.
+- Usa el filtro **Needs attention** para ver aprobaciones pendientes, solicitudes de entrada, revisiones caducadas, fallos y resultados inciertos. Busca por host, entorno, ruta, capacidad, solicitante o ID de solicitud, y despliega cualquier fila para revisar su cronología de eventos.
+- Pulsa **Take over** en una tarea para bloquear de inmediato nuevas acciones de ese solicitante en la terminal afectada, cancelar las decisiones pendientes y saltar directo al panel original para terminar el trabajo a mano.
+- Usa **Revoke caller** para bloquear esa conversación o sesión de cliente concreta durante el proceso actual de la aplicación. Para cortar también nuevas sesiones de clientes, retira los permisos de host en **Client access** o pulsa **Revoke all access** (la detención global persiste entre reinicios; pulsar **Resume agent access** después nunca vuelve a ejecutar comandos antiguos ni reabre pestañas compartidas).
+- Sigue los comandos aprobados en segundo plano desde **Agent jobs**: devuelven un `job_id` que los clientes pueden consultar o cancelar mediante `anyterm__command_job` (`status` / `cancel`) mientras la sesión SSH siga abierta (hasta 6 tareas simultáneas y tope de 24 horas). Pulsa **Mute jobs 30 min** para silenciar avisos de finalización sin ocultar las solicitudes de aprobación.
 
 ::: warning Verifica el estado remoto tras una cancelación o `Outcome unknown`
 Cancelar un comando en segundo plano envía `TERM` y cierra el canal de ejecución SSH, lo cual no garantiza que los procesos hijos desacoplados hayan finalizado. Si una tarea acaba como **Outcome unknown** o falla a mitad de camino, inspecciona manualmente el proceso o el archivo remoto antes de repetir un comando con efectos secundarios.

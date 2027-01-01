@@ -8,7 +8,7 @@ outline: [2, 3]
 
 AnyTerm의 모든 터미널 창은 `xterm.js` 기반의 완전한 대화형 PTY 세션을 실행합니다. 전체 화면 프로그램(`vim`, `neovim`, `htop`, `btop`, `less`, `man`), 색상 출력, 탭 자동 완성, 검색, 창별 명령 초안, 사용자 지정 단축키를 모두 지원합니다.
 
-하나의 전역 탭 표시줄과 크기 조절 가능한 분할 트리(`SSH + Files`, `SSH + RDP`, `Local + Remote`) 안에 SSH 세션, 로컬 터미널, SFTP Files, RDP 및 VNC 데스크톱을 자유롭게 조합하고, 실행 중인 연결을 끊지 않은 채 창 위치를 바꾸거나 최대화 및 분리할 수 있습니다.
+하나의 전역 탭 표시줄과 크기 조절 가능한 분할 트리(`SSH + Files`, `SSH + RDP`, `Local + Remote`) 안에 SSH 세션, 로컬 터미널, SFTP Files, RDP 및 VNC 데스크톱을 조합하고, 실행 중인 연결을 끊지 않은 채 창 위치를 바꾸거나 최대화 및 분리할 수 있습니다.
 
 ## 로컬 셸과 Windows WSL
 
@@ -42,13 +42,13 @@ SSH 창에서 Find 옆의 **Session activity**를 열면 최근 실행한 명령
 
 ## 터미널 렌더링 및 AI CLI 입력 설정
 
-**Settings → Terminal settings**에서 가독성과 대화형 CLI 호환성을 세밀하게 조정할 수 있습니다.
+**Settings → Terminal settings**에서 가독성과 대화형 CLI 호환성을 조정할 수 있습니다.
 
-- **글꼴과 Nerd Font 기호**: 컴퓨터에 설치된 고정폭 글꼴(패치된 Nerd Font 또는 Powerline 글꼴 포함)을 선택하고 간격을 실시간으로 미리 봅니다. 변경 사항은 재연결 없이 열려 있는 창에 즉시 반영됩니다.
-- **대비와 색상 팔레트**: 테마 원래 색상을 유지하려면 최소 대비를 `1`로 두고, 흐릿한 ANSI 색상을 또렷하게 보려면 값을 높입니다. 가져온 팔레트는 라이트 및 다크 테마별로 선택할 수 있습니다.
-- **유니코드 너비 모드**: 새 터미널은 CJK 문자와 이모지에 Unicode 15 자소 클러스터를 사용합니다. 구형 원격 프로그램이 기존 너비 계산을 가정한다면 클러스터링 없는 Unicode 15 또는 Unicode 6으로 전환한 뒤 새 창을 여세요.
-- **입력 구문 강조**: **Session activity → Settings**에서 **Highlight commands as I type**을 켜면 인식된 프롬프트에서 일반 입력 명령에 색상이 적용됩니다.
-- **AI CLI용 여러 줄 프롬프트**: 괄호 붙여넣기(bracketed paste)가 켜진 Claude Code, Codex CLI, Gemini CLI에서 <kbd>Shift</kbd>+<kbd>Enter</kbd>를 누르면 전송 없이 줄바꿈을 입력할 수 있습니다. 긴 명령은 **Command Mode**에서 작성하고 검토한 뒤 **Insert**로 삽입하세요.
+- 컴퓨터에 설치된 고정폭 글꼴(패치된 Nerd Font 및 Powerline 글꼴 포함)을 선택하고 간격을 실시간으로 미리 봅니다. 변경 사항은 재연결 없이 열려 있는 창에 즉시 적용됩니다.
+- 테마 원래 색상을 유지하려면 최소 대비를 `1`로 두고, 흐릿한 ANSI 색상을 또렷하게 보려면 값을 높입니다. 가져온 색상 팔레트는 라이트 테마와 다크 테마별로 따로 지정할 수 있습니다.
+- 새 터미널은 CJK 문자와 이모지에 Unicode 15 자소 클러스터를 사용합니다. 구형 원격 프로그램이 예전 너비 계산을 가정한다면 클러스터링 없는 Unicode 15 또는 Unicode 6으로 바꾼 뒤 새 창을 여세요.
+- **Session activity → Settings**에서 **Highlight commands as I type**을 켜면 인식된 프롬프트에서 입력 중인 명령에 구문 색상이 적용됩니다.
+- 괄호 붙여넣기(bracketed paste)가 켜진 Claude Code, Codex CLI, Gemini CLI에서 <kbd>Shift</kbd>+<kbd>Enter</kbd>를 누르면 전송하지 않고 줄을 바꿀 수 있습니다. 긴 명령은 **Command Mode**에서 작성하고 검토한 뒤 **Insert**로 삽입하세요.
 
 ## tmux로 장기 작업 유지하기
 
@@ -66,9 +66,9 @@ AnyTerm은 다시 연결하기 전에 원격 tmux 서버의 PID, 세션 ID, 생�
 
 AnyTerm을 다시 열었을 때 **Hosts**에서 **Restore and connect**를 선택하면 이전의 탭 표시줄, 혼합 분할 트리, 분할 비율, 포커스가 복원됩니다.
 
-- **검증된 tmux 세션**은 자동으로 다시 연결됩니다.
-- **일반 셸**은 새로 시작되며, 검증된 작업 디렉터리가 기록되어 있으면 스냅샷의 명령을 자동 실행하는 대신 명시적인 **Return to directory** 버튼을 제공합니다.
-- **안전 경계**: 로컬 배치 스냅샷에는 비밀 정보, 스크롤백, 클립보드 내용, 데스크톱 화면 프레임, 활성 MCP 공유가 포함되지 않습니다. 로컬 콘솔 제어권 전환으로 종료된 원격 데스크톱도 자동 재연결하지 않습니다. 스냅샷을 버리려면 **Discard**를 누르고, 시작 시 복원 기능을 끄려면 **Session activity → Settings**에서 해제하세요.
+- 검증된 tmux 세션은 자동으로 다시 연결됩니다.
+- 일반 셸은 새로 시작되며, 검증된 작업 디렉터리가 기록되어 있으면 스냅샷의 명령을 자동 실행하지 않고 **Return to directory** 버튼을 표시합니다.
+- 로컬 배치 스냅샷에는 비밀 정보, 스크롤백, 클립보드 내용, 데스크톱 화면 프레임, 활성 MCP 공유가 저장되지 않으며, 로컬 콘솔 제어권 전환으로 종료된 원격 데스크톱도 자동 재연결하지 않습니다. 스냅샷을 버리려면 **Discard**를 누르고, 시작 시 복원을 끄려면 **Session activity → Settings**에서 해제하세요.
 
 ## 다음 단계
 

@@ -36,9 +36,9 @@ Você também pode desativar o acompanhamento automático de diretórios em **Se
 
 Como o SFTP sempre opera sobre a conexão SSH externa, o shell e o painel SFTP podem apontar para lugares diferentes se você entrar em outra máquina ou contêiner dentro do terminal:
 
-- **SSH aninhado, `sudo -i` ou `docker exec`**: Iniciar outro login ou entrar em um contêiner muda o que aparece no prompt, mas o canal SFTP continua apontando para o host SSH e a conta de login originais.
-- **Proteção automática contra divergência**: Quando a integração de shell detecta um destino não verificado ou conflitante, o AnyTerm pausa o acompanhamento automático de diretórios e exibe um alerta antes de gravar para evitar envio ou sobrescrita no host errado.
-- **Abertura do destino correto**: Para editar arquivos dentro de um servidor secundário, cadastre-o como um host próprio com uma rota de salto SSH em vez de tentar redirecionar o SFTP por dentro de um shell aninhado.
+- Iniciar um SSH aninhado, rodar `sudo -i` ou entrar em um contêiner com `docker exec` muda o que aparece no prompt, mas o canal SFTP continua apontando para o host SSH e a conta de login originais.
+- Quando a integração de shell detecta um destino não verificado ou conflitante, o AnyTerm pausa o acompanhamento automático de diretórios e exibe um alerta antes da gravação para evitar envio ou sobrescrita no host errado.
+- Para editar arquivos em um servidor secundário, cadastre-o como um host próprio com rota de salto SSH em vez de tentar redirecionar o SFTP por dentro de um shell aninhado.
 
 ::: warning Cuidado com edições remotas concorrentes
 Se outro operador ou processo alterar um arquivo no servidor enquanto ele estiver aberto no editor, recarregue e compare as duas versões antes de salvar para não sobrescrever mudanças alheias. Depois de uma transferência interrompida com resultado incerto, confira o tamanho e o conteúdo do arquivo remoto antes de tentar novamente.

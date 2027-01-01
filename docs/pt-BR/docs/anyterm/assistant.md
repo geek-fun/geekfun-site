@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Assistente de IA
 
-O AnyTerm traz um Assistente de IA opcional, no modelo traga-seu-próprio-provedor, integrado ao lado do terminal. Você não precisa de conta nem assinatura GEEKFUN para usá-lo, e pode deixá-lo totalmente sem configuração se preferir trabalhar apenas com SSH, SFTP e área de trabalho remota.
+O AnyTerm inclui um Assistente de IA opcional integrado ao lado do terminal, usando o provedor de modelos que você escolher. Você não precisa de conta nem assinatura GEEKFUN para usá-lo, e pode deixá-lo sem configuração se preferir trabalhar apenas com SSH, SFTP e área de trabalho remota.
 
 ## Configure um provedor e investigue um erro
 
@@ -30,17 +30,17 @@ Faça uma pergunta objetiva baseada na falha, por exemplo: `"O endpoint de cache
 
 ## Limite de contexto, segurança de comandos e tarefas em segundo plano
 
-- **Compactação de contexto**: Conversas longas de investigação consomem tokens rapidamente. Acompanhe o contador de tokens em tempo real no painel do Assistente e clique em **Compact context** para resumir mensagens antigas sem perder o fio da análise atual.
-- **Regras de segurança de comandos**: Abra **Settings → Assistant → Command safety** para definir padrões de comandos bloqueados (como exclusões destrutivas, limpeza de regras de firewall ou desligamentos). Essas regras valem de forma consistente tanto para sugestões do Assistente quanto para solicitações locais via MCP.
-- **Aprovação e tarefas em segundo plano**: Quando você pede ao Assistente para executar um comando diretamente ou rodar uma tarefa não interativa em segundo plano, o AnyTerm exige aprovação explícita vinculada ao host e à sessão exatos. Acompanhe tarefas em andamento em **Session activity → Agent jobs** (até 6 tarefas simultâneas, limite de 24 horas por tarefa) ou abra **Agents** para linhas do tempo entre hosts e controles de tomada de controle.
+- Acompanhe o contador de tokens no painel do Assistente durante investigações longas e clique em **Compact context** para resumir mensagens antigas sem perder o andamento da análise.
+- Abra **Settings → Assistant → Command safety** para definir padrões de comandos bloqueados (como exclusões destrutivas, limpeza de regras de firewall ou desligamentos); essas regras se aplicam tanto às sugestões do Assistente quanto às solicitações locais via MCP.
+- Ao pedir que o Assistente execute um comando diretamente ou rode uma tarefa não interativa em segundo plano, o AnyTerm exige aprovação explícita vinculada ao host e à sessão exatos. Acompanhe tarefas em execução em **Session activity → Agent jobs** (até 6 tarefas simultâneas, limite de 24 horas por tarefa) ou abra **Agents** para consultar linhas do tempo entre hosts e assumir o controle.
 
 ## O que sai da sua máquina
 
 | Categoria de dados | Enviado ao seu provedor de IA configurado? |
 | --- | --- |
 | Seu prompt no chat e trechos de terminal que você anexar explicitamente | Sim, para o endpoint do provedor escolhido (consulte a política de retenção e cobrança dele) |
-| Senhas salvas, chaves privadas SSH, sementes OTP e senha mestra do cofre | **Nunca**; os segredos permanecem no cofre Stronghold local |
-| Saída de terminal de abas que você não anexou nem compartilhou | **Nunca** |
+| Senhas salvas, chaves privadas SSH, sementes OTP e senha mestra do cofre | Nunca; os segredos permanecem no cofre Stronghold local |
+| Saída de terminal de abas que você não anexou nem compartilhou | Nunca |
 
 Se precisar apenas de orientação geral sem compartilhar a saída do terminal, omita o trecho e descreva o sintoma com suas próprias palavras.
 

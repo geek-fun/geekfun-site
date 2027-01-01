@@ -20,10 +20,10 @@ outline: [2, 3]
 | **보관함 잠김 / 키체인 잠금 해제 실패** | OS 키체인이 자동 접근을 거부했거나 Hardened 유휴 잠금이 작동함 | **Settings → Credential vault**에서 시스템 잠금 해제를 다시 시도하거나 마스터 비밀번호를 입력하세요. 같은 기기에서 마스터 비밀번호를 잊었고 `vault.snap`과 `vault.meta.json`이 그대로 있다면 일치하는 `.txt` 파일로 **Use Recovery Key**를 사용합니다. |
 
 ::: info 데이터 디렉터리 및 `known_hosts` 위치
-AnyTerm은 `known_hosts`, `anyterm.db`, `vault.snap`, `vault.meta.json` 파일을 아래 경로에 저장합니다.
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+AnyTerm은 `known_hosts`, `anyterm.db`, `vault.snap`, `vault.meta.json` 파일을 운영체제별 앱 데이터 디렉터리에 저장합니다.
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## 터미널, SFTP 및 원격 데스크톱 문제

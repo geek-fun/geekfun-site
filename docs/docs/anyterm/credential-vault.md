@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Credential vault
 
-AnyTerm stores saved passwords, SSH private keys, key passphrases, one-time code seeds and AI provider API keys inside a local encrypted Stronghold vault. Connection metadata lives separately in SQLite and holds references rather than copies of secrets, so updating a Keychain updates every connection that points to it.
+AnyTerm stores saved passwords, SSH private keys, key passphrases, one-time code seeds and AI provider API keys inside a local encrypted Stronghold vault. Connection metadata lives separately in SQLite and holds references to secrets instead of copies, so updating a Keychain updates every connection that points to it.
 
 Setting up the vault, choosing a master password and creating a Recovery Key require no GEEKFUN account and no subscription.
 

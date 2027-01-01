@@ -95,9 +95,9 @@ AnyTerm does not run silent background update checks by default. When you want t
 
 ::: tip Data directory locations
 AnyTerm stores its local database (`anyterm.db`), encrypted vault (`vault.snap`, `vault.meta.json`) and `known_hosts` file inside your OS application data directory:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Next steps

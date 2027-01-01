@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Solución de problemas
 
-Cuando falla un flujo remoto, empieza siempre desde el último punto de control que funcionó. El acceso de red, la verificación de claves de host, la autenticación de cuenta, el desbloqueo de la bóveda, la integración de shell y los permisos MCP presentan fallos bien diferenciados.
+Cuando falla un flujo remoto, empieza desde el último punto de control que funcionó. El acceso de red, la verificación de claves de host, la autenticación de cuenta, el desbloqueo de la bóveda, la integración de shell y los permisos MCP fallan en capas distintas.
 
 <DocsFigure src="/anyterm/hosts-en.webp" alt="Tarjetas de hosts guardados con conexiones SSH, RDP y VNC" caption="Comprueba la dirección activa del host, la cuenta, la etiqueta de entorno y la ruta antes de diagnosticar capas más profundas." :width="2480" :height="1500" eager />
 
@@ -21,9 +21,9 @@ Cuando falla un flujo remoto, empieza siempre desde el último punto de control 
 
 ::: info Ubicación del directorio de datos y de `known_hosts`
 AnyTerm guarda `known_hosts`, `anyterm.db`, `vault.snap` y `vault.meta.json` en:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Problemas con terminal, SFTP y escritorio remoto
@@ -31,7 +31,7 @@ AnyTerm guarda `known_hosts`, `anyterm.db`, `vault.snap` y `vault.meta.json` en:
 | Síntoma | Causa probable | Qué comprobar y cómo resolverlo |
 | --- | --- | --- |
 | **La lista Commands de Session activity está vacía** | La shell remota no emite marcas OSC 7/133/633, o una aplicación a pantalla completa o multiplexor las oculta. | Abre **Session activity → Settings** y cambia de **Automatic** a **Bash 4.4+**, **Zsh**, **Fish** o **PowerShell 7+**, luego abre una nueva pestaña SSH normal. Vuelve a **Automatic** si los hooks temporales no-login omiten ajustes de `.bash_profile` o `.zprofile`. |
-| **Files muestra otro directorio o avisa al guardar** | La terminal entró en una sesión anidada de `ssh`, `sudo -i` o `docker exec` mientras SFTP permaneció en el host SSH externo. | Revisa la cabecera de Files antes de escribir. Crea un host dedicado con una ruta de salto SSH para la máquina secundaria en lugar de intentar redirigir SFTP desde una shell anidada. |
+| **Files muestra otro directorio o avisa al guardar** | La terminal entró en una sesión anidada de `ssh`, `sudo -i` o `docker exec` mientras SFTP permaneció en el host SSH externo. | Revisa la cabecera de Files antes de escribir. Crea un host dedicado con una ruta de salto SSH para la máquina secundaria; SFTP no sigue cambios hechos dentro de una shell anidada. |
 | **Se perdió una pestaña de terminal tras una desconexión** | Una shell normal terminó al caer el transporte, o el servidor se reinició. | Abre **Session activity → tmux** y pulsa **Refresh** para volver a acoplarte a una sesión de tmux que siga viva. Recuerda que **Restore and connect** recupera la disposición de los paneles e inicia limpias las shells normales sin volver a ejecutar comandos. |
 | **RDP/VNC bloqueado por pin de certificado o en pausa** | Rotación planificada del certificado del servidor, cierre de la ruta SSH compartida o inicio de sesión en la consola física. | Ante una rotación planificada, verifica de forma independiente la nueva huella SHA-256, elimina el pin anterior en **Certificates** y vuelve a conectar. Si hubo toma de control desde la consola local, coordínate con el usuario local antes de reconectar. |
 | **Caracteres de recuadro, texto CJK o emojis desalineados** | Falta una fuente con parches o un programa remoto antiguo espera anchos Unicode heredados. | Selecciona una fuente monoespaciada Nerd Font o Powerline en **Settings → Terminal settings**, o cambia de clústeres de grafemas Unicode 15 a Unicode 15 sin agrupamiento o a Unicode 6 y abre un panel nuevo. |

@@ -37,13 +37,13 @@ Before sending credentials over TLS or VNC RSA-AES, AnyTerm checks the exact lea
 
 ## Workspace, windowing and view-only controls
 
-Once connected, use the toolbar and **Desktop controls** (`⋯`) to work comfortably across monitors and split panes:
+Once connected, use the toolbar and **Desktop controls** (`⋯`) to manage input, scaling and windows:
 
-- **Keyboard capture**: Click the display to capture keys, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> to release focus, or use **Desktop controls** to send <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>.
-- **Scaling and displays**: Switch between **Fit** and **1:1**, pan with the hand tool, pick a single monitor under **All displays** (or drag **Select area…** when a server does not publish monitor geometry), and toggle full screen with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd>.
-- **Strict View only mode**: Enable **View only** before connecting or switch to it live when observing a colleague's session. View only releases held keys and blocks pointer input, clipboard sharing, microphone capture and file transfers across every window attached to that session.
-- **Detached and Mini windows**: Open **Desktop controls → Move to window** to pop out an independent window, a separate window per remote display or an always-on-top **Mini window**. Use **Recover off-screen windows** if you unplug an external display, or press <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>W</kbd> on macOS to close a focused detached window without disconnecting.
-- **Live diagnostics and host shortcuts**: Click the latency readout in the 24 px status bar to inspect incoming transfer rate, frame rate and direct TCP round-trip time. From **Desktop controls**, open SSH, Files or Monitoring on the same saved host without interrupting the live desktop.
+- Click the display to capture keys, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> to release focus, or use **Desktop controls** to send <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>.
+- Switch between **Fit** and **1:1**, pan with the hand tool, pick a single monitor under **All displays** (or drag **Select area…** when a server does not publish monitor geometry), and toggle full screen with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd>.
+- Turn on **View only** before connecting or switch to it during a session when observing a colleague's screen. View only releases held keys and blocks pointer input, clipboard sharing, microphone capture and file transfers across every window attached to that session.
+- Open **Desktop controls → Move to window** to pop out an independent window, a separate window per remote display or an always-on-top **Mini window**. Use **Recover off-screen windows** after unplugging an external display, or press <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>W</kbd> on macOS to close a focused detached window without disconnecting.
+- Click the latency readout in the 24 px status bar to inspect incoming transfer rate, frame rate and direct TCP round-trip time. From **Desktop controls**, open SSH, Files or Monitoring on the same saved host without interrupting the desktop.
 
 ::: warning Shared SSH routes and local console takeovers
 If another person signs in physically at the remote workstation, AnyTerm pauses and leaves control with the local user until you explicitly reconnect. Likewise, before you close a shared SSH tab, AnyTerm lists every tunneled desktop, port forward, Files pane and MCP share that depends on it.
@@ -62,9 +62,9 @@ Before launching an RDP session, open **Displays, audio and folders** to enable 
 
 You can also exchange text and files over the RDP clipboard (subject to server clipboard policy):
 
-- **Text clipboard**: Click **Share text** for two-way sync up to `1 MiB` (Unicode on RDP, Latin-1 on classic VNC). Sharing pauses automatically when the tab is inactive and resets on disconnect.
-- **Send files or images**: Copy local files, folders or an image (up to 512 entries, `8 GiB` total, or 16,777,216 pixels for images) and click **Transfer → Send clipboard** (or **Choose files…**), then paste in the remote app. Click **Stop sharing** when done; offers also expire after five minutes of inactivity or disconnect.
-- **Receive files**: Copy files on the remote machine and click **Files available → Receive files**. AnyTerm downloads them into a separate `AnyTerm-` folder inside Downloads and treats remote files as untrusted until you inspect them.
+- Click **Share text** for two-way clipboard sync up to `1 MiB` (Unicode on RDP, Latin-1 on classic VNC). Sharing pauses when the tab is inactive and resets on disconnect.
+- To send files or images, copy local files, folders or an image (up to 512 entries, `8 GiB` total, or 16,777,216 pixels for images) and click **Transfer → Send clipboard** (or **Choose files…**), then paste in the remote app. Click **Stop sharing** when done; offers also expire after five minutes of inactivity or disconnect.
+- To receive files, copy them on the remote machine and click **Files available → Receive files**. AnyTerm saves them into a separate `AnyTerm-` folder inside Downloads and treats remote files as untrusted until you inspect them.
 
 ## Next steps
 

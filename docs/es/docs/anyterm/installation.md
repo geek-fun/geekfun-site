@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Instalación
 
-AnyTerm se distribuye como una aplicación de escritorio nativa y ligera creada con Rust y Tauri, sin incluir un entorno Chromium empaquetado. Todas las funciones están disponibles tras la instalación sin crear una cuenta de GEEKFUN ni introducir ninguna clave de licencia.
+AnyTerm es una aplicación de escritorio nativa creada con Rust y Tauri, sin entorno Chromium empaquetado. Todas las funciones están disponibles tras la instalación sin crear una cuenta de GEEKFUN ni introducir ninguna clave de licencia.
 
 ## Paquetes por plataforma
 
@@ -30,11 +30,11 @@ Haz doble clic en `AnyTerm_*_universal.dmg` desde el Finder.
 
 ### Arrastra AnyTerm a Aplicaciones
 
-Mueve **AnyTerm** a la carpeta **Aplicaciones** para que la indexación de Spotlight, los permisos de Red local y las actualizaciones opcionales apunten a una ruta estable.
+Mueve AnyTerm a la carpeta **Aplicaciones** para que la indexación de Spotlight, los permisos de Red local y las actualizaciones opcionales apunten a una ruta estable.
 
 ### Abre la app y confirma el acceso a la red local
 
-Inicia **AnyTerm** desde **Aplicaciones**. El paquete oficial está firmado con Developer ID y notarizado por Apple. En macOS 15 o posterior, si te conectas a servidores en una red local privada o laboratorio doméstico, permite el acceso a la red local cuando macOS lo solicite (o actívalo más adelante en **Ajustes del Sistema → Privacidad y seguridad → Red local**).
+Inicia AnyTerm desde **Aplicaciones**. El paquete oficial está firmado con Developer ID y notarizado por Apple. En macOS 15 o posterior, si te conectas a servidores en una red local privada o laboratorio doméstico, permite el acceso a la red local cuando macOS lo solicite (o actívalo más adelante en **Ajustes del Sistema → Privacidad y seguridad → Red local**).
 
 </DocsSteps>
 
@@ -42,7 +42,7 @@ Inicia **AnyTerm** desde **Aplicaciones**. El paquete oficial está firmado con 
 
 1. Descarga el instalador `.exe` (recomendado para instalaciones de escritorio de un solo usuario) o el paquete `.msi` (para despliegues administrados de Windows).
 2. Ejecuta el instalador y sigue las indicaciones del asistente. Mantén siempre el mismo formato de instalador al actualizar para evitar entradas duplicadas.
-3. Abre **AnyTerm** desde el menú Inicio. Si tienes distribuciones de Windows WSL instaladas en el equipo, AnyTerm las detecta automáticamente para abrirlas en pestañas de terminal local.
+3. Abre AnyTerm desde el menú Inicio. Si tienes distribuciones de Windows WSL instaladas en el equipo, AnyTerm las detecta automáticamente para abrirlas en pestañas de terminal local.
 
 ### Linux
 
@@ -95,9 +95,9 @@ AnyTerm no ejecuta comprobaciones silenciosas de actualizaciones en segundo plan
 
 ::: tip Ubicación del directorio de datos
 AnyTerm guarda su base de datos local (`anyterm.db`), la bóveda cifrada (`vault.snap`, `vault.meta.json`) y el archivo `known_hosts` dentro del directorio de datos de aplicaciones de tu sistema operativo:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Siguientes pasos

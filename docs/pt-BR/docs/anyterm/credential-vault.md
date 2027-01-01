@@ -12,7 +12,7 @@ Configurar o cofre, definir uma senha mestra e gerar uma Recovery Key não exige
 
 ## Modos de desbloqueio Standard e Hardened
 
-Escolha o modo que melhor equilibra praticidade e política de bloqueio da sua estação de trabalho:
+Escolha o modo de acordo com a política de bloqueio da sua estação de trabalho:
 
 | Modo | Ao abrir o aplicativo | Ao bloquear a tela ou após 5 minutos sem usar credenciais |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Abra **Settings → Credential vault** para conferir o modo ativo, o estado de b
 
 ## Status da Recovery Key e recuperação no dispositivo
 
-A **Recovery Key** desbloqueia um cofre criptografado **existente** no mesmo dispositivo caso você esqueça a senha mestra. Ela não contém seus segredos salvos e não restaura arquivos apagados.
+A Recovery Key desbloqueia um cofre criptografado existente no mesmo dispositivo caso você esqueça a senha mestra. Ela não contém seus segredos salvos e não restaura arquivos apagados.
 
 | Status em Settings | Significado e ação recomendada |
 | --- | --- |
@@ -51,9 +51,9 @@ A **Recovery Key** desbloqueia um cofre criptografado **existente** no mesmo dis
 | **Downloaded** | O AnyTerm salvou um arquivo de chave neste dispositivo na data exibida. O app não monitora se você moveu ou apagou esse arquivo depois. |
 | **Configured** | Há uma Recovery Key registrada, mas sem registro de data de download neste dispositivo. Use **Verify file** para confirmar se o seu backup corresponde ao cofre. |
 
-- **Verify file** confere se o arquivo `.txt` corresponde ao cofre ativo sem alterar senha, modo ou chave.
-- **Replace key** gera uma chave totalmente nova caso você perca o arquivo antigo enquanto o cofre ainda estiver desbloqueado. O novo arquivo precisa ser salvo sem erros antes que a chave anterior seja invalidada.
-- **Use Recovery Key** (com o cofre bloqueado) permite definir uma nova senha mestra usando o arquivo `.txt` correspondente e coloca o dispositivo no modo Hardened.
+- Clique em **Verify file** para confirmar se o arquivo `.txt` corresponde ao cofre ativo sem alterar senha, modo ou chave.
+- Use **Replace key** enquanto o cofre ainda estiver desbloqueado se perder o arquivo antigo. O novo arquivo precisa ser salvo sem erros antes que a chave anterior seja invalidada.
+- Com o cofre bloqueado, escolha **Use Recovery Key** para definir uma nova senha mestra com o arquivo `.txt` correspondente; essa ação coloca o dispositivo no modo Hardened.
 
 ::: warning Trate a Recovery Key como um segredo mestre
 Quem tiver acesso ao arquivo `.txt` da Recovery Key junto com os arquivos locais do cofre (`vault.snap` e `vault.meta.json`) consegue descriptografar as credenciais salvas. Guarde a Recovery Key separada dos backups da máquina e do diretório do cofre.

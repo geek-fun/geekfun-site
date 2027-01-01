@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # SFTP y edición de archivos
 
-AnyTerm abre un espacio de trabajo SFTP directamente sobre tu conexión SSH autenticada, permitiéndote inspeccionar registros, editar configuraciones de servicios y transferir archivos junto a tu shell activa sin configurar un cliente FTP aparte.
+AnyTerm abre un espacio de trabajo SFTP sobre tu conexión SSH autenticada para inspeccionar registros, editar configuraciones de servicios y transferir archivos junto a tu shell activa, sin configurar un cliente FTP aparte.
 
 ## Explora y edita un archivo remoto
 
@@ -36,9 +36,9 @@ También puedes desactivar el seguimiento automático de directorios en **Sessio
 
 Como SFTP funciona siempre sobre la conexión SSH externa, la shell y el panel SFTP pueden apuntar a sitios distintos si saltas a otra máquina o contenedor dentro de la terminal:
 
-- **SSH anidado, `sudo -i` o `docker exec`**: Iniciar una sesión anidada o entrar en un contenedor cambia lo que muestra tu prompt, pero el canal SFTP sigue apuntando al host SSH y a la cuenta de inicio de sesión originales.
-- **Protección automática ante desajustes**: Cuando la integración de shell informa de un destino no verificado o contradictorio, AnyTerm pausa el seguimiento automático de directorios y te avisa antes de escribir, evitando que subas o sobrescribas un archivo en el host equivocado.
-- **Abrir el destino correcto**: Para editar archivos dentro de un servidor secundario, guárdalo como un host propio con una ruta de salto SSH en lugar de intentar redirigir SFTP a través de una shell anidada.
+- Iniciar una sesión SSH anidada, ejecutar `sudo -i` o entrar en un contenedor con `docker exec` cambia lo que muestra tu prompt, pero el canal SFTP sigue apuntando al host SSH y a la cuenta de inicio de sesión originales.
+- Cuando la integración de shell informa de un destino no verificado o contradictorio, AnyTerm pausa el seguimiento automático de directorios y te avisa antes de escribir para que no subas ni sobrescribas archivos en el host equivocado.
+- Guarda cualquier servidor secundario como un host propio con una ruta de salto SSH si necesitas editar sus archivos por SFTP, ya que SFTP no se redirige a través de una shell anidada.
 
 ::: warning Gestiona con cuidado las ediciones remotas simultáneas
 Si otro operador o proceso modifica un archivo en el servidor mientras lo tienes abierto, recárgalo y compara ambas versiones antes de guardar para no sobrescribir sus cambios. Tras una transferencia interrumpida con resultado incierto, comprueba el tamaño y el contenido del archivo remoto antes de reintentarla.
@@ -49,7 +49,7 @@ Si otro operador o proceso modifica un archivo en el servidor mientras lo tienes
 <DocsCardGrid :cols="2">
   <DocsCard
     title="Terminal y tmux"
-    description="Activa las marcas de shell para que Files siga tus directorios y las rutas clicables de la terminal se abran al instante."
+    description="Activa las marcas de shell para que Files siga tus directorios y las rutas clicables de la terminal se abran directamente."
     href="/es/docs/anyterm/terminal-and-tmux"
     icon="terminal"
   />

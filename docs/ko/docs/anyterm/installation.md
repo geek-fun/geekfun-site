@@ -91,13 +91,13 @@ AnyTerm을 처음 실행하면 서버 비밀 정보를 저장하기 전에 로�
 
 ## 서명된 선택형 업데이트
 
-AnyTerm은 기본적으로 백그라운드에서 몰래 업데이트를 확인하지 않습니다. 새 데스크톱 버전을 확인하고 싶을 때 **Settings → About**에서 업데이트 확인 옵션을 직접 켜세요. 업데이터는 설치 전에 GitHub Releases의 서명된 릴리스 메타데이터(`latest.json` 및 `.sig` 서명)를 검증합니다.
+AnyTerm은 기본적으로 백그라운드에서 업데이트를 자동 확인하지 않습니다. 새 데스크톱 버전을 확인하고 싶을 때 **Settings → About**에서 업데이트 확인 옵션을 직접 켜세요. 업데이터는 설치 전에 GitHub Releases의 서명된 릴리스 메타데이터(`latest.json` 및 `.sig` 서명)를 검증합니다.
 
 ::: tip 데이터 디렉터리 위치
 AnyTerm은 로컬 데이터베이스(`anyterm.db`), 암호화된 보관함(`vault.snap`, `vault.meta.json`), `known_hosts` 파일을 운영체제의 앱 데이터 디렉터리에 저장합니다.
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## 다음 단계

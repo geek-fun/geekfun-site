@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Primera conexión SSH
 
-Una vez instalado AnyTerm y desbloqueada tu bóveda local, puedes abrir una shell PTY interactiva real en cualquier servidor al que tengas permiso de acceso. Ten a mano la dirección del host, el puerto SSH, el usuario, las credenciales y la huella de clave del servidor facilitados por tu administrador o consola cloud.
+Una vez instalado AnyTerm y desbloqueada tu bóveda local, puedes abrir una shell PTY interactiva en cualquier servidor al que tengas permiso de acceso. Ten a mano la dirección del host, el puerto SSH, el usuario, las credenciales y la huella de clave del servidor facilitados por tu administrador o consola cloud.
 
 ## Añade un host y abre una shell
 
@@ -14,7 +14,7 @@ Una vez instalado AnyTerm y desbloqueada tu bóveda local, puedes abrir una shel
 
 ### Crea la ficha del host
 
-En **Hosts**, pulsa **`+`** para añadir una máquina. Asigna un nombre fácil de identificar (por ejemplo `Edge API`), añade de forma opcional una etiqueta de entorno o etiquetas libres e introduce el nombre de host o la dirección IP real. Las direcciones visibles en las capturas son valores reservados de demostración.
+En **Hosts**, pulsa **`+`** para añadir una máquina. Ponle un nombre reconocible (por ejemplo `Edge API`), añade de forma opcional una etiqueta de entorno o etiquetas libres e introduce el nombre de host o la dirección IP real. Las direcciones visibles en las capturas son valores reservados de demostración.
 
 ### Añade una conexión SSH y su método de autenticación
 
@@ -28,7 +28,7 @@ Pulsa **SSH** en la tarjeta del host. En la primera conexión a un servidor, Any
 
 </DocsSteps>
 
-Una vez aceptada una clave de host, AnyTerm la registra en `known_hosts` dentro de su directorio local de datos. En conexiones posteriores, AnyTerm rechazará la conexión con `HOST_KEY_CHANGED` si el servidor presenta una clave distinta, protegiéndote frente a interceptaciones silenciosas o tráfico redirigido.
+Una vez aceptada una clave de host, AnyTerm la registra en `known_hosts` dentro de su directorio local de datos. En conexiones posteriores, AnyTerm rechazará la conexión con `HOST_KEY_CHANGED` si el servidor presenta una clave distinta, lo que evita interceptaciones silenciosas o tráfico redirigido.
 
 ## Métodos de autenticación SSH compatibles
 
@@ -54,7 +54,7 @@ pwd
 
 <DocsFigure src="/anyterm/identity-en.webp" :crop="[360, 0, 1070, 630]" alt="Comprobación del usuario y del directorio remotos" caption="Confirma que el usuario remoto, el nombre de host y el directorio de trabajo coinciden con la máquina que querías abrir." :width="2480" :height="1500" />
 
-Al completar una conexión o una prueba SSH, AnyTerm ejecuta además una consulta de solo lectura en un canal aparte para detectar el sistema operativo y su versión, actualizando el icono de la tarjeta del host para distinguir distribuciones Linux, macOS y servidores Windows de un vistazo.
+Al completar una conexión o una prueba SSH, AnyTerm ejecuta además una consulta de solo lectura en un canal aparte para detectar el sistema operativo y su versión, y actualiza el icono de la tarjeta del host para distinguir distribuciones Linux, macOS y servidores Windows.
 
 ::: warning Comprueba la cuenta activa antes de cambios sensibles
 Un inicio de sesión correcto solo demuestra que las credenciales usadas son válidas en ese destino. Si `whoami` o la cabecera del panel muestran una cuenta o un entorno distinto al esperado, cierra la pestaña y elige la conexión correcta en la tarjeta del host antes de ejecutar comandos.

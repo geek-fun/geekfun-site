@@ -5,7 +5,7 @@ title: "AnyTerm | Cliente SSH e área de trabalho remota de código aberto"
 titleTemplate: false
 description: "Um cliente SSH nativo de código aberto para macOS, Windows e Linux com SFTP, RDP, VNC, shells locais e monitoramento de hosts. Defina quais hosts seus agentes de IA podem acessar e aprove cada comando antes da execução."
 landing:
-  intro: "Um cliente SSH nativo de código aberto feito em Rust e Tauri. Trabalhe com terminais SSH, shells locais, arquivos SFTP e áreas de trabalho RDP ou VNC na mesma janela, mantendo cada comando de agente de IA sob aprovação explícita."
+  intro: "Um cliente SSH nativo de código aberto feito em Rust e Tauri. Use terminais SSH, shells locais, arquivos SFTP e áreas de trabalho RDP ou VNC na mesma janela, com aprovação explícita para cada comando de agente de IA."
   tourTitle: "Por que a API está retornando 503?"
   tourIntro: "Rastreie duas requisições com falha de um log de acesso via SFTP até um timeout de cache de 500 ms, inspecione o bloco de saída do comando e revise o próximo passo sugerido pelo Assistente antes de executar qualquer coisa."
   playDemo: "Ver demonstração"
@@ -24,7 +24,7 @@ landing:
       guide: "sftp"
       icon: "folder"
     - label: "Terminal"
-      caption: "Execute a verificação de integridade em um terminal interativo real. A sonda de cache atinge timeout após 500 ms."
+      caption: "Execute a verificação de integridade no terminal interativo. A sonda de cache atinge timeout após 500 ms."
       image: "terminal"
       guide: "terminal-and-tmux"
       icon: "terminal"

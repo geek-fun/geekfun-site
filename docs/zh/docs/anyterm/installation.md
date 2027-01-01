@@ -91,13 +91,13 @@ chmod +x ./AnyTerm_*_amd64.AppImage
 
 ## 按需开启的签名更新
 
-为了保持零静默外连，AnyTerm 默认不会在后台自动检查更新。如需获取桌面新版本，可前往 **设置 → 关于** 手动开启更新检查。更新器在安装前会校验来自 GitHub Releases 的签名清单（`latest.json` 与 `.sig`）。
+为避免后台静默联网，AnyTerm 默认不会自动检查更新。如需获取桌面新版本，可前往 **设置 → 关于** 手动开启更新检查。更新器在安装前会校验来自 GitHub Releases 的签名清单（`latest.json` 与 `.sig`）。
 
 ::: tip 本地数据目录位置
 AnyTerm 将本地数据库（`anyterm.db`）、加密保险库（`vault.snap`、`vault.meta.json`）以及 `known_hosts` 保存在系统的应用数据目录中：
-- **macOS**：`~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**：`%APPDATA%\club.geekfun.anyterm\`
-- **Linux**：`~/.local/share/club.geekfun.anyterm/`
+- macOS：`~/Library/Application Support/club.geekfun.anyterm/`
+- Windows：`%APPDATA%\club.geekfun.anyterm\`
+- Linux：`~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## 下一步

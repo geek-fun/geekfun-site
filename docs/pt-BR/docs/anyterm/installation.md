@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Instalação
 
-O AnyTerm é distribuído como um aplicativo desktop nativo e leve construído com Rust e Tauri, sem empacotar um runtime do Chromium. Todos os recursos funcionam logo após a instalação, sem criar conta GEEKFUN nem inserir chave de licença.
+O AnyTerm é um aplicativo desktop nativo feito em Rust e Tauri, sem runtime do Chromium empacotado. Todos os recursos funcionam logo após a instalação, sem criar conta GEEKFUN nem inserir chave de licença.
 
 ## Pacotes por plataforma
 
@@ -30,11 +30,11 @@ Clique duas vezes em `AnyTerm_*_universal.dmg` no Finder.
 
 ### Arraste o AnyTerm para Aplicativos
 
-Mova o **AnyTerm** para a pasta **Aplicativos** para que a indexação do Spotlight, as permissões de Rede Local e as atualizações opcionais apontem para um caminho estável.
+Mova o AnyTerm para a pasta **Aplicativos** para que a indexação do Spotlight, as permissões de Rede Local e as atualizações opcionais apontem para um caminho estável.
 
 ### Abra o app e libere o acesso à rede local
 
-Inicie o **AnyTerm** a partir de **Aplicativos**. O pacote de lançamento é assinado com Developer ID e notarizado pela Apple. No macOS 15+, caso se conecte a servidores em uma LAN privada ou home lab, autorize o acesso à rede local quando o sistema perguntar (ou ative depois em **Ajustes do Sistema → Privacidade e Segurança → Rede Local**).
+Inicie o AnyTerm a partir de **Aplicativos**. O pacote de lançamento é assinado com Developer ID e notarizado pela Apple. No macOS 15+, caso se conecte a servidores em uma LAN privada ou home lab, autorize o acesso à rede local quando o sistema perguntar (ou ative depois em **Ajustes do Sistema → Privacidade e Segurança → Rede Local**).
 
 </DocsSteps>
 
@@ -42,7 +42,7 @@ Inicie o **AnyTerm** a partir de **Aplicativos**. O pacote de lançamento é ass
 
 1. Baixe o instalador `.exe` (recomendado para instalações desktop de usuário único) ou o pacote `.msi` (para implantações corporativas gerenciadas).
 2. Execute o instalador e siga as instruções na tela. Mantenha sempre o mesmo tipo de instalador ao atualizar para evitar entradas duplicadas.
-3. Abra o **AnyTerm** pelo menu Iniciar. Se houver distribuições do Windows WSL instaladas na máquina, o AnyTerm as detecta automaticamente para abrir abas de terminal local.
+3. Abra o AnyTerm pelo menu Iniciar. Se houver distribuições do Windows WSL instaladas na máquina, o AnyTerm as detecta automaticamente para abrir abas de terminal local.
 
 ### Linux
 
@@ -77,7 +77,7 @@ Ao abrir o aplicativo pela primeira vez, o AnyTerm guia você na criação do co
 
 ### Escolha o modo de desbloqueio do cofre
 
-Selecione **Standard** para desbloquear automaticamente pelo chaveiro do sistema ao abrir o app, ou **Hardened** para exigir sua senha mestra a cada inicialização e após bloqueio por inatividade. Nos dois modos, você define ou gera uma senha mestra e baixa uma **Recovery Key** separada.
+Selecione **Standard** para desbloquear automaticamente pelo chaveiro do sistema ao abrir o app, ou **Hardened** para exigir sua senha mestra a cada inicialização e após bloqueio por inatividade. Nos dois modos, você define ou gera uma senha mestra e baixa uma Recovery Key separada.
 
 ### Importe hosts existentes ou adicione manualmente
 
@@ -95,9 +95,9 @@ Por padrão, o AnyTerm não faz verificações silenciosas de atualização em s
 
 ::: tip Locais do diretório de dados
 O AnyTerm guarda seu banco de dados local (`anyterm.db`), o cofre criptografado (`vault.snap`, `vault.meta.json`) e o arquivo `known_hosts` no diretório de dados de aplicativos do sistema:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Próximos passos

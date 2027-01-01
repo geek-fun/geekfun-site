@@ -30,11 +30,9 @@ Clique em qualquer linha da tabela comparativa para plotar o histórico dessa m�
 
 ## Interprete carimbos de data e lacunas de coleta
 
-Ler os gráficos de monitoramento com precisão é tão importante quanto coletar os dados:
-
-- **Verifique o horário da última amostra**: Confira sempre quando chegou a amostra mais recente antes de interpretar um gráfico estável ou baixo como recuperação. Uma coleta pausada, queda de VPN ou canal SSH travado deixa uma lacuna, não um zero real.
-- **Pause ao concluir**: Clique em **Pause** assim que terminar a investigação para que o AnyTerm não continue consultando máquinas de produção em segundo plano sem necessidade.
-- **Confira permissões de comandos não interativos**: Se apenas um host parar de reportar enquanto o shell interativo continua abrindo, verifique a rota SSH, as credenciais e se a conta de login tem permissão para executar comandos padrão de leitura do sistema via canais SSH exec.
+- Confira quando chegou a amostra mais recente antes de tratar um gráfico baixo ou estável como recuperação; coleta pausada, queda de VPN ou canal SSH travado cria uma lacuna por falta de amostras, diferente de uma leitura real de zero.
+- Clique em **Pause** ao encerrar a investigação para que o AnyTerm pare de consultar máquinas de produção em segundo plano.
+- Se apenas um host parar de reportar enquanto o shell interativo continua abrindo, verifique a rota SSH, as credenciais e se a conta de login tem permissão para executar comandos padrão de leitura do sistema via canais SSH exec.
 
 ::: tip O monitoramento dispensa agentes no servidor
 Como o AnyTerm lê as métricas pela conexão e rota SSH já configuradas, você não precisa instalar nenhum daemon nem abrir portas extras no firewall dos servidores monitorados.

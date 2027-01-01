@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Bóveda de credenciales
 
-AnyTerm almacena contraseñas guardadas, claves privadas SSH, frases de paso, semillas de códigos de un solo uso y claves API de proveedores de IA dentro de una bóveda local cifrada basada en Stronghold. Los metadatos de conexión se guardan por separado en SQLite y conservan referencias en lugar de copias de los secretos, de modo que al actualizar un **Keychain** se actualizan automáticamente todas las conexiones que apuntan a él.
+AnyTerm almacena contraseñas guardadas, claves privadas SSH, frases de paso, semillas de códigos de un solo uso y claves API de proveedores de IA dentro de una bóveda local cifrada basada en Stronghold. Los metadatos de conexión se guardan por separado en SQLite y solo conservan referencias a los secretos, de modo que al actualizar un **Keychain** se actualizan automáticamente todas las conexiones que apuntan a él.
 
 Configurar la bóveda, elegir una contraseña maestra y generar una clave de recuperación no requiere cuenta ni suscripción de GEEKFUN.
 
@@ -43,7 +43,7 @@ Abre **Settings → Credential vault** para consultar el modo activo, el estado 
 
 ## Estado de la clave de recuperación y recuperación en el dispositivo
 
-Una clave de recuperación desbloquea una bóveda cifrada **existente** en el mismo dispositivo si olvidas tu contraseña maestra. No contiene tus secretos guardados ni permite restaurar archivos eliminados.
+Una clave de recuperación desbloquea una bóveda cifrada existente en el mismo dispositivo si olvidas tu contraseña maestra. No contiene tus secretos guardados ni permite restaurar archivos eliminados.
 
 | Estado en Settings | Significado y acción recomendada |
 | --- | --- |
@@ -51,9 +51,9 @@ Una clave de recuperación desbloquea una bóveda cifrada **existente** en el mi
 | **Downloaded** | AnyTerm guardó un archivo de clave en este dispositivo en la fecha y hora indicadas. No rastrea si después moviste o borraste ese archivo. |
 | **Configured** | Hay una clave de recuperación registrada, pero este dispositivo no conserva fecha de descarga. Usa **Verify file** para confirmar que tu copia coincide. |
 
-- **Verify file** comprueba tu archivo `.txt` frente a la bóveda activa sin modificar tu contraseña, modo ni clave.
-- **Replace key** emite una clave totalmente nueva si perdiste el archivo anterior mientras la bóveda sigue desbloqueada. El nuevo archivo debe guardarse correctamente antes de invalidar la clave anterior.
-- **Use Recovery Key** (con la bóveda bloqueada) te permite establecer una nueva contraseña maestra usando el archivo `.txt` correspondiente y cambia el dispositivo al modo Hardened.
+- Usa **Verify file** para comprobar tu archivo `.txt` frente a la bóveda activa sin modificar tu contraseña, modo ni clave.
+- Usa **Replace key** para generar una clave nueva si perdiste el archivo anterior mientras la bóveda sigue desbloqueada. El nuevo archivo debe guardarse correctamente antes de invalidar la clave anterior.
+- Usa **Use Recovery Key** cuando la bóveda esté bloqueada para establecer una nueva contraseña maestra con el archivo `.txt` correspondiente; el dispositivo pasará al modo **Hardened**.
 
 ::: warning Trata la clave de recuperación como un secreto maestro
 Cualquier persona que tenga a la vez el archivo `.txt` de la clave de recuperación y los archivos locales de la bóveda correspondiente (`vault.snap` y `vault.meta.json`) podrá descifrar las credenciales guardadas. Almacena la clave de recuperación separada de la copia de seguridad del equipo y del directorio de la bóveda.
@@ -72,7 +72,7 @@ AnyTerm gestiona cuatro archivos de forma conjunta en su directorio de datos de 
 
 Nunca edites estos archivos manualmente y mantén siempre juntos `vault.snap` y `vault.meta.json`.
 
-Cuando te traslades a otro equipo, **Export hosts** genera un archivo JSON unificado con la configuración de hosts, etiquetas, grupos, identificadores de sistema operativo y rutas de salto, excluyendo deliberadamente contraseñas, claves privadas y semillas OTP. Asegúrate de conservar acceso a tus credenciales originales antes de formatear un equipo antiguo, ya que iniciar sesión en una cuenta no puede recuperar datos locales perdidos de la bóveda.
+Cuando te traslades a otro equipo, **Export hosts** genera un archivo JSON unificado con la configuración de hosts, etiquetas, grupos, identificadores de sistema operativo y rutas de salto, sin incluir contraseñas, claves privadas ni semillas OTP. Asegúrate de conservar acceso a tus credenciales originales antes de formatear un equipo antiguo, ya que iniciar sesión en una cuenta no puede recuperar datos locales perdidos de la bóveda.
 
 ## Siguientes pasos
 

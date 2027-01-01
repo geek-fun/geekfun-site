@@ -44,11 +44,11 @@ Selecionar um shell explícito (**Bash 4.4+**, **Zsh**, **Fish** ou **PowerShell
 
 Abra **Settings → Terminal settings** para ajustar legibilidade e compatibilidade com CLIs interativas:
 
-- **Fontes e símbolos Nerd Font**: Selecione qualquer fonte monoespaçada instalada no computador (incluindo fontes Nerd Font ou Powerline) e visualize o espaçamento na hora. As mudanças entram em vigor nos painéis abertos sem reconectar.
-- **Contraste e paletas de cores**: Mantenha o contraste mínimo em `1` para preservar as cores originais do tema ou aumente o valor para facilitar a leitura de cores ANSI esmaecidas. Paletas importadas ficam disponíveis separadamente para os temas claro e escuro.
-- **Modo de largura Unicode**: Novos terminais usam clusters de grafemas Unicode 15 para texto CJK e emojis. Se um programa remoto antigo esperar larguras legadas, mude para Unicode 15 sem agrupamento ou Unicode 6 e abra um novo painel.
-- **Realce de entrada**: Ative **Highlight commands as I type** em **Session activity → Settings** para colorir entradas digitadas em prompts reconhecidos.
-- **Prompts multilinha para CLIs de IA**: Ao usar Claude Code, Codex CLI ou Gemini CLI com bracketed paste ativo, pressione <kbd>Shift</kbd>+<kbd>Enter</kbd> para inserir uma quebra de linha sem enviar o comando. Para comandos mais extensos, escreva em **Command Mode**, revise o texto e clique em **Insert**.
+- Selecione qualquer fonte monoespaçada instalada no computador (incluindo fontes Nerd Font ou Powerline) e confira o espaçamento ao vivo; as mudanças valem nos painéis abertos sem reconectar.
+- Mantenha o contraste mínimo em `1` para preservar as cores originais do tema, ou aumente o valor para facilitar a leitura de cores ANSI esmaecidas. Paletas importadas ficam selecionáveis separadamente nos temas claro e escuro.
+- Novos terminais usam clusters de grafemas Unicode 15 para texto CJK e emojis; se um programa remoto antigo esperar larguras legadas, mude para Unicode 15 sem agrupamento ou Unicode 6 e abra um novo painel.
+- Ative **Highlight commands as I type** em **Session activity → Settings** para colorir entradas digitadas em prompts reconhecidos.
+- Ao usar Claude Code, Codex CLI ou Gemini CLI com bracketed paste ativo, pressione <kbd>Shift</kbd>+<kbd>Enter</kbd> para inserir uma quebra de linha sem enviar o comando. Para comandos mais extensos, escreva em **Command Mode**, revise o texto e clique em **Insert**.
 
 ## Mantenha tarefas longas ativas com tmux
 
@@ -66,9 +66,9 @@ Antes de reconectar, o AnyTerm valida o PID do servidor tmux remoto, o ID da ses
 
 Quando você abre o AnyTerm novamente, **Restore and connect** em **Hosts** recompõe sua barra de abas anterior, as divisões mistas, as proporções dos painéis e o foco:
 
-- **Sessões tmux validadas** se reconectam automaticamente.
-- **Shells comuns** iniciam limpos e exibem um botão explícito **Return to directory** quando um diretório validado foi registrado, sem executar comandos de shell automaticamente a partir de um snapshot.
-- **Limites de segurança**: O snapshot local de layout exclui segredos, histórico de rolagem, conteúdo da área de transferência, quadros de área de trabalho remota e compartilhamentos MCP ativos. Áreas de trabalho remotas encerradas por alguém no console local nunca são reconectadas automaticamente. Clique em **Discard** para descartar o snapshot, ou desative a restauração ao iniciar em **Session activity → Settings**.
+- Sessões tmux validadas se reconectam automaticamente.
+- Shells comuns iniciam limpos e oferecem o botão **Return to directory** quando um diretório validado foi registrado, sem executar comandos de shell automaticamente a partir de um snapshot.
+- O snapshot local de layout exclui segredos, histórico de rolagem, conteúdo da área de transferência, quadros de área de trabalho remota e compartilhamentos MCP ativos. Áreas de trabalho remotas encerradas por alguém no console local nunca são reconectadas automaticamente. Clique em **Discard** para descartar o snapshot ou desative a restauração ao iniciar em **Session activity → Settings**.
 
 ## Próximos passos
 

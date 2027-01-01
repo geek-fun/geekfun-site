@@ -21,9 +21,9 @@ Quando um fluxo remoto falha, comece pela última etapa que funcionou. Alcance d
 
 ::: info Locais do diretório de dados e de `known_hosts`
 O AnyTerm armazena `known_hosts`, `anyterm.db`, `vault.snap` e `vault.meta.json` em:
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## Problemas de terminal, SFTP e área de trabalho remota

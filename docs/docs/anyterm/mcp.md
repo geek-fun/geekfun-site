@@ -83,12 +83,12 @@ AnyTerm binds every agent request to its authenticated local caller, target host
 
 ## Trace work, take over or stop all agents
 
-Open **Agents** to monitor and control every agent action across all open hosts:
+Open **Agents** to monitor and control agent actions across open hosts:
 
-- **Needs attention**: Filter directly to pending approvals, input requests, expired reviews, failures and uncertain outcomes. Search by host, environment, route, capability, caller or request ID, and expand any row to inspect its event timeline.
-- **Take over**: Click **Take over** on a task to immediately block new actions from that caller in the affected terminal, retire pending decisions and jump straight to the original pane so you can finish the job manually.
-- **Revoke caller vs Revoke all access**: **Revoke caller** blocks that specific conversation or client session for the current app process. To cut off new client sessions as well, remove host grants under **Client access** or click **Revoke all access** (the global stop persists across restarts; clicking **Resume agent access** later never replays old commands or reopens shared tabs).
-- **Background Agent jobs**: Approved background commands return a `job_id` that clients can check or cancel with `anyterm__command_job` (`status` / `cancel`) while the SSH session stays open (up to 6 concurrent jobs, 24-hour cap). Use **Mute jobs 30 min** to silence completion notices while keeping approval prompts visible.
+- Filter to **Needs attention** to see pending approvals, input requests, expired reviews, failures and uncertain outcomes. Search by host, environment, route, capability, caller or request ID, and expand any row to inspect its event timeline.
+- Click **Take over** on a task to block new actions from that caller in the affected terminal, retire pending decisions and jump straight to the original pane so you can finish manually.
+- Use **Revoke caller** to block one conversation or client session for the current app process. To cut off new client sessions too, remove host grants under **Client access** or click **Revoke all access** (the global stop persists across restarts, and clicking **Resume agent access** later never replays old commands or reopens shared tabs).
+- Approved background commands return a `job_id` that clients can check or cancel with `anyterm__command_job` (`status` / `cancel`) while the SSH session stays open (up to 6 concurrent jobs, 24-hour cap). Click **Mute jobs 30 min** to silence completion notices while keeping approval prompts visible.
 
 ::: warning Verify remote state after cancellation or `Outcome unknown`
 Cancelling a background command sends `TERM` and closes the SSH execution channel, which cannot prove that detached child processes exited. If a task ends as **Outcome unknown** or fails mid-flight, inspect the remote process or file state before repeating a command with side effects.

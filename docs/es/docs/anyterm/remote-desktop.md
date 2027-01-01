@@ -37,13 +37,13 @@ Antes de enviar credenciales sobre TLS o VNC RSA-AES, AnyTerm comprueba en local
 
 ## Espacio de trabajo, ventanas y controles de solo lectura
 
-Una vez conectado, usa la barra de herramientas y **Desktop controls** (`⋯`) para trabajar con comodidad en varios monitores y paneles divididos:
+Una vez conectado, usa la barra de herramientas y **Desktop controls** (`⋯`) para controlar monitores, escala y ventanas:
 
-- **Captura de teclado**: Haz clic en la pantalla para capturar el teclado, pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> para liberar el foco o usa **Desktop controls** para enviar <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>.
-- **Escala y pantallas**: Alterna entre **Fit** y **1:1**, desplázate con la herramienta de mano, selecciona un único monitor en **All displays** (o arrastra **Select area…** cuando el servidor no publica la geometría de monitores) y activa o desactiva la pantalla completa con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd>.
-- **Modo estricto View only**: Activa **View only** antes de conectar o cámbialo en directo cuando observes la sesión de otra persona. View only libera las teclas pulsadas y bloquea la entrada de puntero, el portapapeles compartido, la captura de micrófono y la transferencia de archivos en todas las ventanas asociadas a esa sesión.
-- **Ventanas desacopladas y Mini window**: Abre **Desktop controls → Move to window** para extraer una ventana independiente, una ventana distinta por cada pantalla remota o una **Mini window** siempre visible encima. Usa **Recover off-screen windows** si desconectas un monitor externo, o pulsa <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>W</kbd> en macOS para cerrar una ventana desacoplada activa sin cortar la sesión.
-- **Diagnóstico en directo y accesos del host**: Haz clic en el indicador de latencia de la barra de estado de 24 px para revisar la tasa de entrada, los fotogramas por segundo y el tiempo de ida y vuelta TCP directo. Desde **Desktop controls**, abre SSH, Files o Monitoring en el mismo host guardado sin interrumpir el escritorio activo.
+- Haz clic en la pantalla para capturar el teclado, pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> para liberar el foco o usa **Desktop controls** para enviar <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>.
+- Alterna entre **Fit** y **1:1**, desplázate con la herramienta de mano, selecciona un único monitor en **All displays** (o arrastra **Select area…** cuando el servidor no publica la geometría de monitores) y activa o desactiva la pantalla completa con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd>.
+- Activa **View only** antes de conectar o cámbialo en directo cuando observes la sesión de otra persona. Este modo libera las teclas pulsadas y bloquea la entrada de puntero, el portapapeles compartido, la captura de micrófono y la transferencia de archivos en todas las ventanas asociadas a esa sesión.
+- Abre **Desktop controls → Move to window** para extraer una ventana independiente, una ventana distinta por cada pantalla remota o una **Mini window** siempre visible encima. Usa **Recover off-screen windows** si desconectas un monitor externo, o pulsa <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>W</kbd> en macOS para cerrar una ventana desacoplada activa sin cortar la sesión.
+- Haz clic en el indicador de latencia de la barra de estado de 24 px para revisar la tasa de entrada, los fotogramas por segundo y el tiempo de ida y vuelta TCP directo. Desde **Desktop controls**, abre SSH, **Files** o **Monitoring** en el mismo host guardado sin interrumpir el escritorio activo.
 
 ::: warning Rutas SSH compartidas y toma de control local
 Si otra persona inicia sesión físicamente en la estación remota, AnyTerm se pausa y deja el control al usuario local hasta que decidas reconectar explícitamente. Del mismo modo, antes de cerrar una pestaña SSH compartida, AnyTerm muestra cada escritorio tunelizado, reenvío de puertos, panel Files y recurso compartido de MCP que depende de ella.
@@ -62,9 +62,9 @@ Antes de lanzar una sesión RDP, abre **Displays, audio and folders** para habil
 
 También puedes intercambiar texto y archivos mediante el portapapeles RDP (según la política de portapapeles del servidor):
 
-- **Portapapeles de texto**: Pulsa **Share text** para sincronización bidireccional de hasta `1 MiB` (Unicode en RDP, Latin-1 en VNC clásico). El intercambio se pausa automáticamente cuando la pestaña pasa a segundo plano y se restablece al desconectar.
-- **Enviar archivos o imágenes**: Copia archivos locales, carpetas o una imagen (hasta 512 elementos, `8 GiB` en total o 16.777.216 píxeles en imágenes) y pulsa **Transfer → Send clipboard** (o **Choose files…**), luego pega en la aplicación remota. Pulsa **Stop sharing** al terminar; las ofertas también caducan tras cinco minutos de inactividad o al desconectar.
-- **Recibir archivos**: Copia archivos en la máquina remota y pulsa **Files available → Receive files**. AnyTerm los descarga en una carpeta `AnyTerm-` independiente dentro de Descargas y trata los archivos remotos como no confiables hasta que los revises.
+- Pulsa **Share text** para sincronizar texto en ambos sentidos hasta `1 MiB` (Unicode en RDP, Latin-1 en VNC clásico). El intercambio se pausa automáticamente cuando la pestaña pasa a segundo plano y se restablece al desconectar.
+- Copia archivos locales, carpetas o una imagen (hasta 512 elementos, `8 GiB` en total o 16.777.216 píxeles en imágenes), pulsa **Transfer → Send clipboard** (o **Choose files…**) y pega en la aplicación remota. Pulsa **Stop sharing** al terminar; las ofertas también caducan tras cinco minutos de inactividad o al desconectar.
+- Copia archivos en la máquina remota y pulsa **Files available → Receive files**. AnyTerm los descarga en una carpeta `AnyTerm-` independiente dentro de Descargas y trata los archivos remotos como no confiables hasta que los revises.
 
 ## Siguientes pasos
 

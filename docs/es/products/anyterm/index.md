@@ -5,7 +5,7 @@ title: "AnyTerm | Cliente SSH y escritorio remoto de código abierto"
 titleTemplate: false
 description: "Un cliente SSH nativo y de código abierto para macOS, Windows y Linux con SFTP, RDP, VNC, shells locales y monitorización de hosts. Define a qué servidores acceden tus agentes de IA y aprueba cada comando antes de ejecutarlo."
 landing:
-  intro: "Un cliente SSH nativo y de código abierto creado con Rust y Tauri. Trabaja con terminales SSH, shells locales, archivos SFTP y escritorios RDP o VNC en una sola ventana, manteniendo cada comando de los agentes de IA bajo aprobación explícita."
+  intro: "Un cliente SSH nativo y de código abierto creado con Rust y Tauri. Reúne terminales SSH, shells locales, archivos SFTP y escritorios RDP o VNC en una sola ventana, con aprobación explícita para cada comando de los agentes de IA."
   tourTitle: "¿Por qué la API devuelve 503?"
   tourIntro: "Rastrea dos solicitudes fallidas desde un registro de acceso SFTP hasta un tiempo de espera de 500 ms en la caché, inspecciona el bloque de salida del comando y revisa el siguiente paso del asistente antes de ejecutar nada."
   playDemo: "Ver demo"
@@ -39,7 +39,7 @@ landing:
       guide: "assistant"
       icon: "sparkles"
   stories:
-    - title: "Aprueba un comando o toma el control al instante"
+    - title: "Aprueba un comando o toma el control"
       body: "Cuando un agente de programación MCP pida ejecutar pwd, comprueba el cliente, el host de destino y el comando exacto en Agents. Aprueba una sola vez, rechaza o pulsa Take over para frenar nuevas acciones y volver de inmediato a la terminal."
       link: "Revisar el acceso de agentes"
       image: "agents"

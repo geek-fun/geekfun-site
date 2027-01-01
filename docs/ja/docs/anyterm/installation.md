@@ -95,9 +95,9 @@ AnyTerm は既定ではバックグラウンドでの自動更新チェックを
 
 ::: tip データディレクトリの保存場所
 AnyTerm はローカルデータベース（`anyterm.db`）、暗号化保管庫（`vault.snap`、`vault.meta.json`）、`known_hosts` ファイルを OS のアプリケーションデータディレクトリに保存します。
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## 次のステップ

@@ -30,11 +30,9 @@ Click any row in the comparison table to plot that machine's history above the t
 
 ## Interpret timestamps and polling gaps
 
-Reading monitoring charts accurately matters just as much as collecting them:
-
-- **Verify the last sample time**: Always check when the latest sample arrived before treating a flat or low chart as recovery. A paused collector, dropped VPN or hung SSH channel leaves a gap rather than a real zero.
-- **Pause when finished**: Click **Pause** once your investigation ends so AnyTerm does not keep polling production machines unnecessarily in the background.
-- **Check non-interactive command rights**: If one host stops reporting while its interactive shell still opens, verify its SSH route, credentials and whether the login account is allowed to run standard read-only system commands over SSH exec channels.
+- Check when the latest sample arrived before treating a flat or low chart as recovery. A paused collector, dropped VPN or hung SSH channel leaves a gap, not a zero.
+- Click **Pause** once your investigation ends so AnyTerm does not keep polling production machines in the background.
+- If one host stops reporting while its interactive shell still opens, verify its SSH route, credentials and whether the login account can run standard read-only system commands over SSH exec channels.
 
 ::: tip Monitoring needs no server-side agent
 Because AnyTerm reads metrics over your configured SSH connection and route, you do not need to install a daemon or open extra firewall ports on watched servers.

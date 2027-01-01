@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Documentação do AnyTerm
 
-O AnyTerm é um espaço de trabalho remoto nativo e de código aberto construído com Rust e Tauri para macOS, Windows e Linux. Ele reúne terminais SSH, shells locais (incluindo Windows WSL), edição de arquivos via SFTP, áreas de trabalho remotas RDP e VNC, monitoramento de hosts, cofre local de credenciais criptografado e controle granular para agentes de IA em uma única janela.
+O AnyTerm é um espaço de trabalho remoto nativo e de código aberto construído com Rust e Tauri para macOS, Windows e Linux. Ele reúne terminais SSH, shells locais (incluindo Windows WSL), edição de arquivos via SFTP, áreas de trabalho remotas RDP e VNC, monitoramento de hosts, cofre local de credenciais criptografado e controle de acesso para agentes de IA em uma única janela.
 
 Todos os recursos incluídos no AnyTerm funcionam localmente sob a licença Apache 2.0, sem conta GEEKFUN, sem assinatura e sem telemetria.
 
@@ -89,7 +89,7 @@ Com hosts e rotas salvos, combine terminais, edição de arquivos, áreas de tra
 
 ## IA e acesso
 
-Os recursos de IA são totalmente opcionais. Ao ativá-los, as credenciais permanecem no cofre local e cada comando ou edição de arquivo continua sob seu controle.
+Os recursos de IA são opcionais. Ao ativá-los, as credenciais permanecem no cofre local e cada comando ou edição de arquivo continua sob seu controle.
 
 <DocsCardGrid :cols="2">
   <DocsCard

@@ -42,13 +42,13 @@ Selecting an explicit shell (**Bash 4.4+**, **Zsh**, **Fish** or **PowerShell 7+
 
 ## Customize terminal rendering and AI CLI input
 
-Open **Settings → Terminal settings** to tune readability and interactive CLI compatibility:
+Open **Settings → Terminal settings** to adjust readability and CLI input behavior:
 
-- **Fonts and Nerd Font symbols**: Select any monospace font installed on your computer (including patched Nerd Font or Powerline faces) and preview spacing live. Changes apply to open panes without reconnecting.
-- **Contrast and color palettes**: Keep minimum contrast at `1` for original theme colors, or raise it to make dim ANSI colors easier to read. Imported palettes remain selectable per light and dark theme.
-- **Unicode width mode**: New terminals use Unicode 15 grapheme clusters for CJK text and emoji. If an older remote program assumes legacy widths, switch to Unicode 15 without clustering or Unicode 6 and open a new pane.
-- **Input highlighting**: Enable **Highlight commands as I type** in **Session activity → Settings** to color plain echoed input at recognized prompts.
-- **Multi-line prompts for AI CLIs**: When running Claude Code, Codex CLI or Gemini CLI with bracketed paste enabled, press <kbd>Shift</kbd>+<kbd>Enter</kbd> to insert a line break without submitting. For longer commands, compose in **Command Mode**, review the text and click **Insert**.
+- Select any monospace font installed on your computer (including patched Nerd Font or Powerline faces) and preview spacing live. Changes apply to open panes without reconnecting.
+- Keep minimum contrast at `1` for original theme colors, or raise it to make dim ANSI colors easier to read. Imported color palettes can be chosen separately for light and dark themes.
+- New terminals use Unicode 15 grapheme clusters for CJK text and emoji. If an older remote program expects legacy cell widths, switch to Unicode 15 without clustering or Unicode 6 and open a new pane.
+- Turn on **Highlight commands as I type** in **Session activity → Settings** to color echoed input at recognized prompts.
+- When running Claude Code, Codex CLI or Gemini CLI with bracketed paste enabled, press <kbd>Shift</kbd>+<kbd>Enter</kbd> to insert a line break without submitting. For longer commands, compose in **Command Mode**, review the text and click **Insert**.
 
 ## Keep long tasks alive with tmux
 
@@ -66,9 +66,9 @@ Before reattaching, AnyTerm verifies the remote tmux server PID, session ID and 
 
 When you reopen AnyTerm, **Restore and connect** on **Hosts** restores your previous tab strip, mixed split trees, split ratios and focus:
 
-- **Verified tmux sessions** reattach automatically.
-- **Ordinary shells** start fresh and offer an explicit **Return to directory** button when a verified directory was recorded, without automatically executing shell commands from a snapshot.
-- **Safety boundaries**: The local layout snapshot excludes secrets, scrollback, clipboard contents, desktop frames and active MCP shares. Remote desktops ended by a local console takeover are never auto-reconnected. Click **Discard** to drop the snapshot, or disable startup restore in **Session activity → Settings**.
+- Verified tmux sessions reattach automatically.
+- Ordinary shells start fresh and offer an explicit **Return to directory** button when a verified directory was recorded, without running commands from a snapshot.
+- The local layout snapshot leaves out secrets, scrollback, clipboard contents, desktop frames and active MCP shares. Remote desktops ended by a local console takeover never auto-reconnect. Click **Discard** to clear the snapshot, or turn off startup restore in **Session activity → Settings**.
 
 ## Next steps
 

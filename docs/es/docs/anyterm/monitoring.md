@@ -14,7 +14,7 @@ Cuando una incidencia afecta a varias máquinas, abrir una shell interactiva en 
 
 ### Añade hosts SSH a tu lista supervisada
 
-En **Hosts**, abre el menú de acciones de una tarjeta de host y selecciona **Watch host** (también puedes marcar favoritos para agrupar tus servidores clave). Repite el proceso en cada servidor SSH que quieras comparar.
+En **Hosts**, abre el menú de acciones de una tarjeta de host y selecciona **Watch host** (también puedes marcar favoritos para agrupar tus servidores principales). Repite el proceso en cada servidor SSH que quieras comparar.
 
 ### Inicia el sondeo y elige un intervalo
 
@@ -30,11 +30,9 @@ Haz clic en cualquier fila de la tabla comparativa para graficar el historial de
 
 ## Interpreta marcas de tiempo y huecos de muestreo
 
-Leer las gráficas de monitorización con rigor es tan importante como recopilarlas:
-
-- **Comprueba la hora de la última muestra**: Verifica siempre cuándo llegó el último dato antes de interpretar una gráfica plana o baja como una recuperación. Un recolector pausado, una VPN caída o un canal SSH bloqueado producen un hueco, no un cero real.
-- **Pausa al terminar**: Pulsa **Pause** cuando acabe tu investigación para que AnyTerm no siga sondeando servidores de producción en segundo plano sin necesidad.
-- **Revisa los permisos de ejecución no interactiva**: Si un host deja de enviar datos mientras su shell interactiva sigue abriendo con normalidad, comprueba su ruta SSH, sus credenciales y si la cuenta de inicio de sesión tiene permiso para ejecutar comandos estándar de solo lectura del sistema mediante canales `exec` de SSH.
+- Comprueba cuándo llegó la última muestra antes de interpretar una gráfica plana o baja como una recuperación. Un recolector pausado, una VPN caída o un canal SSH bloqueado producen un hueco sin datos y no una lectura en cero.
+- Pulsa **Pause** cuando acabe tu investigación para que AnyTerm no siga sondeando servidores de producción en segundo plano sin necesidad.
+- Comprueba la ruta SSH, las credenciales y los permisos de la cuenta si un host deja de enviar datos mientras su shell interactiva sigue abriendo con normalidad; la cuenta debe poder ejecutar comandos estándar de solo lectura del sistema mediante canales `exec` de SSH.
 
 ::: tip La monitorización no requiere ningún agente en el servidor
 Como AnyTerm obtiene las métricas a través de tu conexión y ruta SSH configuradas, no hace falta instalar ningún demonio ni abrir puertos adicionales en el cortafuegos de los servidores supervisados.

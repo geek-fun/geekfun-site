@@ -21,9 +21,9 @@ outline: [2, 3]
 
 ::: info データディレクトリと `known_hosts` の場所
 AnyTerm は `known_hosts`、`anyterm.db`、`vault.snap`、`vault.meta.json` を次の場所へ保存します。
-- **macOS**: `~/Library/Application Support/club.geekfun.anyterm/`
-- **Windows**: `%APPDATA%\club.geekfun.anyterm\`
-- **Linux**: `~/.local/share/club.geekfun.anyterm/`
+- macOS: `~/Library/Application Support/club.geekfun.anyterm/`
+- Windows: `%APPDATA%\club.geekfun.anyterm\`
+- Linux: `~/.local/share/club.geekfun.anyterm/`
 :::
 
 ## ターミナル、SFTP、リモートデスクトップの問題

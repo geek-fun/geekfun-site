@@ -6,13 +6,13 @@ outline: [2, 3]
 
 # AnyTerm 文档
 
-AnyTerm 是基于 Rust 与 Tauri 打造的原生开源远程工作区，支持 macOS、Windows 和 Linux。它将 SSH 终端、本地 Shell（含 Windows WSL）、SFTP 文件编辑、RDP/VNC 远程桌面、主机监控、本地加密凭据保险库以及可控的 AI 智能体审批整合在同一个桌面窗口中。
+AnyTerm 是基于 Rust 与 Tauri 构建的原生开源远程工作区，支持 macOS、Windows 和 Linux。它将 SSH 终端、本地 Shell（含 Windows WSL）、SFTP 文件编辑、RDP/VNC 远程桌面、主机监控、本地加密凭据保险库以及可控的 AI 智能体审批放在同一个桌面窗口里。
 
 AnyTerm 以 Apache 2.0 协议开源，当前发布的全部能力均可在本地直接使用，无需注册 GEEKFUN 账号、无需订阅，也不上报任何遥测数据。
 
 ## 先认识四个核心概念
 
-在添加第一台服务器之前，了解工作区里四个基本对象之间的关系，后续管理多账号和复杂路由会事半功倍：
+在添加第一台服务器之前，先了解工作区里四个基本对象之间的关系，后续管理多账号和复杂路由会清楚很多：
 
 | 概念 | 负责保存什么 | 存放位置 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ AnyTerm 以 Apache 2.0 协议开源，当前发布的全部能力均可在本地
 | **钥匙串（Keychain）** | 可复用的命名凭据：密码、SSH 私钥、私钥口令与 TOTP/HOTP 种子。 | 加密存放在本地 Stronghold 保险库（`vault.snap`） |
 | **会话（Session）** | 正在运行的标签页或分屏窗格（SSH 终端、本地终端、SFTP 文件、RDP/VNC 桌面）。 | 驻留内存，重启可按需恢复布局且绝不重放命令 |
 
-<DocsFigure src="/anyterm/files-zh.webp" alt="Edge API 的 SSH 终端与 SFTP 分屏" caption="同一台主机可以并排打开 SSH 终端、SFTP 文件目录与远程桌面，自由拖拽分屏。" :width="2480" :height="1500" eager />
+<DocsFigure src="/anyterm/files-zh.webp" alt="Edge API 的 SSH 终端与 SFTP 分屏" caption="同一台主机可以并排打开 SSH 终端、SFTP 文件目录与远程桌面，拖拽调整分屏。" :width="2480" :height="1500" eager />
 
 文档截图均使用演示主机与样例目录。在真实环境中执行命令或保存文件前，请始终核对窗口顶部显示的实际账号、环境标识与主机地址。
 

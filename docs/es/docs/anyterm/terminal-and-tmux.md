@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Terminal y tmux
 
-Cada panel de terminal en AnyTerm ejecuta una sesión PTY interactiva completa respaldada por `xterm.js`, con soporte para programas a pantalla completa (`vim`, `neovim`, `htop`, `btop`, `less`, `man`), colores, autocompletado con tabulador, búsqueda, borradores de comandos por panel y atajos de teclado configurables.
+Cada panel de terminal en AnyTerm ejecuta una sesión PTY interactiva completa basada en `xterm.js`, con soporte para programas a pantalla completa (`vim`, `neovim`, `htop`, `btop`, `less`, `man`), colores, autocompletado con tabulador, búsqueda, borradores de comandos por panel y atajos de teclado configurables.
 
 Puedes combinar sesiones SSH, terminales locales, archivos SFTP y escritorios RDP o VNC dentro de una sola barra global de pestañas y un árbol de paneles divididos ajustables (`SSH + Files`, `SSH + RDP`, `Local + Remote`), además de intercambiar, maximizar o desacoplar paneles sin interrumpir las conexiones activas.
 
@@ -16,7 +16,7 @@ Junto a tus pestañas SSH remotas, abre shells locales directamente desde **New 
 
 ## Inspecciona resultados de comandos con integración de shell
 
-Abre **Session activity** junto a Find en un panel SSH para consultar los bloques de comandos recientes, el tiempo transcurrido y los códigos de salida.
+Abre **Session activity** junto a **Find** en un panel SSH para consultar los bloques de comandos recientes, el tiempo transcurrido y los códigos de salida.
 
 <DocsSteps>
 
@@ -44,11 +44,11 @@ Seleccionar una shell explícita (**Bash 4.4+**, **Zsh**, **Fish** o **PowerShel
 
 Abre **Settings → Terminal settings** para ajustar la legibilidad y la compatibilidad con CLI interactivas:
 
-- **Fuentes y símbolos Nerd Font**: Elige cualquier fuente monoespaciada instalada en tu equipo (incluidas variantes con parches Nerd Font o Powerline) y comprueba el espaciado en directo. Los cambios se aplican a los paneles abiertos sin reconectar.
-- **Contraste y paletas de color**: Deja el contraste mínimo en `1` para conservar los colores originales del tema, o súbelo para mejorar la lectura de colores ANSI tenues. Las paletas importadas siguen disponibles por separado para tema claro y oscuro.
-- **Modo de ancho Unicode**: Las nuevas terminales usan clústeres de grafemas Unicode 15 para texto CJK y emojis. Si un programa remoto antiguo asume anchos heredados, cambia a Unicode 15 sin agrupamiento o a Unicode 6 y abre un panel nuevo.
-- **Resaltado de entrada**: Activa **Highlight commands as I type** en **Session activity → Settings** para colorear la entrada escrita en prompts reconocidos.
-- **Prompts multilínea para CLI de IA**: Al usar Claude Code, Codex CLI o Gemini CLI con pegado entre corchetes activado, pulsa <kbd>Shift</kbd>+<kbd>Enter</kbd> para insertar un salto de línea sin enviar el mensaje. Para comandos largos, redáctalos en **Command Mode**, revísalos y pulsa **Insert**.
+- Elige cualquier fuente monoespaciada instalada en tu equipo (incluidas variantes con parches Nerd Font o Powerline) y comprueba el espaciado en directo; los cambios se aplican a los paneles abiertos sin reconectar.
+- Deja el contraste mínimo en `1` para conservar los colores originales del tema, o súbelo para mejorar la lectura de colores ANSI tenues. Las paletas importadas siguen disponibles por separado para tema claro y oscuro.
+- Cambia el modo de ancho Unicode si un programa remoto antiguo asume anchos heredados: las nuevas terminales usan clústeres de grafemas Unicode 15 para texto CJK y emojis, pero puedes cambiar a Unicode 15 sin agrupamiento o a Unicode 6 y abrir un panel nuevo.
+- Activa **Highlight commands as I type** en **Session activity → Settings** para colorear la entrada escrita en prompts reconocidos.
+- Pulsa <kbd>Shift</kbd>+<kbd>Enter</kbd> al usar Claude Code, Codex CLI o Gemini CLI con pegado entre corchetes activado para insertar un salto de línea sin enviar el mensaje. Para comandos largos, redáctalos en **Command Mode**, revísalos y pulsa **Insert**.
 
 ## Mantén vivas las tareas largas con tmux
 
@@ -66,9 +66,9 @@ Antes de volver a acoplarse, AnyTerm verifica el PID del servidor remoto de tmux
 
 Cuando vuelves a abrir AnyTerm, **Restore and connect** en **Hosts** recupera tu barra de pestañas anterior, los árboles de paneles divididos mixtos, las proporciones y el foco:
 
-- **Sesiones de tmux verificadas**: Se vuelven a acoplar automáticamente.
-- **Shells normales**: Se inician limpias y muestran un botón explícito **Return to directory** cuando hay un directorio verificado guardado, sin ejecutar automáticamente comandos de shell a partir de una instantánea.
-- **Límites de seguridad**: La instantánea local de diseño excluye secretos, historial de desplazamiento, contenido del portapapeles, fotogramas de escritorio y sesiones compartidas de MCP. Los escritorios remotos cerrados por una toma de control desde la consola local nunca se reconectan automáticamente. Pulsa **Discard** para descartar la instantánea, o desactiva la restauración al inicio en **Session activity → Settings**.
+- Las sesiones de tmux verificadas se vuelven a acoplar automáticamente.
+- Las shells normales se inician limpias y muestran un botón explícito **Return to directory** cuando hay un directorio verificado guardado, sin ejecutar comandos de shell a partir de una instantánea.
+- La instantánea local de diseño excluye secretos, historial de desplazamiento, contenido del portapapeles, fotogramas de escritorio y sesiones compartidas de MCP. Los escritorios remotos cerrados por una toma de control desde la consola local nunca se reconectan automáticamente. Pulsa **Discard** para descartar la instantánea, o desactiva la restauración al inicio en **Session activity → Settings**.
 
 ## Siguientes pasos
 

@@ -36,9 +36,9 @@ You can also disable automatic directory following in **Session activity → Set
 
 Because SFTP always runs over the outer SSH connection, your shell and your SFTP pane can diverge if you move into another machine or container inside the terminal:
 
-- **Nested SSH, `sudo -i` or `docker exec`**: Running a nested login or entering a container changes what your prompt shows, yet the SFTP channel still points at the original SSH host and login account.
-- **Automatic mismatch protection**: When shell integration reports an unverified or conflicting target, AnyTerm pauses automatic directory following and warns you before writing so you do not upload or overwrite a file on the wrong host.
-- **Opening the right target**: To edit files inside a secondary server, save it as its own host with an SSH jump route rather than trying to redirect SFTP through a nested shell.
+- Running nested `ssh`, `sudo -i` or `docker exec` changes what your prompt shows, while the SFTP channel still points at the original SSH host and login account.
+- When shell integration reports an unverified or conflicting target, AnyTerm pauses automatic directory following and warns you before writing so you do not upload or overwrite a file on the wrong host.
+- To edit files on a secondary server, save it as its own host with an SSH jump route instead of routing SFTP through a nested shell.
 
 ::: warning Handle concurrent remote edits carefully
 If another operator or process modifies a file on the server while you have it open, reload and compare both versions before saving so you do not overwrite their changes. After an interrupted transfer with an uncertain outcome, check the remote file size and contents before retrying.

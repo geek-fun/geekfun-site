@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Hosts e servidores de salto
 
-A maioria das máquinas em produção exige mais de uma forma de acesso: um usuário somente leitura para diagnóstico, uma conta de implantação, um canal SFTP ou uma área de trabalho VNC/RDP. No AnyTerm, você salva cada máquina física ou virtual uma única vez como um **Host** e associa conexões independentes de **SSH**, **RDP** e **VNC** a ela.
+A maioria das máquinas em produção exige mais de uma forma de acesso: um usuário somente leitura para diagnóstico, uma conta de implantação, um canal SFTP ou uma área de trabalho VNC/RDP. No AnyTerm, você salva cada máquina física ou virtual uma única vez como um host e associa conexões independentes de SSH, RDP e VNC a ela.
 
 Clicar no nome do cartão abre os detalhes do host sem iniciar conexão. Os botões de protocolo no cartão abrem SSH, RDP ou VNC diretamente, ou permitem escolher entre contas e sessões já abertas quando um protocolo tem mais de uma entrada.
 
@@ -28,9 +28,9 @@ Ao importar uma configuração extensa, filtre a lista de pré-visualização e 
 
 Clique no nome de qualquer host salvo para abrir seus detalhes e adicionar outras conexões para a mesma máquina:
 
-1. **Separe níveis de privilégio**: Mantenha uma conta SSH somente leitura e uma conta de implantação no mesmo cartão de host, identificadas com clareza por finalidade e ambiente (por exemplo, `production` e `staging`).
-2. **Reaproveite Keychains nomeados**: Guarde chaves SSH, senhas ou sementes OTP compartilhadas uma única vez em Keychains e aponte as conexões para eles. Atualizar o segredo no Keychain reflete automaticamente em todas as conexões vinculadas.
-3. **Pesquise por sistema e tags**: A busca em **Hosts** filtra por nome do host, endereço, sistema operacional detectado e tags, incluindo tags recolhidas sob o indicador de contagem.
+1. Mantenha uma conta SSH somente leitura e uma conta de implantação no mesmo cartão de host, separando níveis de privilégio com rótulos de finalidade e ambiente (por exemplo, `production` e `staging`).
+2. Guarde chaves SSH, senhas ou sementes OTP compartilhadas uma única vez em Keychains nomeados e aponte as conexões para eles; ao atualizar o segredo no Keychain, todas as conexões vinculadas passam a usar o novo valor.
+3. Pesquise em **Hosts** por nome do host, endereço, sistema operacional detectado ou tags, incluindo tags recolhidas sob o indicador de contagem.
 
 ## Encadeie servidores de salto SSH
 
@@ -52,14 +52,14 @@ Antes de fechar uma sessão SSH compartilhada que sustenta encaminhamentos de po
 
 ## Exporte e compartilhe estruturas de hosts
 
-Use **Export hosts** para gravar um inventário JSON unificado com metadados dos hosts, conexões por protocolo, grupos, tags e rotas de salto. Como senhas, chaves privadas e sementes OTP nunca entram no arquivo exportado, você pode migrar definições de hosts para outra máquina ou compartilhar listas de servidores com a equipe com tranquilidade, vinculando depois os Keychains locais e conferindo os caminhos de chave no computador de destino.
+Use **Export hosts** para gravar um inventário JSON unificado com metadados dos hosts, conexões por protocolo, grupos, tags e rotas de salto. Como senhas, chaves privadas e sementes OTP nunca entram no arquivo exportado, você pode migrar definições de hosts para outra máquina ou compartilhar listas de servidores com a equipe, vinculando depois os Keychains locais e conferindo os caminhos de chave no computador de destino.
 
 ## Próximos passos
 
 <DocsCardGrid :cols="2">
   <DocsCard
     title="Terminal, shells locais e tmux"
-    description="Combine abas SSH remotas com shells locais, painéis divididos mistos e sessões resilientes do tmux."
+    description="Combine abas SSH remotas com shells locais, painéis divididos mistos e sessões persistentes do tmux."
     href="/pt-BR/docs/anyterm/terminal-and-tmux"
     icon="terminal"
   />

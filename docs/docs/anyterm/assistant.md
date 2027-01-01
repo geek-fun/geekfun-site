@@ -30,9 +30,9 @@ Ask a specific question grounded in the failure, for example: `"The cache endpoi
 
 ## Context budget, command safety and background jobs
 
-- **Compact context**: Long troubleshooting chats accumulate tokens quickly. Check the live token counter in the Assistant panel and click **Compact context** to summarize earlier messages without losing the active investigation.
-- **Command safety rules**: Open **Settings → Assistant → Command safety** to define blocked command patterns (such as destructive deletes, firewall flushes or shutdown commands). These rules apply consistently to both Assistant proposals and local MCP requests.
-- **Approval and background jobs**: When you ask the Assistant to execute a command directly or run a non-interactive background job, AnyTerm asks for explicit review bound to the exact host and session. Track running background jobs under **Session activity → Agent jobs** (up to 6 concurrent jobs, 24-hour cap per job) or jump to **Agents** for cross-host timelines and takeover controls.
+- Check the live token counter in the Assistant panel and click **Compact context** during long troubleshooting chats to summarize earlier messages without losing the current thread.
+- Open **Settings → Assistant → Command safety** to block dangerous command patterns (such as destructive deletes, firewall flushes or shutdown commands). These rules apply to both Assistant proposals and local MCP requests.
+- When you ask the Assistant to run a command directly or start a non-interactive background job, AnyTerm asks for approval bound to that exact host and session. Track running background jobs under **Session activity → Agent jobs** (up to 6 concurrent jobs, 24-hour cap per job) or open **Agents** for cross-host timelines and takeover controls.
 
 ## What leaves your machine
 
