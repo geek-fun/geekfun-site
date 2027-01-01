@@ -1,3 +1,5 @@
+import { ANYTERM_VERSION } from './theme/version'
+
 // Resolve the desktop installers once for the static site, never in the visitor's browser.
 type Release = {
   tag_name: string
@@ -7,6 +9,21 @@ type Release = {
 }
 
 const repo = 'geek-fun/AnyTerm'
+
+const fallbackAnyTermRelease = (version = ANYTERM_VERSION) => {
+  const root = `https://github.com/${repo}/releases/download/v${version}`
+  return {
+    version,
+    installers: {
+      dmg: `${root}/AnyTerm_${version}_universal.dmg`,
+      exe: `${root}/AnyTerm_${version}_x64-setup.exe`,
+      msi: `${root}/AnyTerm_${version}_x64_en-US.msi`,
+      deb: `${root}/AnyTerm_${version}_amd64.deb`,
+      rpm: `${root}/AnyTerm-${version}-1.x86_64.rpm`,
+      appImage: `${root}/AnyTerm_${version}_amd64.AppImage`,
+    },
+  }
+}
 
 export function selectAnyTermRelease(release: Release) {
   const tag = release.tag_name
@@ -38,9 +55,9 @@ export async function latestAnyTermRelease() {
     if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`)
     const release = selectAnyTermRelease(await response.json())
     if (release) return release
-    console.warn('No complete AnyTerm release yet. Using GitHub Releases.')
+    console.warn(`No newer complete AnyTerm release returned. Using pinned v${ANYTERM_VERSION}.`)
   } catch (error) {
-    console.warn('Could not verify AnyTerm assets. Using GitHub Releases.', String(error))
+    console.warn(`Could not query AnyTerm release API. Using pinned v${ANYTERM_VERSION}.`, String(error))
   }
-  return null
+  return fallbackAnyTermRelease()
 }

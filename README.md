@@ -68,7 +68,7 @@ See [legacy URL redirects](CLOUDFLARE_CONFIG.md) for the previous product addres
 
 ### AnyTerm releases
 
-Publish the stable AnyTerm release before building the site. The build reads the latest release from GitHub and checks its version and six desktop installers. The product page and download center share the verified links. An incomplete release or an unavailable API leaves a link to GitHub Releases. Rebuild after publishing a new release to refresh the links.
+Publish the stable AnyTerm release before building the site. The build reads the latest release from GitHub and verifies its version and six desktop installers, falling back to `ANYTERM_VERSION` in `docs/.vitepress/theme/version.ts` if the GitHub API is unreachable or rate-limited. The product page and download center share the verified links. Bump `ANYTERM_VERSION` and rebuild after publishing a new release.
 
 The AnyTerm product pages and guides cover all six site languages. Screenshots and silent demos use the app’s English and Simplified Chinese interfaces with example hosts and simulated sessions. The two demo files share four 5.4-second chapters. Keep the chapter timing and mobile crops in sync when replacing them. Keep them free of real account, network and credential data.
 

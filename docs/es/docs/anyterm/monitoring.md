@@ -1,32 +1,58 @@
 ---
-title: "AnyTerm | Monitorización"
-description: "Compara la carga de varios hosts SSH y examina una máquina sin abrir una terminal interactiva en cada servidor."
+title: "Monitorización de hosts SSH en AnyTerm"
+description: "Crea una lista de hosts SSH supervisados, compara el uso de CPU, memoria, disco y red en paralelo, analiza el historial de cada máquina e interpreta con precisión los huecos de muestreo."
 outline: [2, 3]
 ---
 
 # Monitorización
 
-Compara la carga de varios hosts SSH y examina una máquina sin abrir una terminal interactiva en cada servidor.
+Cuando una incidencia afecta a varias máquinas, abrir una shell interactiva en cada servidor solo para ejecutar `top` o `df` ralentiza el diagnóstico. La vista **Monitoring** de AnyTerm recopila instantáneas ligeras de recursos sobre tus conexiones SSH existentes para que puedas comparar la carga en una lista supervisada y saltar directamente al host saturado.
 
-## Observar varias máquinas
+## Crea una lista supervisada y compara hosts
 
-1. En el menú de acciones de la ficha del host, elige **Watch host**. Repite la operación en los hosts SSH que quieras comparar.
-2. Abre **Monitoring**, elige un intervalo de actualización y pulsa **Start monitoring**. Responde a las solicitudes de conexión y espera varias muestras.
-3. Selecciona la fila de un host con mucha actividad. Compara la CPU con el uso de memoria, disco y red en el mismo intervalo.
+<DocsSteps>
 
-<DocsFigure src="/anyterm/monitor-en.webp" alt="Historial de CPU y métricas de cuatro hosts" caption="El historial del servidor seleccionado aparece encima de la tabla comparativa." :width="2480" :height="1500" eager />
+### Añade hosts SSH a tu lista supervisada
 
-## Interpretar los huecos
+En **Hosts**, abre el menú de acciones de una tarjeta de host y selecciona **Watch host** (también puedes marcar favoritos para agrupar tus servidores clave). Repite el proceso en cada servidor SSH que quieras comparar.
 
-Comprueba la hora de la última muestra antes de interpretar una cifra baja como señal de recuperación. Una pausa o un fallo en la recogida deja un intervalo sin datos. Pausa el sondeo al terminar.
+### Inicia el sondeo y elige un intervalo
 
-Si un host deja de enviar datos, revisa la ruta SSH y las credenciales. Confirma que la cuenta puede ejecutar comandos remotos. El acceso a una terminal interactiva no garantiza que estén disponibles los comandos necesarios.
+Abre **Monitoring**, selecciona un intervalo de actualización adecuado para tu ventana de diagnóstico y pulsa **Start monitoring**. Responde a cualquier solicitud de frase de paso, OTP o clave de host y deja pasar unos cuantos ciclos de sondeo para establecer una línea base.
 
-## Guías relacionadas
+### Profundiza en un host concreto
 
-<div class="docs-section-links">
+Haz clic en cualquier fila de la tabla comparativa para graficar el historial de esa máquina en la parte superior. Compara las tendencias de CPU, memoria, disco y red en el mismo tramo temporal y salta directamente a una shell SSH o al panel SFTP Files de ese servidor si necesitas revisar registros o procesos.
 
-- [Primera conexión SSH](/es/docs/anyterm/first-ssh-connection)
-- [Solución de problemas](/es/docs/anyterm/troubleshooting)
+</DocsSteps>
 
-</div>
+<DocsFigure src="/anyterm/monitor-en.webp" alt="Historial de CPU y métricas de cuatro hosts" caption="Compara la carga de los servidores SSH supervisados en la tabla y selecciona cualquier host para ver su historial reciente de métricas." :width="2480" :height="1500" eager />
+
+## Interpreta marcas de tiempo y huecos de muestreo
+
+Leer las gráficas de monitorización con rigor es tan importante como recopilarlas:
+
+- **Comprueba la hora de la última muestra**: Verifica siempre cuándo llegó el último dato antes de interpretar una gráfica plana o baja como una recuperación. Un recolector pausado, una VPN caída o un canal SSH bloqueado producen un hueco, no un cero real.
+- **Pausa al terminar**: Pulsa **Pause** cuando acabe tu investigación para que AnyTerm no siga sondeando servidores de producción en segundo plano sin necesidad.
+- **Revisa los permisos de ejecución no interactiva**: Si un host deja de enviar datos mientras su shell interactiva sigue abriendo con normalidad, comprueba su ruta SSH, sus credenciales y si la cuenta de inicio de sesión tiene permiso para ejecutar comandos estándar de solo lectura del sistema mediante canales `exec` de SSH.
+
+::: tip La monitorización no requiere ningún agente en el servidor
+Como AnyTerm obtiene las métricas a través de tu conexión y ruta SSH configuradas, no hace falta instalar ningún demonio ni abrir puertos adicionales en el cortafuegos de los servidores supervisados.
+:::
+
+## Siguientes pasos
+
+<DocsCardGrid :cols="2">
+  <DocsCard
+    title="Terminal y tmux"
+    description="Salta desde un host saturado en Monitoring hacia una shell SSH interactiva o una sesión de tmux."
+    href="/es/docs/anyterm/terminal-and-tmux"
+    icon="terminal"
+  />
+  <DocsCard
+    title="Solución de problemas"
+    description="Diagnostica muestras ausentes, tiempos de espera agotados y fallos de autenticación SSH."
+    href="/es/docs/anyterm/troubleshooting"
+    icon="wrench"
+  />
+</DocsCardGrid>

@@ -1,45 +1,115 @@
 ---
-title: "AnyTerm | Documentação"
-description: "O AnyTerm reúne terminais SSH, arquivos via SFTP e áreas de trabalho remotas no macOS, Windows e Linux. Para começar, tenha em mãos um servidor e uma conta com acesso autorizado."
+title: "Documentação do AnyTerm | Guias de SSH, SFTP, Área de Trabalho Remota e MCP"
+description: "Documentação completa do AnyTerm v0.1.0 para macOS, Windows e Linux: instale o aplicativo nativo, proteja credenciais no cofre local, conecte-se via SSH, SFTP, RDP ou VNC e controle o acesso de agentes de IA."
 outline: [2, 3]
 ---
 
-# AnyTerm Documentação
+# Documentação do AnyTerm
 
-O AnyTerm reúne terminais SSH, arquivos via SFTP e áreas de trabalho remotas no macOS, Windows e Linux. Para começar, tenha em mãos um servidor e uma conta com acesso autorizado.
+O AnyTerm é um espaço de trabalho remoto nativo e de código aberto construído com Rust e Tauri para macOS, Windows e Linux. Ele reúne terminais SSH, shells locais (incluindo Windows WSL), edição de arquivos via SFTP, áreas de trabalho remotas RDP e VNC, monitoramento de hosts, cofre local de credenciais criptografado e controle granular para agentes de IA em uma única janela.
 
-Um host representa uma máquina. Crie uma conexão para cada conta ou protocolo. Em Sessions, você trabalha com os terminais, arquivos e áreas de trabalho que abriu.
+Todos os recursos incluídos no AnyTerm funcionam localmente sob a licença Apache 2.0, sem conta GEEKFUN, sem assinatura e sem telemetria.
 
-<div class="docs-section-links">
+## Como o AnyTerm organiza o trabalho remoto
 
-- [Instalação](/pt-BR/docs/anyterm/installation)
-- [Primeira conexão SSH](/pt-BR/docs/anyterm/first-ssh-connection)
-- [Cofre de credenciais](/pt-BR/docs/anyterm/credential-vault)
+Antes de cadastrar o primeiro servidor, vale conhecer como os quatro elementos principais do espaço de trabalho se relacionam:
 
-</div>
+| Conceito | O que armazena | Onde fica salvo |
+| --- | --- | --- |
+| **Host** | Uma máquina lógica: nome de exibição, endereço, sistema operacional detectado, rótulo de ambiente e tags. | Salvo no SQLite local (`anyterm.db`) |
+| **Conexão** | Um protocolo e uma conta nesse host: contas SSH, rotas de salto, encaminhamento de portas e perfis RDP ou VNC. | Vinculada a um host; um único host pode ter várias conexões |
+| **Chaveiro (Keychain)** | Segredos nomeados e reutilizáveis: senhas, chaves privadas SSH, frases-senha de chaves e sementes TOTP/HOTP. | Criptografado no cofre Stronghold local (`vault.snap`) |
+| **Sessão** | Uma aba ativa ou painel dividido (terminal SSH, shell local, arquivos SFTP ou área de trabalho RDP/VNC). | Ativa em memória; o layout pode ser restaurado sem reexecutar comandos |
 
-<DocsFigure src="/anyterm/files-en.webp" alt="Painéis SSH e SFTP do Edge API" caption="O painel exibe o destino SFTP e o conteúdo de /srv/edge ao lado do terminal." :width="2480" :height="1500" eager />
+<DocsFigure src="/anyterm/files-en.webp" alt="Painéis SSH e SFTP do Edge API" caption="Um mesmo host pode abrir terminais SSH, listas de arquivos SFTP e áreas de trabalho remotas lado a lado em painéis redimensionáveis." :width="2480" :height="1500" eager />
 
-As capturas mostram a interface em inglês com dados de exemplo. Confira a conta, o ambiente e o endereço da sua conexão antes de fazer alterações.
+As capturas nestes guias usam hosts de demonstração e diretórios fictícios. Confira sempre a conta efetiva, o selo de ambiente e o endereço no cabeçalho da sua janela antes de alterar arquivos ou executar comandos.
 
 ## Primeiros passos
 
-- **[Instalação](/pt-BR/docs/anyterm/installation)** — Escolha o instalador do seu sistema e configure o cofre no primeiro acesso. Você pode usar o SSH sem uma conta GEEKFUN.
-- **[Primeira conexão SSH](/pt-BR/docs/anyterm/first-ssh-connection)** — Peça ao administrador o endereço do servidor, a porta SSH, o usuário e a impressão digital da chave do host. Use uma máquina à qual você tenha acesso autorizado.
-- **[Cofre de credenciais](/pt-BR/docs/anyterm/credential-vault)** — Defina como acessar senhas, chaves privadas e segredos de códigos de uso único. O cofre criptografado fica neste dispositivo.
-- **[Hosts e servidores de salto](/pt-BR/docs/anyterm/hosts-and-routes)** — Associe várias contas à mesma máquina. Para acessar uma rede privada, verifique a rota ou o servidor de salto autorizado.
+Comece instalando o pacote nativo, configurando seu cofre local e validando o primeiro acesso SSH.
+
+<DocsCardGrid :cols="2">
+  <DocsCard
+    title="Instalação"
+    description="Instale o DMG universal assinado para macOS, o instalador x64 do Windows ou o pacote Linux e configure atualizações opcionais."
+    href="/pt-BR/docs/anyterm/installation"
+    icon="download"
+  />
+  <DocsCard
+    title="Primeira conexão SSH"
+    description="Cadastre um host, escolha autenticação por senha, chave, agente ou OTP, valide a impressão digital do host e confirme o login."
+    href="/pt-BR/docs/anyterm/first-ssh-connection"
+    icon="terminal"
+  />
+  <DocsCard
+    title="Cofre de credenciais"
+    description="Compare os modos de desbloqueio Standard e Hardened, gere uma senha mestra e guarde sua Recovery Key com segurança."
+    href="/pt-BR/docs/anyterm/credential-vault"
+    icon="shield"
+  />
+  <DocsCard
+    title="Hosts e servidores de salto"
+    description="Importe do OpenSSH ou PuTTY, associe várias contas e protocolos a um host, encadeie servidores de salto e encaminhe portas."
+    href="/pt-BR/docs/anyterm/hosts-and-routes"
+    icon="server"
+  />
+</DocsCardGrid>
 
 ## Trabalho remoto
 
-- **[Terminal e tmux](/pt-BR/docs/anyterm/terminal-and-tmux)** — Use os marcadores do shell para investigar falhas. Para continuar uma tarefa interativa depois de uma queda, inicie-a no tmux remoto.
-- **[SFTP e edição de arquivos](/pt-BR/docs/anyterm/sftp)** — Use a conexão SSH para trabalhar com arquivos. Confira a conta e o caminho reais do SFTP antes de enviar ou salvar.
-- **[Área de trabalho remota](/pt-BR/docs/anyterm/remote-desktop)** — Use RDP para abrir uma sessão do Windows ou VNC para acessar uma tela compartilhada. O serviço remoto precisa estar ativo.
-- **[Monitoramento](/pt-BR/docs/anyterm/monitoring)** — Compare o uso de recursos de vários hosts SSH sem abrir um terminal interativo em cada um.
+Com hosts e rotas salvos, combine terminais, edição de arquivos, áreas de trabalho remotas e métricas em tempo real no mesmo espaço de trabalho.
+
+<DocsCardGrid :cols="2">
+  <DocsCard
+    title="Terminal e tmux"
+    description="Inspecione blocos de saída de comandos, abra shells locais e WSL, ajuste fontes e retome sessões remotas validadas do tmux."
+    href="/pt-BR/docs/anyterm/terminal-and-tmux"
+    icon="code"
+  />
+  <DocsCard
+    title="SFTP e edição de arquivos"
+    description="Navegue por diretórios ao lado do SSH, clique em caminhos do terminal para editar arquivos remotamente e evite destinos trocados."
+    href="/pt-BR/docs/anyterm/sftp"
+    icon="folder"
+  />
+  <DocsCard
+    title="Área de trabalho remota"
+    description="Conecte-se via RDP ou VNC diretamente ou por túnel SSH com fixação de certificado TLS, modo somente visualização e envio de arquivos pela área de transferência."
+    href="/pt-BR/docs/anyterm/remote-desktop"
+    icon="monitor"
+  />
+  <DocsCard
+    title="Monitoramento"
+    description="Acompanhe tendências de CPU, memória, disco e rede em uma lista de hosts SSH sem abrir um shell para cada máquina."
+    href="/pt-BR/docs/anyterm/monitoring"
+    icon="zap"
+  />
+</DocsCardGrid>
 
 ## IA e acesso
 
-- **[Assistente de IA](/pt-BR/docs/anyterm/assistant)** — Escolha o contexto a enviar ao provedor de IA ao investigar uma falha no terminal.
-- **[Permissões do MCP](/pt-BR/docs/anyterm/mcp)** — Dê a um agente externo acesso a uma máquina de teste pela ponte MCP local. Compartilhar a saída de um terminal exige uma permissão separada.
-- **[Solução de problemas](/pt-BR/docs/anyterm/troubleshooting)** — Localize a última etapa que funcionou. O acesso à rede, a autenticação e a abertura do shell são verificações diferentes.
+Os recursos de IA são totalmente opcionais. Ao ativá-los, as credenciais permanecem no cofre local e cada comando ou edição de arquivo continua sob seu controle.
+
+<DocsCardGrid :cols="2">
+  <DocsCard
+    title="Assistente de IA"
+    description="Configure seu próprio provedor de modelos, revise trechos filtrados do terminal, compacte o contexto e bloqueie padrões perigosos."
+    href="/pt-BR/docs/anyterm/assistant"
+    icon="sparkles"
+  />
+  <DocsCard
+    title="Permissões do MCP"
+    description="Conecte Claude Code, Codex ou Cursor via stdio local, restrinja permissões por host, aprove comandos e assuma o controle de terminais ativos."
+    href="/pt-BR/docs/anyterm/mcp"
+    icon="lock"
+  />
+  <DocsCard
+    title="Solução de problemas"
+    description="Diagnostique timeouts, bloqueios de Rede Local no macOS, chaves de host alteradas, bloqueios do cofre, divergências de SFTP e erros do MCP."
+    href="/pt-BR/docs/anyterm/troubleshooting"
+    icon="wrench"
+  />
+</DocsCardGrid>
 
 [Baixar AnyTerm](/pt-BR/download#anyterm) · [GitHub](https://github.com/geek-fun/AnyTerm)
