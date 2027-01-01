@@ -93,7 +93,7 @@ const organizationJsonLdEn = JSON.stringify({
     "parentOrganization": {
         "@type": "Organization",
         "name": "WENTSEN",
-        "alternateName": "Wotisen (Kunming) Technology Co., Ltd.",
+        "legalName": "WENTSEN (Kunming) Technology Co., Ltd.",
         "url": "https://www.wentsen.com/"
     },
     "sameAs": [
@@ -186,7 +186,8 @@ export default defineConfig({
                     "logo": "https://www.geekfun.club/geekfun.png",
                     "parentOrganization": {
                         "@type": "Organization",
-                        "name": "沃泰森（昆明）科技有限公司",
+                        "name": "沃泰森",
+                        "legalName": "沃泰森（昆明）科技有限公司",
                         "alternateName": "WENTSEN",
                         "url": "https://www.wentsen.com/zh/"
                     },

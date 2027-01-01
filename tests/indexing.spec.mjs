@@ -68,6 +68,13 @@ test('sitemap pages publish matching canonical and language URLs', async () => {
       .map(([, raw]) => JSON.parse(raw))
     const orgSchema = schemas.find((schema) => schema['@type'] === 'Organization')
     expect(orgSchema, url).toBeDefined()
+    const operator = pathname.startsWith('/zh/')
+      ? '沃泰森（昆明）科技有限公司'
+      : 'WENTSEN (Kunming) Technology Co., Ltd.'
+    expect(orgSchema.parentOrganization?.legalName, url).toBe(operator)
+    if (/^\/(?:zh\/)?about$/.test(pathname)) {
+      expect(html.split('<body')[1], url).toContain(operator)
+    }
     expect(orgSchema.parentOrganization?.url, url).toMatch(/^https:\/\/www\.wentsen\.com\/(?:zh\/)?$/)
     expect(schemas.some((schema) => schema['@type'] === 'Product'), url).toBe(false)
     expect(schemas.filter((schema) => schema['@type'] === 'FAQPage').length, url).toBeLessThanOrEqual(1)
