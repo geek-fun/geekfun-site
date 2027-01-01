@@ -23,6 +23,21 @@ const expectBilling = async (page, { yearly, monthly, currency }) => {
   await expect(checkout).toHaveAttribute('href', new RegExp(`\\?plan=MONTHLY&currency=${currency}$`))
 }
 
+test('pricing reuses the shared product icons in the hero and features', async ({ page, baseURL }) => {
+  await stubPaymentConfig(page, baseURL, { USD: 'creem' })
+  await page.goto('/pricing')
+
+  for (const product of ['DocKit', 'SqlKit']) {
+    const icons = page.locator('.hero-logo, .feature-logo-link').getByRole('img', { name: product })
+    await expect(icons).toHaveCount(2)
+    for (const icon of await icons.all()) {
+      await expect(icon).toBeVisible()
+      await expect(icon).toHaveAttribute('src', `/${product.toLowerCase()}-icon.webp`)
+      await icon.evaluate((img) => img.decode())
+    }
+  }
+})
+
 test('pricing formats the available currency for each site language', async ({ page, baseURL }) => {
   await stubPaymentConfig(page, baseURL, { USD: 'creem' })
 
