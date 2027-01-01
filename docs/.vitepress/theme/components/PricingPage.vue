@@ -10,10 +10,10 @@
         <p class="hero-plans-subtitle">{{ t.plans.subtitle }}</p>
         <div class="hero-logos">
           <a :href="localePath('/products/dockit/')" class="hero-logo" aria-label="DocKit">
-            <img src="/pricing/dockit-logo.png" alt="DocKit" />
+            <img :src="withBase('/dockit-icon.webp')" alt="DocKit" />
           </a>
           <a :href="localePath('/products/sqlkit/')" class="hero-logo" aria-label="SqlKit">
-            <img src="/pricing/sqlkit-logo.png" alt="SqlKit" />
+            <img :src="withBase('/sqlkit-icon.webp')" alt="SqlKit" />
           </a>
           <a
             :href="localePath('/products/data-studio-agent/')"
@@ -297,7 +297,7 @@
         <div class="feature-row">
           <div class="feature-copy">
             <a :href="localePath('/products/dockit/')" class="feature-logo-link">
-              <img src="/pricing/dockit-logo.png" alt="DocKit" class="feature-logo" />
+              <img :src="withBase('/dockit-icon.webp')" alt="DocKit" class="feature-logo" />
               <h3>{{ t.features.dockit.title }}</h3>
             </a>
             <p class="feature-desc">{{ t.features.dockit.description }}</p>
@@ -332,7 +332,7 @@
           </div>
           <div class="feature-copy">
             <a :href="localePath('/products/sqlkit/')" class="feature-logo-link">
-              <img src="/pricing/sqlkit-logo.png" alt="SqlKit" class="feature-logo" />
+              <img :src="withBase('/sqlkit-icon.webp')" alt="SqlKit" class="feature-logo" />
               <h3>{{ t.features.sqlkit.title }}</h3>
             </a>
             <p class="feature-desc">{{ t.features.sqlkit.description }}</p>
